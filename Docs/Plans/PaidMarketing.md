@@ -8,10 +8,10 @@ expires: 2027-01-08
 
 # Trinket paid marketing
 
-Find a repeatable way to sell Full Game at a profit. Test positioning and
-audiences with existing gameplay and free distribution. Run one paid
-experiment at a time and increase spend only after sales cover the cost
-with room for normal variation.
+Aim to break even on acquisition. A measured positive contribution of any
+size can justify another small test. Test positioning and audiences with
+existing gameplay and free distribution. Run one paid experiment at a time
+through self-serve placements or standard submission forms.
 
 Trinket pairs a hero and companion who share a hand of cards. It is free to
 start, with a permanent Full Game unlock for US$4.99. The U.S. listing shows
@@ -43,26 +43,34 @@ repeatability against the full media cost. [Launch pricing check](LaunchMarketin
 · [Small Business Program](https://developer.apple.com/app-store/small-business-program/)
 · [Apple Ads promo credit](https://ads.apple.com/app-store/help/billing/0032-apple-ads-promo-credit)
 
-| D30 paid Full Game unlocks per first-time download | Break-even cost per download at $3.50 | Target cost per download at 1.5× net proceeds / spend |
-| ---: | ---: | ---: |
-| 2% | $0.070 | $0.047 |
-| 5% | $0.175 | $0.117 |
-| 10% | $0.350 | $0.233 |
-| 15% | $0.525 | $0.350 |
+| D30 paid Full Game unlocks per first-time download | Break-even cost per download at $3.50 |
+| ---: | ---: |
+| 2% | $0.070 |
+| 5% | $0.175 |
+| 10% | $0.350 |
+| 15% | $0.525 |
 
-Multiply the target cost per download by the expected share of ad taps that
-become first-time downloads to set the initial max cost per tap. At a 5%
-unlock rate and 40% tap-to-download rate, the target bid is about $0.047.
-Use a conservative estimate from the organic purchase cohort and any
-relevant store conversion evidence. Replace it with the pilot's measured
-rates as they become available. These examples assume no refunds.
+Multiply the break-even cost per download by the expected share of ad taps
+that become first-time downloads. At a 5% unlock rate and 40% tap-to-download
+rate, break-even is $0.07 per tap. At a 25% click-to-download rate for an
+off-store placement, it is about $0.044 per click. Use a conservative
+estimate from the organic purchase cohort and store conversion evidence.
+Replace it with measured rates when available. These examples assume no
+refunds.
 
-A $100 test needs **29** paid unlocks to break even and **43** to hit the
-proposed 1.5× hurdle at $3.50 each. A $50 creator slot needs 22 for the same
-hurdle, or about 440 first-time downloads at an assumed 5% unlock rate. Use
-that math to screen rate cards and ask for recent comparable link-click
-results. Track time separately. Include direct creative costs and placement
-fees in acquisition costs, and track the pre-credit total and cash paid.
+| Total cost | Paid unlocks needed to cover cost at $3.50 each |
+| ---: | ---: |
+| $20 | 6 |
+| $25 | 8 |
+| $50 | 15 |
+| $100 | 29 |
+
+Track time separately. Include direct creative costs and placement fees in
+acquisition cost, and log both the full cost before credits and cash paid.
+Use published outbound click figures, when available, to evaluate fixed-fee
+placements. At 5% download-to-unlock conversion, a $20 slot needs about 115
+first-time downloads to break even in expectation. Subscriber count alone
+cannot estimate that outcome.
 
 ## Budget and decisions
 
@@ -70,18 +78,18 @@ fees in acquisition costs, and track the pre-credit total and cash paid.
 | --- | ---: | --- |
 | Launch and free experiments | $0 | Seven live days without paid promotion. Use the time to collect baseline sales and check the path from listing to Full Game. |
 | U.S. Apple Ads pilot | $100 | Owner approves dates, bid and spend after commerce works, a baseline is readable and the reporting path is confirmed. |
-| Repeat | $150 | Pilot matures with at least 20 tracked paid unlocks, at least $1.50 in net proceeds per $1 of acquisition cost, and usable attribution. Repeat the same setup in a comparable window. |
-| Reserve | $500 | Repeat clears both hurdles and comparable no-ad periods support positive incremental contribution. Release in approved steps. |
+| Repeat | Up to $150 | Mature, measurable net proceeds cover total acquisition cost. For a small surplus or sparse sample, repeat at the same small cap to check whether it holds. |
+| Reserve | $500 | A repeat covers cost and comparable no-ad periods support incremental break-even or better. Release in approved steps. |
 | Initial ceiling | **$750** | These are planning limits. Spend requires owner authorization. |
 
 At D7 and D14, look for delivery, tracking problems and early conversion.
 Pause for a broken offer, unavailable custom page, unintended default ad
 delivery or irrelevant search traffic. At the bid ceiling, low delivery
 means hold cash and mark that keyword strategy inconclusive. A mature,
-measurable result below the hurdle stops the test. Hidden, sparse or
-confounded data also leaves further spend on hold. When the organic first
-week is distorted by the launch or the holidays, collect a later no-ad
-comparison and allow more time for the first purchase cohorts to mature.
+measurable result below break-even stops that setup. Hold if reporting gaps
+or overlap prevent a reliable read. When the organic first week is distorted
+by the launch or the holidays, collect a later no-ad comparison and allow
+more time for the first purchase cohorts to mature.
 
 ## First paid test
 
@@ -151,7 +159,11 @@ comparison and allow more time for the first purchase cohorts to mature.
   full campaign cost and use non-advertised storefront trends as a
   cross-check when those trends were similar beforehand. Small samples and
   concurrent coverage can make lift inconclusive even when attributed
-  proceeds look good.
+  proceeds look good. Track U.S. organic App Store search downloads and
+  new ratings or reviews alongside the paid result. Apple uses downloads,
+  ratings and reviews among its search ranking factors. Keep potential
+  discovery gains out of the proceeds calculation until sales appear.
+  [Apple on discovery and search ranking](https://developer.apple.com/app-store/discoverability/)
 - **For off-store tests.** Generate App Store Connect campaign links after
   the app has analytics data. Start with one token per channel or coherent
   creator batch, then give a promising paid placement its own measurable
@@ -170,8 +182,68 @@ retained release evidence outside Git.
 | --- | --- | --- | --- | --- | --- | --- |
 | Launch baseline | Planned, first seven live days | U.S. and global, default page | $0 / $0 / pending | Pending | Pending | D7, D14 and D30 snapshots in the launch plan |
 | Shared-hand versus boss hook | Planned, once live | Same channel, tagged links where available | $0 / $0 / pending | Pending | Pending | Choose lead message for the first campaign |
+| PixelPicked listing and editorial consideration | Proposed, once live | Shared hand, `pixelpicked` token if accepted | $0 / $0 / pending | Pending | Pending | Record listing and any newsletter send dates |
 | U.S. Apple Ads, exact genre | Proposed, after baseline | Shared hand, dedicated page | Pending / up to $100 / pending | Pending | Pending | Pending owner decision and measurement check |
 | U.S. Apple Ads, same setup | Held for first result | Match pilot | Pending / up to $150 / pending | Pending | Pending | Check repeatability and incremental contribution |
+| Reddit iOS card-RPG audience | Candidate after the first paid readout | U.S. iOS, `reddit-card-rpg` token | Pending / up to $25 proposed / pending | Pending | Pending | Pending audience eligibility and budget check |
+| YouTube mobile deckbuilder videos | Candidate after Reddit or if Reddit cannot deliver | U.S. iOS, `youtube-mobile-cards` token | Pending / up to $20 proposed / pending | Pending | Pending | Pending placement, budget and link checks |
+
+## Self-serve creator and newsletter shortlist
+
+Checked November 26, 2026. Prefer a form or ad dashboard with preset terms.
+Use existing Trinket creative. Measure a paid placement by its own campaign
+link or exclusive page and judge the purchase cohort at the same age as the
+Apple Ads cohort.
+
+| Lead | Evidence and buying route | Decision |
+| --- | --- | --- |
+| **PixelPicked** | Mobile discovery site and newsletter with a [Slay the Spire alternatives guide](https://pixelpicked.com/games-like/slay-the-spire) and [iOS catalog coverage](https://pixelpicked.com/game/2eVr6chpwUT/the-quarterdeck). The [free submission form](https://pixelpicked.com/submit-mobile-game) uses editorial review and a developer account. A browser build is optional. Editors may select a listing or update for the [newsletter](https://pixelpicked.com/features/mobile-game-visibility). | **Try at $0** once the live App Store link is available. Reuse one portrait clip, press-kit copy and a distinct App Store link if the form preserves its tracking parameters. Log a newsletter mention only if confirmed. |
+| **The Mobile Quest / MiniReview** | Its newsletter included [Dawncaster and Shogun Showdown](https://news.minireview.io/p/theres-1-hidden-gem-for-you-in-this-newsletter), and its catalog reviewed [Dawncaster](https://minireview.io/deck-building/dawncaster-deckbuilding-rpg). The [public ad page](https://minireview.io/blog/updates/advertise) directs advertisers to email. | Strong audience fit. Skip paid placement under the self-serve preference. |
+| **TapSmart / Swipe** | The small iPhone and iPad team publishes a [deck-building roundup](https://www.tapsmart.com/games/deck-building-games/) and [Wildfrost review](https://www.tapsmart.com/games/review-wildfrost/). Its [newsletter ad FAQ](https://www.tapsmart.com/tapsmart-apps/contributions-faq/) routes sponsorship through email. | Strong iOS fit. Skip paid placement. |
+| **Pocket Gamer** | Covers iOS deckbuilders including [Dawncaster](https://www.pocketgamer.com/dawncaster/) and runs a [weekly mobile games roundup](https://www.pocketgamer.com/new-weekly-mobile-games/). Its [advertising page](https://www.pocketgamer.com/pages/advertise/) routes advertisers to the sales team. | Keep the existing editorial route in the launch plan. Skip paid placement. |
+| **Indie Game Preachers** | Its [sponsor page](https://indie-game-preachers.beehiiv.com/c/sponsor-indie-game-preachers) lists a $20 email spot and asks sponsors to email. Its audience is broad indie gaming. | Skip. The low listed price still requires outreach, and comparable iOS card-game coverage was unverified. |
+
+### Pay to reach comparable viewers
+
+**Reddit is the first off-store paid candidate.** Players in r/iosgaming
+ask for [iOS games like Dawncaster with one-time payments](https://www.reddit.com/r/iosgaming/comments/1srhyna/games_like_dawncaster_and_games_with_onetime/).
+r/deckbuildingroguelike has discussions about [mobile deckbuilders and
+premium unlocks](https://www.reddit.com/r/deckbuildingroguelike/comments/1t81mbh/do_you_play_deckbuilders_on_mobile/).
+After the Apple Ads readout, check whether Reddit Ads offers these
+communities for a U.S. iOS Standard traffic ad. Start with r/iosgaming if
+available, disable automated audience expansion and keep the shared-hand
+clip and tagged destination fixed. Reddit targets people active in a
+community across Reddit. Check final pricing and placement preview. For a
+proposed $25 maximum, a $20 configured budget leaves room for the up to 20%
+overdelivery Reddit documents. Skip when the dashboard minimum or device
+targeting makes the test infeasible. Clicks guide the creative decision.
+Only tracked net proceeds determine whether to repeat spend.
+[Reddit audiences](https://business.reddithelp.com/s/article/reddit-audiences)
+· [Automated targeting](https://business.reddithelp.com/articles/Knowledge/automated-targeting)
+· [Reddit budget guidance](https://business.reddithelp.com/s/article/How-much-do-Reddit-Ads-cost?country=44)
+
+**YouTube is the creator-adjacent fallback.** Use Google Ads video
+placements with Trinket's own short gameplay ad. This reaches eligible
+inventory alongside related videos without booking a creator read. Google
+currently documents a ten-channel-or-video minimum, so start with a pool of
+specific videos and keep one measurement link for the pool. Use a proposed
+$20 campaign total for U.S. iOS phones and tablets if the chosen campaign
+supports those controls. Keep unrelated topics and keyword targeting out,
+disable optional partner networks, and check the “Where ads showed” report.
+Pause if delivery cannot be tied to reasonably relevant inventory. Creator
+coverage is verified below. Actual auction eligibility and delivery remain
+to be checked in the ad account. [Google placement and device controls](https://support.google.com/google-ads/answer/7131506?hl=en)
+· [Campaign total budget](https://support.google.com/google-ads/answer/2375497?hl=en)
+· [Placement reporting](https://support.google.com/google-ads/answer/13787926?hl=en)
+
+| Creator | Verified video candidates |
+| --- | --- |
+| **whattogame** | [2026 mobile deckbuilder roundup](https://www.youtube.com/watch?v=L-9pgwm7iHk). Small channel and recent coverage. |
+| **Gaming In The Moment** | [Vault of the Void review for iOS and Android](https://www.youtube.com/watch?v=BuBypmC-M8Q). Small channel with a direct comparable. |
+| **Lunar Nebula Gaming** | Dawncaster on iOS, [episode 1](https://www.youtube.com/watch?v=PUUmGwBSDks), [episode 3](https://www.youtube.com/watch?v=xIArqK2jOn8), and [episode 4](https://www.youtube.com/watch?v=I0aci7RuruU). Specific, older coverage that may have limited delivery. |
+| **App Unwrapper** | [Dawncaster](https://www.youtube.com/watch?v=pyVwYMvvros) and [Dungeon Clawler](https://www.youtube.com/watch?v=qrbiheE9ifw) mobile walkthroughs. Broader channel. Choose individual videos. |
+| **TanJinGames** | [Wildfrost mobile walkthrough](https://www.youtube.com/watch?v=o8Dypuia828). Choose the video for its game and platform fit. |
+| **JCF** and **TapTap** | [JCF's 2026 mobile deckbuilder roundup](https://www.youtube.com/watch?v=mM4nakiOHjs) and [TapTap's mobile deckbuilder guide](https://www.youtube.com/watch?v=5Kag0Pv6rk4) round out the pool with genre-specific videos from larger channels. |
 
 ## Experiment backlog
 
@@ -185,11 +257,11 @@ so the backlog stays manageable for one developer. [Existing launch media](Launc
 | --- | --- | --- |
 | 1 | Shared-hand tactics puzzle | Cut a 12–20 second clip from real gameplay. Freeze on a turn with two viable plays, show what the hero and companion can do with the same hand, then reveal the payoff. Try a boss clip of similar length as the comparison. Hold the CTA and posting format steady. Advance the hook that generates more qualified store traffic across repeated posts. |
 | 2 | Solo-dev play breakdown | Turn the same capture into a short post about one design decision or an annotated screenshot. Use a current community showcase thread that accepts self-promotion. Compare clicks and first-time downloads with the short clips. Check the community's rules and required disclosures. [Launch community preparation](LaunchMarketing.md#launch-day-and-the-first-month) |
-| 3 | Micro-creator fit | Shortlist five creators from recent iOS tactics, card-game or offline-game coverage. Prefer a clear iPhone audience and recent comparable posts with trackable traffic. Offer a ready-to-cut silent clip and an interesting matchup for unpaid coverage, following the existing press workflow. Consider one separately approved placement only when projected tracked downloads and unlocks can clear its fee. Specify a live link, placement dates and disclosures. Agree on paid reuse rights before using creator footage in ads. [Launch outreach rules](LaunchMarketing.md#pitch-selection) · [FTC disclosures](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) |
-| 4 | Reciprocal developer promotion | Test one off-app newsletter, creator roundup or website swap with a complementary iOS tactics developer. Use matched placements and track each direction with a campaign link. Judge by relevant traffic and time spent. |
+| 3 | Free newsletter or discovery listing | Try an eligible $0 submission form and measure store traffic using a channel link. Start with PixelPicked. [Self-serve shortlist](#self-serve-creator-and-newsletter-shortlist) |
+| 4 | Reciprocal developer promotion | Hold for a self-serve off-app exchange with relevant iOS audiences and usable links. Compare qualified traffic and time spent. |
 | 5 | Organic search intent and localized galleries | Review actual search terms from the pilot and recurring phrases in comparable game listings. Try a product-page message around offline tactics or a tailor-made gallery in one locally strong storefront after its approved localized assets go live. Compare proceeds per download and download volume before choosing a paid market. [Launch localization status](LaunchMarketing.md#launch-day-and-the-first-month) · [Apple peer benchmarks](https://developer.apple.com/help/app-store-connect-analytics/benchmarks/peer-group-benchmarks/) |
 | 6 | Returning reason to cover the game | For a genuine major update or timed challenge, prepare a short boss or tactics clip that can serve the press, community and an eligible App Store In-App Event. Measure incremental reach separately from a paid test. [Apple In-App Events](https://developer.apple.com/app-store/in-app-events/) |
-| 7 | One new paid audience | After the first readout, model one creator or newsletter fee, or one narrowly targeted Reddit traffic test, before requesting a budget. MiniReview is a research lead because it covers iOS deckbuilding games and offers clearly labeled ads. Verify current formats, pricing and trackable link volume before considering a placement. A Reddit click test measures traffic and creative. Save app-install optimization, broad social and TikTok Spark for a repeatable organic hook plus sufficient conversion volume. [MiniReview's Dawncaster coverage](https://minireview.io/deck-building/dawncaster-deckbuilding-rpg) · [MiniReview advertising](https://minireview.io/blog/updates/advertise) · [Reddit targeting](https://business.reddithelp.com/s/article/reddit-audiences) · [TikTok Spark Ads](https://ads.tiktok.com/resources/help/article/spark-ads) |
+| 7 | One new paid audience | After the first paid readout, choose one self-serve test from the [creator and newsletter shortlist](#self-serve-creator-and-newsletter-shortlist). Use a tagged link or exclusive page and record the purchase cohort. Save broad social and app-install optimization for a repeatable hook and sufficient conversion volume. |
 | 8 | Apple Ads expansion | If the first setup repeats, test one change per campaign. Options include a capped Search Match discovery group with existing exact terms excluded, a small related-game keyword group, a fresh page angle, or one new storefront with strong organic proceeds. Apply that market's own purchase economics. Keep branded search out of the first incrementality test. [Apple campaign structure](https://ads.apple.com/app-store/best-practices/campaign-structure) |
 | 9 | Store discovery through Full Game | Assess a promoted Full Game purchase as a future $0 media test. Apple can surface promoted in-app purchases in search and on the product page. Trinket would need to support the StoreKit purchase intent and verify the new entry point before enabling promotion. Compare total proceeds per download and free-start volume with equivalent weeks. [Apple promoted purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/promote-in-app-purchases) |
 
