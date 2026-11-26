@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-11-23
+updated: 2026-11-26
 expires: 2026-11-30
 ---
 
@@ -289,58 +289,12 @@ one unsolicited follow-up per outlet across both dates.
   Apple's late-December holiday App Review slowdown. Verify each prioritized
   storefront before distributing market-specific links or local price claims.
 
-## Paid test and budget
+## Paid acquisition
 
-| Stage | Proposed limit | What unlocks it |
-| --- | ---: | --- |
-| Editorial, press, and community launch | $0 | Approved assets and outreach |
-| Apple Ads pilot | $100 | Organic baseline, working Full Game offer, approved measurement setup and spend |
-| Repeat test | $150 | Mature pilot clears the proceeds and sample rules below |
-| Reserve | $500 | Repeat clears the same rules and total U.S. proceeds also lift against comparable no-ad periods |
-| Initial ceiling | **$750** | A separate owner decision is required to exceed it |
-
-- [ ] **Agents · pilot setup.** Prepare one U.S. Apple Ads Advanced
-  search-results campaign using Manage Bids, a few exact-match genre terms
-  such as `card battler` and `offline card rpg`, and Search Match off.
-  Create an approved custom product page for the ad using existing assets.
-  Keep that page out of organic keyword targeting and public outreach so
-  its Full Game proceeds can be tied to the ad traffic. Confirm the ad
-  serves the intended page and check for fallback to the default ad.
-  [Apple Ads controls](https://ads.apple.com/app-store/help/apple-ads-basic/0001-compare-apple-ads-solutions) ·
-  [Ad variations](https://ads.apple.com/app-store/help/ads/0078-manage-ad-variations) ·
-  [Custom product page analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/custom-product-pages)
-- [ ] **Owner · authorize the pilot.** Review the bid ceiling, dates, budget,
-  and source of purchase data. Configure a fixed end date and a daily
-  budget whose product with the run length stays within the approved cap.
-  For example, seven days at $14 sets a $98 scheduled campaign budget.
-  Apple can spend above the daily average on an individual day, so verify
-  the dates and total before activation. [Apple Ads budget rules](https://ads.apple.com/app-store/help/bids-and-budget/0016-manage-budgets)
-- [ ] **Agents · measure and decide.** Record search terms, spend, taps, and
-  tap-through first-time downloads in Apple Ads. Use the dedicated custom
-  page and download dates in App Store Connect to measure Full Game net
-  proceeds for the paid cohort. Check early reads at days 7 and 14. Make
-  the repeat decision after the last included download has had 30 days
-  to convert and reporting has caught up. Treat missing, suppressed,
-  contaminated, or low-volume data as inconclusive and hold further spend.
-  [Apple Ads reporting](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) ·
-  [App Store Purchases report](https://developer.apple.com/documentation/analytics-reports/app-store-purchase)
-- [ ] **Owner · repeat or stop.** Repeat only with at least 20 paid Full
-  Game unlocks and at least **$1.50 in net proceeds per $1 of ad spend**.
-  These are proposed decision rules. Use matured cohorts and exclude free
-  codes. If the repeat also passes and U.S. proceeds rise against comparable
-  no-ad periods, authorize reserve spend in steps. Note any featuring,
-  coverage, or sale that overlaps the comparison. If the impact cannot be
-  isolated, hold the reserve. Keep broader paid promotion out of the first
-  round.
-
-**Bid math.** At $3.50 per unlock, $100 needs 29 paid unlocks to break even.
-A 5% download-to-paid rate implies about $0.18 in break-even cost per
-first-time download. That conversion is illustrative. Use the measured
-rate times actual net proceeds per unlock to estimate break-even cost per
-download. Divide by 1.5 for the proposed proceeds target, then multiply by
-the observed tap-to-first-time-download rate to estimate the corresponding
-cost-per-tap ceiling. If the campaign delivers little volume at that bid,
-record the result and retain the budget.
+Keep the first seven live days at $0 in promotion spend and provide the
+launch baselines above. The [paid marketing plan](PaidMarketing.md) tracks
+the proposed Apple Ads pilot, budget decisions, measurement and future
+acquisition experiments.
 
 ## Progress and handoff
 
@@ -368,12 +322,10 @@ here. Keep access codes, credentials, and private recipient details out of Git.
 | Launch-day rehearsal | Private preview verified November 21 | The launch-day badge and fact sheet switch apply cleanly. The assembled press ZIP and both corrected videos passed integrity checks. Analytics access and a historical Sales and Trends no-sales response were verified. |
 | Verified public launch | Pending | Verify U.S. and prioritized international downloads and Full Game offers. |
 | Day 7, 14, and 30 sales and conversion snapshots | Pending | |
-| Paid pilot decision and result | Pending | |
-| Repeat and reserve decisions | Pending | |
 | Localized screenshot upload | Pending | Approved gallery is staged for the next editable App Store version. |
 
 For each checkpoint, record the reporting window, source, first-time
 downloads, paid unlocks, refunds, net proceeds, spend, and decision.
 Record the reason when a stage is skipped. At closeout, link the final
-launch and spending decisions in the handoff and retire this plan under
+launch decisions in the handoff and retire this plan under
 the [plan lifecycle](README.md).
