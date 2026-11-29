@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-11-26
+updated: 2026-11-28
 expires: 2026-11-30
 ---
 
@@ -274,6 +274,11 @@ one unsolicited follow-up per outlet across both dates.
   or social) to pool small sources. Existing pre-order posts can continue
   to use the ordinary link. Keep links reserved for paid campaigns in the
   private register below.
+- [ ] **Agents · PixelPicked Launch Week.** Once Trinket can be downloaded
+  from the App Store, set its PixelPicked development stage to **Released**,
+  then submit the free Launch Week request for the earliest available slot.
+  Record the confirmed campaign dates after PixelPicked approves the request.
+  [Trinket listing](https://pixelpicked.com/game/QfxT1zEfOye/trinket) · [Launch Week](https://pixelpicked.com/features/launch-campaign)
 - [ ] **Agents · pre-spend snapshot and follow-up.** Record the available
   pre-spend store data and the exact time of first paid delivery. If the
   first snapshot is short or reports are still catching up, record the
