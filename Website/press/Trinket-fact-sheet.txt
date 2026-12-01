@@ -6,7 +6,7 @@ Pair a hero with a companion and share one hand of cards each turn, combining th
 
 Beyond the Campaign, climb seven Spires, push into an endless Labyrinth, chart a Voyage, or take a single-fight Contract with its reward shown up front. Between runs, build up your Homestead to grow herbs, forge gear, and strengthen your roster.
 
-Developer: Ryan McIntire, solo indie developer
+Developer: Solo indie developer
 Release: December 21, 2026 across 173 App Store storefronts
 App Store pre-order: https://apps.apple.com/app/trinket/id6811284921
 Platform: iOS / iPhone / iPad
@@ -40,7 +40,7 @@ Free play includes the Knight, Ranger, Rogue and Wizard, plus the Wolf, Bear, Fr
 
 Where to find the Blood Countess: Explore → Spires → Sanguine Court, floor 10. This boss is within the free portion of the Spire. The fight starts at 0:58 in the feature trailer.
 
-Press & review access: Ryan McIntire (rymcintire@gmail.com)
+Press & review access: rymcintire@gmail.com
 
 Website: https://trinketrpg.com/
 Bosses: https://trinketrpg.com/press/#music
@@ -50,4 +50,4 @@ Editorial use: You may use the trailers with their soundtracks, gameplay footage
 
 Support: https://trinketrpg.com/support.html
 
-Suggested asset credit: Trinket! / Ryan McIntire
+Suggested asset credit: Trinket!
