@@ -35,6 +35,10 @@ jobs:
       phase: ${{ steps.launch.outputs.phase }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          sparse-checkout: /Scripts/PressKit/site_launch.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Check App Store availability
         id: launch
         env:
