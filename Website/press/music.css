@@ -1,37 +1,75 @@
+#music { scroll-margin-top: 6rem; }
+
+.boss-editorial-use { color: var(--muted); }
+
 .boss-songs {
+  --boss-gap: clamp(0.85rem, 2vw, 1.4rem);
+  --boss-card-width: calc((100% - 3 * var(--boss-gap)) / 4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--boss-gap);
   list-style: none;
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .boss-songs li {
-  display: grid;
-  grid-template-columns: minmax(10rem, 1fr) minmax(14rem, 24rem) auto;
-  align-items: center;
-  gap: 1.5rem;
-  border-top: 1px solid var(--line);
-  padding: 0.85rem 0;
+  display: flex;
+  flex: 0 0 var(--boss-card-width);
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface-raised, #252126);
 }
 
-.song-title strong {
-  font: 500 1.4rem/1.25 Baskerville, Georgia, serif;
+.boss-songs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.boss-card-body {
+  display: grid;
+  flex: 1;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  align-items: start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.9rem 0.85rem 0.55rem;
+  text-align: center;
+}
+
+.song-title h3 {
+  margin: 0;
+  color: inherit;
+  font: 500 1.45rem/1.15 Baskerville, Georgia, serif;
 }
 
 .song-title em {
   display: block;
+  margin-top: 0.15rem;
   color: var(--muted);
 }
 
 .boss-songs audio { width: 100%; min-width: 0; }
-.boss-songs a { padding-block: 0.75rem; }
+.boss-songs audio:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.boss-songs a { display: inline-grid; place-items: center; min-height: 44px; }
 
-@media (max-width: 42rem) {
-  .boss-songs li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.35rem 0.75rem;
-  }
-  .boss-songs audio { grid-column: 1 / -1; grid-row: 2; }
+@media (max-width: 64rem) {
+  .boss-songs { --boss-card-width: calc((100% - 2 * var(--boss-gap)) / 3); }
+}
+
+@media (max-width: 47rem) {
+  .boss-songs { --boss-card-width: calc((100% - var(--boss-gap)) / 2); }
+}
+
+@media (max-width: 32rem) {
+  .boss-songs { --boss-card-width: min(100%, 25rem); }
 }
 
 @media print {

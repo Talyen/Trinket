@@ -52,15 +52,19 @@ class PublicPressKitTests(unittest.TestCase):
                 f"music/{path.stem.removeprefix('boss_').replace('_', '-')}.m4a"
                 for path in (ROOT / "MusicManifest/lyrics").glob("boss_*.json")
             }
+            artwork = {f"previews/bosses/{Path(name).stem}.webp" for name in expected}
+            self.assertTrue(all((press / name).is_file() for name in artwork))
             landing = PressLinks()
             landing.feed(home.read_text())
             self.assertCountEqual(landing.players, ["press/" + name for name in expected])
             self.assertTrue(set(landing.players) <= landing.downloads)
+            self.assertTrue({"press/" + name for name in artwork} <= landing.files)
             links = PressLinks()
             hosted_html = (press / "index.html").read_text()
             links.feed(hosted_html)
             self.assertCountEqual(links.players, expected)
             self.assertTrue(expected <= links.downloads)
+            self.assertTrue(artwork <= links.files)
             self.assertIn("https://api.pixelpicked.com/api/badges/", hosted_html)
             self.assertIn("Trinket-Press-Kit.zip", links.files)
             self.assertTrue(all((press / name).is_file() for name in links.files))
@@ -70,6 +74,7 @@ class PublicPressKitTests(unittest.TestCase):
                 offline.feed(offline_html)
                 self.assertEqual(offline.players, links.players)
                 self.assertTrue(expected <= offline.downloads)
+                self.assertTrue(artwork <= offline.files)
                 self.assertNotIn("pixelpicked.com", offline_html)
                 self.assertTrue(offline.files <= set(kit.namelist()))
                 self.assertIn("Trinket-images.zip", links.files)

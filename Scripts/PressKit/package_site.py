@@ -25,13 +25,17 @@ def song_list(html, prefix):
         raise ValueError("Expected one boss song list in a fresh page")
     rows = []
     for slug, boss, song in BOSS_SONGS:
-        url = f"{prefix}music/{slug.replace('_', '-')}.m4a"
+        filename = slug.replace("_", "-")
+        audio = f"{prefix}music/{filename}.m4a"
+        artwork = f"{prefix}previews/bosses/{filename}.webp"
         title = escape(boss)
         subtitle = f"<em>{escape(song)}</em>" if song else ""
         rows.append(
-            f'<li><div class="song-title" id="song-{slug}"><strong>{title}</strong>{subtitle}</div>'
-            f'<audio controls preload="none" aria-labelledby="song-{slug}" src="{url}"></audio>'
-            f'<a href="{url}" download aria-label="Download {title} (M4A)">Download M4A</a></li>'
+            f'<li><img src="{artwork}" width="750" height="560" alt="" loading="lazy" decoding="async">'
+            f'<div class="boss-card-body"><div class="song-title">'
+            f'<h3 id="song-{slug}">{title}</h3>{subtitle}</div>'
+            f'<audio controls preload="none" aria-labelledby="song-{slug}" src="{audio}"></audio>'
+            f'<a href="{audio}" download aria-label="Download M4A for {title}">Download M4A</a></div></li>'
         )
     return html.replace(marker, '<ul class="boss-songs">\n' + "\n".join(rows) + '\n</ul>')
 
