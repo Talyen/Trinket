@@ -34,8 +34,8 @@ Full Game availability. Local go-live times vary.
 
 | Date | Work |
 | --- | --- |
-| Before the owner’s trip | Assign launch and support coverage, reconcile outreach, check PixelPicked scheduling, and rehearse the release switch and reporting. |
-| December 21 | Verify the shipped build and purchase flow, then publish the evergreen site and press materials and send approved launch outreach for verified storefronts. |
+| Before the owner’s trip | Assign launch and support coverage, reconcile outreach, check PixelPicked scheduling, and rehearse reporting. |
+| December 21 | Pages publishes the evergreen website and press kit automatically. Verify the shipped build and purchase flow before approved outreach to verified storefronts. |
 | December 21–23 | Check support and available crash data. Consider one early paid pilot after the live U.S. checks and spend approval. |
 | December 28, January 4 and January 20 | Review day 7, 14 and 30 results from the December 21 launch. At the first January check, decide what warrants the next update. |
 
@@ -179,12 +179,15 @@ For launch outreach, verify downloads in the recipient’s storefront first.
   from purchase verification. Update the worksheet to record actual spend
   and extend collection to day 7, 14 and 30. Rehearse with the current
   press kit, including all seven boss tracks and both packaged downloads.
-- [ ] **Agents · prepare one verified release switch.** Replace the local
-  midnight badge switches on the homepage and press page with a controlled
-  publish after the priority storefront check. Stage the evergreen trailer,
-  fact sheet, share description, badges and both ZIPs together. Verify the
-  game-branded credit now in the press source also appears in the live kit
-  and approved outreach. Keep required disclosures for the game and linked media.
+- [x] **Agents · automate the website and press switch.** The Pages
+  workflow checks the U.S. storefront every 15 minutes December 21–23, with
+  daily retries through January. Once Apple shows a free download with
+  in-app purchases and reports version 1.1.0, one deploy switches both
+  pages, share descriptions, badges, the captioned trailer, the fact sheet
+  and both ZIPs. Pending or failed checks leave the previous site serving.
+  The deployed status file keeps later builds on the released site state.
+  Keep game-branded credit and required disclosures in approved outreach.
+  [Pages workflow](../../.github/workflows/pages.yml)
 - [ ] **Agents · check PixelPicked scheduling.** Check in the dashboard
   before launch whether an upcoming game can reserve a free Launch Week
   slot. If release status is required, request the earliest slot once the
@@ -270,11 +273,10 @@ For launch outreach, verify downloads in the recipient’s storefront first.
   [Current Developer Saturday example and rules](https://www.reddit.com/r/iosgaming/comments/1y1omln/megathread_developer_saturday_showcase_november/)
 - [ ] **Agents · distribution.** Verify the posting rules for each selected
   community. Recheck the December Developer Saturday thread before posting.
-  Once the priority storefront check passes, publish the homepage and
-  press changes with the [staged 60 fps launch trailer](LaunchTrailer.md#gameplay-feature-reel).
-  Verify the live page, fact sheet, trailer, `Trinket-Press-Kit.zip` and
-  `Trinket-images.zip` after the Pages deploy. Send approved launch messages
-  and posts only for storefronts checked for downloads. Use the staged
+  Verify the live pages, fact sheet, [launch trailer](LaunchTrailer.md#gameplay-feature-reel),
+  `Trinket-Press-Kit.zip` and `Trinket-images.zip` after the automatic deploy.
+  Confirm install, purchase and restore before approved promotion. Verify
+  downloads in each storefront before sending people there. Use the staged
   organic link for each group (press, creators, community,
   or social) to pool small sources. Existing pre-order posts can continue
   to use the ordinary link. Keep links reserved for paid campaigns in the
@@ -543,7 +545,7 @@ here. Keep access codes, credentials, and private recipient details out of Git.
 | First-week reporting | Reporting access verified before launch | The active Analytics request and four standard report catalogs were readable on November 21 with no daily instances. The Sales and Trends check returned explicit no sales for November 17. Capture the available pre-spend snapshot at the early launch check and backfill once reports arrive. Keep the D+7 snapshot as a reporting checkpoint. |
 | Editorial review | Shared-hand opener selected | The preceding editorial drafts are in the retained Release folder `LaunchPitch-Nov20/`. The press page and offline downloads share one set of captions and release facts. The owner accepted the existing trailer. The second editorial pass covers press copy, outreach and image assets. |
 | Press outreach | Initial batches and later pitches sent | Reconcile later Gmail sends and replies in the [press outreach tracker](#press-outreach-tracker) before choosing follow-ups. |
-| Launch-day rehearsal | Refresh pending | The November 21 rehearsal predates build 15, the scheduled badge code and the boss soundtrack package. Rehearse with the current release inputs. |
+| Launch-day rehearsal | Refresh pending | The automated Pages deploy packages both site states. Refresh the private launch checker and first-month reporting rehearsal. |
 | Verified public launch | Pending | Verify U.S. and prioritized international downloads and Full Game offers. |
 | Day 7, 14, and 30 sales and conversion snapshots | Pending | |
 | Paid pilot decision and result | Pending | |

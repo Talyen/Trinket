@@ -267,6 +267,10 @@ waived preservation of their personal beta save.
   and who can take an App Store Connect action if a critical issue surfaces.
   Use Apple’s territory start times to plan the first checks.
   [Storefront start times](https://developer.apple.com/help/app-store-connect/reference/pricing-and-availability/app-store-pricing-and-availability-start-times-by-country-or-region)
+- [x] Schedule the public website and press kit to switch automatically after
+  Apple’s U.S. storefront shows the free download for 1.1.0. Pages publishes the
+  badges, copy, trailer, fact sheet and downloads together.
+  [Release automation](LaunchMarketing.md#launch-day-and-the-first-month)
 - [ ] At go-live, confirm a fresh public App Store install of build 15, the
   opening battle, a live Full Game purchase and restore, and the support link.
   Check downloads and the Full Game offer in the U.S. and selected international

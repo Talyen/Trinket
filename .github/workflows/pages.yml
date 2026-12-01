@@ -7,9 +7,16 @@ on:
       - Website/**
       - Trinket/Media/Music/music_boss_*.m4a
       - Scripts/PressKit/package_site.py
+      - Scripts/PressKit/site_launch.py
+      - Scripts/Tests/test_press_kit.py
       - AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png
       - Trinket/LaunchArtwork/ambush-logo.png
       - .github/workflows/pages.yml
+  schedule:
+    # UTC. Check away from the top of the hour while storefronts propagate.
+    - cron: "7,22,37,52 * 21-23 12 *"
+    - cron: "7 8 24-31 12 *"
+    - cron: "7 8 * 1 *"
   workflow_dispatch:
 
 permissions:
@@ -20,9 +27,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  launch-state:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      phase: ${{ steps.launch.outputs.phase }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check App Store availability
+        id: launch
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          args=()
+          if [[ "$EVENT_NAME" == schedule ]]; then args+=(--scheduled); fi
+          python3 Scripts/PressKit/site_launch.py state --output "$GITHUB_OUTPUT" "${args[@]}"
+
+  publish:
+    needs: launch-state
+    if: needs.launch-state.outputs.phase != 'skip'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: write
@@ -38,8 +64,14 @@ jobs:
             echo 'Set the approved public support email before publishing.' >&2
             exit 1
           fi
-      - name: Assemble press downloads
-        run: python3 Scripts/PressKit/package_site.py Website/press
+      - name: Test the launch switch and press kit
+        run: python3 -m unittest discover -s Scripts/Tests -p test_press_kit.py
+      - name: Prepare the site and press downloads
+        env:
+          LAUNCH_PHASE: ${{ needs.launch-state.outputs.phase }}
+        run: |
+          python3 Scripts/PressKit/site_launch.py prepare Website "$LAUNCH_PHASE"
+          python3 Scripts/PressKit/package_site.py Website/press
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:

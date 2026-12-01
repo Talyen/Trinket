@@ -1,14 +1,21 @@
+from datetime import timedelta
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from urllib.error import URLError
 import zipfile
 
 from script_test_support import ROOT
 
 sys.path.insert(0, str(ROOT / "Scripts/PressKit"))
 from package_site import package
+from site_launch import (
+    APP_ID, FEATURE_REEL, LAUNCH_REEL, LOOKUP, PRODUCT, RELEASE, RELEASED, SITE,
+    STATUS_FILE, VERSION, choose_phase, prepare,
+)
 
 
 class PressLinks(HTMLParser):
@@ -84,3 +91,90 @@ class PublicPressKitTests(unittest.TestCase):
                     self.assertIn("screenshots/Captions.txt", images.namelist())
                     self.assertTrue(set(images.namelist()) <= set(kit.namelist()))
                 self.assertEqual(kit.read("art/trinket-logo.png"), b"test logo")
+
+
+class LaunchSwitchTests(unittest.TestCase):
+    def test_launch_requires_both_public_signals_and_never_downgrades(self):
+        product_url = f"{SITE}/{STATUS_FILE}"
+        metadata = json.dumps({"results": [{"trackId": int(APP_ID), "version": VERSION}]})
+
+        def offer(*, preorder=False, paid=False, purchases=True):
+            properties = {"adamId": APP_ID, "offerType": "app", "isFree": not paid,
+                          "isPreorder": preorder, "hasInAppPurchases": purchases}
+            data = json.dumps({"offerDisplayProperties": properties})
+            return f'<script id="serialized-server-data" type="application/json">{data}</script>'
+
+        def fail_if_called(url):
+            self.fail(f"Unexpected network request to {url}")
+
+        before = RELEASE - timedelta(seconds=1)
+        self.assertEqual(choose_phase(before, True, fail_if_called), "skip")
+        self.assertEqual(choose_phase(before, False, fail_if_called), "preorder")
+
+        cases = (
+            ("pre-order", PRODUCT, offer(preorder=True), metadata, "skip"),
+            ("paid offer", PRODUCT, offer(paid=True), metadata, "skip"),
+            ("missing purchase indicator", PRODUCT, offer(purchases=False), metadata, "skip"),
+            ("other storefront", PRODUCT.replace("/us/", "/jp/"), offer(), metadata, "skip"),
+            ("missing version", PRODUCT, offer(), '{"results":[]}', "skip"),
+            ("old version", PRODUCT, offer(), metadata.replace(VERSION, "1.0.0"), "skip"),
+            ("malformed version results", PRODUCT, offer(), '{"results":null}', "skip"),
+            ("live", PRODUCT, offer(), metadata, "released"),
+        )
+        for name, url, html, lookup, phase in cases:
+            with self.subTest(name=name):
+                def fetch(request):
+                    if request == product_url:
+                        raise URLError("status unavailable")
+                    return {PRODUCT: (url, html), LOOKUP: (LOOKUP, lookup)}[request]
+
+                self.assertEqual(choose_phase(RELEASE, True, fetch), phase)
+
+        def already_released(url):
+            self.assertEqual(url, product_url)
+            return url, json.dumps(RELEASED)
+
+        self.assertEqual(choose_phase(RELEASE, True, already_released), "skip")
+        self.assertEqual(choose_phase(RELEASE, False, already_released), "released")
+
+    def test_both_deployments_package_the_correct_assets(self):
+        for phase in ("preorder", "released"):
+            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as temp:
+                site = Path(temp)
+                source = ROOT / "Website"
+                for name in ("index.html", "press/index.html", "press/Trinket-fact-sheet.txt"):
+                    dest = site / name
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes((source / name).read_bytes())
+                press = site / "press"
+                for folder in ("video", "art", "previews", "screenshots"):
+                    (press / folder).mkdir()
+                (press / "screenshots/Captions.txt").write_text("Suggested credit: Trinket!\n")
+                (press / "video" / FEATURE_REEL).write_bytes(b"pre-order reel")
+                (site / "launch-media").mkdir()
+                (site / "launch-media" / LAUNCH_REEL).write_bytes(b"released reel")
+                logo = site / "test-logo.png"
+                logo.write_bytes(b"test logo")
+
+                prepare(site, phase)
+                package(press, logo, logo, homepage=site / "index.html")
+                released = phase == "released"
+                art = "app-store-download.svg" if released else "app-store-preorder.svg"
+                metadata = "Available on the App Store" if released else "Coming to iPhone and iPad"
+                video = b"released reel" if released else b"pre-order reel"
+                self.assertFalse((site / "launch-media").exists())
+                self.assertEqual((site / STATUS_FILE).exists(), released)
+                for page in (site / "index.html", press / "index.html"):
+                    content = page.read_text()
+                    self.assertIn(art, content)
+                    self.assertIn(metadata, content)
+                    self.assertEqual("Trinket-feature-reel.en.vtt" in content, not released)
+                self.assertEqual((press / "video" / FEATURE_REEL).read_bytes(), video)
+                with zipfile.ZipFile(press / "Trinket-Press-Kit.zip") as full:
+                    self.assertIn(art, full.read("index.html").decode())
+                    self.assertIn(b"App Store:" if released else b"App Store pre-order:",
+                                  full.read("Trinket-fact-sheet.txt"))
+                    self.assertEqual(full.read("video/" + FEATURE_REEL), video)
+                    self.assertNotIn(LAUNCH_REEL, full.namelist())
+                with zipfile.ZipFile(press / "Trinket-images.zip") as images:
+                    self.assertEqual(images.read("screenshots/Captions.txt"), b"Suggested credit: Trinket!\n")
