@@ -25,11 +25,6 @@
       clip.focus({ preventScroll: true });
       clip.play().catch(() => clip.focus());
     });
-    clip.addEventListener('play', () => {
-      for (const other of videos) {
-        if (other !== clip && !other.paused) other.pause();
-      }
-    });
     clip.addEventListener('playing', () => { playButton.hidden = true; });
     clip.addEventListener('ended', () => { playButton.hidden = false; });
   }

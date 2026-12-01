@@ -1,8 +1,39 @@
 """Assemble the public press downloads and offline kit in a staging directory."""
+from html import escape
 from pathlib import Path
 import shutil
 import sys
 import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[2]
+# Campaign order, with recording titles where they differ from the boss name.
+BOSS_SONGS = (
+    ("blight_treant", "The Blight Treant", ""),
+    ("iron_bear", "The Iron Bear", ""),
+    ("forge_golem", "The Forge Golem", ""),
+    ("frostwarden", "The Frostwarden", ""),
+    ("blood_countess", "The Blood Countess", "One More Heartbeat"),
+    ("seraph", "The Seraph", "Be Not Afraid"),
+    ("stone_titan", "The Stone Titan", "Stone Reclaims"),
+)
+
+
+def song_list(html, prefix):
+    marker = "<!-- boss song list -->"
+    if html.count(marker) != 1:
+        raise ValueError("Expected one boss song list in a fresh page")
+    rows = []
+    for slug, boss, song in BOSS_SONGS:
+        url = f"{prefix}music/{slug.replace('_', '-')}.m4a"
+        title = escape(boss)
+        subtitle = f"<em>{escape(song)}</em>" if song else ""
+        rows.append(
+            f'<li><div class="song-title" id="song-{slug}"><strong>{title}</strong>{subtitle}</div>'
+            f'<audio controls preload="none" aria-labelledby="song-{slug}" src="{url}"></audio>'
+            f'<a href="{url}" download aria-label="Download {title} (M4A)">Download M4A</a></li>'
+        )
+    return html.replace(marker, '<ul class="boss-songs">\n' + "\n".join(rows) + '\n</ul>')
 
 
 def zip_files(target, base, files):
@@ -11,10 +42,10 @@ def zip_files(target, base, files):
             archive.write(path, path.relative_to(base))
 
 
-def package(press, master, preview, *, output=None):
+def package(press, master, preview, *, output=None, homepage=None):
     """Pages serves the archives together. The local builder keeps the full ZIP one level up."""
     page = press / "index.html"
-    html = page.read_text()
+    html = song_list(page.read_text(), "")
     full_marker = "<!-- full kit download -->"
     image_marker = "<!-- image bundle link -->"
     hosted_footer_marker = "<!-- hosted footer only -->"
@@ -25,6 +56,12 @@ def package(press, master, preview, *, output=None):
         raise ValueError("Prepare downloads in a fresh copy of Website/press")
     before_footer_badge, _, after_footer_badge = html.split(hosted_footer_marker)
     offline_html = before_footer_badge.rstrip() + after_footer_badge
+
+    music = press / "music"
+    music.mkdir(exist_ok=True)
+    for slug, _, _ in BOSS_SONGS:
+        source = ROOT / f"Trinket/Media/Music/music_boss_{slug}.m4a"
+        shutil.copyfile(source, music / (slug.replace("_", "-") + ".m4a"))
 
     shutil.copyfile(master, press / "art/trinket-logo.png")
     shutil.copyfile(preview, press / "previews/trinket-logo.png")
@@ -47,9 +84,11 @@ def package(press, master, preview, *, output=None):
     full_link = f'<a href="{full_url}" download>Download press kit (.zip, {full.stat().st_size / 1e6:.0f} MB)</a>'
     hosted_html = html.replace(full_marker, full_link).replace(image_marker, image_link)
     page.write_text(hosted_html.replace(hosted_footer_marker, ""))
+    if homepage is not None:
+        homepage.write_text(song_list(homepage.read_text(), "press/"))
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[2]
-    package(Path(sys.argv[1]), root / "AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png",
-            root / "Trinket/LaunchArtwork/ambush-logo.png")
+    press = Path(sys.argv[1])
+    package(press, ROOT / "AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png",
+            ROOT / "Trinket/LaunchArtwork/ambush-logo.png", homepage=press.parent / "index.html")

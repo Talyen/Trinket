@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - Website/**
+      - Trinket/Media/Music/music_boss_*.m4a
       - Scripts/PressKit/package_site.py
       - AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png
       - Trinket/LaunchArtwork/ambush-logo.png
