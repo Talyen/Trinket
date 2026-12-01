@@ -57,7 +57,7 @@ class PublicPressKitTests(unittest.TestCase):
             landing = PressLinks()
             landing.feed(home.read_text())
             self.assertCountEqual(landing.players, ["press/" + name for name in expected])
-            self.assertTrue(set(landing.players) <= landing.downloads)
+            self.assertTrue(set(landing.players).isdisjoint(landing.downloads))
             self.assertTrue({"press/" + name for name in artwork} <= landing.files)
             links = PressLinks()
             hosted_html = (press / "index.html").read_text()

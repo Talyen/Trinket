@@ -19,23 +19,28 @@ BOSS_SONGS = (
 )
 
 
-def song_list(html, prefix):
+def song_list(html, prefix, *, downloads):
     marker = "<!-- boss song list -->"
     if html.count(marker) != 1:
         raise ValueError("Expected one boss song list in a fresh page")
     rows = []
+    controls_list = "" if downloads else ' controlslist="nodownload"'
     for slug, boss, song in BOSS_SONGS:
         filename = slug.replace("_", "-")
         audio = f"{prefix}music/{filename}.m4a"
         artwork = f"{prefix}previews/bosses/{filename}.webp"
         title = escape(boss)
         subtitle = f"<em>{escape(song)}</em>" if song else ""
+        download_link = (
+            f'<a href="{audio}" download aria-label="Download M4A for {title}">Download M4A</a>'
+            if downloads else ""
+        )
         rows.append(
             f'<li><img src="{artwork}" width="750" height="560" alt="" loading="lazy" decoding="async">'
             f'<div class="boss-card-body"><div class="song-title">'
             f'<h3 id="song-{slug}">{title}</h3>{subtitle}</div>'
-            f'<audio controls preload="none" aria-labelledby="song-{slug}" src="{audio}"></audio>'
-            f'<a href="{audio}" download aria-label="Download M4A for {title}">Download M4A</a></div></li>'
+            f'<audio controls{controls_list} preload="none" aria-labelledby="song-{slug}" src="{audio}"></audio>'
+            f'{download_link}</div></li>'
         )
     return html.replace(marker, '<ul class="boss-songs">\n' + "\n".join(rows) + '\n</ul>')
 
@@ -49,7 +54,7 @@ def zip_files(target, base, files):
 def package(press, master, preview, *, output=None, homepage=None):
     """Pages serves the archives together. The local builder keeps the full ZIP one level up."""
     page = press / "index.html"
-    html = song_list(page.read_text(), "")
+    html = song_list(page.read_text(), "", downloads=True)
     full_marker = "<!-- full kit download -->"
     image_marker = "<!-- image bundle link -->"
     hosted_footer_marker = "<!-- hosted footer only -->"
@@ -89,7 +94,7 @@ def package(press, master, preview, *, output=None, homepage=None):
     hosted_html = html.replace(full_marker, full_link).replace(image_marker, image_link)
     page.write_text(hosted_html.replace(hosted_footer_marker, ""))
     if homepage is not None:
-        homepage.write_text(song_list(homepage.read_text(), "press/"))
+        homepage.write_text(song_list(homepage.read_text(), "press/", downloads=False))
 
 
 if __name__ == "__main__":

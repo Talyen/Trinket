@@ -35,7 +35,7 @@
 .boss-card-body {
   display: grid;
   flex: 1;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr;
   justify-items: center;
   align-items: start;
   gap: 0.5rem;
