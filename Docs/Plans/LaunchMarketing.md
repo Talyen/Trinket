@@ -2,8 +2,8 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-11-28
-expires: 2026-11-30
+updated: 2026-12-01
+expires: 2027-01-20
 ---
 
 # Trinket launch marketing
@@ -25,25 +25,30 @@ release work.
 
 ## Launch calendar
 
-**Monday, December 21, 2026** is the owner-approved launch date for the U.S. and all 172 eligible additional storefronts. Prepare review access, pitches, storefront checks and release-day copy before the owner’s trip the preceding week. The App Store Connect schedule uses the approved iOS 1.0.0 build 14. Local go-live times vary.
+**Monday, December 21, 2026** is the scheduled launch date in all 173
+App Store storefronts. On December 1 the owner approved publishing iOS
+**1.1.0 (15)** to the existing pre-order. Apple confirmed build 15 is
+Pre-Order Ready for Sale and all 173 storefronts retained their date and
+Full Game availability. Local go-live times vary.
+[Store verification and release checks](AppStoreLaunch.md#5-complete-the-app-store-launch)
 
 | Date | Work |
 | --- | --- |
-| November 25 target, November 30 latest for three weeks of lead time | Apple received the App Launch featuring nomination November 19. Apple’s nomination instructions recommend three weeks. Its general featuring page asks for at least two. Keep the earlier planning target. |
-| November 23, morning Pacific | Sent three approved press batches. The first had ten emails at 8:00 a.m. The second had six emails and two editorial form submissions. The third had five creator and editorial emails at 10:44 a.m. One first-batch email bounced. |
-| November 30, morning Pacific | Recheck replies, coverage and Press Preview signups. Review one follow-up for time-sensitive roundup desks that are still silent. Sending requires owner approval. |
-| December 21–23 | Confirm owner availability for urgent purchase or crash issues. Verify downloads and the Full Game offer in the U.S. and representative international storefronts, then use the evergreen launch trailer and approved launch-day outreach. |
+| Before the owner’s trip | Assign launch and support coverage, reconcile outreach, check PixelPicked scheduling, and rehearse the release switch and reporting. |
+| December 21 | Verify the shipped build and purchase flow, then publish the evergreen site and press materials and send approved launch outreach for verified storefronts. |
+| December 21–23 | Check support and available crash data. Consider one early paid pilot after the live U.S. checks and spend approval. |
+| December 28, January 4 and January 20 | Review day 7, 14 and 30 results from the December 21 launch. At the first January check, decide what warrants the next update. |
 
-A Christmas-week release gives press fewer ordinary workdays after launch, so prioritize advance review access. Give the public a date rather than an exact hour. Apple says a manually released version may take up to 24 hours to appear. [Featuring lead time](https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/) · [Release timing](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option)
+Christmas week gives press fewer ordinary workdays. Prioritize warm contacts and
+give the public a date. Use Apple’s storefront timing for internal coverage.
+[Storefront start times](https://developer.apple.com/help/app-store-connect/reference/pricing-and-availability/app-store-pricing-and-availability-start-times-by-country-or-region)
 
 ## Starting point
 
-- [x] Read **App Store Connect** on November 15, 2026. Version 1.0.0 build 13
-  was **Waiting for Review**, **Full Game** was **Approved**, and the version
-  used **Manual** release. The app and purchase were configured for the U.S.
-  only. Apple's U.S. price point showed $4.99 customer price and $3.50
-  estimated proceeds per unlock. Recheck the exact candidate and storefront
-  before release. [App Store Connect](https://appstoreconnect.apple.com/apps/6811284921)
+- [x] Confirm the U.S. Full Game customer price is US$4.99. The U.S.
+  estimated proceeds were $3.50 per unlock at the November 15 check.
+  Use actual net proceeds when judging paid performance.
+  [App Store Connect](https://appstoreconnect.apple.com/apps/6811284921)
 - [x] Locate the approved English iPhone and iPad galleries and the existing
   gameplay recordings in the primary checkout's
   `.DerivedData/Deliverables/Release/AppStoreLaunch-Nov7/` and
@@ -101,40 +106,30 @@ For future copy reviews, ask independent readers to name the genre and describe 
 | Third, 10:44 a.m. Pacific | 5 | 0 | 0 | 0 | Pending check |
 | Total | 21 | 2 | 1 | 0 | 0 found before the third batch |
 
-Gmail Sent confirms dispatch. Its delivery notice says SNAPP Attack's server
-rejected the message with `554 5.7.1 Relay access denied`. Hold that route until
-a current editorial contact is verified. The two form receipts are Mobi.gg
-and 4Gamer. The third batch went to Tekkan, MrMacRight, WithZack, Engadget
-and TapSmart. Vandal and Retcon remain in Drafts.
-
-The November 23 dispatch check included all 21 sent threads and the sending
-mailbox for replies and delivery notices. Coverage was last checked before the
-third batch. Recheck all three batches on November 30. Record each outlet's
-reply date, disposition and next action, and each placement's URL and
-publication date. The private ledger with thread references
-and per-outlet status is at
-`~/.local/share/trinket/press-outreach/2026-11-23/Tracker.txt`.
+The table covers the November 23 batches. Gmail also shows later sends,
+an editorial acknowledgment and paid-placement replies. Before choosing
+follow-ups, reconcile the private ledger at
+`~/.local/share/trinket/press-outreach/2026-11-23/Tracker.txt` with later
+sends, replies, form receipts and bounces. Record coverage only when there
+is a published URL and date. Keep paid offers out of the editorial shortlist.
+Hold the bounced SNAPP Attack route until a current editorial contact is verified.
 
 | Checked | TestFlight group | Enrolled | Change from pre-send baseline | Link capacity | Active press build |
 | --- | --- | ---: | ---: | ---: | --- |
-| November 23, after the third batch | Press Preview | 0 | 0 | 50 | 13, expires February 11, 2027 |
+| December 1 | Press Preview | 0 | 0 | 50 | Build 13, expires February 11, 2027 |
 
 Read Press Preview enrollment in App Store Connect. Log each check date and
 the change since the last check. The batches share an invite, so signups are
 a group total. Attribute interest to an outlet only when the outlet identifies
 itself. Keep enrollment, editorial replies and coverage as separate measures.
 
-**Follow-up.** Review the list on Monday, November 30, one week after the
-pitches and after U.S. Thanksgiving. If approved, use one short, same-thread
-note for silent roundup desks with time-sensitive calendars, starting with
-Pocket Gamer and Metro GameCentral. Leave bounced and held routes out. Use an
-existing reply thread if an editor is already in touch. For form submissions
-without a reply address, keep the receipt and skip repeat submissions. Use
-December 21 as the alternative for suitable contacts that receive no advance
-follow-up, after verifying their local listing offers downloads. Send only
-one unsolicited follow-up per outlet across both dates.
+**Follow-up.** Prioritize warm editorial contacts and roundup desks with
+a strong iOS strategy fit. Use the existing thread and send at most one
+owner-approved unsolicited follow-up per outlet across the advance and
+launch windows. Skip bounced and held routes, repeat form submissions, and
+outlets that conflict with the [public announcement rules](../../AGENTS.md#scope-and-communication).
+For launch outreach, verify downloads in the recipient’s storefront first.
 [Journalist follow-up preferences](https://media.muckrack.com/documents/State_of_Journalism_2026_1.pdf#page=36)
-· [U.S. Thanksgiving date](https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/)
 
 ## Before launch
 
@@ -160,16 +155,14 @@ one unsolicited follow-up per outlet across both dates.
   post. [Pocket Gamer contact guidance](https://www.pocketgamer.com/pages/contact-us/) ·
   [Pocket Gamer card-battler roundup](https://www.pocketgamer.com/best-games/card-battler-games-for-iphone-ipad-ios/) ·
   [MiniReview's Dawncaster coverage](https://minireview.io/deck-building/dawncaster-deckbuilding-rpg)
-- [x] **Agents · playable access.** The existing Press Preview group has a
-  verified direct TestFlight link capped at 50 testers (raised from 20 on
-  November 21). Include it in every
-  approved direct press pitch alongside the public App Store URL and press
-  kit. Check the build and capacity before dispatch. Keep the enrollment
-  URL in direct correspondence and the private review packet. If a reviewer
-  needs Full Game after release, prepare an authorized one-time offer code
-  once Apple allows generation. Record
-  redemptions separately from paid unlocks. [External TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers) ·
-  [In-App Purchase offer codes](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/create-offer-codes-for-in-app-purchases)
+- [ ] **Agents · review access on request.** The Press Preview link still
+  points to build 13. Build 15 is eligible for external beta submission.
+  Submit it for external review if a priority reviewer requests advance play.
+  Verify the attached build and remaining capacity before sharing a private
+  link. After launch, prepare an authorized Full Game offer code on request
+  when Apple allows generation. Record redemptions separately from paid unlocks.
+  [External TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers)
+  · [In-App Purchase offer codes](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/create-offer-codes-for-in-app-purchases)
 - [x] **Owner · approve advance outreach.** Approved all three November 23
   batches. Record dispatch, delivery exceptions and coverage in the
   [press outreach tracker](#press-outreach-tracker).
@@ -179,12 +172,24 @@ one unsolicited follow-up per outlet across both dates.
   launch-day posts, a press-page badge update, and the first-week reporting
   worksheet and collector. The launch-day press page and ZIP were built and
   checked privately for launch day. `Press-follow-up.md` has batch-specific
-  Gmail searches and press reply snippets. The live tracker above owns the
-  current follow-up dates.
-  Run `ruby reporting/launch-check.rb` from the private packet for one
-  read-only pass over the app and Full Game, sampled public pages, and
-  first-week reporting. The pre-launch rehearsal verified 14 public
-  pre-orders and 173 configured Full Game price points.
+  Gmail searches and press reply snippets. Use the current outreach tracker
+  to choose follow-ups.
+- [ ] **Agents · refresh the launch rehearsal.** Update the private
+  launch checker to expect build 15 and distinguish storefront propagation
+  from purchase verification. Update the worksheet to record actual spend
+  and extend collection to day 7, 14 and 30. Rehearse with the current
+  press kit, including all seven boss tracks and both packaged downloads.
+- [ ] **Agents · prepare one verified release switch.** Replace the local
+  midnight badge switches on the homepage and press page with a controlled
+  publish after the priority storefront check. Stage the evergreen trailer,
+  fact sheet, share description, badges and both ZIPs together. Verify the
+  game-branded credit now in the press source also appears in the live kit
+  and approved outreach. Keep required disclosures for the game and linked media.
+- [ ] **Agents · check PixelPicked scheduling.** Check in the dashboard
+  before launch whether an upcoming game can reserve a free Launch Week
+  slot. If release status is required, request the earliest slot once the
+  game is downloadable. Confirm the assigned window before promoting it.
+  [PixelPicked Launch Week](https://pixelpicked.com/features/launch-campaign)
 
 ## Launch day and the first month
 
@@ -224,10 +229,10 @@ one unsolicited follow-up per outlet across both dates.
   [App preview vs screenshots](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/096be046-6cae-414b-9c6a-4e14eb1b65a8)
 - [ ] **Agents · read the randomized storefront test.** Record eligible
   unique impressions, conversions, estimated lift and confidence. Apple
-  includes pre-orders in its conversion metric. Mark the change from
-  pre-orders to live downloads and inspect the periods separately where
-  data permits. Keep the underlying assets stable. Wait for at least 90%
-  confidence and a meaningful lift before applying a winner. A test that
+  includes pre-orders in its conversion metric. Log the December 1 switch to
+  build 15 and the change from pre-orders to live downloads. Compare the
+  periods separately where data permits. Keep the underlying assets stable.
+  Wait for at least 90% confidence and a meaningful lift before applying a winner. A test that
   collects too little data can end inconclusive. Product Page Optimization
   assigns eligible visitors at random on the default page. A dedicated
   custom page for a paid campaign does not enter this test.
@@ -238,23 +243,23 @@ one unsolicited follow-up per outlet across both dates.
   asset submission `a54e83a5-e5b7-4249-bf48-6058c5dc4531` is complete.
   Apple approved all three assets.
   [App Store Connect Asset Library](https://appstoreconnect.apple.com/apps/6811284921/distribution/asset-library)
-- [ ] **Agents · publish the approved default header and run the header test.**
-  After the preview test concludes, use **01 Forest Ambush (Existing game
-  artwork)** as the default. Compare it with **03 Into the Forge (Sunburst)**
-  and **01 Forest Ambush (Sunburst)** in English (U.S.), allocating 34% to
-  the default and 33% to each alternate. Keep the preview, screenshots, and
-  search-result artwork consistent across the three pages. App Store Connect
-  blocked creating the header test while the preview test was in review.
-  [Apple's test setup](https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/create-a-test)
+- [ ] **Agents · revisit the approved header test in January.** Wait for
+  the preview test to conclude and review whether live traffic can support
+  a second test. The approved options are **01 Forest Ambush (Existing game
+  artwork)**, **03 Into the Forge (Sunburst)** and **01 Forest Ambush (Sunburst)**.
+  Hold the preview, screenshots and search-result artwork steady if the
+  header test goes ahead.
+  [Apple’s test setup](https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/create-a-test)
 - [ ] **Agents · public checks.** Confirm the U.S. listing, build, free
   download, iPhone and iPad galleries, support and privacy links, and
   Full Game offer. In the native store, check that the first gallery
   items show actual combat and character choice, and that the 29-second
   preview remains legible with sound off. Review representative localized
   storefronts and on-device renders before directing spend to them.
-  Use the release checklist for purchase and restore verification. Hold
-  promotion while a listing, install, or purchase issue blocks players.
-  Route confirmed defects to the release owner.
+  Use the [release roster and go-live checks](AppStoreLaunch.md#5-complete-the-app-store-launch)
+  for install, first battle, purchase, restore and support. Hold promotion
+  for a blocked install, launch crash, purchase or restore failure, or save
+  loss. Route confirmed defects to the release owner.
   [Apple product-page guidance](https://developer.apple.com/app-store/product-page/)
 - [x] **Agents · stage community copy.** The private packet at
   `~/.local/share/trinket/launch-day/2026-12-21/Community-posts.txt` contains
@@ -265,19 +270,19 @@ one unsolicited follow-up per outlet across both dates.
   [Current Developer Saturday example and rules](https://www.reddit.com/r/iosgaming/comments/1y1omln/megathread_developer_saturday_showcase_november/)
 - [ ] **Agents · distribution.** Verify the posting rules for each selected
   community. Recheck the December Developer Saturday thread before posting.
-  Once the store check passes on launch day, swap the press kit to the
-  [staged 60 fps download-badge trailer](LaunchTrailer.md#gameplay-feature-reel)
-  and update the website badges. Push to `main` so GitHub Pages rebuilds
-  both `Trinket-Press-Kit.zip` and `Trinket-images.zip`, then send approved
-  launch messages and posts. Apple's link generator was available November
-  26. Use the staged organic link for each group (press, creators, community,
+  Once the priority storefront check passes, publish the homepage and
+  press changes with the [staged 60 fps launch trailer](LaunchTrailer.md#gameplay-feature-reel).
+  Verify the live page, fact sheet, trailer, `Trinket-Press-Kit.zip` and
+  `Trinket-images.zip` after the Pages deploy. Send approved launch messages
+  and posts only for storefronts checked for downloads. Use the staged
+  organic link for each group (press, creators, community,
   or social) to pool small sources. Existing pre-order posts can continue
   to use the ordinary link. Keep links reserved for paid campaigns in the
   private register below.
 - [ ] **Agents · PixelPicked Launch Week.** Once Trinket can be downloaded
   from the App Store, set its PixelPicked development stage to **Released**,
-  then submit the free Launch Week request for the earliest available slot.
-  Record the confirmed campaign dates after PixelPicked approves the request.
+  then submit the free Launch Week request if a slot was unavailable before
+  release. Record the assigned campaign dates and log any overlap with ads.
   [Trinket listing](https://pixelpicked.com/game/QfxT1zEfOye/trinket) · [Launch Week](https://pixelpicked.com/features/launch-campaign)
 - [ ] **Agents · pre-spend snapshot and follow-up.** Record the available
   pre-spend store data and the exact time of first paid delivery. If the
@@ -285,8 +290,9 @@ one unsolicited follow-up per outlet across both dates.
   gap and backfill it when data arrives. On launch days 7, 14, and 30, pull
   App Store impressions, product page views, first-time downloads,
   download-to-paid cohorts, Full Game purchases and net proceeds, refunds,
-  and material support issues. Mark any launch reporting day that contains
-  both pre-spend and paid activity. Use Sales and Trends to cross-check
+  and material support issues. Record pre-order fulfillment separately
+  within first-time downloads. Mark any reporting day that contains both
+  pre-spend and paid activity. Use Sales and Trends to cross-check
   aggregate Full Game sales. Include U.S. and international totals and the
   strongest storefronts in each snapshot, with reporting dates, cohort age,
   and lag. Read cohorts at the same age when comparing channels.
@@ -298,13 +304,14 @@ one unsolicited follow-up per outlet across both dates.
   rarely buy after the cohort matures, inspect the free-to-paid path and
   actual player feedback before proposing a product change. Escalate
   confirmed purchase, restore, or save problems as soon as they are found.
-- [ ] **Agents · localized galleries and 1.0.1 polish.** Add the approved
-  localized iPhone and iPad screenshots, refreshed App Store keywords and
-  description, direct `trinketrpg.com` support/privacy URLs, and a gentle
-  milestone-triggered `requestReview()` prompt to the next editable version.
-  Plan submission well before mid-December or in early January to avoid
-  Apple's late-December holiday App Review slowdown. Verify each prioritized
-  storefront before distributing market-specific links or local price claims.
+- [ ] **Agents · January update decision.** Keep the approved localized
+  galleries staged. Use the first January readout and player reports to
+  decide whether the next update needs localized screenshots, store copy
+  changes or a milestone-triggered review prompt. Build 15 already uses the
+  direct support URL in all nine localizations. Verify prioritized storefronts
+  before distributing market-specific links or local price claims. Plan a
+  second outreach beat around a meaningful update or a specific gameplay
+  story creators can show.
 
 ## Paid test and budget
 
@@ -330,9 +337,9 @@ one unsolicited follow-up per outlet across both dates.
 - [x] **Agents · verify page parity.** The U.S. English default page for
   version 1.1.0 and the custom page use the same preview, iPhone and iPad
   screenshot order, promotional text, and standard store header. The
-  custom page's first submission had alternate copy. It was replaced
-  November 26 by a standalone submission matching the default and is
-  Waiting for Review. This pilot tests paid acquisition. The separate
+  custom page’s first submission had alternate copy. The replacement
+  matches the default and App Store Connect showed it approved and visible
+  on December 1. Confirm it is selectable in Apple Ads. The separate
   randomized video-versus-screenshots test measures default-page conversion.
   If the default changes before the pilot, review parity again and record
   the change. Check both pages in the native store once available.
@@ -450,8 +457,9 @@ qualifying cash spend, enrollment and earn-by dates, use-by date, and any
 taxes or fees. Favor credits already available and spend-to-earn offers
 whose requirements fit an independently justified test. Qualified credits
 can pay for a follow-up within its approved media cap. Keep campaigns on
-fixed stop dates and check delivery near credit exhaustion. A promo deadline
-does not change the go-live check or approved spend.
+fixed stop dates and check delivery near credit exhaustion. Account for
+credits during campaign budgeting after the go-live checks. Let offers lapse
+when their minimum spend or deadline exceeds the approved pilot.
 
 | Channel | Offer and account state checked November 26, 2026 | How to use it |
 | --- | --- | --- |
@@ -529,20 +537,18 @@ here. Keep access codes, credentials, and private recipient details out of Git.
 | Prelaunch press kit | Public and checked on iPhone | Nov 19, retained Release folder `Trinket-Ambush-Launch/Press`. A full ZIP and an image-only ZIP accompany the press page. The public edition is live on [the press page](https://trinketrpg.com/press/) with silent creator footage, seven screenshots, original artwork, a fact sheet and offline downloads. The narrated trailer played in Safari on the iPhone 14 Pro. Anonymous requests retrieved all 26 linked assets. The downloaded press ZIP (27 entries) and image ZIP (11 entries) passed integrity checks. The developer cleared the Blood Countess soundtrack for press publication, download and editorial use. The full edition adds the 93-second narrated trailer and English captions. |
 | Reporting access | Ongoing analytics enabled Nov 19 | Apple accepted the request. The download and purchase report catalogs are readable. Both had zero delivered instances before launch. Sales and Trends accepted the vendor number and returned its no-sales response for November 12 and 17. Verify the first delivered report after sales begin. The first-month reporting rehearsal is in Release evidence under `LaunchReadiness-Nov19/Reporting.md`. |
 | Global launch date | Confirmed by owner | December 21, 2026 in the U.S. and 172 eligible additional storefronts. The prelaunch film and press fact sheet carry the date. |
-| Launch candidate | Build 14 submitted for App Review | On November 19 at 5:28 p.m. Pacific, Apple confirmed version 1.0.0 (14) was Waiting for Review with manual release after build 13 was withdrawn. Submission `9d37fa8c-814c-4cb7-bd94-d05d98057908`. TestFlight opened 1.0.0 (14) over Wi-Fi. Ranger and Wolf remained at chapter 1, stage 1, and the save database and write-ahead log matched the pre-update backup byte for byte. After restore and sign-in, Options showed Full Game — Unlocked. Reuse this result and the prior first-purchase evidence for unchanged commerce behavior. [Hosted release checks](https://github.com/Talyen/Trinket/actions/runs/44630048041) passed with one coverage gap for declined Ask to Buy. The build comparison and device evidence are in `LaunchReadiness-Nov19/Candidate.md`. |
-| U.S. App Store pre-order | Public and verified November 21 | Version 1.0.0 build 14. Apple confirmed United States only and the public page shows the expected December 21, 2026 release, Free, and In-App Purchases. [U.S. listing](https://apps.apple.com/us/app/trinket/id6811284921) |
-| International App Store pre-order | Confirmed November 21 | App Store Connect shows all 173 pre-orders available with the same date and Full Game lineup. Public spot checks passed in 14 storefronts. |
-| Press access | Direct link verified November 21 | Build 13 is attached to Press Preview and expires February 11, 2027. The direct link was initially capped at 20 testers. The current cap and enrollment are in the press outreach tracker. Apple rejected build 14 for external TestFlight because version 1.0.0 is closed to new beta review submissions. Build 13 remains available to press, and the App Store uses build 14. |
+| Launch candidate and pre-order | Build 15 published to pre-order December 1 | App Store Connect confirmed 1.1.0 (15) was Pre-Order Ready for Sale. All 173 scheduled dates and Full Game configurations and prices matched the pre-release snapshot. All 14 sampled public listings still showed pre-order. [Release evidence and live checks](AppStoreLaunch.md#5-complete-the-app-store-launch) |
+| Press access | Build 13 attached December 1 | Fifty slots, zero enrolled, expires February 11, 2027. Build 15 is eligible for external beta submission if a priority reviewer requests advance access. |
 | Featuring nomination | Submitted November 19, updated November 21 | Apple confirmed nomination `9a7f1d2d-b137-40ca-af15-432c455ae3ab` stayed submitted with the December 21 date, 173 storefronts, a gameplay-led pitch, the press kit, trailer, still and App Store link. |
 | First-week reporting | Reporting access verified before launch | The active Analytics request and four standard report catalogs were readable on November 21 with no daily instances. The Sales and Trends check returned explicit no sales for November 17. Capture the available pre-spend snapshot at the early launch check and backfill once reports arrive. Keep the D+7 snapshot as a reporting checkpoint. |
 | Editorial review | Shared-hand opener selected | The preceding editorial drafts are in the retained Release folder `LaunchPitch-Nov20/`. The press page and offline downloads share one set of captions and release facts. The owner accepted the existing trailer. The second editorial pass covers press copy, outreach and image assets. |
-| Press outreach dispatched | All three November 23 batches sent | [Press outreach tracker](#press-outreach-tracker) records dispatch, the single bounce, reply and coverage checks, and TestFlight enrollment. |
-| Launch-day rehearsal | Private preview verified November 21 | The launch-day badge and fact sheet switch apply cleanly. The assembled press ZIP and both corrected videos passed integrity checks. Analytics access and a historical Sales and Trends no-sales response were verified. |
+| Press outreach | Initial batches and later pitches sent | Reconcile later Gmail sends and replies in the [press outreach tracker](#press-outreach-tracker) before choosing follow-ups. |
+| Launch-day rehearsal | Refresh pending | The November 21 rehearsal predates build 15, the scheduled badge code and the boss soundtrack package. Rehearse with the current release inputs. |
 | Verified public launch | Pending | Verify U.S. and prioritized international downloads and Full Game offers. |
 | Day 7, 14, and 30 sales and conversion snapshots | Pending | |
 | Paid pilot decision and result | Pending | |
 | Repeat and reserve decisions | Pending | |
-| Localized screenshot upload | Pending | Approved gallery is staged for the next editable App Store version. |
+| Localized gallery and polish decision | January review | Approved gallery is staged. Prioritize against live player feedback and conversion. |
 
 For each checkpoint, record the reporting window, source, first-time
 downloads, paid unlocks, refunds, net proceeds, spend, and decision.

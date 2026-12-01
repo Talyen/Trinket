@@ -2,8 +2,8 @@
 type: execution-plan
 status: active
 created: 2026-11-17
-updated: 2026-11-21
-expires: 2026-12-01
+updated: 2026-12-01
+expires: 2026-12-28
 ---
 
 # Trinket boss lyric trailers
@@ -111,11 +111,14 @@ The press kit’s 952 × 1920 feature reel runs at 60 fps. Its 17 gameplay shots
 
 The production references were Supergiant’s account of timing the *Bastion* trailer to its narrator, Valve’s *Panels* demonstration, and Sloclap’s *Sifu* combat overview. [Bastion production notes](https://www.supergiantgames.com/blog/presenting-the-bastion-launch-trailer/) · [Portal 2 — Panels](https://www.youtube.com/watch?v=0qcED35LL8I) · [Sifu combat overview](https://www.youtube.com/watch?v=tHaODlf6FIc)
 
-The U.S. storefront lookup returned zero results on November 17. The social cuts are launch assets awaiting availability. App Store placement and the Apple Ads pilot remain tracked in the launch plan. [Apple preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications) · [Apple badge guidelines](https://developer.apple.com/app-store/marketing/guidelines/)
+Build 15 is published to the December 21 pre-order. Hold the social cuts
+and evergreen web reel until downloads are verified in the intended storefront.
+Follow the [launch-day distribution checklist](LaunchMarketing.md#launch-day-and-the-first-month)
+for the press page and both ZIPs. [Apple preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications) · [Apple badge guidelines](https://developer.apple.com/app-store/marketing/guidelines/)
 
 ## Feature stories for launch
 
-The owner reports Apple approved a build. The U.S. launch is planned for December 21, 2026. These off-store drafts carry launch copy intended for use after the game is downloadable. The end card uses the cleaned Ranger and Fox logo, **Start playing for free**, and Apple’s official black **Download on the App Store** badge. Hold the card for three seconds. Use “Start for free. Unlock the full game with one purchase.” in the post or ad description. The free opening and the permanent unlock are in the same download. [Apple marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/) · [Product model](../Product/Monetization.md)
+The first public release is scheduled for December 21, 2026 in 173 storefronts. These off-store drafts carry launch copy intended for use after the game is downloadable. The end card uses the cleaned Ranger and Fox logo, **Start playing for free**, and Apple’s official black **Download on the App Store** badge. Hold the card for three seconds. Use “Start for free. Unlock the full game with one purchase.” in the post or ad description. The free opening and the permanent unlock are in the same download. [Apple marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/) · [Product model](../Product/Monetization.md)
 
 | Reel | Player story | Voice |
 | --- | --- | --- |

@@ -1,9 +1,8 @@
 ---
 type: execution-plan
 status: active
-reason: Build 14 and Full Game are approved and live for pre-order in 173 storefronts ahead of the December 21, 2026 launch.
 created: 2026-11-06
-updated: 2026-11-21
+updated: 2026-12-01
 expires: 2026-12-31
 ---
 
@@ -18,11 +17,14 @@ revision. Follow the [standing workflow](../../AGENTS.md#workspace-and-workflow)
 Track promotion, launch-week reporting, and marketing spend in the
 [launch marketing plan](LaunchMarketing.md).
 
-The owner authorized App Review submission of build 9 and Full Game on November 8.
-Publication requires a separate owner decision after approval.
-Use the existing iCloud test results and deliberate test saves for candidate checks.
-A second physical device is not a release gate. The existing storefront
-territories guide candidate preparation.
+The launch candidate is iOS **1.1.0 (15)**. On December 1, the owner
+authorized publishing it to the existing pre-order. App Store Connect confirmed
+**Pre-Order Ready for Sale**, with December 21, 2026 still scheduled in all 173
+storefronts. Full Game remained approved, available and priced for launch in
+the same storefronts. Keep feature scope frozen and reuse the existing iCloud
+test results and deliberate test saves for affected candidate checks. A second
+physical device is optional.
+[App Store Connect availability](https://appstoreconnect.apple.com/apps/6811284921/distribution/pricing/availability)
 
 ## 1. Maintain the verified launch scope
 
@@ -242,14 +244,38 @@ waived preservation of their personal beta save.
   submission `6a94d8c4-a0b4-4527-ba55-e739cb90be4c` and confirmed manual
   release. The review notes cover offline play and the Options path to Full Game.
   [Apple purchase submission](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/)
+
+## 5. Complete the App Store launch
+
 - [x] Publish the approved U.S. pre-order for December 21, 2026 with iOS
   1.0.0 build 14. On November 21 the public page showed the expected date and
   its offer was a pre-order.
   [U.S. App Store listing](https://apps.apple.com/us/app/trinket/id6811284921)
-- [ ] On launch day, verify the free download and Full Game purchase and
-  triage reports against the shipped build. If review requires a new build,
-  refresh the affected qualification before resubmission.
-  [Trinket release procedure](../Platform/Release.md#shipping)
+- [x] Publish the approved iOS `1.1.0 (15)` to the existing pre-order on
+  December 1. Build 15 adds the seven-chapter campaign, 14 equipment affixes,
+  and the direct support URL in all nine store localizations. Its hosted
+  release checks passed with the declined Ask to Buy scenario uncovered.
+  [Hosted release verification](https://github.com/Talyen/Trinket/actions/runs/45689150223)
+- [x] Compare Apple’s territory and pricing records before and after the
+  update. The same 173 storefronts retained the December 21 pre-order and the
+  approved Full Game non-consumable, with every scheduled price preserved.
+  Fourteen sampled public listings still offered pre-order. Private readbacks
+  are under `~/.local/share/trinket/launch-reporting/2026-12-01-build-15/`.
+  [Apple’s version-update procedure](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/publish-for-pre-order/#version-updates-during-pre-order)
+- [ ] Before the owner’s trip, assign coverage for the first international and
+  U.S. checks and support through December 23. Name who can hold promotion
+  and who can take an App Store Connect action if a critical issue surfaces.
+  Use Apple’s territory start times to plan the first checks.
+  [Storefront start times](https://developer.apple.com/help/app-store-connect/reference/pricing-and-availability/app-store-pricing-and-availability-start-times-by-country-or-region)
+- [ ] At go-live, confirm a fresh public App Store install of build 15, the
+  opening battle, a live Full Game purchase and restore, and the support link.
+  Check downloads and the Full Game offer in the U.S. and selected international
+  storefronts before directing traffic there. Pause promotion for blocked
+  installs, launch crashes, purchase or restore failures, or save loss. Route
+  the issue to the release owner and refresh affected qualification before
+  submitting a fix.
+  [Player report triage](../Platform/Release.md#triage-a-player-report)
+  · [Apple expedited review](https://developer.apple.com/help/app-review/after-submitting-for-review/request-expedited-review)
 
 Retain the candidate handoff with the release evidence. After launch verification,
 move durable changes into their canonical owners and remove this plan.
