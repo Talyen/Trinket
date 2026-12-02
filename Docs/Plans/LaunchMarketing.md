@@ -49,10 +49,11 @@ give the public a date. Use Apple’s storefront timing for internal coverage.
   estimated proceeds were $3.50 per unlock at the November 15 check.
   Use actual net proceeds when judging paid performance.
   [App Store Connect](https://appstoreconnect.apple.com/apps/6811284921)
-- [x] Locate the approved English iPhone and iPad galleries and the existing
-  gameplay recordings in the primary checkout's
-  `.DerivedData/Deliverables/Release/AppStoreLaunch-Nov7/` and
-  `.DerivedData/Deliverables/Release/AppStoreLaunch-Nov8/`. The approved
+- [x] The approved English iPhone and iPad galleries and gameplay recordings
+  are in `AppStoreLaunch-Nov7/` and `AppStoreLaunch-Nov8/` inside
+  `Trinket-November-2026-App-Store-and-Launch-Reviews.tar.zst` in the private
+  Google Drive `Trinket/Launch archives` folder. Restore the needed directories
+  under `.DerivedData/Deliverables/Release/` for local editing. The approved
   localized screenshot package is under
   `.DerivedData/Deliverables/Release/InternationalPrep/` for a later update.
 
@@ -81,7 +82,7 @@ expectations from Trinket's own results. [Pawnbarian press kit](https://j4nw.com
 
 Team Alto presents facts, screenshots, video, logo and icon as distinct downloads. Pawnbarian specifies pricing per platform and explains its central mechanic in ordinary language. Trinket follows those examples with individual downloads and a full offline bundle. Once the U.S. listing opens to new players, update the press page, its share description and the fact sheet with the live store link and release wording. Verify both newly packaged ZIPs before distributing the launch pitch. Reserve a scannable end card for situations where the audience is watching a separate screen, such as an event booth. [Alto’s Odyssey press kit](https://altosodyssey.com/press/) · [Pawnbarian press kit](https://j4nw.com/pawnbarian/presskit) · [Apple promotion tools](https://developer.apple.com/app-store/promote/)
 
-To rebuild on this Mac, run `python3 Scripts/PressKit/build.py <LaunchMarketing-Nov17> <fresh-output-directory>`. It renders the cleaned Ranger and Fox end card and packages the 6144 × 4096 transparent logo. Pass `--branded-trailers <folder>` to reuse the approved render from `Scripts/PressKit/brand.py`. It uses the “Coming to iOS” reel from `channel-edits/countess-press-2026-12-21/` and shares the curated screenshots and copy under `Website/press` with the public edition. The developer cleared the Countess soundtrack for press use on November 19. Add a live store URL only after verifying it opens the product page.
+To rebuild on this Mac, restore `LaunchMarketing-Nov17/` from `Trinket-LaunchMarketing-Nov17.tar.zst` in the private Google Drive launch archives, then run `python3 Scripts/PressKit/build.py <LaunchMarketing-Nov17> <fresh-output-directory>`. It renders the cleaned Ranger and Fox end card and packages the 6144 × 4096 transparent logo. Pass `--branded-trailers <folder>` to reuse the approved render from `Scripts/PressKit/brand.py`. It uses the “Coming to iOS” reel from `channel-edits/countess-press-2026-12-21/` and shares the curated screenshots and copy under `Website/press` with the public edition. The developer cleared the Countess soundtrack for press use on November 19. Add a live store URL only after verifying it opens the product page.
 
 ### Pitch selection
 
@@ -564,7 +565,7 @@ here. Keep access codes, credentials, and private recipient details out of Git.
 | Stills, copy, eight pitches, nomination and reporting worksheet | Drafts prepared | Nov 17, retained Release evidence folder `LaunchMarketing-Nov17` |
 | Trailer | Narrated feature reel cleared for press | Nov 19, Wizard and Frost Whelp face the Blood Countess. The cut includes three Homestead buildings, Bear recruitment, a skill and an ultimate, two Contract rewards, and a Desert Voyage. The revised 93-second master carries the Countess’s song across the end card. Prelaunch kit includes English captions. [Script and review master](LaunchTrailer.md#gameplay-feature-reel) |
 | Prelaunch press kit | Public and checked on iPhone | Nov 19, retained Release folder `Trinket-Ambush-Launch/Press`. A full ZIP and an image-only ZIP accompany the press page. The public edition is live on [the press page](https://trinketrpg.com/press/) with silent creator footage, seven screenshots, original artwork, a fact sheet and offline downloads. The narrated trailer played in Safari on the iPhone 14 Pro. Anonymous requests retrieved all 26 linked assets. The downloaded press ZIP (27 entries) and image ZIP (11 entries) passed integrity checks. The developer cleared the Blood Countess soundtrack for press publication, download and editorial use. The full edition adds the 93-second narrated trailer and English captions. |
-| Reporting access | Ongoing analytics enabled Nov 19 | Apple accepted the request. The download and purchase report catalogs are readable. Both had zero delivered instances before launch. Sales and Trends accepted the vendor number and returned its no-sales response for November 12 and 17. Verify the first delivered report after sales begin. The first-month reporting rehearsal is in Release evidence under `LaunchReadiness-Nov19/Reporting.md`. |
+| Reporting access | Ongoing analytics enabled Nov 19 | Apple accepted the request. The download and purchase report catalogs are readable. Both had zero delivered instances before launch. Sales and Trends accepted the vendor number and returned its no-sales response for November 12 and 17. Verify the first delivered report after sales begin. The first-month reporting rehearsal is `LaunchReadiness-Nov19/Reporting.md` in the private Google Drive November App Store and launch reviews archive. |
 | Global launch date | Confirmed by owner | December 21, 2026 in the U.S. and 172 eligible additional storefronts. The prelaunch film and press fact sheet carry the date. |
 | Launch candidate and pre-order | Build 15 published to pre-order December 1 | App Store Connect confirmed 1.1.0 (15) was Pre-Order Ready for Sale. All 173 scheduled dates and Full Game configurations and prices matched the pre-release snapshot. All 14 sampled public listings still showed pre-order. [Release evidence and live checks](AppStoreLaunch.md#5-complete-the-app-store-launch) |
 | Press access | Build 13 attached December 1 | Fifty slots, zero enrolled, expires February 11, 2027. Build 15 is eligible for external beta submission if a priority reviewer requests advance access. |
