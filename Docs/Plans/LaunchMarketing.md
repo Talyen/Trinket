@@ -451,6 +451,33 @@ download. Multiply by the observed tap-to-first-time-download rate to
 estimate the break-even cost-per-tap ceiling. If the campaign delivers
 little volume at that bid, record the result and retain the budget.
 
+For a fixed-fee placement, divide the full placement cost by measured net
+proceeds per unlock to estimate the required unlocks. Divide by the expected
+download-to-unlock rate to estimate the required first-time downloads.
+For example, a $20 placement needs about 115 downloads at $3.50 per unlock
+and 5% conversion. Use observed outbound clicks and store conversion to
+judge whether that volume is plausible. Include direct creative fees in
+test cost and record production time separately.
+
+### Organic creative tests
+
+Use existing footage to test the message before committing more spend. Change
+one thing at a time. Hold the call to action, posting format, and placement
+steady where possible, and keep the [early pilot checks](#when-to-start) in force.
+
+- Compare a 12–20 second shared-hand tactics clip against a boss clip of
+  similar length. Freeze on two viable plays, show the hero and companion
+  choices, then reveal the payoff. Compare qualified store traffic across
+  repeated posts.
+- Try an annotated screenshot about one design decision in a community
+  showcase that permits self-promotion. Record clicks and attributable
+  first-time downloads alongside the clips.
+- Use actual search terms and localized gallery results to choose the next
+  message or storefront. Compare proceeds per download and volume before
+  proposing a paid expansion there.
+- When a major update or timed challenge gives players a reason to return,
+  measure any App Store In-App Event separately from the paid pilot.
+
 ### Advertiser credits
 
 Before approving a campaign, check its account's Billing or Promotions
