@@ -82,17 +82,6 @@
 .phone-player:has(video:focus-visible) { outline: 3px solid white; outline-offset: 3px; }
 .phone-player video:focus-visible { outline: none; }
 .phone-player video { display: block; width: 100%; height: auto; background: #151316; }
-.video-play {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
-  padding: .8rem 1.1rem; border: 1px solid #f5d794; border-radius: 100px;
-  background: #f0cf92; color: #251b16; line-height: 1.2;
-  font-family: inherit; font-size: 1rem; font-weight: 700; white-space: nowrap; cursor: pointer;
-  box-shadow: 0 3px 20px #000a;
-}
-.video-play[hidden] { display: none; }
-.video-play:hover { background: #ffe5ad; }
-.video-play:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 .premiere-guide { grid-area: guide; min-width: 0; }
 .premiere-guide > img { display: block; width: 100%; height: auto; border-radius: 5px; }
 .premiere-guide h2 { margin: 1rem 0 .25rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
@@ -161,7 +150,4 @@
   .premiere-player, .premiere-guide { display: none; }
   .premiere-intro h1 img { width: 120px; margin: 0; }
   .launch-panel { background: white; --stat-color: black; }
-}
-@media (max-height: 480px) and (orientation: landscape) {
-  .video-play { max-width: 95%; white-space: normal; padding: .5rem; font-size: .875rem; }
 }

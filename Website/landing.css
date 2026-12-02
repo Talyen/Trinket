@@ -73,13 +73,6 @@ video:focus-visible {
   outline-offset: 3px;
 }
 
-.icon-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -303,43 +296,6 @@ video:focus-visible {
 
 .phone-player video:focus-visible {
   outline: none;
-}
-
-.video-play {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.8rem 1.2rem;
-  border: 1px solid #fae0a4;
-  border-radius: 999px;
-  background: var(--gold);
-  color: #1b130d;
-  font-family: inherit;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
-  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
-}
-
-.video-play[hidden] {
-  display: none;
-}
-
-.video-play:hover {
-  background: var(--gold-hover);
-  transform: translate(-50%, -50%) scale(1.03);
-}
-
-.play-icon {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex: none;
 }
 
 .hero-guide {

@@ -9,32 +9,23 @@
     window.addEventListener("scroll", syncHeader, { passive: true });
   }
 
-  // Trailer player and interactive chapter seeking
+  // Trailer player preloading and interactive chapter seeking
   const player = document.querySelector("[data-trailer-player]");
   if (player) {
     const video = player.querySelector("video");
-    const playButton = player.querySelector(".video-play");
     const chapters = [...document.querySelectorAll(".chapter-list [data-seek]")];
+    const chapterList = document.querySelector(".chapter-list");
 
-    if (video && playButton) {
-      video.controls = false;
-      playButton.hidden = false;
-      const startPlayback = () => {
-        video.controls = true;
-        video.focus({ preventScroll: true });
-        video.play().catch(() => video.focus());
+    if (video && !navigator.connection?.saveData) {
+      const warmVideo = () => {
+        if (video.preload !== "auto") video.preload = "auto";
       };
-      playButton.addEventListener("click", startPlayback);
-      video.addEventListener("click", () => {
-        if (!video.controls) startPlayback();
-      });
-      video.addEventListener("playing", () => {
-        video.controls = true;
-        playButton.hidden = true;
-      });
-      video.addEventListener("ended", () => {
-        playButton.hidden = false;
-      });
+      player.addEventListener("pointerenter", warmVideo, { once: true });
+      player.addEventListener("focusin", warmVideo, { once: true });
+      chapterList?.addEventListener("pointerenter", warmVideo, { once: true });
+      chapterList?.addEventListener("focusin", warmVideo, { once: true });
+      if (document.readyState === "complete") warmVideo();
+      else window.addEventListener("load", warmVideo, { once: true });
     }
 
     if (video && chapters.length) {
@@ -42,7 +33,6 @@
         chapter.addEventListener("click", (event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          video.controls = true;
           video.currentTime = Number(chapter.dataset.seek);
           video.play().catch(() => video.focus());
           video.focus({ preventScroll: true });

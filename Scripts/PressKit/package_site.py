@@ -7,12 +7,12 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-# Campaign order, with recording titles where they differ from the boss name.
+# Campaign order, with each boss's song title.
 BOSS_SONGS = (
-    ("blight_treant", "The Blight Treant", ""),
-    ("iron_bear", "The Iron Bear", ""),
-    ("forge_golem", "The Forge Golem", ""),
-    ("frostwarden", "The Frostwarden", ""),
+    ("blight_treant", "The Blight Treant", "A Second Scar"),
+    ("iron_bear", "The Iron Bear", "A Stronger Shape"),
+    ("forge_golem", "The Forge Golem", "Rust Is My Crown"),
+    ("frostwarden", "The Frostwarden", "What Freezes You"),
     ("blood_countess", "The Blood Countess", "One More Heartbeat"),
     ("seraph", "The Seraph", "Be Not Afraid"),
     ("stone_titan", "The Stone Titan", "Stone Reclaims"),

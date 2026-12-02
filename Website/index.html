@@ -26,12 +26,6 @@
   <script src="landing.js" defer></script>
 </head>
 <body>
-  <svg class="icon-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="icon-play" viewBox="0 0 24 24">
-      <path d="m8 4 12 8-12 8z" fill="currentColor" stroke="none" />
-    </symbol>
-  </svg>
-
   <header class="site-header" data-header>
     <div class="header-inner">
       <a class="brand" href="#top">
@@ -80,7 +74,7 @@
                   height="1920"
                   controls
                   playsinline
-                  preload="none"
+                  preload="metadata"
                   poster="press/previews/trailer.jpg"
                   aria-label="Trinket! narrated feature trailer"
                 >
@@ -92,10 +86,6 @@
                     src="press/video/Trinket-feature-reel.en.vtt"
                   >
                 </video>
-                <button class="video-play" type="button" hidden>
-                  <svg class="play-icon" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
-                  Watch the trailer
-                </button>
               </div>
             </div>
           </div>
