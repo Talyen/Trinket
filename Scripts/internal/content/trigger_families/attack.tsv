@@ -1,0 +1,141 @@
+name	type	merge	default	roll_order	fixed_reason
+firstCriticalHitRepeatsPerTurn	Bool
+heldCardNextAttackDamage	Int	max
+partnerFirstAttackDamage	Int	max
+dazingSwipeChancePercent	Double
+dazingSwipeStunDamage	Int
+secondCardDrawAndDodgePercent	Double	max
+thirdCardReturnsToHand	Bool
+recoverLastAttackCardEachTurn	Bool
+attacksApplyPoison	Int
+physicalAttackApplyBleed	Int
+physicalAttackApplyBleedAndStun	Int
+basicAttackApplyBleed	Int
+basicAttackFreezeBuildup	Int
+criticalApplyPoison	Int
+criticalApplyBurn	Int
+holyAttackApplyBurnAndStunBuildup	Int
+onAttackStealGold	Int
+basicAttackStealGold	Int
+onAttackFrozenEnemyGainMana	Int
+onAttackFrozenEnemyGainBlock	Int
+onAttackStunnedEnemyGold	Int
+onAttackStunnedEnemyBlock	Int
+holyDamageNextHitBonus	Int
+holyDamageNextAttackHolyBonus	Int
+onBleedDamageNextBasicGuaranteedCrit	Bool
+onBleedDamageNextBasicCritBonus	Double	max
+nextAttackBonusOnFullHealth	Int
+leechOverhealDamageBonus	Int
+onHeroSpendManaCompanionNextAttackBonus	Int
+partyBasicAttackHolyBonus	Int
+partyHolyDamageBonusWhileCompanionFullHealth	Int
+partyDamageBonusWhileCompanionFullHealth	Int
+partyPhysicalDamageBonusFirstTurns	Int
+partyPhysicalDamageBonusFirstTurnCount	Int	max
+attackBurstChancePercent	Double
+attackBurstDamage	Int
+attackBurstBlock	Int
+directHitBleedChancePercent	Double
+attackApplyBleed	Int
+onHeroAttackPoisonedEnemyApplyPoison	Int
+onPhysicalDamageGainBlock	Int
+critStealEnemyBlock	Bool
+criticalPurgeCount	Int			27
+criticalPurgeAll	Bool				On/off rule with no rollable magnitude.
+cleanCut	Bool
+crackedGuard	Bool
+blockedAttackNextPhysicalDouble	Bool
+poisonCritPreparesBleedCrit	Bool
+leechCriticalVsBleedingBonus	Double
+burnAttackCritDrawCard	Bool
+burnPreparesBleedDamageBonus	Int
+physicalElementChancePercent	Double
+physicalElementDamage	Int
+standardDeviation	Bool
+physicalVsFrozenCritBonus	Double
+blockBreakNextPhysicalBonus	Int
+physicalDamageVsStunnedMultiplier	Double	mul	1
+physicalCritChanceBelowHalfBonus	Double
+physicalCritRemoveEnemyBlock	Bool
+firstPhysicalAttackBlockDamagePercent	Double
+poisonCriticalHasLeech	Bool
+poisonAttackStunChancePercent	Double
+bleedCriticalPoisonDamage	Int
+bleedCriticalThorns	Int
+bleedCriticalDrawChancePercent	Double
+criticalGoldStealFlat	Int
+bleedAttackDamageBonus	Int
+bleedAttackCriticalBonus	Double
+attackVsBleedingBelowHalfMultiplier	Double	mul	1
+bleedCriticalDamageMultiplier	Double	mul	1
+belowHalfHealthNextBleedDouble	Bool
+partyCritChanceWhileCompanionFullHealth	Double
+holyCriticalAllyIgnoreBlock	Bool
+holyAttackCriticalBonus	Double
+holyAttackEnemyMissChance	Double
+holyAttackDrawChancePercent	Double
+holyCriticalPurgeCount	Int
+holyAttackCleanseAllyChancePercent	Double
+attackDamageVsStunnedMultiplier	Double	mul	1
+bleedDamageVsPoisonedMultiplier	Double	mul	1
+burnCriticalDamageMultiplier	Double	mul	1
+burnCriticalIgnoreBlock	Bool
+firstBleedAttackLeechPerTurn	Bool
+firstHolyAttackBlockPerTurn	Int
+firstHolyAttackBonusPerTurn	Int
+firstHolyHitDamageMultiplierPerTurn	Double	mul	1
+firstPhysicalAttackBattleMultiplier	Double	mul	1
+firstPhysicalAttackBlockPerTurn	Int
+freezeAttackCriticalBonus	Double
+freezeCriticalDamageMultiplier	Double	mul	1
+holyCriticalStunDamage	Int
+holyDamageMultiplierWhileBlocked	Double	mul	1
+holyDamageVsStunnedMultiplier	Double	mul	1
+leechAttackDamageVsBleedingMultiplier	Double	mul	1
+partyBleedCritChanceBonus	Double
+partyFirstPhysicalCriticalBonus	Double
+partyHolyAttackCriticalBonus	Double
+partyHolyDamageMultiplier	Double	mul	1
+physicalAttackBurstChancePercent	Double
+physicalAttackBurstMultiplier	Double	mul	1
+physicalCritVsBleedingBonus	Double
+physicalCriticalBleedDamage	Int
+physicalCriticalDamageVsBleedingMultiplier	Double	mul	1
+physicalCriticalDamageVsPoisonedMultiplier	Double	mul	1
+stunAttackCriticalBonus	Double
+stunCriticalIgnoreBlock	Bool
+stunDamageMultiplierWhileThorns	Double	mul	1
+firstHolyHitAllyBlockPerTurn	Int
+redHarvestPhysicalCriticalDetonatesBleed	Bool
+huntsmasterPhysicalCriticalDrawsCompanion	Bool
+attackPurgeCount	Int				Encounter-only attack rule, not an equipment roll.
+loadedStrike	Bool
+dazingSwipeStunBuildup	Int
+burnAttackDamageVsBleedingMultiplier	Double	max	1
+physicalAttackDamageVsBurningOrFrozenFlat	Int
+physicalAttackDamageFlat	Int
+prismaticEdge	Bool
+physicalAttackBleedChancePercent	Double			96
+attackPreparesAllyDamage	Int			100
+alternatingAttackDamageBonus	Int			101
+attackDamageVsHigherBlockBonus	Int			102
+attackBlockBreakOverflowPercent	Double			103
+attackDamageVsBurningPoisonedBonus	Int			105
+attackDamagePerEnemyBuff	Int			106
+attackDamageWithoutDebuffsPercent	Double			107
+attackHealthCost	Int
+attacksApplyBleed	Int
+basicAttackApplyBurn	Int
+attackHealFlat	Int
+attackHealthRecoil	Int
+burnAttackDamageBonus	Int
+attackHolyBonusVsBelowHalf	Int
+attackDamageReductionBelowHalf	Int
+bleedAttackVsUnbledBonus	Int			110
+holyAttackBonusAfterAllyHeal	Int			115
+rangedPartnerAttackBonus	Int				Fixed collectible Trinket power.
+physicalAttackBleedPotencyPercent	Double
+solePhysicalCardBonusPercent	Double
+leechAttackBonusBelowHalf	Double
+poisonAttackThornsPercent	Double

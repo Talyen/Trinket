@@ -1,0 +1,108 @@
+name	type	merge	default	roll_order	fixed_reason
+sealedSarcophagus	Bool
+retainAllBlockBetweenTurns	Bool
+blockedAttackBasicOncePerTurn	Bool
+blockBrokenBlockFlat	Int			11
+blockBrokenSaintfallPower	Int	max
+holyDamageBlockFlat	Int			16
+stunDamageBlockFlat	Int
+blockPerTurn	Int
+blockGainThornsPercent	Double			41
+sunderingBlockMultiplier	Double				Word-described magnitude has no patchable number in the card text.
+blockRetainsThreeQuarters	Bool
+blockAbsorbsCompanionDamage	Bool
+companionBlockAbsorbsHeroDamage	Bool
+onEnemyBlockBrokenDealPhysical	Int
+postBlockOverflowDamageMultiplier	Double	mul	1
+maxDamagePerHitCap	Int	max
+guardianHeroBlockFlat	Int
+doublePhysicalBlockAbsorption	Bool
+blockPreparesCritical	Bool
+shieldDamageBonusWhileBlocked	Int
+physicalBlockBreakMultiplier	Double	mul	1
+holyBlockBreakMultiplier	Double	mul	1
+physicalBlockIgnorePercent	Double
+physicalIgnoresBlockVsStunnedOrFrozen	Bool
+stunnedEnemyLoseAllBlock	Bool
+holyIgnoresBlock	Bool
+holyIgnoresBlockAndDodge	Bool
+burnIgnoresBlockAndMitigation	Bool
+poisonStripsBlockBeforeHealth	Int
+bleedStripsBlockPerTurn	Int
+spellDamageTakenReductionWhileBlocked	Int
+companionBlockSharesToHeroPercent	Double
+onBlockHitDealHoly	Int
+onBlockReduceAttackerAccuracyPercent	Int
+onBlockReduceAttackerAccuracyTurns	Int	max
+companionBlockProtectsHeroPercent	Double
+onAnyHealthLossGainBlock	Int
+onSelfHealthLossGainBlock	Int
+onEnemyFrozenGainBlock	Int
+startBattleBlock	Int			91
+blockPerGoldEarnedEvery	Int	max
+goldGainBlockPercent	Double
+blockPerGoldCollectedEvery	Int	max
+onBurnDamageGainBlock	Int
+onAllyBurnDamageGainBlock	Int
+onHolyDamagePartyBlock	Int
+physicalDamageBlockPercent	Double			43
+freezeDamageGrantsBlock	Bool
+seismicReversal	Bool
+unbrokenVow	Bool
+storedImpact	Bool
+firstBlockFreezeDamagePerTurn	Int	max
+retainedBlockGainThornsPercent	Double
+onStunEnemyGainBlock	Int
+blockRetainsHalf	Bool
+blockWhileGoldThreshold	Int	max
+blockWhileGoldAmount	Int
+burnIgnoresBlock	Bool
+thornsDamageDoubleWhileBlocked	Bool
+blockAbsorptionMultiplierBelowHalfHealth	Double	mul	1
+holyBlockIgnorePercent	Double
+sunwallChancePercent	Double
+bleedAttackBlockIgnorePercent	Double
+burnAttackBlockBreakMultiplier	Double	mul	1
+burningEnemyBlockGainMultiplier	Double	mul	1
+poisonAttackExtraBlockRemoval	Int
+bleedIgnoresEnemyBlock	Bool
+leechAttackBlockIgnorePercent	Double
+poisonDamageVsBlockMultiplier	Double	mul	1
+physicalMitigationWhileBlockedFlat	Int
+allyFirstBelowHalfBlock	Int
+bleedDamageMultiplierWhileBlocked	Double	mul	1
+blockGainBelowHalfMultiplier	Double	mul	1
+stunNextBlockGainMultiplier	Double	mul	1
+stunBlockIgnorePercent	Double
+bleedAttackBlockBreakMultiplier	Double	mul	1
+burnAttackBlockChancePercent	Double
+burnAttackBlockAmount	Int
+blockedControlPrevention	Bool
+blockBreakAllyBlockFlat	Int
+blockAbsorptionMultiplierWhileMana	Double	mul	1
+blockAbsorptionVsBurningMultiplier	Double	mul	1
+blockBreakNextHolyHitDouble	Bool
+blockHolyReflectChancePercent	Double
+damageTakenMultiplierWhileBlocked	Double	mul	1
+blockAbsorptionMultiplier	Double	mul	1
+doubleAllBlockAbsorption	Bool
+firstBlockBreakNextStunDouble	Bool
+retainAllBlockDuringDeathsDoor	Bool
+thornsDamageMultiplierWhileBlocked	Double	mul	1
+startBattleThorns	Int			59
+blockBrokenThornsFlat	Int			60
+retainedBlockThornsFlat	Int			72
+holyAttackBlockIfNone	Int			79
+attackBlockRemoval	Int				Encounter-only attack rule, not an equipment roll.
+blockBreakDrawBelowHalf	Bool				Boolean card-draw signature with no magnitude roll.
+stunBlockIfNone	Int			93
+blockBrokenStunFlat	Int			98
+attackPreparesBlockBonus	Int			104
+blockGainWhileAllyBlockedPercent	Double			109
+attackStealBlock	Int
+allyHitPoisonedExtraBlockRemoval	Int			119
+fullManaBlockRetentionPercent	Double	max		121
+openingBlockCard	Bool				Fixed collectible Trinket power.
+partnerPhysicalBlockBreakMultiplier	Double
+protectedBlockPerMana	Int
+blockedPhysicalGrantsThornsPercent	Double

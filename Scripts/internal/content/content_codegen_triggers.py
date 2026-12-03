@@ -3,9 +3,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
 from pathlib import Path
+from types import MappingProxyType
 import functools
-import json
 import re
 
 from .content_codegen_modifiers import (
@@ -17,7 +19,7 @@ from .content_codegen_modifiers import (
     parse_typed_int,
 )
 from internal.cli import read_json
-from internal.content.common import GENERATED_DIR, write_if_changed
+from internal.content.common import GENERATED_DIR, SWIFT_IDENTIFIER, located_tsv_rows, write_if_changed
 
 
 TRIGGER_FAMILY_SCHEMA = Path(__file__).resolve().parent / "trigger_families" / "index.json"
@@ -32,60 +34,57 @@ TRIGGER_TYPES = {
 }
 
 
-def _read_trigger_family(path: Path) -> dict:
-    def unique_keys(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError(f"Duplicate trigger schema key {key!r} in {path}")
-            result[key] = value
-        return result
+@dataclass(frozen=True)
+class TriggerField:
+    name: str
+    type: str
+    merge: str
+    default: str
+    roll_order: str
+    fixed_reason: str
 
-    try:
-        family = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
-    except json.JSONDecodeError as error:
-        raise json.JSONDecodeError(f"{path}: {error.msg}", error.doc, error.pos) from None
-    fields = family["fields"]
-    if not isinstance(fields, dict):
-        raise ValueError(f"Trigger fields must be keyed by name in {path}")
-    for name, attributes in fields.items():
-        if not isinstance(attributes, dict) or "name" in attributes:
-            raise ValueError(f"Invalid trigger attributes for {name!r} in {path}")
-    return {**family, "family": path.stem,
-            "fields": [{"name": name, **attributes} for name, attributes in fields.items()]}
+    @property
+    def roll_kind(self) -> str | None:
+        if not self.roll_order:
+            return None
+        return {"Int": "int", "Double": "percent"}.get(self.type)
 
 
 @functools.cache
-def _trigger_families() -> list:
-    payload = read_json(TRIGGER_FAMILY_SCHEMA)
-    names = payload["families"]
-    if len(names) != len(set(names)) or any(Path(name).name != name or not name.endswith(".json") or name == "index.json" for name in names):
-        raise ValueError("Trigger family index must contain unique JSON basenames")
-    families = [_read_trigger_family(TRIGGER_FAMILY_SCHEMA.parent / name) for name in names]
-    fields = [field["name"] for family in families for field in family["fields"]]
-    if len(fields) != len(set(fields)):
-        raise ValueError("Duplicate trigger field")
-    for family in families:
-        for field in family["fields"]:
-            if set(field) - {"name", "type", "default", "merge", "affix_roll"}:
-                raise ValueError(f"Unknown trigger field attributes: {field}")
-            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field["name"]):
-                raise ValueError(f"Invalid trigger field name {field['name']!r}")
-            if field["type"] not in TRIGGER_TYPES:
-                raise ValueError(f"Unknown trigger type {field['type']!r} for {field['name']!r}")
-            default, merge, allowed_merges = TRIGGER_TYPES[field["type"]]
-            field.setdefault("default", default)
-            field.setdefault("merge", merge)
-            if field["merge"] not in allowed_merges:
-                raise ValueError(f"Invalid merge op {field['merge']!r} for {field['type']} field {field['name']!r}")
-            if field["type"] == "Keyword?" and field["default"] == "nil":
-                continue
-            normalized = _validate_trigger_value(field["name"], field["type"], field["default"], family["family"])
-            if normalized != field["default"]:
-                raise ValueError(f"Trigger default for {field['name']!r} must use a Swift literal")
-    from internal.content.affix_rolling import rolling_policies
-    rolling_policies(families)
-    return families
+def trigger_fields(index: Path = TRIGGER_FAMILY_SCHEMA) -> Mapping[str, TriggerField]:
+    """Load once in generation order. Callers share the validated, immutable schema."""
+    names = read_json(index)["families"]
+    tables = sorted(path.name for path in index.parent.glob("*.tsv") if path.is_file())
+    if not isinstance(names, list) or not all(isinstance(name, str) for name in names) or sorted(names) != tables:
+        raise ValueError(f"{index}: list every trigger family TSV exactly once by basename")
+    fields = {}
+    orders = set()
+    for filename in names:
+        path = index.parent / filename
+        for line, field in located_tsv_rows(path, TriggerField, min_columns=2):
+            location = f"{path}:{line} ({field.name})"
+            if not SWIFT_IDENTIFIER.fullmatch(field.name) or field.name in fields:
+                raise ValueError(f"{location}: invalid or duplicate trigger field name")
+            if field.type not in TRIGGER_TYPES:
+                raise ValueError(f"{location}: unknown trigger type {field.type!r}")
+            default, merge, allowed_merges = TRIGGER_TYPES[field.type]
+            field = replace(field, default=field.default or default, merge=field.merge or merge)
+            if field.merge not in allowed_merges:
+                raise ValueError(f"{location}: invalid merge {field.merge!r} for {field.type}")
+            if (field.type, field.default) != ("Keyword?", "nil"):
+                literal = _validate_trigger_value(field.name, field.type, field.default, location)
+                if literal != field.default:
+                    raise ValueError(f"{location}: default must use a Swift literal")
+            if field.fixed_reason and not field.fixed_reason.strip():
+                raise ValueError(f"{location}: fixed_reason must explain the exclusion")
+            if field.roll_order:
+                if field.fixed_reason or not field.roll_kind:
+                    raise ValueError(f"{location}: only numeric fields without a fixed_reason can roll")
+                if not re.fullmatch(r"0|[1-9][0-9]*", field.roll_order) or field.roll_order in orders:
+                    raise ValueError(f"{location}: roll_order must be a unique nonnegative integer")
+                orders.add(field.roll_order)
+            fields[field.name] = field
+    return MappingProxyType(fields)
 
 
 _TRIGGER_SIMPLE_MAP: dict[str, str] = {
@@ -202,7 +201,7 @@ _BESPOKE_TRIGGER_SPECS = {
 }
 
 
-def _apply_bespoke_trigger(token: str, values: dict[str, str], field_types: dict[str, str]) -> bool:
+def _apply_bespoke_trigger(token: str, values: dict[str, str], fields_by_name: Mapping[str, TriggerField]) -> bool:
     prefix, separator, value = token.partition(":")
     if not separator or prefix not in _BESPOKE_TRIGGER_SPECS:
         return False
@@ -213,21 +212,14 @@ def _apply_bespoke_trigger(token: str, values: dict[str, str], field_types: dict
         raise ValueError(f"{prefix} expects {usage}, got {token!r}")
     for field, arg in zip(fields, args):
         # Field types come from the schema; normal typed validation checks keywords.
-        values[field] = f".{arg}" if field_types[field] == "Keyword?" else arg
+        definition = fields_by_name.get(field)
+        if definition is None:
+            raise ValueError(f"{prefix}: unknown trigger field {field!r}")
+        values[field] = f".{arg}" if definition.type == "Keyword?" else arg
     return True
 
 
-def _trigger_field_types() -> dict[str, str]:
-    return {
-        field["name"]: field["type"]
-        for family in _trigger_families()
-        for field in family["fields"]
-    }
-
-
-def _validate_trigger_value(field: str, field_type: str | None, raw_value: str, row_id: str) -> str:
-    if field_type is None:
-        raise ValueError(f"Unknown trigger field: {field}")
+def _validate_trigger_value(field: str, field_type: str, raw_value: str, row_id: str) -> str:
     value = raw_value.strip()
     scalar_parsers = {
         "Int": parse_typed_int,
@@ -259,13 +251,13 @@ def _validate_trigger_value(field: str, field_type: str | None, raw_value: str, 
 
 
 def parse_trigger_values(raw: str, row_id: str = "") -> dict[str, str]:
-    field_types = _trigger_field_types()
+    fields = trigger_fields()
     label = row_id or "triggers"
     seen_fields: dict[str, str] = {}
     values: dict[str, str] = {}
     for token in parse_modifier_tokens(raw):
         resolved: dict[str, str] = {}
-        if not (_apply_simple_trigger(token, resolved) or _apply_bespoke_trigger(token, resolved, field_types)):
+        if not (_apply_simple_trigger(token, resolved) or _apply_bespoke_trigger(token, resolved, fields)):
             field, separator, value = token.partition(":")
             if not separator:
                 raise ValueError(f"Unknown trigger token: {token}")
@@ -274,21 +266,22 @@ def parse_trigger_values(raw: str, row_id: str = "") -> dict[str, str]:
                 if any(not part for part in parts):
                     raise ValueError(f"Malformed trigger token {token!r}: empty snake_case segment")
                 field = parts[0] + "".join(part.title() for part in parts[1:])
-            if field not in field_types:
+            if field not in fields:
                 raise ValueError(f"Unknown trigger token: {token}")
             if re.search(r",[A-Za-z_][A-Za-z0-9_]*:", value):
                 raise ValueError(f"Glued trigger token {token!r}; separate fields with |")
             resolved[field] = value
-        for field in resolved:
+        for field, raw_value in resolved.items():
             if field in seen_fields:
                 raise ValueError(
                     f"Duplicate trigger field {field!r} for {label}: "
                     f"{token!r} repeats {seen_fields[field]!r}; merge into one token"
                 )
+            definition = fields.get(field)
+            if definition is None:
+                raise ValueError(f"{token}: unknown trigger field {field!r}")
             seen_fields[field] = token
-        values.update(resolved)
-    for field, raw_value in values.items():
-        values[field] = _validate_trigger_value(field, field_types.get(field), raw_value, label)
+            values[field] = _validate_trigger_value(field, definition.type, raw_value, label)
     return values
 
 
@@ -315,17 +308,17 @@ def power_arguments_swift(modifiers: str, triggers: str, *, indent: str) -> str:
 
 
 def generate_trigger_root() -> None:
-    families = _trigger_families()
+    fields = trigger_fields().values()
     field_decls = "\n".join(
-        f"        public var {field['name']}: {field['type']} = {field['default']}"
-        for family in families for field in family["fields"]
+        f"        public var {field.name}: {field.type} = {field.default}"
+        for field in fields
     )
     field_cases = "\n".join(
-        f"    case {field['name']}" for family in families for field in family["fields"]
+        f"    case {field.name}" for field in fields
     )
     descriptors = "\n".join(
-        f"        .init(\\.{field['name']}, .{field['name']}, default: {field['default']}, merging: .{field['merge'].replace('add_excess', 'addExcess')}),"
-        for family in families for field in family["fields"]
+        f"        .init(\\.{field.name}, .{field.name}, default: {field.default}, merging: .{field.merge.replace('add_excess', 'addExcess')}),"
+        for field in fields
     )
     text = f"""// Generated by Scripts/content_codegen.py — do not edit.
 import TrinketCore

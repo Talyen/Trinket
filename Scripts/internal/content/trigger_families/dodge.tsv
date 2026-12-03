@@ -1,0 +1,77 @@
+name	type	merge	default	roll_order	fixed_reason
+wintersWake	Bool
+killingGrace	Bool
+dodgeNextHitPoisonAndBleedPercent	Double	max
+dodgeSpendsHalfBlockAsPhysical	Bool
+dodgeDrawPoisonAndReadyCritical	Bool
+dodgeChanceBonus	Double			36
+dodgeBlockFlat	Int			24
+dodgeApplyPoison	Int
+dodgeGoldFlat	Int			19
+dodgeHealFlat	Int			33
+dodgeChanceAboveHalfHealthBonus	Double
+dodgeChanceBelowHealthPercentThreshold	Double	max			Threshold gates the condition, not the reward.
+dodgeChanceBelowHealthPercentBonus	Double			34
+onDodgeDrawCardForHero	Int
+nextAttackDoubleAfterDodge	Bool
+onDodgeDelayAttackerTurn	Bool
+onDodgeGrantHeroBlock	Int
+onDodgePartyMana	Int
+onDodgeCounterDamage	Int
+onDodgeCounterBasicAttack	Bool
+critMultiplierPerDodge	Double
+onDodgeNextPartyHitGuaranteedCritical	Bool
+onCompanionDodgeGrantHeroDodgePercent	Double
+autoDodgeAfterFirstHitPerTurn	Bool
+nextAttackBleedAfterDodge	Int
+onDodgeApplyPoisonOrBleed	Int
+onDodgePartyNextCardDamageBonus	Int
+onApplyBurnDodgeChanceUntilNextTurn	Double
+dodgeChanceVsBleedingEnemiesBonus	Double
+firstAttackGuaranteedCritical	Bool
+swapAndDodgeForHeroChance	Double	max
+untargetableAboveHealthPercent	Double	max
+onDodgeDrawAndPlayCardChainOnCrit	Bool
+phantomCounter	Bool
+perfectTempo	Bool
+passingLuck	Bool
+improvingOdds	Bool
+blindSpot	Bool
+onDodgeNextAttackGuaranteedCritical	Bool
+dodgeFirstAttackEachCombat	Bool
+partyDodgeVsBurningBonus	Double
+quietGroveDodgeAtFullHealth	Double
+groveReserveCompanionDodgeBonus	Double
+dodgeNextAttackCritBonus	Double
+dodgeBelowHalfDrawCard	Bool
+dodgeBleedChancePercent	Double
+dodgeBleedDamage	Int
+dodgeBurnChancePercent	Double
+dodgeBurnDamage	Int
+firstDodgeDrawForAlly	Bool
+dodgeNextManaEmpowerFree	Bool
+dodgeNextFreezeIgnoreBlock	Bool
+dodgeDealBleedFlat	Int
+firstDodgeDoubleNextAttack	Bool
+dodgeNextAttackIgnoreBlock	Bool
+dodgeDrawChancePercent	Double
+dodgeAtFullHealthBonus	Double
+belowHalfFirstDodgeHealPerTurn	Int
+dodgeAllyNextAttackCriticalBonus	Double
+dodgeNextBleedAttackMultiplier	Double	mul	1
+dodgeNextCriticalDamageMultiplier	Double	mul	1
+dodgeNextPhysicalDamageMultiplier	Double	mul	1
+dodgePhysicalChancePercent	Double
+dodgePhysicalDamage	Int
+dodgePoisonChancePercent	Double
+dodgePoisonDamage	Int
+dodgeStunChancePercent	Double
+dodgeStunDamage	Int
+firstDodgeAllyEvadeNextHit	Bool
+firstDodgeNextAttackBonusPerTurn	Int
+partyDodgeAtFullHealthBonus	Double
+partyDodgeChanceBonus	Double
+partyDodgeWhileBlockedBonus	Double
+dodgeNextBleedAttackBonus	Int
+allySupportCardDodgePercent	Double			117
+manaHeldDodgeChance	Double				Fixed collectible Trinket power.

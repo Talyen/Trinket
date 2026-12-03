@@ -1,0 +1,61 @@
+name	type	merge	default	roll_order	fixed_reason
+stunDamageAddsEnemyBlock	Bool
+stunRetainedBuildupPercent	Double	max
+freezeExtraActionSkips	Int			51
+freezeExtendChancePercent	Double			57
+stunExtendChancePercent	Double			56
+physicalStunBuildupPercent	Double			40
+holyStunBuildupPercent	Double
+holyTriggeredStunGoldFlat	Int
+frozenEnemyCannotBlockOrHeal	Bool
+enemyStunExtraActionSkips	Int
+onEnemyStunRecoverDrawCard	Int
+onEnemyStunRecoverApplyAfflictions	Int
+enemyStunThresholdReductionPercent	Double
+onStunEnemyApplyBurn	Int
+onceBelowHealthPercentStunAllEnemies	Bool
+freezeCardsPlayedThisTurnFreezeAll	Int
+flashFreeze	Bool
+everyNTurnsFreezeAllEnemiesInterval	Int	max
+everyNTurnsFreezeAllEnemiesAmount	Int
+everyNTurnsStunBuildupInterval	Int	max
+everyNTurnsStunBuildupAmount	Int
+everyNTurnsTeamBlockAmount	Int
+enemyStunnedApplyMarked	Bool				On/off rule with no rollable magnitude.
+enemyStunnedPurgeCount	Int			26
+enemyStunnedPurgeAll	Bool				On/off rule with no rollable magnitude.
+stunDealPhysicalFlat	Int			22
+dodgeDealStunFlat	Int			35
+onDodgeAttackerStunBuildup	Int
+onceBelowHealthPercentThreshold	Double	max			Threshold gates the condition, not the reward.
+turnFreezeDamageAllEnemies	Int
+turnFreezeDamageAllEnemiesInterval	Int	max	2
+stunPurgeDealHolyPerEffect	Int
+lightningRod	Bool
+stunExtendVsBurning	Bool
+dodgeDealFreezeFlat	Int
+freezeBuildupMultiplier	Double	mul	1
+poisonedEnemyStunBuildupMultiplier	Double	mul	1
+firstStunAttackBonusPerTurn	Int
+stunBuildupBelowHalfMultiplier	Double	mul	1
+freezeAttackDrawChancePercent	Double
+onDamageFreezeRetaliationChancePercent	Double
+onDamageFreezeRetaliationDamage	Int
+onFreezeEnemyRestoreMana	Int
+freezeCriticalBuildupMultiplier	Double	mul	1
+onFreezeEnemyDrawCard	Bool
+freezeCritEnemyNextAttackMissChance	Double
+holyCritEnemyNextAttackMissChance	Double
+onFreezeBurningEnemyBurnDamage	Int
+onFreezeEnemyGainBlock	Int
+onStunExpirePoisonDamage	Int
+onStunNextAttackGuaranteedCritical	Bool
+stunBuildupMultiplier	Double	mul	1
+holyCriticalPreventsBlock	Bool
+dodgeNextStunAttackBonus	Int			89
+dodgeNextFreezeAttackBonus	Int
+freezeDealPhysicalFlat	Int			95
+fullBlockNextStunBuildup	Int			112
+stunSkipDrawsAllyCard	Bool				Fixed effect at both equipment tiers.
+blockedFreezeAgainstBurningPercent	Double
+stunConvertsFreezeBuildup	Bool

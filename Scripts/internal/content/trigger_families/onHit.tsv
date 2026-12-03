@@ -1,0 +1,9 @@
+name	type	merge	default	roll_order	fixed_reason
+resonantShell	Bool
+onHitAttackerBurn	Int
+onHitAttackerFreezeBuildup	Int
+onHitAttackerPoison	Int
+onHitAttackerBleedPotency	Int
+onHitAttackerBleedTurns	Int	max
+onHitAttackerHoly	Int
+onHitGainBlock	Int

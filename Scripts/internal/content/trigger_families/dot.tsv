@@ -1,0 +1,89 @@
+name	type	merge	default	roll_order	fixed_reason
+redline	Bool
+bleedHalvesAfterExpiration	Bool
+burnAndBleedShareDamageBonuses	Bool
+burnDecaySlowPercent	Double
+poisonDecaySlowPercent	Double
+poisonDecayIncreaseChance	Double			6
+onBleedApplyPoison	Int			3
+onBurnApplyPoison	Int			4
+onBleedDealBurnDamage	Int			5
+onBleedDealPoisonChancePercent	Double			53
+onBurnDealPoisonChancePercent	Double			54
+onBleedDealBurnChancePercent	Double			55
+onBurnDamageDetonateBleedChancePercent	Double
+poisonStunChancePercent	Double
+freezeDamageWhileBurningBonus	Int			7
+bleedConsumesPoison	Bool
+bleedApplicationTicksExisting	Bool
+onBleedAppliedToBleedingDealDamage	Int
+bleedsIgnoreMitigation	Bool
+onBleedDamageHealSelf	Int
+onBurnTickHolyDamage	Int
+burnTicksTwicePerTurn	Bool
+damagePerBurnPotencyPercent	Double
+burnIncreaseChancePercent	Double
+poisonThresholdStunAmount	Int	max
+burnDamageDrawChancePercent	Double	max			Fixed Tattered Pages activation chance.
+poisonDamageLeechChancePercent	Double
+onCritDoubleBleedDuration	Bool
+criticalOnBleedingDetonateBleed	Bool
+criticalOnBleedingDetonateBleedChance	Double	max
+criticalDetonateBleedAndPoison	Bool
+onBurnDamageDetonateBleed	Bool
+freezeDamageLeech	Bool
+poisonAttackLeech	Bool				On/off rule with no rollable magnitude.
+bleedDamageGoldFlat	Int			44
+burnDamageRampPerRound	Int
+burnDamageRampCap	Int	max
+bleedDamageRampPerRound	Int
+bleedDamageRampCap	Int	max
+burnDamageManaRestoreThreshold	Int	max
+onBurnDamageRestoreManaPerTurnCap	Int	max
+burnProcsBleedChancePercent	Double
+bleedProcsBurnChancePercent	Double
+burnDamageLeech	Bool
+firstBurnAttackLeech	Bool
+bleedDamageLeech	Bool
+shatterpoint	Bool
+cryostasis	Bool
+crossContamination	Bool
+backdraft	Bool
+ashenArsenal	Bool
+arterialCascade	Bool
+steamExplosion	Bool
+safeHandling	Bool
+unstableCulture	Bool
+sealedVial	Bool
+barbedSpores	Bool
+livingBark	Bool
+rootPassage	Bool
+firstThornsPoisonDamagePerTurn	Int	max
+bleedTickDrawChancePercent	Double
+burnAttackDoubleChancePercent	Double
+burnDecaySlowVsBleedingPercent	Double
+bleedDurationFromCriticalBonus	Int
+bleedDurationVsPoisonedBonus	Int
+burnAttackBleedChancePercent	Double
+burnAttackBleedDamage	Int
+poisonPreventDecayChancePercent	Double
+poisonDamageVsStunnedMultiplier	Double	mul	1
+bleedDamageBelowHalfMultiplier	Double	mul	1
+onDamageBurnRetaliationChancePercent	Double
+onDamageBurnRetaliationDamage	Int
+burnPreventDecayChancePercent	Double
+bleedPoisonOncePerTurn	Bool				Fixed per-turn activation limit.
+enemyPoisonDecaySlowPercent	Double	max
+enemyPoisonPreventDecayChancePercent	Double	max
+enemyPoisonDecayIncreaseChance	Double	max
+enemyBurnDecaySlowPercent	Double	max
+enemyBurnDecaySlowVsBleedingPercent	Double	max
+enemyBurnPreventDecayChancePercent	Double	max
+burnDamageVsPoisonedFlat	Int			82
+bleedDamageVsBurningFlat	Int			83
+bleedDamageVsPoisonedFlat	Int			88
+firstBurnTickPreserveFlat	Int			113
+finalBleedTickAllyHeal	Int			120
+burnTickOnFreeze	Bool				Fixed collectible Trinket power.
+bleedOnPaidCardHealth	Int				Fixed collectible Trinket power.
+cardPoisonPotencyAgainstBleed	Int				Fixed collectible Trinket power.

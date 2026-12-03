@@ -1,0 +1,127 @@
+name	type	merge	default	roll_order	fixed_reason
+contagiousJoy	Bool
+livingArchive	Bool
+marrowmend	Bool
+wishspring	Bool
+cleanseSelfHeal	Int			0
+cleanseBonusHeal	Int
+onceBelowHealthPercentHeal	Int			13
+blockOnDeathsDoor	Int			14
+holyDamageHealFlat	Int			18
+healthRestoredPoisonPercent	Double			46
+healthPerTurn	Int			49
+overhealConvertsToBlock	Bool
+overhealConvertsToMaxHealth	Bool
+overhealConvertsToMaxHealthCap	Int	max
+overhealConvertsToMaxHealthPerEvent	Int	max
+overhealShieldCap	Int	max
+leechOverhealTransfersToCompanion	Bool
+leechSharesToHeroPercent	Double
+onCompanionLeechRestoreHeroMana	Int
+leechHealingVsAfflictedMultiplier	Double	mul	1
+leechPercentVsLowHealthEnemies	Double
+leechBonusHealVsLowHealthEnemies	Int
+leechChancePercent	Double
+freezeDamageLeechChancePercent	Double			58
+healingBelowHealthPercentThreshold	Double	max
+healingBelowHealthPercentMultiplier	Double	mul	1
+healOverTimeOnHealTurns	Int	max
+healOverTimeOnHealAmount	Int
+onHealGrantBlock	Int
+onHealCleanseTargetChance	Double	max		64
+onHealRestoreCasterMana	Int
+holyDamageHealLowestAllyFlat	Int
+holyDamageHealHeroFlat	Int
+endTurnWithBlockHealFlat	Int
+endOfTurnHealLowestAlly	Int
+cardsPlayedHealPartyThreshold	Int	max
+cardsPlayedHealPartyAmount	Int
+healthRegenFirstTurnsAmount	Int
+healthRegenFirstTurnsDuration	Int	max
+healthRegenAboveHalfHealth	Int
+onBurnDamageHealLowestAllyFlat	Int
+companionLeechSharePercent	Double			12
+onLeechApplyPoison	Int
+onLeechApplyBleed	Int
+onLeechReduceEnemyStrength	Int
+onLeechReduceEnemyStrengthTurns	Int	max
+companionDamageLeechesToHeroPercent	Double
+leechOnBlockDamage	Bool
+partyRegenPerRound	Int
+purifyingWaters	Bool
+cleanSlate	Bool
+fortifyingTonic	Bool
+coolingSalve	Bool
+sharedPrescription	Bool
+cleansingDew	Bool
+onAttackBleedingEnemyHeal	Int
+overhealFirstBlockPerTurn	Int
+leechBonusHealVsStunned	Int
+onHealDealHoly	Int
+bleedingEnemyHealingMultiplier	Double	mul	1
+darkRecoveryMultiplier	Double	mul	1
+leechToFullNextAttackBonus	Int
+leechBlockBelowHalf	Bool
+burningEnemyHealingMultiplier	Double	mul	1
+healthRestoreDrawChancePercent	Double
+overhealToBlockPercent	Double
+healthRestoreNextPoisonBonus	Int
+healthRestoreManaChancePercent	Double
+springSapHealthBonus	Int
+pruningHealthRemoveEnemyThorns	Int
+shelterSeedBlock	Int
+sharedRootsHealPercent	Double
+returningBloomHeal	Int
+excessLeechHealthToGold	Bool
+bleedAttackLeechBelowHealthThreshold	Double
+leechOverflowShareAlly	Bool
+leechCriticalAllyBlock	Int
+enemyCannotLeechFromTarget	Bool
+leechHealingVsBleedingMultiplier	Double	mul	1
+allyAttackLeechChancePercent	Double
+bleedCriticalHasLeech	Bool
+healBelowHalfMultiplier	Double	mul	1
+burnAttackHealLowestChancePercent	Double
+burnAttackHealLowestAmount	Int
+overhealNextBurnBonus	Int
+firstHealthRestorationDrawBattle	Bool
+partyCritChanceWhileCompanionBelowHalf	Double
+healthRestorationCleansesOne	Bool
+excessHealthShareAlly	Bool
+healthRestoreNextIncomingDamageMultiplier	Double	mul	1
+healingMultiplier	Double	mul	1
+healthRestoreBlockChancePercent	Double
+healthOrManaRestoreDrawChancePercent	Double
+healthRestoreThornsChancePercent	Double
+healthRestoreThornsAmount	Int
+excessHealthNextManaEmpowerFree	Bool
+firstBelowHalfHealthHeal	Int
+firstHealthRestorationBonusPerTurn	Int
+firstLeechRestorationShareAlly	Bool
+healthRestorationRepeatNextTurnChancePercent	Double
+leechCriticalPoisonDamage	Int
+leechHealingVsLowEnemyHealthMultiplier	Double	mul	1
+leechHealingVsPoisonedMultiplier	Double	mul	1
+leechBlockChancePercent	Double			62
+firstThornsDamageHealPerTurn	Int			73
+leechThornsWithoutThorns	Int			76
+physicalAttackLeechBelowHalfHealth	Bool				On/off Leech rule with no rollable magnitude.
+leechStunBelowHalfHealth	Int			77
+attackLeechPercent	Double				Encounter-only attack rule, not an equipment roll.
+excessLeechRestoresMana	Bool
+providedOverhealConvertsToBlock	Bool
+providedOverhealToBlockPercent	Double	max
+healthRestoredNextPoisonDamagePercent	Double			84
+firstHolyAttackHealPerTurn	Int			85
+leechHealVsStunnedBelowHalfFlat	Int			87
+leechCriticalNextPoisonAttackBonus	Int
+blockBrokenHealFlat	Int			97
+allyAttackHealBelowHalfPercent	Double			99
+healingWhileEnemyControlledBonus	Int			108
+healOnOpponentPoisonDamage	Int
+healthAtTurnStart	Int
+cannotBeLeeched	Bool
+attackLeechOverflowBlockCap	Int			111
+cardHealAllyThorns	Int			116
+directCardHealBonus	Int				Fixed collectible Trinket power.
+naturalBleedLeechPercent	Double

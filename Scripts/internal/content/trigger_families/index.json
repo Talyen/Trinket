@@ -1,20 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$version": 1,
+  "$version": 2,
   "families": [
-    "damage.json",
-    "attack.json",
-    "block.json",
-    "mitigation.json",
-    "dot.json",
-    "control.json",
-    "dodge.json",
-    "mana.json",
-    "gold.json",
-    "healing.json",
-    "revival.json",
-    "cleanse.json",
-    "enemyTurn.json",
-    "onHit.json"
+    "damage.tsv",
+    "attack.tsv",
+    "block.tsv",
+    "mitigation.tsv",
+    "dot.tsv",
+    "control.tsv",
+    "dodge.tsv",
+    "mana.tsv",
+    "gold.tsv",
+    "healing.tsv",
+    "revival.tsv",
+    "cleanse.tsv",
+    "enemyTurn.tsv",
+    "onHit.tsv"
   ]
 }

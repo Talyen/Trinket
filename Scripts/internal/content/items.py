@@ -24,8 +24,7 @@ from internal.content.common import (
 from internal.content.content_codegen_modifiers import VALID_KEYWORDS
 from internal.content.content_codegen_modifiers import modifiers_swift
 from internal.content.content_codegen_modifiers import parse_modifier_tokens
-from internal.content.content_codegen_triggers import triggers_swift
-from internal.content.affix_rolling import validate_affix_rolling
+from internal.content.content_codegen_triggers import parse_trigger_values, trigger_fields, triggers_swift
 from internal.content.modifier_schema import modifier_definitions
 
 
@@ -125,10 +124,14 @@ def parse_roll_ranges(raw: str) -> dict[str, tuple[Decimal, Decimal]]:
     return ranges
 
 
-def validate_roll_ranges(raw: str, modifiers: str, triggers: str, row_id: str) -> None:
-    from internal.content.content_codegen_triggers import _trigger_families, parse_trigger_values
-    fields = {field['name']: field for family in _trigger_families() for field in family['fields']}
+def validate_affix_rolls(raw: str, modifiers: str, triggers: str, row_id: str) -> None:
+    fields = trigger_fields()
     populated = parse_trigger_values(triggers, row_id)
+    for name in populated:
+        if not (fields[name].roll_order or fields[name].fixed_reason):
+            raise ValueError(f"{row_id}: affix trigger {name} needs a roll_order or fixed_reason")
+    if not raw:
+        return
     modifier_tokens = parse_modifier_tokens(modifiers)
     modifier_types = {definition['token']: definition['type'] for definition in modifier_definitions()}
     for name, (lower, upper) in parse_roll_ranges(raw).items():
@@ -145,10 +148,9 @@ def validate_roll_ranges(raw: str, modifiers: str, triggers: str, row_id: str) -
             if not lower <= Decimal(token.rsplit(':', 1)[-1]) <= upper:
                 raise ValueError(f"{row_id}: catalog magnitude falls outside roll range: {name}")
             continue
-        policy = fields.get(name, {}).get('affix_roll', {})
-        if name not in populated or 'kind' not in policy:
+        if name not in populated or not fields[name].roll_order:
             raise ValueError(f"{row_id}: roll range needs a populated rollable field: {name}")
-        scale = 100 if policy['kind'] == 'percent' else 1
+        scale = 100 if fields[name].roll_kind == 'percent' else 1
         if any(value * scale != (value * scale).to_integral_value() for value in (lower, upper)):
             raise ValueError(f"{row_id}: roll bounds must use whole magnitude points: {name}")
         if not lower <= Decimal(str(populated[name])) <= upper:
@@ -190,9 +192,7 @@ def validate_affix_rows(rows: list[AffixRow]) -> None:
         ):
             _require_non_empty(f"{tier}_description", description, row.id)
             modifiers_swift(modifiers, row.id)
-            # Rolling validation also parses and type-checks every trigger.
-            validate_affix_rolling(triggers, row.id)
-            validate_roll_ranges(ranges, modifiers, triggers, row.id)
+            validate_affix_rolls(ranges, modifiers, triggers, row.id)
 
 
 def validate_item_base_rows(rows: list[ItemBaseRow]) -> None:

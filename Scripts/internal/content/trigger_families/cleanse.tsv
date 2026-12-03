@@ -1,0 +1,41 @@
+name	type	merge	default	roll_order	fixed_reason
+interdict	Bool
+lessonLearned	Bool
+cleanseBonusDraw	Int
+holyDamageCleanseCount	Int			17
+holyDamagePurgeCount	Int			25
+holyDamagePurgeAll	Bool
+cleanseBlockPerStack	Int
+cleanseAffectsBothHeroAndCompanion	Bool
+cleanseReflectDebuffToEnemy	Bool
+autoCleanseTeamPerTurn	Int
+cleanseAlsoPurgesEnemyBuffs	Int
+cleanseDodgeChanceBonus	Double
+cleanseDodgeChanceBonusTurns	Int	max
+cleansePartyBlock	Int
+blockFirstDebuffPerTurn	Bool
+partyDebuffDurationHalved	Bool
+purifyingAura	Bool
+onCleansePoisonDealDamagePerStack	Int
+crownfall	Bool
+clearSolution	Bool
+freshBatch	Bool
+heatRecovery	Bool
+antitoxinCoating	Bool
+clearMind	Bool
+cleanBreak	Bool
+perfectPurity	Bool
+purgePreparesDoubleHolyAttack	Bool
+cleanseNextAttackCriticalBonus	Double
+cleansePurgeChancePercent	Double
+cleanseRemovesFreezeBuildup	Bool
+cleanseTargetBlockFlat	Int
+firstCleanseExtraRemovalPerTurn	Int
+cleanseSelfBlockFlat	Int			63
+onCleanseRestoreMana	Int			65
+onPurgeGainBlock	Int			67
+onPurgeDealHolyDamage	Int			68
+purgeDrawBelowHalf	Bool
+cleanseHolyDamage	Int
+purgeNextHolyAttackBonus	Int			90
+fullHealthHolyHitCleanse	Bool

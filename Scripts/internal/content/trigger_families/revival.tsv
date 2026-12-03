@@ -1,0 +1,25 @@
+name	type	merge	default	roll_order	fixed_reason
+undyingEmber	Bool
+borrowedLife	Bool
+onceDeathReviveHealth	Int	max
+onceDeathReviveBlock	Int
+deathsDoorDurationBonusTurns	Int
+reviveDealBurnDamage	Int
+deathsDoorDodgeAndDebuffImmunity	Bool
+onDeathDealPhysicalDamageAllEnemies	Int
+guaranteedCritWhileOnDeathsDoor	Bool
+deathsDoorExpiredHealFlat	Int	max
+holyDamageReviveCompanionChancePercent	Double
+surviveDeathsDoorPartyHealFlat	Int
+onHeroFatalReviveHealth	Int
+enterDeathsDoorHeal	Int
+enterDeathsDoorBurnDamage	Int			69
+surviveDeathsDoorNextAttackDouble	Bool
+deathsDoorIncomingDamageMultiplier	Double	mul	1
+deathsDoorNegativeStatusImmune	Bool
+onAllyDeathsDoorRestoreHealth	Int
+firstAllyFatalIntercept	Bool
+deathsDoorCriticalChanceBonus	Double			70
+enterDeathsDoorDrawCard	Bool
+surviveDeathsDoorPartyBlockFlat	Int
+affixDeathsDoorSurviveHealFlat	Int			71

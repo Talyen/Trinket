@@ -1,0 +1,91 @@
+name	type	merge	default	roll_order	fixed_reason
+dragonPatronage	Bool
+prismaticScales	Bool
+freezeEmpowermentBlockPerMana	Int	max
+lastManaEmpowermentRepeatsDamage	Bool
+spendManaBlockFlat	Int			15
+empoweredElementDrawOpposite	Bool
+spendManaRandomDoTFlat	Int
+gainManaBlockFlat	Int			30
+leechRestoreManaFlat	Int			29
+drawOnSpendMana	Int			42
+repeatManaEmpowerment	Bool				On/off rule with no rollable magnitude.
+unspentManaConvertsToBlock	Bool
+spendManaRemovesAfflictions	Bool
+spendManaEmpowerNextCardThreshold	Int	max
+nextCardEmpowerPercent	Double
+startTurnFullManaDrawCards	Int
+onReachZeroManaRestoreMana	Int
+spendManaRandomElementDamage	Bool
+onGainManaHealFlat	Int
+startBattleBonusMana	Int
+empowermentDamageBonus	Int
+spendManaDamageBonusPerMana	Int
+onHeroSpendManaGainBlock	Int
+spendManaRefundChancePercent	Double
+firstEmpowermentCostReduction	Int
+empowermentCostReduction	Int
+healingEmpowermentCostReduction	Int
+bonusManaOnTurns	[Int]
+spendManaGrantsEqualBlock	Bool
+manaGainDoubleChancePercent	Double
+spendManaThresholdAutoPlayCard	Int	max
+onSpendManaBurnBurningEnemies	Int
+onHeroSpendManaApplyRandomAffliction	Bool
+cardsPlayedManaThreshold	Int	max			Threshold gates the condition, not the reward.
+cardsPlayedManaFlat	Int			47
+onBurnDamageRestoreManaFlat	Int
+drawEveryOtherTurn	Int			38
+healCompanionDrawsCompanionCard	Bool				On/off rule with no rollable magnitude.
+forbiddenKnowledge	Bool				On/off rule with no rollable magnitude.
+drawOnHealthLoss	Int			39
+companionCardsEveryOtherTurn	Int
+companionCardsPerTurn	Int			50
+onFreezeEnemyGainManaEqualBlock	Bool
+closedCircuit	Bool
+eyeOfTheStorm	Bool
+furnaceRhythm	Bool
+temperCycle	Bool
+livingConduit	Bool
+deepRoots	Bool
+groveAccord	Bool
+onEmpowerBurnRestoreMana	Int
+empowerFreezeDamageBonus	Int
+empoweredSkillEchoes	Bool
+spendLastManaStunDamage	Int
+empowerBurnDamageBonus	Int
+empowerBurnCostReduction	Int
+manaEmpowerNextAttackPercent	Double
+endTurnZeroManaCleanse	Bool
+spendLastManaDrawCard	Bool
+manaEmpoweredAttackDoubleChancePercent	Double
+freezeCriticalRestoreMana	Int
+healthLossManaGain	Int
+manaEmpowerPurgeCount	Int			66
+healthCostEmpowerDiscount	Int
+manaEmpoweredCriticalMultiplier	Double	mul	1
+lastManaNextBurnPercent	Double
+poisonExpiryManaRestore	Int
+arcaneThornsOnManaRestore	Int
+barkweaveOnEmpowerBlock	Int
+sharedCurrentCompanionNextAttackBonus	Int
+spendManaDrawChancePercent	Double
+excessManaRestorationBlock	Bool
+manaHeldDamageMultiplier	Double	mul	1
+manaEmpowerAllyBlock	Int
+burnCriticalRestoreMana	Int
+firstManaSpendRefundPerTurn	Int
+manaEmpowerBurnFreezeDamageMultiplier	Double	mul	1
+manaEmpowerDamageChancePercent	Double
+manaEmpowerDamageMultiplier	Double	mul	1
+manaEmpowerFreezeBuildupMultiplier	Double	mul	1
+manaRestorationDoubleChancePercent	Double
+manaRestorationDrawChancePercent	Double
+selfManaSpendNextAttackBonus	Int
+threefoldElementalDamageManaChancePercent	Double
+excessManaRestorationBlockPerMana	Int	max	1
+stunManaIfNone	Int			94
+allyFreezeCardDiscountsNextFreeze	Bool				Fixed effect at both equipment tiers.
+manaOnFrozenSkip	Int
+endTurnManaFreezePercent	Double
+manaOnPositiveTheft	Int

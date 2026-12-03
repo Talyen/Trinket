@@ -11,7 +11,7 @@ import sys
 from internal.cli import ROOT
 from internal.content.common import MANIFEST_DIR, located_tsv_rows, AFFIX_REQUIRED_COLUMNS, TALENT_REQUIRED_COLUMNS
 from internal.content.abilities import located_ability_decls
-from internal.content.content_codegen_triggers import _trigger_field_types, parse_trigger_values
+from internal.content.content_codegen_triggers import trigger_fields, parse_trigger_values
 from internal.content.homestead import HomesteadNodeRow
 from internal.content.items import AffixRow, ItemBaseRow
 from internal.content.roster import CombatantRow, EnemyRow, TraitRow
@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.kind == "abilities" and args.trigger:
         parser.error("--trigger searches manifest DSL fields; abilities require --id")
     try:
-        if args.trigger and args.trigger not in _trigger_field_types():
+        if args.trigger and args.trigger not in trigger_fields():
             raise ValueError(f"Unknown canonical trigger field: {args.trigger}")
         matches = []
         kinds = [args.kind] if args.kind else [*TABLE_SCHEMAS, *(["abilities"] if args.trigger is None else [])]

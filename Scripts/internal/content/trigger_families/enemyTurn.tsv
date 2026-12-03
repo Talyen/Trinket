@@ -1,0 +1,10 @@
+name	type	merge	default	roll_order	fixed_reason
+negateFirstEnemyAttack	Bool
+attackDelayEnemyTurnChancePercent	Double
+bleedingEnemyActionSkipChancePercent	Double
+extraCardDrawWhileEnemyBleeding	Bool
+extraCardDrawBelowEnemyHealthPercent	Double	max
+ultimateAppliesBurnPotency	Int
+onHeroHolyAbilityCompanionHolyDamage	Int
+onHolyDamageRestoreMana	Int
+burnReducesEnemyHealingAndLeechPercent	Double

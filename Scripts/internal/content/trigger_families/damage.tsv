@@ -1,0 +1,101 @@
+name	type	merge	default	roll_order	fixed_reason
+ghostfrost	Bool
+stolenThunder	Bool
+physicalBonusesApplyToHoly	Bool
+attacksIgnoreBlockWhileTargetPoisoned	Bool
+damageBelowHealthPercentThreshold	Double	max			Threshold gates the condition, not the reward.
+damageBelowHealthPercentKeyword	Keyword?
+damageBelowHealthPercentBonus	Int			9
+damageAfterDodgeBonus	Int			10
+damageWhileTargetFrozenBonus	Int			8
+damageWhileTargetStunnedBonus	Int			23
+ignoreEnemyMitigationPercent	Double			20
+leechIgnoresMitigation	Bool
+firstHitDoubleDamage	Bool
+firstPhysicalAttackGuaranteedCritical	Bool
+firstAttackBleedBonus	Int
+physicalIgnoreMitigationPercent	Double			21
+turnRandomDamageAllEnemiesKeywordA	Keyword?
+turnRandomDamageAllEnemiesKeywordB	Keyword?
+turnRandomDamageAllEnemiesAmount	Int
+turnRandomDamageAllEnemiesInterval	Int	max	2
+holyDamagePoisonFlat	Int			37
+stunnedDamageMultiplier	Double	mul	1		Word-described magnitude has no patchable number in the card text.
+criticalChanceBonus	Double			52
+damageVsBleedingBonus	Int
+damageVsPoisonedMultiplier	Double	add_excess	1
+damageVsBurningMultiplier	Double	add_excess	1
+damageVsFrozenMultiplier	Double	mul	1
+holyDamageVsStunnedOrBurningMultiplier	Double	mul	1
+holyDamageVsPoisonedOrBleedingMultiplier	Double	mul	1
+holyDamageVsStunnedBonus	Int
+holyDamageVsUndeadOrCorruptedMultiplier	Double	mul	1
+frostDamageVsFrozenBonus	Int
+burnDamageVsFrozenBonusPhysical	Int
+burnDamageVsNoBlockMultiplier	Double	mul	1
+physicalDamageVsBleedingMultiplier	Double	mul	1
+damagePerMissingHealthEvery	Int	max
+gildedClaws	Bool
+goldReservesDamageEvery	Int	max
+goldReservesDamageCap	Int	max
+damageVsLowerHealthEnemyBonus	Int
+companionDamageVsPoisonedBonus	Int
+companionDamageVsBurningBonus	Int
+heroDamageVsStunnedMultiplier	Double	mul	1
+poisonDamageBelowHealthThreshold	Double	max
+poisonDamageBelowHealthMultiplier	Double	mul	1
+bleedTickCritChancePercent	Double
+burnDamageDoubleChancePercent	Double
+partyCritChanceWhileCompanionAboveHealthThreshold	Double	max
+partyCritChanceWhileCompanionAboveHealthBonus	Double
+heroCritChanceWhileCompanionAlive	Double
+critChancePerBleedingEnemy	Double
+partyCritChanceWhileGoldAbove	Int	max
+partyCritChanceWhileGoldAboveBonus	Double
+partyAllStatsBonusBelowHealthThreshold	Double	max
+partyAllStatsBonusBelowHealthAmount	Int
+toxicTransfusion	Bool
+pressurePoint	Bool
+warChest	Bool
+nerveAgent	Bool
+septicemia	Bool
+firebrand	Bool
+butchersLedger	Bool
+frostfire	Bool
+elementalParadox	Bool
+burnDoubleVsFrozenChancePercent	Double
+companionDamageVsBurningMultiplier	Double	mul	1
+physicalDamageVsBlockedBonus	Int
+burnDamageVsFrozenMultiplier	Double	mul	1
+criticalDamageVsBurningMultiplier	Double	mul	1
+physicalDamageFromBlockPercent	Double
+holyDamageWhileBlockedMultiplier	Double	mul	1
+stunCriticalDamageMultiplier	Double	mul	1
+thornsDealHoly	Bool
+poisonAttackVsBleedingBonus	Int
+companionDamageVsPoisonedMultiplier	Double	mul	1
+companionAttackVsBleedingMultiplier	Double	mul	1
+bleedAttackVsStunnedMultiplier	Double	mul	1
+burnDamageVsBleedingMultiplier	Double	mul	1
+burnCriticalDamageBonus	Int
+companionCriticalVsBurningBonus	Double
+poisonDoubleAfterCompanionHurt	Bool
+poisonDamageVsBleedingMultiplier	Double	mul	1
+bleedCriticalBelowHalfMultiplier	Double	mul	1
+burnBelowHalfHealthMultiplier	Double	mul	1
+zeroManaBurnMultiplier	Double	mul	1
+criticalVsBurningBonus	Double
+poisonCriticalDamageBonus	Int
+poisonVsBurningMultiplier	Double	mul	1
+barbedSporesThornsVsPoisonedMultiplier	Double	mul	1
+coolMossFreezeBonus	Int
+bleedingEnemyPhysicalDamageMultiplier	Double	mul	1
+leechEnemyNextAttackDamageMultiplier	Double	mul	1
+thornsDamageFlat	Int			61
+thornsDamageFlatWhileBlocked	Int			74
+poisonOnThornsDamage	Int			75
+poisonDamageVsBleedingFlat	Int			78
+holyDamageVsStunnedPercent	Double			80
+thornsDamageVsPoisonedFlat	Int			81
+holyAttackDamageVsPoisonedFlat	Int			86
+burnDamageVsBleedingFlat	Int			92

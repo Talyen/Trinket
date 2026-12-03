@@ -144,7 +144,8 @@ Scripts/internal/content/modifiers.json	test_codegen_common.py,test_codegen_home
 Scripts/internal/content/roster.py	test_content_codegen.py,test_content_inspect.py
 Scripts/internal/content/stages.py	test_codegen_stages.py,test_content_codegen.py,test_content_inspect.py
 Scripts/internal/content/talents.py	test_codegen_talents.py,test_content_codegen.py,test_content_inspect.py,test_content_boundary_regressions.py
-Scripts/internal/content/trigger_families/*.json	test_codegen_common.py,test_codegen_homestead.py,test_codegen_stages.py,test_codegen_talents.py,test_codegen_triggers.py,test_content_codegen.py,test_content_inspect.py
+Scripts/internal/content/trigger_families/*.tsv	test_codegen_common.py,test_codegen_homestead.py,test_codegen_stages.py,test_codegen_talents.py,test_codegen_triggers.py,test_content_codegen.py,test_content_inspect.py
+Scripts/internal/content/trigger_families/index.json	test_codegen_common.py,test_codegen_homestead.py,test_codegen_stages.py,test_codegen_talents.py,test_codegen_triggers.py,test_content_codegen.py,test_content_inspect.py
 Scripts/internal/diagnostics/diagnostic_limits.py	test_codegen_abilities.py,test_failure_diagnostics.py,test_internal_cli.py,test_package_diagnostics.py,test_test_timing.py,test_ci_gate_scripts.py,test_ci_improvements.py
 Scripts/internal/diagnostics/diagnostic_model.py	test_failure_diagnostics.py,test_package_diagnostics.py,test_test_timing.py,test_ci_gate_scripts.py,test_ci_improvements.py
 Scripts/internal/diagnostics/diagnostic_rendering.py	test_failure_diagnostics.py,test_test_timing.py,test_ci_improvements.py

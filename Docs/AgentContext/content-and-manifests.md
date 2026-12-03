@@ -5,7 +5,7 @@ live in each manifest directory's README; open only the relevant one.
 
 ## Shared safeguards
 
-Edit authored inputs (manifests, ability Swift, `ContentManifest/talents.tsv`, or the relevant `Scripts/internal/content/trigger_families/*.json`). Do not hand-edit generated Swift, generated inventory TSV, processed assets/resources, or the Xcode project. The verification router owns generation and idempotence.
+Edit authored inputs (manifests, ability Swift, `ContentManifest/talents.tsv`, or the relevant `Scripts/internal/content/trigger_families/*.tsv`). Do not hand-edit generated Swift, generated inventory TSV, processed assets/resources, or the Xcode project. The verification router owns generation and idempotence.
 
 Catalog inputs and generated outputs must stay in sync. Review generated changes
 against authored inputs; generation must be idempotent. For generated talent, affix,
@@ -72,11 +72,11 @@ These are literal hints, not a semantic consumer graph. `--reference-limit` and
 
 ## Trigger schemas
 
-Trigger definitions live one family per JSON under `Scripts/internal/content/trigger_families/`;
-`index.json` preserves generation order; filenames identify families. Edit the relevant family, not the index,
-for a field change. Each family's `fields` object maps field names to their typed
-rules; member order preserves generation order. Duplicate keys are rejected,
-including duplicate field names across families. `Scripts/internal/content/modifiers.json` owns modifier DSL
+Each TSV in `Scripts/internal/content/trigger_families/` defines one combat-trigger family.
+The order in `index.json` and the row order within each table determine generation order.
+Use one row per field. Only `name` and `type` are required. Trailing empty columns may
+be omitted. The loader rejects duplicate field names across the entire schema.
+`Scripts/internal/content/modifiers.json` owns modifier DSL
 names, Swift cases, numeric kinds and keyword arguments. It generates the
 `AffixModifier` enum and mechanical transforms; gameplay application, presentation,
 and magnitude bump policy remain authored. Preserve case names, associated-value
@@ -101,11 +101,10 @@ expands these before validation and generation. Keep
 exceptions explicit, including multiplier defaults of `1` and `max` merge rules;
 changing a convention changes combat and flat save decoding for every omitted field.
 
-Trigger fields used by affixes require `affix_roll` metadata in their family JSON:
-`{"kind": "int" | "percent", "order": N}` for rollable values, or
-`{"reason": "..."}` for deliberate exclusions. Orders are unique and nonnegative;
-preserve existing orders and append new rollable fields so seeded roll/bump
-selection stays stable. Affix rows may provide `basic_roll_ranges` and
+Every trigger used by an affix needs either a `roll_order` or a `fixed_reason`.
+The field type determines the roll kind (`Int` for whole amounts and `Double` for
+percentages). Roll orders are unique nonnegative integers. To keep seeded rolls stable,
+preserve existing orders and append new rollable fields. Affix rows may provide `basic_roll_ranges` and
 `astral_roll_ranges` for exact per-field bounds; omitted bounds preserve existing
 rolling. `ItemAffixPower` stores optional bounds alongside its saved magnitude,
 defaulting to none for earlier saves. Generation owns the typed field list and exclusion reasons;

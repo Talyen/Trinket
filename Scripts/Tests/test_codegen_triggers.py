@@ -10,76 +10,50 @@ from internal.content import content_codegen_triggers
 
 
 class CodegenTriggersTests(ScriptRegressionTestCase):
+    family_header = "name\ttype\tmerge\tdefault\troll_order\tfixed_reason\n"
+
     def test_omitted_trigger_rules_preserve_neutral_values_and_explicit_exceptions(self) -> None:
-        fields = {
-            "damage": {"type": "Int"},
-            "chance": {"type": "Double"},
-            "enabled": {"type": "Bool"},
-            "keyword": {"type": "Keyword?"},
-            "turns": {"type": "[Int]"},
-            "multiplier": {"type": "Double", "default": "1", "merge": "mul"},
-            "threshold": {"type": "Int", "default": "2", "merge": "max"},
-            "largest": {"type": "Int", "merge": "max"},
-            "bonus": {"type": "Int", "default": "2"},
-        }
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
             index = folder / "index.json"
-            write_json(index, {"families": ["sample.json"]})
-            write_json(folder / "sample.json", {"fields": fields})
-            with patch.object(content_codegen_triggers, "TRIGGER_FAMILY_SCHEMA", index):
-                content_codegen_triggers._trigger_families.cache_clear()
-                try:
-                    expanded = content_codegen_triggers._trigger_families()[0]["fields"]
-                    self.assertEqual([field["name"] for field in expanded], list(fields))
-                    self.assertEqual([(field["default"], field["merge"]) for field in expanded], [
-                        ("0", "add"), ("0", "add"), ("false", "or"), ("nil", "coalesce"),
-                        ("[]", "union"), ("1", "mul"), ("2", "max"), ("0", "max"), ("2", "add"),
-                    ])
-                finally:
-                    content_codegen_triggers._trigger_families.cache_clear()
+            write_json(index, {"families": ["sample.tsv"]})
+            (folder / "sample.tsv").write_text(self.family_header +
+                "damage\tInt\nchance\tDouble\nenabled\tBool\nkeyword\tKeyword?\nturns\t[Int]\n"
+                "multiplier\tDouble\tmul\t1\nthreshold\tInt\tmax\t2\nlargest\tInt\tmax\nbonus\tInt\t\t2\n")
+            fields = content_codegen_triggers.trigger_fields(index)
+            self.assertEqual([(f.name, f.default, f.merge) for f in fields.values()], [
+                ("damage", "0", "add"), ("chance", "0", "add"), ("enabled", "false", "or"),
+                ("keyword", "nil", "coalesce"), ("turns", "[]", "union"), ("multiplier", "1", "mul"),
+                ("threshold", "2", "max"), ("largest", "0", "max"), ("bonus", "2", "add"),
+            ])
 
-    def test_split_schema_rejects_duplicate_fields_and_unsafe_index_entries(self) -> None:
+    def test_schema_requires_each_family_once_and_unique_fields_across_families(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
             index = folder / "index.json"
-            family = {"fields": {"bonus": {"type": "Int", "default": "0", "merge": "add"}}}
-            write_json(folder / "sample.json", family)
-            write_json(folder / "other.json", family)
-            with patch.object(content_codegen_triggers, "TRIGGER_FAMILY_SCHEMA", index):
-                try:
-                    for names in (["../sample.json"], ["sample.json", "sample.json"], ["sample.json", "other.json"]):
-                        write_json(index, {"families": names})
-                        content_codegen_triggers._trigger_families.cache_clear()
-                        with self.subTest(names=names), self.assertRaises(ValueError):
-                            content_codegen_triggers._trigger_families()
-                    write_json(index, {"families": ["sample.json"]})
-                    for overrides in ({'type': 'Bool', 'merge': 'add'}, {'merge': 'coalesce'},
-                                      {'default': 'many'}, {'type': 'Bool', 'merge': 'or', 'default': 'TRUE'},
-                                      {'name': 'shadowed'}, {'defualt': '2'}, {'merg': 'max'}):
-                        broken = {'fields': {'bonus': {**family['fields']['bonus'], **overrides}}}
-                        write_json(folder / 'sample.json', broken)
-                        content_codegen_triggers._trigger_families.cache_clear()
-                        with self.subTest(overrides=overrides), self.assertRaises(ValueError):
-                            content_codegen_triggers._trigger_families()
-                    for fields in ({'invalid-name': {'type': 'Int'}}, {'bonus': 'Int'}, []):
-                        write_json(folder / 'sample.json', {'fields': fields})
-                        content_codegen_triggers._trigger_families.cache_clear()
-                        with self.subTest(fields=fields), self.assertRaises(ValueError):
-                            content_codegen_triggers._trigger_families()
-                finally:
-                    content_codegen_triggers._trigger_families.cache_clear()
+            for filename in ("sample.tsv", "other.tsv"):
+                (folder / filename).write_text(self.family_header + "bonus\tInt\n")
+            for names in (["../sample.tsv"], ["sample.tsv", "sample.tsv"], ["sample.tsv"],
+                          ["sample.tsv", "other.tsv"]):
+                write_json(index, {"families": names})
+                with self.subTest(names=names), self.assertRaises(ValueError):
+                    content_codegen_triggers.trigger_fields(index)
 
-    def test_keyed_schema_rejects_duplicate_names_and_rule_keys(self) -> None:
+    def test_invalid_trigger_rows_report_the_source_location(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / 'sample.json'
-            for text in (
-                '{"fields":{"bonus":{"type":"Int"},"bonus":{"type":"Bool"}}}',
-                '{"fields":{"bonus":{"type":"Int","type":"Bool"}}}',
+            folder = Path(directory)
+            index = folder / "index.json"
+            write_json(index, {"families": ["sample.tsv"]})
+            for row in (
+                "bad-name\tInt", "bonus", "bonus\tFloat", "bonus\tBool\tadd", "bonus\tInt\tcoalesce",
+                "bonus\tInt\t\tmany", "bonus\tBool\tor\tTRUE", "bonus\tInt\nbonus\tInt",
+                "bonus\tInt\t\t\t-1", "bonus\tBool\t\t\t0", "bonus\tInt\t\t\t0\tfixed",
+                "bonus\tInt\t\t\t\t   ", "bonus\tInt\t\t\t0\nother\tDouble\t\t\t0",
+                "bonus\tInt\t\t\t\tfixed\textra",
             ):
-                path.write_text(text)
-                with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Duplicate trigger schema key'):
-                    content_codegen_triggers._read_trigger_family(path)
+                (folder / "sample.tsv").write_text(self.family_header + row + "\n")
+                with self.subTest(row=row), self.assertRaisesRegex(ValueError, r"sample\.tsv:[23]"):
+                    content_codegen_triggers.trigger_fields(index)
 
     def test_modifier_schema_rejects_ambiguous_names_and_unsupported_shapes(self) -> None:
         from internal.content.modifier_schema import modifier_definitions
@@ -185,29 +159,23 @@ class CodegenTriggersTests(ScriptRegressionTestCase):
 
     def test_affix_policies_preserve_seeded_order_and_require_explicit_classification(self) -> None:
         import hashlib
-        from internal.content.affix_rolling import rolling_policies, validate_affix_rolling, generate_affix_rolling
         from internal.content import affix_rolling
-        families = content_codegen_triggers._trigger_families()
-        policies = rolling_policies(families)
-        ordered = sorted(((name, policy) for name, policy in policies.items() if 'order' in policy),
-                         key=lambda row: row[1]['order'])
+        from internal.content.items import validate_affix_rolls
+        fields = content_codegen_triggers.trigger_fields().values()
+        ordered = sorted((field for field in fields if field.roll_order), key=lambda field: int(field.roll_order))
         # Frozen pre-migration order/type sequence: existing seeded rolls must not
         # change when the declaration list becomes generated. New fields append.
-        baseline = '\n'.join(f'{policy["kind"]}:{name}' for name, policy in ordered[:59])
+        baseline = '\n'.join(f'{field.roll_kind}:{field.name}' for field in ordered[:59])
         self.assertEqual(hashlib.sha256(baseline.encode()).hexdigest(),
                          '0a8b6702d8b445345f702919422def283377f84d3022c6d01e9a6fbf3db8526b')
-        validate_affix_rolling('onBleedApplyPoison:1|onBleedDealPoisonChancePercent:20', 'infected')
-        with self.assertRaisesRegex(ValueError, 'explicit affix_roll'):
-            validate_affix_rolling('ghostfrost:true', 'unclassified')
+        validate_affix_rolls('', '', 'onBleedApplyPoison:1|onBleedDealPoisonChancePercent:20', 'infected')
+        with self.assertRaisesRegex(ValueError, 'needs a roll_order or fixed_reason'):
+            validate_affix_rolls('', '', 'ghostfrost:true', 'unclassified')
         with tempfile.TemporaryDirectory() as directory, patch.object(affix_rolling, 'GENERATED_DIR', Path(directory)):
-            generate_affix_rolling(families)
+            affix_rolling.generate_affix_rolling()
             output = Path(directory) / 'AffixRolling.generated.swift'
             before = output.read_bytes()
-            generate_affix_rolling(families)
+            affix_rolling.generate_affix_rolling()
             self.assertEqual(before, output.read_bytes())
             self.assertIn('.int(\\.onBleedApplyPoison, field: .onBleedApplyPoison)', before.decode())
             self.assertIn('.sunderingBlockMultiplier:', before.decode())
-        for policy in ({'reason': ''}, {'kind': 'percent', 'order': 0}, {'kind': 'int', 'order': -1},
-                       {'kind': 'int', 'order': 0, 'reason': 'ambiguous'}):
-            with self.subTest(policy=policy), self.assertRaises(ValueError):
-                rolling_policies([{'fields': [{'name': 'value', 'type': 'Int', 'affix_roll': policy}]}])

@@ -1,0 +1,72 @@
+name	type	merge	default	roll_order	fixed_reason
+carrionClaim	Bool
+lightFingered	Bool
+goldGainedNextHolyDamage	Bool
+gainGoldBonusHealSelf	Int			1
+defeatBleedingEnemyGold	Int
+defeatEnemyGoldFlat	Int			31
+leechGoldFlat	Int			32
+goldPerTurn	Int			45
+victoryGoldFlat	Int			48
+victoryGoldCoin	Bool				On/off rule with no rollable magnitude.
+criticalGoldFlat	Int
+criticalActionGoldFlat	Int			28
+startBattleBonusGold	Int
+onGainGoldHealParty	Int
+goldEveryNTurnsInterval	Int	max
+goldEveryNTurnsAmount	Int
+onEnemyAbilityGold	Int
+criticalVsStunnedEnemyGold	Int
+critOnDefeatGold	Int
+partyGoldGainedPercent	Double
+firstGoldTheftHeal	Int
+goldDoubledWhileFullHealth	Bool
+firstGoldTheftDraw	Int
+bountyBlade	Bool
+blockedAttackFirstGold	Int
+stealGoldBonusVsPoisoned	Int
+gainGoldDrawThreshold	Int	max
+stunCriticalStealGold	Int
+dodgePreparesDoubleGoldSteal	Bool
+criticalGoldStealDrawCard	Bool
+goldStealNextPhysicalBonus	Int
+goldStealNextAttackBonus	Int
+goldGainHealChancePercent	Double
+goldGainHealAmount	Int
+criticalGoldTheftBonus	Int
+goldGainCleanseChancePercent	Double
+goldGainBelowHalfDrawCard	Bool
+goldTheftDodgeBonus	Double
+goldGainDrawChancePercent	Double
+goldTheftBlockChancePercent	Double
+goldTheftBlockAmount	Int
+goldTheftDrawChancePercent	Double				Fixed Trinket draw chance, not a rolled magnitude.
+goldStealFlatBonus	Int
+goldTheftNextBlockMultiplier	Double	mul	1
+firstGoldTheftDrawBattle	Bool
+allyCriticalChancePerCombatGold	Double
+blockBreakStealGoldFlat	Int
+goldTheftHealAllyFlat	Int
+attackGoldStealAmount	Int
+attackGoldStealChancePercent	Double
+belowHalfFirstGoldGainHealPerTurn	Int
+criticalGoldStealAmount	Int
+criticalGoldStealChancePercent	Double
+dodgeGoldAmount	Int
+dodgeGoldChancePercent	Double
+firstGoldTheftDoubleBattle	Bool
+goldTheftNextAttackCriticalBonus	Double
+goldTheftStealEnemyBlockChancePercent	Double
+blockedAttackFirstRandomCard	Bool
+victoryGoldBonusPercent	Int
+goldTheftAllyBlock	Bool
+dodgeGoldIsTheft	Bool
+firstGoldGainDrawCardPerTurn	Bool
+firstGoldTheftStealHalfBlockPerTurn	Bool
+leechGoldChancePercent	Double	max			Fixed Blood Price activation chance; only its Gold amount rolls.
+bleedDamageGoldStealChancePercent	Double	max			Fixed Cutpurse Knife activation chance; theft scales with Bleed damage.
+excessLeechHealthToGoldChancePercent	Double	max
+victoryGoldPerDifferentCardCap	Int	max			Fixed Merchant's Favor victory cap; different card identities determine the payout.
+goldTheftNextHitBlockBypass	Int			114
+firstGoldTheftAllyBlock	Int			118
+goldPreparesHolyCritical	Bool

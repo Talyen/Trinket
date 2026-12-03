@@ -1,0 +1,27 @@
+name	type	merge	default	roll_order	fixed_reason
+passiveMitigationFlat	Int
+passivePhysicalMitigationFlat	Int
+thornsPercent	Double			2
+bleedResistance	Double
+frozenEnemyDamageReductionFlat	Int
+bleedingEnemyDamageReductionFlat	Int
+stunnedEnemyNextTurnDamageMultiplier	Double	mul	1
+enemyBleedStacksDamageReductionStacks	Int	max
+enemyBleedStacksDamageReductionPercent	Double
+poisonedEnemyAccuracyPenaltyPercent	Double
+poisonedEnemyMissChancePercent	Double
+subzeroMist	Bool
+blindingLight	Bool
+holyDamageReduceTargetDamage	Int
+bleedingEnemyAttackDealDamage	Int
+onAllyDamageHeal	Int
+damageReductionPerUnspentManaEvery	Int	max
+toughnessOnHit	Int
+toughnessOnHitCap	Int	max
+blockedControlBurnResistance	Double
+afflictionResistance	Double
+burningEnemyDamageReductionFlat	Int
+blockHalvesDoTDamage	Bool
+bleedingEnemyOutgoingDamageMultiplier	Double	mul	1
+verdantShelterDamageMultiplier	Double	mul	1
+onHealthLossNextDamageReduction	Int	max

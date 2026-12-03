@@ -21,7 +21,7 @@ class ContentInspectTests(ScriptRegressionTestCase):
             return output.getvalue()
         output = run('--kind', 'talents', '--name', 'sToLeN tHuNdEr', '--references')
         self.assertIn('fox_stun_t4_1', output)
-        self.assertIn('trigger_families/control.json:', output)
+        self.assertIn('trigger_families/control.tsv:', output)
         self.assertIn('CombatTriggerEngine+BlockAndDefense.swift:', output)
         self.assertIn('TalentCatalogRoundTripTests+FinalCompanions.swift:', output)
         self.assertIn('battle-talents.md#stolen-thunder', output)
@@ -34,7 +34,7 @@ class ContentInspectTests(ScriptRegressionTestCase):
         self.assertIn('Source:', rest)
         # Manifest alias resolves to the canonical Swift field before searching.
         alias = run('--kind', 'talents', '--trigger', 'cleanseBonusDraw', '--references', '--reference-limit', '100')
-        self.assertIn('trigger_families/cleanse.json:', alias)
+        self.assertIn('trigger_families/cleanse.tsv:', alias)
         self.assertIn('CombatTriggerEngine+Cleanse.swift:', alias)
 
     def test_exact_lookup_alias_resolution_locations_and_pagination(self) -> None:

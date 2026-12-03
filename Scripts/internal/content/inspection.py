@@ -6,7 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
-from internal.content.content_codegen_triggers import parse_trigger_values
+from internal.content.common import located_tsv_rows
+from internal.content.content_codegen_triggers import TriggerField, parse_trigger_values
 from internal.content.modifier_schema import modifier_definitions
 from internal.markdown import headings
 
@@ -30,18 +31,15 @@ def related_references(root: Path, records: list[tuple]) -> list[str]:
                         modifier_cases.add(definitions[token])
     symbols.update(trigger_fields | modifier_cases)
     rows = []
-    schemas = sorted((root / 'Scripts/internal/content/trigger_families').glob('*.json'))
-    schemas += [root / 'Scripts/internal/content/modifiers.json']
-    for path in schemas:
-        for number, line in enumerate(path.read_text().splitlines(), 1):
-            if path.name == 'modifiers.json':
-                match = re.search(r'"case":\s*"([^"]+)"', line)
-                symbols_in_schema = modifier_cases
-            else:
-                match = re.search(r'^\s*"([^"]+)":\s*\{', line)
-                symbols_in_schema = trigger_fields
-            if match and match[1] in symbols_in_schema:
-                rows.append(f'Schema: {path.relative_to(root)}:{number} — {match[1]}')
+    for path in sorted((root / 'Scripts/internal/content/trigger_families').glob('*.tsv')):
+        for number, field in located_tsv_rows(path, TriggerField, min_columns=2):
+            if field.name in trigger_fields:
+                rows.append(f'Schema: {path.relative_to(root)}:{number} — {field.name}')
+    path = root / 'Scripts/internal/content/modifiers.json'
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        match = re.search(r'"case":\s*"([^"]+)"', line)
+        if match and match[1] in modifier_cases:
+            rows.append(f'Schema: {path.relative_to(root)}:{number} — {match[1]}')
     guide = root / 'Docs/AgentContext/battle-talents.md'
     if guide.exists():
         lines = guide.read_text().splitlines()
