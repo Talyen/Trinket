@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-10-27
-updated: 2026-11-01
+updated: 2026-12-03
 expires: 2026-11-10
 ---
 
@@ -17,10 +17,9 @@ Player-resource changes remain outside this plan.
 
 ## Remaining protected state
 
-- [ ] Recheck build 42's duplicate working files after the 24-hour grace period
-  following its receipt update. Its existing archive, IPA and symbols were verified
-  and linked to the receipt; Apple reported no matching build for the current
-  marketing version. Preserve the backup and receipt regardless of cleanup.
+- [ ] Locate and verify the backups for builds 58 and 65. The storage report
+  could not validate their authoritative archives on December 3. Preserve their
+  working files and receipts while recovery is unresolved.
 - [ ] Preserve the 29 created-stage build-number reservations. None records an
   archive or IPA; build 49 also retains an archive result. Missing command logs
   prevent determining all outcomes from local evidence. Build 44 has no located

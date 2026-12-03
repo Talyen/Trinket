@@ -58,6 +58,12 @@ class ReleaseRetentionTests(unittest.TestCase):
     def clean(self, apply=True):
         return releases.cleanup(self.root, apply=apply, now=self.now, verbose=False)
 
+    def test_utc_receipt_timestamp_uses_the_completion_time(self):
+        receipt = {'completed_at': '2026-11-25T20:50:08Z'}
+        os.utime(self.receipt_path, (0, 0))
+        expected = datetime(2026, 11, 25, 20, 50, 8, tzinfo=timezone.utc)
+        self.assertEqual(releases.completed_time(receipt, self.receipt_path), expected.timestamp())
+
     def test_recent_receipt_write_extends_grace_even_with_old_completion(self):
         self.receipt['completed_at'] = datetime.fromtimestamp(self.now - 3 * releases.MAX_AGE, timezone.utc).isoformat()
         self.save()

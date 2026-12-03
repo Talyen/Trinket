@@ -47,6 +47,9 @@ def completed_time(receipt: dict, path: Path) -> float:
         # Legacy ready receipts have no transition timestamp. Their last write
         # is a conservative upper bound, never the directory creation time.
         return path.stat().st_mtime
+    # Python 3.9 requires an explicit offset for UTC receipt timestamps.
+    if isinstance(value, str) and value.endswith('Z'):
+        value = value[:-1] + '+00:00'
     parsed = datetime.fromisoformat(value)
     if parsed.tzinfo is None:
         raise ValueError('Completion time lacks a timezone')
