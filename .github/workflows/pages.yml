@@ -13,10 +13,10 @@ on:
       - Trinket/LaunchArtwork/ambush-logo.png
       - .github/workflows/pages.yml
   schedule:
-    # UTC. Check away from the top of the hour while storefronts propagate.
+    # UTC. Check frequently during launch, then reconcile missed deployments daily.
     - cron: "7,22,37,52 * 21-23 12 *"
-    - cron: "7 8 24-31 12 *"
-    - cron: "7 8 * 1 *"
+    - cron: "7 8 1-20,24-31 12 *"
+    - cron: "7 8 * 1-11 *"
   workflow_dispatch:
 
 permissions:
@@ -33,9 +33,12 @@ jobs:
     timeout-minutes: 5
     outputs:
       phase: ${{ steps.launch.outputs.phase }}
+      source_commit: ${{ steps.launch.outputs.source_commit }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          # A queued or rerun workflow should reconcile current main.
+          ref: refs/heads/main
           sparse-checkout: /Scripts/PressKit/site_launch.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -46,6 +49,7 @@ jobs:
         run: |
           args=()
           if [[ "$EVENT_NAME" == schedule ]]; then args+=(--scheduled); fi
+          echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           python3 Scripts/PressKit/site_launch.py state --output "$GITHUB_OUTPUT" "${args[@]}"
 
   publish:
@@ -62,6 +66,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.launch-state.outputs.source_commit }}
       - name: Check public support contact
         run: |
           if grep -R -q 'SUPPORT_EMAIL_REQUIRED' Website; then

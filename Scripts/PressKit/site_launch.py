@@ -1,9 +1,12 @@
 """Select and prepare the public Pages release using Apple's U.S. storefront."""
 import argparse
 from datetime import datetime, timezone
+from fnmatch import fnmatchcase
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -22,6 +25,34 @@ PRODUCT = f"https://apps.apple.com/{STORE}/app/trinket/id{APP_ID}"
 LOOKUP = f"https://itunes.apple.com/lookup?id={APP_ID}&country={STORE}"
 LAUNCH_REEL = "Trinket-launch-feature-reel.mp4"
 FEATURE_REEL = "Trinket-feature-reel.mp4"
+ROOT = Path(__file__).resolve().parents[2]
+MUSIC = "Trinket/Media/Music"
+SITE_INPUTS = (
+    "Website",
+    MUSIC,
+    "Scripts/PressKit/package_site.py",
+    "Scripts/PressKit/site_launch.py",
+    "Scripts/Tests/test_press_kit.py",
+    "AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png",
+    "Trinket/LaunchArtwork/ambush-logo.png",
+    ".github/workflows/pages.yml",
+)
+
+
+def site_revision(root=ROOT):
+    # Match the Pages push paths using committed tree entries. The scheduled
+    # job's sparse checkout only needs the script and Git's tree objects.
+    tree = subprocess.check_output(
+        ["git", "ls-tree", "-rz", "HEAD", "--", *SITE_INPUTS], cwd=root,
+    )
+    music_prefix = f"{MUSIC}/".encode()
+    tracks = f"{MUSIC}/music_boss_*.m4a".encode()
+    inputs = []
+    for entry in tree.split(b"\0"):
+        _, _, path = entry.partition(b"\t")
+        if path and (not path.startswith(music_prefix) or fnmatchcase(path, tracks)):
+            inputs.append(entry)
+    return sha256(b"\0".join(inputs)).hexdigest()
 
 
 def get(url):
@@ -66,14 +97,15 @@ def live_version(metadata):
     )
 
 
-def choose_phase(now, scheduled, fetch=get):
+def choose_phase(now, scheduled, revision, fetch=get):
     if now < RELEASE:
         return "skip" if scheduled else "preorder"
 
     try:
         _, status = fetch(f"{SITE}/{STATUS_FILE}")
-        if json.loads(status) == RELEASED:
-            return "skip" if scheduled else "released"
+        deployed = json.loads(status)
+        if isinstance(deployed, dict) and all(deployed.get(key) == value for key, value in RELEASED.items()):
+            return "skip" if scheduled and deployed.get("siteRevision") == revision else "released"
     except (URLError, OSError, ValueError) as error:
         print(f"Deployed launch status unavailable: {error}")
 
@@ -126,7 +158,7 @@ def released_html(path, *, press):
     return html
 
 
-def prepare(site, phase):
+def prepare(site, phase, revision):
     """Update a freshly staged site before building the online and offline kits."""
     media = site / "launch-media"
     reel = media / LAUNCH_REEL
@@ -145,7 +177,8 @@ def prepare(site, phase):
         home.write_text(home_html, encoding="utf-8")
         press.write_text(press_html, encoding="utf-8")
         facts.write_text(fact_sheet, encoding="utf-8")
-        (site / STATUS_FILE).write_text(json.dumps(RELEASED) + "\n", encoding="utf-8")
+        status = {**RELEASED, "siteRevision": revision}
+        (site / STATUS_FILE).write_text(json.dumps(status) + "\n", encoding="utf-8")
     else:
         reel.unlink()
     media.rmdir()
@@ -162,12 +195,12 @@ def main():
     render.add_argument("phase", choices=("preorder", "released"))
     args = parser.parse_args()
     if args.command == "state":
-        phase = choose_phase(datetime.now(timezone.utc), args.scheduled)
+        phase = choose_phase(datetime.now(timezone.utc), args.scheduled, site_revision())
         with args.output.open("a", encoding="utf-8") as output:
             output.write(f"phase={phase}\n")
         print(f"Pages launch phase: {phase}")
     else:
-        prepare(args.site, args.phase)
+        prepare(args.site, args.phase, site_revision())
 
 
 if __name__ == "__main__":

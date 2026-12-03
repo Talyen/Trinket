@@ -2,6 +2,7 @@ from datetime import timedelta
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,7 +15,7 @@ sys.path.insert(0, str(ROOT / "Scripts/PressKit"))
 from package_site import package
 from site_launch import (
     APP_ID, FEATURE_REEL, LAUNCH_REEL, LOOKUP, PRODUCT, RELEASE, RELEASED, SITE,
-    STATUS_FILE, VERSION, choose_phase, prepare,
+    STATUS_FILE, VERSION, choose_phase, prepare, site_revision,
 )
 
 
@@ -94,6 +95,8 @@ class PublicPressKitTests(unittest.TestCase):
 
 
 class LaunchSwitchTests(unittest.TestCase):
+    revision = "pending-site-revision"
+
     def test_launch_requires_both_public_signals_and_never_downgrades(self):
         product_url = f"{SITE}/{STATUS_FILE}"
         metadata = json.dumps({"results": [{"trackId": int(APP_ID), "version": VERSION}]})
@@ -108,8 +111,8 @@ class LaunchSwitchTests(unittest.TestCase):
             self.fail(f"Unexpected network request to {url}")
 
         before = RELEASE - timedelta(seconds=1)
-        self.assertEqual(choose_phase(before, True, fail_if_called), "skip")
-        self.assertEqual(choose_phase(before, False, fail_if_called), "preorder")
+        self.assertEqual(choose_phase(before, True, self.revision, fail_if_called), "skip")
+        self.assertEqual(choose_phase(before, False, self.revision, fail_if_called), "preorder")
 
         cases = (
             ("pre-order", PRODUCT, offer(preorder=True), metadata, "skip"),
@@ -128,14 +131,55 @@ class LaunchSwitchTests(unittest.TestCase):
                         raise URLError("status unavailable")
                     return {PRODUCT: (url, html), LOOKUP: (LOOKUP, lookup)}[request]
 
-                self.assertEqual(choose_phase(RELEASE, True, fetch), phase)
+                self.assertEqual(choose_phase(RELEASE, True, self.revision, fetch), phase)
 
         def already_released(url):
             self.assertEqual(url, product_url)
-            return url, json.dumps(RELEASED)
+            return url, json.dumps({**RELEASED, "siteRevision": self.revision})
 
-        self.assertEqual(choose_phase(RELEASE, True, already_released), "skip")
-        self.assertEqual(choose_phase(RELEASE, False, already_released), "released")
+        self.assertEqual(choose_phase(RELEASE, True, self.revision, already_released), "skip")
+        self.assertEqual(choose_phase(RELEASE, False, self.revision, already_released), "released")
+
+    def test_schedule_retries_a_change_missed_during_an_outage(self):
+        after_launch = RELEASE + timedelta(days=60)
+
+        def unavailable(url):
+            raise URLError("temporary outage")
+
+        self.assertEqual(choose_phase(after_launch, False, self.revision, unavailable), "skip")
+        for previous in (RELEASED, {**RELEASED, "siteRevision": "previous-site-revision"}):
+            with self.subTest(previous=previous):
+                def restored(url):
+                    self.assertEqual(url, f"{SITE}/{STATUS_FILE}")
+                    return url, json.dumps(previous)
+
+                self.assertEqual(choose_phase(after_launch, True, self.revision, restored), "released")
+
+    def test_site_revision_tracks_only_pages_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+
+            def git(*args):
+                subprocess.run(
+                    ["git", "-c", "core.hooksPath=/dev/null", "-c", "user.name=Pages Test",
+                     "-c", "user.email=pages@example.test", "-c", "commit.gpgsign=false", *args],
+                    cwd=root, check=True, capture_output=True,
+                )
+
+            def commit_file(name):
+                file = root / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(name)
+                git("add", "--", name)
+                git("commit", "-m", name)
+
+            git("init", "--quiet")
+            commit_file("Website/index.html")
+            original = site_revision(root)
+            commit_file("Trinket/Media/Music/music_menu_1.m4a")
+            self.assertEqual(site_revision(root), original)
+            commit_file("Trinket/Media/Music/music_boss_test.m4a")
+            self.assertNotEqual(site_revision(root), original)
 
     def test_both_deployments_package_the_correct_assets(self):
         for phase in ("preorder", "released"):
@@ -156,7 +200,7 @@ class LaunchSwitchTests(unittest.TestCase):
                 logo = site / "test-logo.png"
                 logo.write_bytes(b"test logo")
 
-                prepare(site, phase)
+                prepare(site, phase, self.revision)
                 package(press, logo, logo, homepage=site / "index.html")
                 released = phase == "released"
                 art = "app-store-download.svg" if released else "app-store-preorder.svg"
@@ -164,6 +208,8 @@ class LaunchSwitchTests(unittest.TestCase):
                 video = b"released reel" if released else b"pre-order reel"
                 self.assertFalse((site / "launch-media").exists())
                 self.assertEqual((site / STATUS_FILE).exists(), released)
+                if released:
+                    self.assertEqual(json.loads((site / STATUS_FILE).read_text()), {**RELEASED, "siteRevision": self.revision})
                 for page in (site / "index.html", press / "index.html"):
                     content = page.read_text()
                     self.assertIn(art, content)

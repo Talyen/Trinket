@@ -94,16 +94,26 @@ extension ExpansionEquipmentTests {
         #expect(!battle.roster.hero.uniques.holyCriticalReady)
     }
 
-    @Test func `the Reaper only Leeches once from a natural Bleed tick`() {
-        func gained(natural: Bool) -> Int {
-            var battle = BattleTestFixtures.makeAffixBattle(heroHealth: 10, modifiers: .withTriggers {
-                $0.naturalBleedLeechPercent = 0.25
-            })
-            _ = battle.resolveTestDamage(8, keyword: .bleed, options: .statusTick(scaling: .resolved, natural: natural))
-            return battle.health(of: battle.hero) - 10
-        }
-        #expect(gained(natural: true) == 2)
-        #expect(gained(natural: false) == 0)
+    @Test(arguments: [
+        (true, 0, false, 2),
+        (false, 0, false, 0),
+        (true, 4, false, 1),
+        (true, 8, false, 0),
+        (true, 4, true, 4),
+        (true, 8, true, 4),
+    ])
+    func `the Reaper Leeches from natural Health loss while stronger Leech keeps its own rules`(
+        natural: Bool, block: Int, grantsBleedLeech: Bool, expectedHeal: Int,
+    ) {
+        var battle = BattleTestFixtures.makeAffixBattle(heroHealth: 10, modifiers: .withTriggers {
+            $0.naturalBleedLeechPercent = 0.25
+            $0.leechOnBlockDamage = true
+            $0.bleedDamageLeech = grantsBleedLeech
+        })
+        DefensePoolEngine.set(block, on: battle.enemy, in: &battle)
+        let hit = battle.resolveTestDamage(8, keyword: .bleed, options: .statusTick(scaling: .resolved, natural: natural))
+        #expect(hit.healthLost == 8 - block)
+        #expect(battle.health(of: battle.hero) - 10 == expectedHeal)
     }
 
     @Test func `Last Word considers only the wearer's remaining Physical cards`() throws {
@@ -272,6 +282,18 @@ extension ExpansionEquipmentTests {
         let normal = try healed(bonus: 0)
         let withBobbin = try healed(bonus: 1)
         #expect(withBobbin == normal + 1)
+    }
+
+    @Test func `Bobbin preserves its bonus for Sunburst's injured Companion`() throws {
+        let fixtures = UniqueCollectionTests()
+        var battle = try fixtures.battle([], owner: .companion, extra: .withTriggers { $0.directCardHealBonus = 1 })
+        battle.roster.companion.currentHealth = 50
+
+        let events = try fixtures.play(.sunburst, owner: .companion, in: &battle)
+
+        #expect(battle.roster.hero.currentHealth == battle.roster.hero.maxHealth)
+        #expect(battle.roster.companion.currentHealth == 54)
+        #expect(events.contains { $0.effectKind == .instantHeal && $0.targetID == battle.companion.id && $0.amount == 4 })
     }
 }
 

@@ -27,8 +27,10 @@ package enum HealingEngine {
         let sourceTriggers = request.sourceActorID.map { context.modifiers(for: $0).triggers }
         var isCritical = false
         let incomingMultiplier = CombatTriggerEngine.incomingHealMultiplier(for: request.target, in: context)
+        let preHealth = context.roster.health(for: request.target)
+        let maxHealth = context.roster.maxHealth(for: request.target)
         var request = request
-        if incomingMultiplier > 0, request.isDirectCardHeal, let sourceID = request.sourceActorID,
+        if incomingMultiplier > 0, preHealth < maxHealth, request.isDirectCardHeal, let sourceID = request.sourceActorID,
            let bonus = sourceTriggers?.directCardHealBonus, bonus > 0,
            context.claimTalentAbility(.mendingThread, actorID: sourceID) {
             request.amount = SaturatedArithmetic.saturatingAdd(request.amount, bonus)
@@ -42,8 +44,6 @@ package enum HealingEngine {
             multiplier: incomingMultiplier,
         )
 
-        let preHealth = context.roster.health(for: request.target)
-        let maxHealth = context.roster.maxHealth(for: request.target)
         let restored = applyDirectRestoration(amount: amount, request: request, sourceTriggers: sourceTriggers, in: &context)
 
         var allocation = HealingAllocation(resolvedAmount: amount, directRestoration: restored)
