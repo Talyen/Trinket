@@ -298,80 +298,6 @@ video:focus-visible {
   outline: none;
 }
 
-.video-play-cover {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background:
-    radial-gradient(circle at center, rgba(12, 11, 16, 0.28) 0%, rgba(12, 11, 16, 0.56) 100%);
-  color: var(--text);
-  cursor: pointer;
-  transition: background-color 200ms var(--ease-out), opacity 200ms var(--ease-out);
-}
-
-.video-play-cover[hidden] {
-  display: none;
-}
-
-.video-play-badge {
-  display: grid;
-  place-items: center;
-  width: 4.25rem;
-  height: 4.25rem;
-  border-radius: 999px;
-  background: rgba(12, 11, 16, 0.78);
-  border: 2px solid var(--gold);
-  color: var(--gold);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.6),
-    0 0 0 6px rgba(242, 198, 116, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
-}
-
-.video-play-badge svg {
-  width: 1.65rem;
-  height: 1.65rem;
-  margin-left: 0.18rem;
-  fill: currentColor;
-}
-
-.video-play-cover:hover .video-play-badge,
-.video-play-cover:focus-visible .video-play-badge {
-  transform: scale(1.07);
-  background: var(--gold);
-  color: #0c0b10;
-  box-shadow:
-    0 16px 36px rgba(0, 0, 0, 0.65),
-    0 0 0 10px rgba(242, 198, 116, 0.22);
-}
-
-.video-play-cover:focus-visible {
-  outline: 2px solid var(--gold-hover);
-  outline-offset: -4px;
-}
-
-.video-play-duration {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(12, 11, 16, 0.82);
-  border: 1px solid var(--line-strong);
-  color: var(--text);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
 .hero-guide {
   grid-area: guide;
   justify-self: start;
@@ -471,40 +397,6 @@ p {
 
 p:last-child {
   margin-bottom: 0;
-}
-
-/* Core loop pillars */
-.pillars-band {
-  padding-block: clamp(2rem, 4vw, 3rem);
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-
-.pillar-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-}
-
-.pillar-grid li {
-  padding-left: 1.15rem;
-  border-left: 2px solid var(--line-strong);
-}
-
-.pillar-grid h2 {
-  margin: 0 0 0.45rem;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
-  color: var(--gold);
-}
-
-.pillar-grid p {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--muted);
 }
 
 /* Heroes & Companions Showcase */
@@ -1092,11 +984,6 @@ p:last-child {
     width: min(100%, 19rem, calc(38svh - 24px));
   }
 
-  .pillar-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-
   .portrait-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1157,16 +1044,6 @@ p:last-child {
   .site-nav a {
     min-height: 2.35rem;
     font-size: 0.8125rem;
-  }
-
-  .video-play-badge {
-    width: 3.4rem;
-    height: 3.4rem;
-  }
-
-  .video-play-badge svg {
-    width: 1.35rem;
-    height: 1.35rem;
   }
 
   .hero {
