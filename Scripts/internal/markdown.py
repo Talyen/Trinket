@@ -7,6 +7,8 @@ from html import unescape
 from dataclasses import dataclass
 from pathlib import Path
 
+from internal.cli import physical_lines
+
 HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.+?)(?:\s+#+)?\s*$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
@@ -68,4 +70,4 @@ def headings(lines: list[str]) -> list[Heading]:
 
 
 def heading_slugs(path: Path) -> set[str]:
-    return {heading.slug for heading in headings(path.read_text(encoding="utf-8").splitlines())}
+    return {heading.slug for heading in headings(physical_lines(path.read_text(encoding="utf-8")))}

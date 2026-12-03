@@ -4,6 +4,26 @@ import TrinketCore
 @testable import BattleEngine
 
 struct LeechDefenseRewardTests {
+    @Test(arguments: [false, true])
+    func `Hollow Frame prevents Vitality Infusion on a Leech Critical Hit`(immune: Bool) throws {
+        let skeleton = try #require(GameContent.enemy(matching: "skeleton"))
+        var enemy = CombatBuildResolver.build(enemy: skeleton).modifiers
+        enemy.triggers.cannotBeLeeched = immune
+        var battle = BattleTestFixtures.makePipelineContext(
+            companionModifiers: CombatantTalentCatalog.profile(for: ["panther_leech_t2_1"]),
+            enemyModifiers: enemy, appliesFightPacing: false,
+        )
+
+        let result = battle.resolveTestDamage(
+            4,
+            from: .companion,
+            options: .attack(accuracy: .unavoidable, guaranteedCritical: true, abilityHasLeech: true),
+        )
+
+        #expect(result.healthLost > 0)
+        #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: battle.hero)) == (immune ? 0 : 4))
+    }
+
     @Test func `Armor Pierce recognizes Emberdrinker Leech before Block absorption`() {
         var profile = CombatantTalentCatalog.profile(for: ["warlock_leech_t1_2", "warlock_leech_t4_1"])
         profile.triggers.criticalChanceBonus = -1

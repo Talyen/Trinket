@@ -35,6 +35,31 @@ class AuditToolingRegressions(unittest.TestCase):
                 self.assertEqual(links.broken_links([source]), ['source.md:2: missing heading guide.md#absent'])
                 self.assertEqual(links.affected_documents([source], {target.resolve()}), [source])
 
+    def test_root_links_and_network_urls_have_distinct_dependencies(self):
+        links = load_script('audit_root_links', 'check-links.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / 'Docs'
+            docs.mkdir()
+            target = docs / 'README.md'
+            target.write_text('# Guide\n')
+            source = docs / 'source.md'
+            source.write_text('[guide](/Docs/README.md?view=plain#guide)\n'
+                              '[directory](/Docs/)\n'
+                              '[network](//example.org/missing.md)\n'
+                              '[absent](/Docs/missing.md)\n'
+                              '[heading](/Docs/README.md#missing)\n')
+            with patch.object(links, 'ROOT', root):
+                self.assertEqual(links.broken_links([source]), [
+                    'Docs/source.md:4: missing link target /Docs/missing.md',
+                    'Docs/source.md:5: missing heading Docs/README.md#missing',
+                ])
+                self.assertEqual(links.affected_documents([source], {target.resolve()}), [source])
+                self.assertEqual(links.affected_documents([source], {(docs / 'missing.md').resolve()}), [source])
+                source.write_text('[network](//example.org/missing.md)\n')
+                self.assertEqual(links.broken_links([source]), [])
+                self.assertEqual(links.affected_documents([source], {(root / 'example.org/missing.md').resolve()}), [])
+
     def test_heading_anchors_follow_rendered_markup_and_preserve_hyphens(self):
         links = load_script('audit_heading_anchors', 'check-links.py')
         with tempfile.TemporaryDirectory() as directory:

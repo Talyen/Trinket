@@ -266,6 +266,7 @@ package extension DamagePipeline {
         in context: inout BattleState,
     ) {
         guard state.options.isAttackHit, state.isCritical, state.healthLost > 0,
+              !context.modifiers(for: state.combatant.id).triggers.cannotBeLeeched,
               let sourceID = state.sourceActorID,
               let source = context.roster.combatant(for: sourceID), source.role == .companion, source.isAlive,
               context.roster.hero.isAlive

@@ -82,11 +82,6 @@ package extension HealingEngine {
         if attackHit {
             leechPct = max(leechPct, profile.triggers.attackLeechPercent)
         }
-        let naturalBleedLeechPct = naturalBleedTick && damage > 0 ? profile.triggers.naturalBleedLeechPercent : 0
-        if naturalBleedLeechPct > leechPct {
-            leechPct = naturalBleedLeechPct
-            baseDamage = damage
-        }
         let typedChance: Double = switch damageKeyword {
         case .poison: profile.triggers.poisonDamageLeechChancePercent
         case .freeze: profile.triggers.freezeDamageLeechChancePercent
@@ -104,6 +99,11 @@ package extension HealingEngine {
                using: &context.rng,
            ) {
             leechPct = Effect.abilityLeechPercent
+        }
+        let naturalBleedLeechPct = naturalBleedTick && damage > 0 ? profile.triggers.naturalBleedLeechPercent : 0
+        if naturalBleedLeechPct > leechPct {
+            leechPct = naturalBleedLeechPct
+            baseDamage = damage
         }
         guard leechPct > 0 else { return .empty }
         leechPct += profile.leechGainedBonus

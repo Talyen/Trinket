@@ -639,6 +639,10 @@ p:last-child {
   gap: 0.2rem;
 }
 
+.segmented-tabs[hidden] {
+  display: none;
+}
+
 .segmented-tabs [role="tab"] {
   appearance: none;
   border: 0;
@@ -672,6 +676,11 @@ p:last-child {
 
 .screenshot-grid[hidden] {
   display: none;
+}
+
+.gallery-category {
+  grid-column: 1 / -1;
+  margin: 2rem 0 0;
 }
 
 .screenshot-grid figure {

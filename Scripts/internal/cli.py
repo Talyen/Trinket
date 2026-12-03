@@ -18,6 +18,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def physical_lines(text: str) -> list[str]:
+    """Split on LF like ripgrep, retaining Unicode line separators within a line."""
+    lines = text.split('\n')
+    if lines[-1] == '':
+        lines.pop()
+    return [line.removesuffix('\r') for line in lines]
+
+
 @lru_cache(maxsize=32)
 def worktree_roots(root: Path) -> tuple[Path, ...]:
     """Git lists the primary checkout first; preserve paths containing whitespace."""

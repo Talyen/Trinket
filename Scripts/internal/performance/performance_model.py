@@ -96,6 +96,8 @@ def validate_report_consistency(report: dict[str, Any], samples: float, duration
         estimated = finite_number(report, "estimatedMissedFrameCount")
         if not estimated.is_integer() or estimated < 0:
             failures.append(f"{scenario}: estimated missed frames must be a non-negative integer")
+        elif estimated < 2 * severe:
+            failures.append(f"{scenario}: estimated missed frames must include at least two per severe stall")
     except ValueError as error:
         failures.append(f"{scenario}: {error}")
     return failures

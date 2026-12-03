@@ -13,6 +13,7 @@ function supportedLanguage(tag) {
   const lower = tag?.toLowerCase();
   const exact = Object.keys(languages).find(language => language.toLowerCase() === lower);
   if (exact) return exact;
+  if (/^pt-(?:latn-)?br(?:-|$)/.test(lower)) return "pt-BR";
   if (/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
   const base = lower?.split("-")[0];
   return Object.hasOwn(languages, base) ? base : undefined;

@@ -213,7 +213,7 @@
       <div class="container">
         <div class="gallery-header">
           <h2 id="screenshots-heading">Screenshots</h2>
-          <div class="segmented-tabs" role="tablist" aria-label="Screenshot categories">
+          <div class="segmented-tabs" role="tablist" aria-label="Screenshot categories" hidden>
             <button type="button" role="tab" id="tab-battles" aria-selected="true" aria-controls="panel-battles">Battles</button>
             <button type="button" role="tab" id="tab-roster" aria-selected="false" aria-controls="panel-roster" tabindex="-1">Heroes &amp; companions</button>
             <button type="button" role="tab" id="tab-gear" aria-selected="false" aria-controls="panel-gear" tabindex="-1">Uniques &amp; trinkets</button>
@@ -221,7 +221,8 @@
           </div>
         </div>
 
-        <div id="panel-battles" class="screenshot-grid" role="tabpanel" aria-labelledby="tab-battles">
+        <div id="panel-battles" class="screenshot-grid">
+          <h3 class="gallery-category">Battles</h3>
           <figure>
             <a href="press/screenshots/blood-countess.png" data-lightbox>
               <img src="press/previews/blood-countess.jpg" width="720" height="1450" alt="The Wizard and Frost Whelp facing the Blood Countess in battle" loading="lazy">
@@ -242,7 +243,8 @@
           </figure>
         </div>
 
-        <div id="panel-roster" class="screenshot-grid" role="tabpanel" aria-labelledby="tab-roster" hidden>
+        <div id="panel-roster" class="screenshot-grid">
+          <h3 class="gallery-category">Heroes &amp; companions</h3>
           <figure>
             <a href="press/screenshots/wizard.png" data-lightbox>
               <img src="press/previews/wizard.jpg" width="720" height="1470" alt="Wizard character screen" loading="lazy">
@@ -281,7 +283,8 @@
           </figure>
         </div>
 
-        <div id="panel-gear" class="screenshot-grid" role="tabpanel" aria-labelledby="tab-gear" hidden>
+        <div id="panel-gear" class="screenshot-grid">
+          <h3 class="gallery-category">Uniques &amp; trinkets</h3>
           <figure>
             <a href="press/screenshots/blackfletch.png" data-lightbox>
               <img src="press/previews/blackfletch.jpg" width="720" height="1470" alt="Blackfletch unique crossbow" loading="lazy">
@@ -320,7 +323,8 @@
           </figure>
         </div>
 
-        <div id="panel-homestead" class="screenshot-grid" role="tabpanel" aria-labelledby="tab-homestead" hidden>
+        <div id="panel-homestead" class="screenshot-grid">
+          <h3 class="gallery-category">Homestead</h3>
           <figure>
             <a href="press/screenshots/herb-garden.png" data-lightbox>
               <img src="press/previews/herb-garden.jpg" width="720" height="1450" alt="Homestead Herb Garden screen" loading="lazy">

@@ -58,6 +58,21 @@ class AgentSearchTests(unittest.TestCase):
             status = SEARCH.main(list(args), root=self.root)
         return status, output.getvalue()
 
+    def test_unicode_line_separators_preserve_json_records_and_physical_lines(self) -> None:
+        name = 'Docs/Guide\u2028extra.md'
+        self.write(name, '# First\nneedle\u2028text\n# Second\nneedle again\n')
+        status, excerpts = self.search('needle', '--mode', 'docs', '--excerpts', '--context', '0')
+        self.assertEqual(status, 0)
+        self.assertIn('2: needle\u2028text', excerpts)
+        self.assertIn('4: needle again', excerpts)
+        status, files = self.search('Guide', '--mode', 'docs', '--files')
+        self.assertEqual(status, 0)
+        self.assertIn(name, files)
+        status, sections = self.search('needle', '--mode', 'docs', '--sections')
+        self.assertEqual(status, 0)
+        self.assertIn(f'{name}#first [1-2]: 1 matching lines', sections)
+        self.assertIn(f'{name}#second [3-4]: 1 matching lines', sections)
+
     def test_section_search_keeps_scoped_constraints_discoverable_across_pages_and_heading_edits(self) -> None:
         import shlex
         guide = 'needle preamble\n# Guide\n## Purchase\nneedle first\n### Limits\nneedle nested\n## Purchase\n```md\n## Fake needle\n```\nneedle last\n'

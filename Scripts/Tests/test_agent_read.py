@@ -14,6 +14,21 @@ from script_test_support import load_script
 
 class AgentReadTests(unittest.TestCase):
 
+    def test_unicode_line_separators_do_not_change_physical_line_numbers(self) -> None:
+        reader = load_script('unicode_line_reader', 'agent-read.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'Guide.md').write_text('# First\ntext\u2028more\n# Second\nneedle\n')
+            (root / 'Code.py').write_text('# comment\u2028more\ndef work():\n    return 1\n')
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(reader.main(['Guide.md#second'], root=root), 0)
+            self.assertIn('Guide.md:3-4', output.getvalue())
+            self.assertIn('4: needle', output.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(reader.main(['Code.py', '--symbol', 'work'], root=root), 0)
+            self.assertIn('Code.py:1-3', output.getvalue())
+            self.assertIn('2: def work():', output.getvalue())
+
     def test_full_batches_keep_anchor_scope_and_continue_after_missing_anchors(self) -> None:
         reader = load_script('full_section_reader', 'agent-read.py')
         with tempfile.TemporaryDirectory() as directory:

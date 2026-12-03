@@ -5,6 +5,22 @@ import TrinketCore
 @testable import BattleEngine
 
 struct ExpansionEquipmentTests {
+    @Test(arguments: [(2, 3), (6, 6)])
+    func `Mana Shield includes Mana restored by Frostscript damage`(startingMana: Int, expectedBlock: Int) throws {
+        var battle = try UniqueCollectionTests().battle(["frostscript", "threefold_grace"], extra: .withTriggers {
+            $0.unspentManaConvertsToBlock = true
+            $0.threefoldElementalDamageManaChancePercent = 0.90
+        })
+        battle.roster.hero.currentMana = startingMana
+
+        let events = battle.recordingEvents { battle in await CombatTriggerEngine.atPlayerEndTurn(in: &battle) }
+
+        #expect(battle.mana(of: battle.hero) == startingMana + 1)
+        #expect(events.contains { $0.abilityName == "Threefold Grace" && $0.amount == 1 })
+        #expect(events.first { $0.abilityName == "Mana Shield" }?.amount == expectedBlock)
+        #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: battle.hero)) == expectedBlock)
+    }
+
     @Test func `Cold Kiln can Freeze through Block without claiming Burn damage twice`() {
         var battle = BattleTestFixtures.makeAffixBattle(
             enemyEffects: [

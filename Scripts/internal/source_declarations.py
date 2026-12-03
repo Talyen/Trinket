@@ -8,7 +8,7 @@ import tokenize
 from dataclasses import dataclass
 from pathlib import Path
 
-from internal.cli import ROOT
+from internal.cli import ROOT, physical_lines
 from internal.swift_policy import formatter_tokens
 
 
@@ -24,7 +24,7 @@ class Declaration:
 
 def python_signature(source: str) -> str:
     """Stop before a suite or assignment, respecting nested defaults and annotations."""
-    lines = source.splitlines(keepends=True)
+    lines = io.StringIO(source).readlines()
     depth = 0
     for token in tokenize.generate_tokens(io.StringIO(source).readline):
         if token.type != tokenize.OP:
@@ -71,7 +71,7 @@ def documented_start(lines: list[str], start: int, *, declaration_lines: frozens
 
 
 def python_declarations(source: str, include_locals: bool) -> list[Declaration]:
-    lines = source.splitlines()
+    lines = physical_lines(source)
     # AST columns count UTF-8 bytes. Index physical lines once rather than
     # splitting the entire file again for every declaration.
     encoded = source.encode()
@@ -164,10 +164,10 @@ def swift_declarations(source: str, include_locals: bool, *, tokens=None) -> lis
                                   if kind == 'keyword' and value in declarations)
     modifiers = {'public', 'private', 'fileprivate', 'internal', 'package', 'open', 'static', 'final',
                  'override', 'nonisolated', 'mutating', 'nonmutating', 'required', 'convenience', 'indirect'}
-    lines = source.splitlines()
-    line_offsets = [0]
-    for line_text in source.splitlines(keepends=True):
-        line_offsets.append(line_offsets[-1] + len(line_text))
+    lines = physical_lines(source)
+    line_offsets = [0, *(match.end() for match in re.finditer('\n', source))]
+    if line_offsets[-1] < len(source):
+        line_offsets.append(len(source))
     found = []
 
     def scan(begin: int, stop: int, owner: str = '', local: bool = False):

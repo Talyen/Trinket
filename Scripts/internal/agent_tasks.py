@@ -8,6 +8,7 @@ import shlex
 from pathlib import Path
 
 from internal.markdown import headings
+from internal.cli import physical_lines
 from urllib.parse import unquote
 
 
@@ -17,7 +18,7 @@ def validate_reference(root: Path, reference: str) -> None:
     if not path.is_relative_to(root.resolve()):
         raise ValueError(f'reference must stay within the repository: {reference}')
     source = path.read_text()
-    if separator and not any(entry.slug == unquote(anchor) for entry in headings(source.splitlines())):
+    if separator and not any(entry.slug == unquote(anchor) for entry in headings(physical_lines(source))):
         raise ValueError(f'missing heading #{anchor} in {name}')
 
 

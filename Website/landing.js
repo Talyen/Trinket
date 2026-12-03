@@ -56,6 +56,7 @@
   const tablist = document.querySelector('[role="tablist"]');
   if (tablist) {
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
     const activateTab = (nextTab, moveFocus = false) => {
       for (const tab of tabs) {
         const selected = tab === nextTab;
@@ -86,6 +87,16 @@
         activateTab(tabs[tabs.length - 1], true);
       }
     });
+
+    if (tabs.length && panels.every(Boolean)) {
+      for (const [index, panel] of panels.entries()) {
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tabs[index].id);
+        panel.querySelector(".gallery-category").hidden = true;
+      }
+      activateTab(tabs[0]);
+      tablist.hidden = false;
+    }
   }
 
   // Native modal screenshot lightbox with closedby="any" + Safari fallback

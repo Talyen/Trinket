@@ -11,13 +11,13 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from internal.markdown import headings
-from internal.cli import ROOT
+from internal.cli import ROOT, physical_lines
 from internal.agent_arguments import AgentArgumentParser
 from internal.source_declarations import source_declarations
 
 DOCUMENT_CHAR_BUDGET = 12_000
 RANGE_SUFFIXES = {".sh", ".env", ".json", ".yml", ".yaml", ".toml", ".tsv", ".txt",
-                  ".mjs", ".js", ".ts", ".tsx", ".metal", ".plist", ".entitlements",
+                  ".mjs", ".js", ".ts", ".tsx", ".html", ".css", ".metal", ".plist", ".entitlements",
                   ".xcprivacy", ".xctestplan"}
 
 def argument_parser() -> argparse.ArgumentParser:
@@ -79,7 +79,7 @@ def recovery_command(target: str, args: argparse.Namespace, root: Path) -> list[
     command = ["python3", "Scripts/agent-read.py", target]
     try:
         path.relative_to(root.resolve())
-        lines = path.read_text(encoding="utf-8").splitlines()
+        lines = physical_lines(path.read_text(encoding="utf-8"))
         if not lines:
             raise ValueError("empty file")
         if args.lines and not separator:
@@ -122,7 +122,7 @@ def read_target(target: str, args: argparse.Namespace, root: Path,
             raise ValueError("anchors require Markdown")
         data = path.read_bytes()
         source = data.decode("utf-8")
-        lines = source.splitlines()
+        lines = physical_lines(source)
         if shown is None:
             shown = {}
         previous, printed = shown.get(relative, (source, set()))

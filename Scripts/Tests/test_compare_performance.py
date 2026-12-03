@@ -126,6 +126,20 @@ class ComparePerformanceTests(unittest.TestCase):
                 self.assertEqual(status, 1)
                 self.assertIn(reason, summary)
 
+    def test_severe_stalls_require_their_estimated_missed_frames(self) -> None:
+        one_stall = report(
+            schemaVersion=6, sampleCount=1, measurementDuration=0.05, captureEndedAt=100.05,
+            averageFPS=20, onePercentLowFPS=20, p95FrameMs=50, p99FrameMs=50, maxFrameMs=50,
+            missedDeadlineCount=1, missedDeadlineRatio=1, severeStallCount=1,
+        )
+        for estimated in (0, 1):
+            status, summary = self.run_comparison([{**one_stall, "estimatedMissedFrameCount": estimated}], mode="observe")
+            self.assertEqual(status, 1)
+            self.assertIn("estimated missed frames must include at least two per severe stall", summary)
+
+        status, _ = self.run_comparison([{**one_stall, "estimatedMissedFrameCount": 2}], mode="observe")
+        self.assertEqual(status, 0)
+
     def test_consistency_accepts_actual_sampler_statistics_at_percentile_boundaries(self) -> None:
         from internal.performance.performance_model import validate_report
         for count in (1, 2, 99, 100, 101, 200):

@@ -8,12 +8,14 @@ package extension CombatTriggerEngine {
             let actor = context.roster[owner].combatant
             guard context.roster[owner].isAlive else { continue }
             let triggers = context.modifiers(for: actor.id).triggers
-            let mana = context.roster[owner].currentMana
-            let freeze = CombatRounding.scaled(mana, multiplier: triggers.endTurnManaFreezePercent)
+            let freeze = CombatRounding.scaled(
+                context.roster[owner].currentMana, multiplier: triggers.endTurnManaFreezePercent,
+            )
             if freeze > 0 {
                 await heroTalentDamage(.freeze, amount: freeze, source: actor, name: "Frostscript", in: &context)
                 guard !context.isBattleOver, context.roster[owner].isAlive else { continue }
             }
+            let mana = context.roster[owner].currentMana
             if triggers.unspentManaConvertsToBlock, context.roster[owner].maxMana > 0, mana > 0 {
                 emitBlock(.unspentManaConvertsToBlock, "Mana Shield", amount: min(mana, 6), to: actor, source: actor, in: &context)
             }

@@ -28,11 +28,13 @@ def build(evidence, output, trailers=None):
     if trailers:
         shutil.copyfile(trailers / "Trinket-Press-Feature-Reel.mp4", reel)
     else:
-        with tempfile.TemporaryDirectory() as work:
+        with tempfile.TemporaryDirectory(dir=reel.parent) as work:
             card = Path(work) / "press.png"
+            rendered_reel = Path(work) / reel.name
             end_card(card, channel / "apple-download-badge-3x.png",
                      f"{US_RELEASE:%B} {US_RELEASE.day}, {US_RELEASE.year}")
-            feature(channel, master.name, card, reel, phone_frame=True)
+            feature(channel, master.name, card, rendered_reel, phone_frame=True)
+            rendered_reel.replace(reel)
     shutil.copyfile(channel / "Trinket-Blight-Treant-Creator-Footage.mp4", kit / "video/Trinket-creator-footage.mp4")
     srt = (master / "Trinket-Feature-Reel.en.srt").read_text()
     (kit / "video/Trinket-feature-reel.en.srt").write_text(srt)

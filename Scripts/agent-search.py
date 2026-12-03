@@ -17,12 +17,12 @@ from collections import Counter
 from itertools import zip_longest
 from pathlib import Path
 
-from internal.cli import ROOT
+from internal.cli import ROOT, physical_lines
 from internal.agent_arguments import AgentArgumentParser
 from internal.agent_tasks import find_tasks, load_tasks, related_tests, task_row, within
 from internal.markdown import headings
 TEXT_SUFFIXES = {
-    ".swift", ".metal", ".sh", ".py", ".mjs", ".js", ".ts", ".tsx",
+    ".swift", ".metal", ".sh", ".py", ".mjs", ".js", ".ts", ".tsx", ".html", ".css",
     ".env", ".json", ".yml", ".yaml", ".tsv", ".toml", ".pbxproj",
     ".xctestplan", ".xcprivacy", ".entitlements", ".plist", ".md", ".txt",
 }
@@ -80,7 +80,7 @@ def documentation_order(name: str) -> tuple[int, str]:
 def section_rows(root: Path, matches: dict[str, list[int]]) -> list[str]:
     rows = []
     for name in sorted(matches, key=documentation_order):
-        lines = (root / name).read_text(encoding="utf-8").splitlines()
+        lines = physical_lines((root / name).read_text(encoding="utf-8"))
         entries = headings(lines)
         starts = [entry.start for entry in entries]
         counts = Counter(bisect_right(starts, number) - 1 for number in matches[name])
@@ -349,7 +349,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 print("If this is a shell filename pattern, retry: " + shlex.join(retry), file=sys.stderr)
             return result.returncode
         names = sorted((event["data"]["lines"]["text"].removesuffix("\0")
-                        for raw in result.stdout.splitlines()
+                        for raw in result.stdout.split('\n') if raw
                         if (event := json.loads(raw))["type"] == "match"), key=order)
         rows = [json.dumps(name) if any(c in name for c in "\n\r\t") else name for name in names]
         return render(rows, f"Matched {len(names)} files", "files")
@@ -371,7 +371,9 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
     references: dict[str, int] = {}
     tests: dict[str, int] = {}
     section_matches: dict[str, list[int]] = {}
-    for raw in result.stdout.splitlines():
+    for raw in result.stdout.split('\n'):
+        if not raw:
+            continue
         event = json.loads(raw)
         if event["type"] not in ("match", "context"):
             continue

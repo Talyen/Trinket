@@ -112,19 +112,23 @@ def markdown_files() -> list[Path]:
     )
 
 
+def local_link_path(source: Path, path: str) -> Path:
+    return ((ROOT / path.lstrip('/')) if path.startswith('/') else (source.parent / path)).resolve()
+
+
 def broken_links(files: list[Path]) -> list[str]:
     failures: list[str] = []
     slug_cache: dict[Path, set[str]] = {}
     resolved_root = ROOT.resolve()
     for source in files:
         for line_number, target in link_targets(source.read_text(encoding="utf-8").splitlines()):
-            if not target or re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target):
+            if not target or target.startswith('//') or re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target):
                 continue
             path_text, _, fragment = target.partition("#")
             path_text = path_text.partition("?")[0]
             path_text, fragment = unquote(path_text), unquote(fragment)
             if path_text:
-                resolved = (source.parent / path_text).resolve()
+                resolved = local_link_path(source, path_text)
                 if not resolved.exists():
                     failures.append(
                         f"{source.relative_to(ROOT)}:{line_number}: missing link target {path_text}"
@@ -159,8 +163,8 @@ def affected_documents(files: list[Path], paths: set[Path]) -> list[Path]:
             continue
         for _, target in link_targets(source.read_text(encoding='utf-8').splitlines()):
             target = target.partition('#')[0].partition('?')[0]
-            if target and not re.match(r'[A-Za-z][A-Za-z0-9+.-]*:', target):
-                resolved = (source.parent / unquote(target)).resolve()
+            if target and not target.startswith('//') and not re.match(r'[A-Za-z][A-Za-z0-9+.-]*:', target):
+                resolved = local_link_path(source, unquote(target))
                 if (resolved / 'README.md' if resolved.is_dir() else resolved) not in affected:
                     continue
                 selected.append(source)

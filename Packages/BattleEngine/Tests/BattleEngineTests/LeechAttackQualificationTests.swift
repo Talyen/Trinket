@@ -4,6 +4,28 @@ import TrinketCore
 @testable import BattleEngine
 
 struct LeechAttackQualificationTests {
+    @Test(arguments: [false, true], [false, true])
+    func `natural Bleed uses stronger successful Leech or its own Health-loss rate`(
+        chanceSucceeds: Bool, guaranteed: Bool,
+    ) throws {
+        var battle = BattleTestFixtures.makeAffixBattle(heroHealth: 10, modifiers: .withTriggers {
+            $0.naturalBleedLeechPercent = 0.25
+            $0.leechChancePercent = 0.5
+            $0.leechOnBlockDamage = true
+            $0.criticalChanceBonus = -1
+        })
+        battle.rng = try BattleTestFixtures.rngSelectingChance(0.5, succeeds: chanceSucceeds)
+        let result = battle.recordingResult { context in
+            await HealingEngine.leechFromDamage(
+                8, sourceActorID: context.hero.id, target: context.enemy, blockedAmount: 8,
+                naturalBleedTick: true, abilityHasLeech: guaranteed, damageKeyword: .bleed, in: &context,
+            )
+        }
+        let expected = guaranteed || chanceSucceeds ? 8 : 2
+        #expect(battle.health(of: battle.hero) == 10 + expected)
+        #expect(result.events.filter { $0.effectKind == .leechHeal }.map(\.amount) == [expected])
+    }
+
     @Test(arguments: [false, true])
     func `Symbiotic Venom grants Leech to Poison attacks but not ticks`(attack: Bool) throws {
         let affix = try #require(GameContent.itemAffixDefinition(matching: "parasitic_bloom"))
