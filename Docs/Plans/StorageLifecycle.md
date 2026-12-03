@@ -17,9 +17,10 @@ Player-resource changes remain outside this plan.
 
 ## Remaining protected state
 
-- [ ] Locate and verify the backups for builds 58 and 65. The storage report
-  could not validate their authoritative archives on December 3. Preserve their
-  working files and receipts while recovery is unresolved.
+The expiry journals record retirement of the archive and IPA for version
+0.1.0 build 58 on November 1 and build 65 on November 8. Keep the receipts,
+symbol manifests, and `artifact-expiry.jsonl` records for both builds.
+
 - [ ] Preserve the 29 created-stage build-number reservations. None records an
   archive or IPA; build 49 also retains an archive result. Missing command logs
   prevent determining all outcomes from local evidence. Build 44 has no located
