@@ -41,6 +41,7 @@ package extension HealingEngine {
         sourceActorID: String,
         target: Combatant? = nil,
         blockedAmount: Int = 0,
+        naturalBleedTick: Bool = false,
         abilityHasLeech: Bool = false,
         criticalAttack: Bool = false,
         attackHit: Bool = false,
@@ -80,6 +81,9 @@ package extension HealingEngine {
         }
         if attackHit {
             leechPct = max(leechPct, profile.triggers.attackLeechPercent)
+        }
+        if naturalBleedTick, damage > 0 {
+            leechPct = max(leechPct, profile.triggers.naturalBleedLeechPercent)
         }
         let typedChance: Double = switch damageKeyword {
         case .poison: profile.triggers.poisonDamageLeechChancePercent

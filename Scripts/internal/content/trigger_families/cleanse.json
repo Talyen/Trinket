@@ -145,6 +145,9 @@
         "kind": "int",
         "order": 90
       }
+    },
+    "fullHealthHolyHitCleanse": {
+      "type": "Bool"
     }
   }
 }

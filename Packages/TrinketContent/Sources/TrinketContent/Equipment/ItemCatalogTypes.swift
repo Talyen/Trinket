@@ -62,6 +62,7 @@ public struct ItemBaseType: Identifiable, Equatable, Hashable, Sendable {
         "longbow",
         "recurve_bow",
         "shortbow",
+        "thornbow",
     ]
 }
 

@@ -264,6 +264,9 @@
         "kind": "int",
         "order": 118
       }
+    },
+    "goldPreparesHolyCritical": {
+      "type": "Bool"
     }
   }
 }

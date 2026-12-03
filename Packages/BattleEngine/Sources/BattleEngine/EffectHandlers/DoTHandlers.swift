@@ -3,7 +3,12 @@ import TrinketContent
 import TrinketCore
 
 extension EffectHandlers {
-    static func advanceDecayingDoT(_ active: ActiveEffect, on target: Combatant, in context: inout BattleState) async {
+    static func advanceDecayingDoT(
+        _ active: ActiveEffect,
+        on target: Combatant,
+        extraSingleTick: Bool = false,
+        in context: inout BattleState,
+    ) async {
         guard let type = DecayingDoT(effect: active.effect) else { return }
         let keyword = type.keyword
         let progression = DecayingDoTProgression(
@@ -22,10 +27,11 @@ extension EffectHandlers {
         updated.effect = type.effect(potency: nextPotency)
         ActiveEffectMutation.finishTurn(active, replacement: nextPotency > 0 ? updated : nil, on: target, in: &context)
         if nextPotency > 0 {
-            for tickIndex in 0 ..< progression.ticksPerTurn {
+            for tickIndex in 0 ..< (extraSingleTick ? 1 : progression.ticksPerTurn) {
                 let operation = DamageOperation.statusTick(
                     scaling: .resolved,
-                    natural: tickIndex == 0 && target == context.enemy && context.resolution.naturalReactionPhase != nil,
+                    natural: !extraSingleTick && tickIndex == 0 && target == context.enemy && context.resolution
+                        .naturalReactionPhase != nil,
                 )
                 let outcome = await DoTDamage.resolveDamage(
                     basePotency: nextPotency,

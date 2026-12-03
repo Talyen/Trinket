@@ -41,6 +41,15 @@ package enum BattleTurnEngine {
             keyword: keyword,
         )
 
+        if actor.role == .enemy, keyword == .freeze {
+            for owner in BattleParticipant.party where context.roster[owner].isAlive {
+                let amount = context.modifiers(for: context.roster[owner].id).triggers.manaOnFrozenSkip
+                context.roster[owner].uniques.frozenSkipMana = SaturatedArithmetic.saturatingAdd(
+                    context.roster[owner].uniques.frozenSkipMana,
+                    amount,
+                )
+            }
+        }
         if keyword == .stun, recovered {
             applyStunRecoveryReduction(for: actor, context: &context)
         }

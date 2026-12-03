@@ -29,6 +29,7 @@ package extension DamagePipeline {
             sourceActorID: sourceActorID,
             target: state.combatant,
             blockedAmount: state.blockedAmount,
+            naturalBleedTick: state.damageKeyword == .bleed && state.options.isNaturalStatusTick,
             abilityHasLeech: state.options.abilityHasLeech || state.talentAttackHasLeech,
             criticalAttack: state.isCritical && state.options.isAttackHit,
             attackHit: state.options.isAttackHit,
@@ -148,7 +149,17 @@ package extension DamagePipeline {
         to state: CommittedDamage,
         in context: inout BattleState,
     ) async -> Bool {
-        guard state.remaining > 0,
+        let blockedFreeze: Int = if state.damageKeyword == .freeze, state.targetWasBurning, state.options.isAttackHit,
+                                    let source = state.partySource(in: context) {
+            CombatRounding.scaled(
+                state.blockedAmount,
+                multiplier: context.modifiers(for: source.id).triggers.blockedFreezeAgainstBurningPercent,
+            )
+        } else {
+            0
+        }
+        let charge = SaturatedArithmetic.saturatingAdd(state.remaining, blockedFreeze)
+        guard charge > 0,
               let damageKeyword = state.damageKeyword,
               damageKeyword == .stun || damageKeyword == .freeze,
               context.roster.health(for: state.combatant) > 0
@@ -167,7 +178,7 @@ package extension DamagePipeline {
             0
         }
         let buildup = SaturatedArithmetic.saturatingAdd(
-            CombatRounding.scaled(state.remaining, multiplier: criticalMultiplier), bellMetalBonus,
+            CombatRounding.scaled(charge, multiplier: criticalMultiplier), bellMetalBonus,
         )
         await ControlMeterEngine.applyMeterCharge(
             buildup,
@@ -176,6 +187,7 @@ package extension DamagePipeline {
             sourceActorID: state.sourceActorID,
             applyFightPacing: false,
             setupHealthDamage: state.healthLost,
+            defersQuench: state.hasElementalHit,
             in: &context,
         )
         return !wasControlled && context.roster.hasControlStatus(for: state.combatant, keyword: damageKeyword)

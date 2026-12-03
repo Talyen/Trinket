@@ -5,7 +5,7 @@ import TrinketCore
 enum GameContentItemBasesGenerated {
     static let itemBaseTypes: [ItemBaseType] = {
         var list = [ItemBaseType]()
-        list.reserveCapacity(53)
+        list.reserveCapacity(71)
         list.append(ItemBaseType(id: "crossbow", name: "Crossbow", slot: .weapon, weaponKind: .twoHanded, keywordAffinities: [.physical, .bleed, .poison]))
         list.append(ItemBaseType(id: "dagger", name: "Dagger", slot: .weapon, weaponKind: .oneHanded, keywordAffinities: [.physical, .poison, .bleed, .leech]))
         list.append(ItemBaseType(id: "double_axe", name: "Double Axe", slot: .weapon, weaponKind: .twoHanded, keywordAffinities: [.physical, .bleed, .leech]))
@@ -59,6 +59,24 @@ enum GameContentItemBasesGenerated {
         list.append(ItemBaseType(id: "thunderstone", name: "Thunderstone", slot: .trinket, weaponKind: nil, keywordAffinities: [.physical, .stun]))
         list.append(ItemBaseType(id: "vanguards_crest", name: "Vanguard's Crest", slot: .trinket, weaponKind: nil, keywordAffinities: [.physical, .block]))
         list.append(ItemBaseType(id: "wishing_well_coin", name: "Wishing Well Coin", slot: .trinket, weaponKind: nil, keywordAffinities: [.gold]))
+        list.append(ItemBaseType(id: "dueling_rapier", name: "Dueling Rapier", slot: .weapon, weaponKind: .oneHanded, keywordAffinities: [.physical, .dodge, .bleed]))
+        list.append(ItemBaseType(id: "harvest_scythe", name: "Harvest Scythe", slot: .weapon, weaponKind: .twoHanded, keywordAffinities: [.physical, .bleed, .leech]))
+        list.append(ItemBaseType(id: "thornbow", name: "Thornbow", slot: .weapon, weaponKind: .twoHanded, keywordAffinities: [.physical, .thorns, .bleed]))
+        list.append(ItemBaseType(id: "venom_flask", name: "Venom Flask", slot: .weapon, weaponKind: .offHand, keywordAffinities: [.poison, .bleed]))
+        list.append(ItemBaseType(id: "thornwood_shield", name: "Thornwood Shield", slot: .weapon, weaponKind: .offHand, keywordAffinities: [.thorns, .block]))
+        list.append(ItemBaseType(id: "chainmail", name: "Chainmail", slot: .armor, weaponKind: nil, keywordAffinities: [.physical, .block, .health]))
+        list.append(ItemBaseType(id: "runeweave_robe", name: "Runeweave Robe", slot: .armor, weaponKind: nil, keywordAffinities: [.mana, .freeze, .block]))
+        list.append(ItemBaseType(id: "pilgrims_mantle", name: "Pilgrim’s Mantle", slot: .armor, weaponKind: nil, keywordAffinities: [.holy, .health, .cleanse, .block]))
+        list.append(ItemBaseType(id: "ashen_coat", name: "Ashen Coat", slot: .armor, weaponKind: nil, keywordAffinities: [.burn, .block, .health]))
+        list.append(ItemBaseType(id: "coin_brooch", name: "Coin Brooch", slot: .accessory, weaponKind: nil, keywordAffinities: [.gold, .mana]))
+        list.append(ItemBaseType(id: "falconers_whistle", name: "Falconer’s Whistle", slot: .accessory, weaponKind: nil, keywordAffinities: [.physical, .health]))
+        list.append(ItemBaseType(id: "dancers_slipper", name: "Dancer's Slipper", slot: .trinket, weaponKind: nil, keywordAffinities: [.mana, .dodge]))
+        list.append(ItemBaseType(id: "packhunters_fletching", name: "Packhunter's Fletching", slot: .trinket, weaponKind: nil, keywordAffinities: [.physical]))
+        list.append(ItemBaseType(id: "quench_tongs", name: "Quench Tongs", slot: .trinket, weaponKind: nil, keywordAffinities: [.freeze, .burn]))
+        list.append(ItemBaseType(id: "bloodglass_lancet", name: "Bloodglass Lancet", slot: .trinket, weaponKind: nil, keywordAffinities: [.bleed, .health]))
+        list.append(ItemBaseType(id: "barbed_fang", name: "Barbed Fang", slot: .trinket, weaponKind: nil, keywordAffinities: [.poison, .bleed]))
+        list.append(ItemBaseType(id: "guards_pennant", name: "Guard's Pennant", slot: .trinket, weaponKind: nil, keywordAffinities: [.block]))
+        list.append(ItemBaseType(id: "menders_bobbin", name: "Mender's Bobbin", slot: .trinket, weaponKind: nil, keywordAffinities: [.health]))
         return list
     }()
 }

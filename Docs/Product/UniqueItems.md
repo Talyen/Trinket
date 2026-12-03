@@ -2,8 +2,9 @@
 
 A weapon, armor, or accessory base can have zero, one, or several named Uniques.
 Each named Unique has its own collectible identity and singleton ownership.
-Trinkets have their own collection. The current Unique collection uses each
-base item's Astral artwork and the existing equipment, reward, and corruption rules.
+Trinkets have their own collection. A named Unique uses its own portrait when
+one is authored and otherwise uses its base's Astral portrait. Both sizes use
+the same selection in Collection, inventory and rewards.
 
 Collection shows the full authored Unique and Trinket catalogs, with owned items
 first and missing entries locked in catalog order. Locked cards share the hero and
@@ -40,6 +41,30 @@ and [Accessory](../../Packages/TrinketContent/Sources/TrinketContent/Equipment/U
 catalogs for base pairings, names, signatures and tuning values. Identifiers use
 underscores. The sections below own interaction and compatibility rules that the
 short catalog descriptions cannot fully express.
+
+## Alchemy equipment
+
+The [equipment catalog](../../Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift)
+owns the fifteen imported signature definitions and their three supporting powers.
+Hungering Ruby and Settled Accounts retain Alchemy's source identities
+`blood_hunger` and `paid_in_full`. Their display names distinguish them from the
+Panther and Wildcard talents.
+
+- Last Word checks the wearer's playable hand when a card is committed. A card
+  that can deal Physical damage on a conditional or random outcome counts.
+  Breachcall can share a loadout with Last Word. Last Word and The Returning
+  Flight occupy the same Quiver slot.
+- Cold Kiln can complete Freeze through Block. On a fresh Freeze, Frostfire
+  resolves first. Quench Tongs advances the original Burn once if it survives.
+  That extra tick keeps its source and uses normal decay.
+- Stillwater Bastion protects Block based on unspent Mana. Deepwell and
+  Stillwater use the higher retention result. Bramblewake bases its Thorns on
+  damage actually absorbed. Breachcall's extra Block removal grants no Thorns.
+- The Gilded Seal stores one Holy Critical Hit. A fully blocked hit preserves
+  it. Spending it precedes Gold earned by the same hit. Settled Accounts
+  restores Mana only for a positive theft against a surviving enemy.
+- The Reaper’s Due uses the stronger applicable Leech rate once on a natural
+  Bleed tick. Borrowed Time credits a Freeze skip at the next normal refill.
 
 ## Card cadence and reactions
 

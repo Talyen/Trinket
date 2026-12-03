@@ -4,11 +4,17 @@ import TrinketContent
 import TrinketCore
 
 struct UniqueCatalogTests {
-    @Test func `one unique per base type across slots`() {
-        let baseIDs = GameContent.uniqueItems.map(\.baseType.id)
-        #expect(Set(baseIDs).count == baseIDs.count)
-        let equipmentBaseIDs = Set(GameContent.itemBaseTypes.filter { $0.slot != .trinket }.map(\.id))
-        #expect(Set(baseIDs) == equipmentBaseIDs)
+    @Test func `Unique ownership follows the named template independently of its base`() throws {
+        let ids = GameContent.uniqueItems.map(\.templateID)
+        #expect(Set(ids).count == ids.count)
+        #expect(GameContent.uniqueItems.count == GameContent.uniqueDefinitions.count)
+        #expect(GameContent.uniqueItems.allSatisfy { $0.baseType.slot != .trinket && $0.affixes.count == 4 })
+        let old = try #require(GameContent.unique(matching: "blackfletch"))
+        let new = try #require(GameContent.unique(matching: "breachcall"))
+        #expect(old.baseType == new.baseType)
+        #expect(InventoryDuplicatePolicy.deduplicated([old, new, old, new]).map(\.templateID) == [old.templateID, new.templateID])
+        #expect(GameContent.itemBaseType(matching: "dueling_rapier") != nil)
+        #expect(!GameContent.uniqueItems.contains { $0.baseType.id == "dueling_rapier" })
     }
 
     @Test func `unique affix keywords stay within base affinities`() {
@@ -22,9 +28,15 @@ struct UniqueCatalogTests {
         let signatureExceptions: [String: Set<Keyword>] = [
             "the_patient_edge": [.block],
             "the_returning_gale": [.dodge],
+            "shatterbell": [.freeze],
+            "stillwater_bastion": [.mana],
+            "venombriar": [.thorns],
         ]
         let supportExceptions: [String: Set<String>] = [
             "wildhearts_favor": ["beastbond"],
+            "stillwater_bastion": ["stillwater_bastion_deepwell_pinned"],
+            "bramblewake": ["bramblewake_thornwrought_pinned"],
+            "venombriar": ["spitebloom"],
         ]
         for item in GameContent.uniqueItems {
             for affix in item.affixes {

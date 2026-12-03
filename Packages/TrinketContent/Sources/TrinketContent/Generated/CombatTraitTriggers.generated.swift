@@ -239,6 +239,11 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case attackDamageReductionBelowHalf
     case bleedAttackVsUnbledBonus
     case holyAttackBonusAfterAllyHeal
+    case rangedPartnerAttackBonus
+    case physicalAttackBleedPotencyPercent
+    case solePhysicalCardBonusPercent
+    case leechAttackBonusBelowHalf
+    case poisonAttackThornsPercent
     case sealedSarcophagus
     case retainAllBlockBetweenTurns
     case blockedAttackBasicOncePerTurn
@@ -342,6 +347,10 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case attackStealBlock
     case allyHitPoisonedExtraBlockRemoval
     case fullManaBlockRetentionPercent
+    case openingBlockCard
+    case partnerPhysicalBlockBreakMultiplier
+    case protectedBlockPerMana
+    case blockedPhysicalGrantsThornsPercent
     case passiveMitigationFlat
     case passivePhysicalMitigationFlat
     case thornsPercent
@@ -453,6 +462,9 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case bleedDamageVsPoisonedFlat
     case firstBurnTickPreserveFlat
     case finalBleedTickAllyHeal
+    case burnTickOnFreeze
+    case bleedOnPaidCardHealth
+    case cardPoisonPotencyAgainstBleed
     case stunDamageAddsEnemyBlock
     case stunRetainedBuildupPercent
     case freezeExtraActionSkips
@@ -511,6 +523,8 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case freezeDealPhysicalFlat
     case fullBlockNextStunBuildup
     case stunSkipDrawsAllyCard
+    case blockedFreezeAgainstBurningPercent
+    case stunConvertsFreezeBuildup
     case wintersWake
     case killingGrace
     case dodgeNextHitPoisonAndBleedPercent
@@ -586,6 +600,7 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case partyDodgeWhileBlockedBonus
     case dodgeNextBleedAttackBonus
     case allySupportCardDodgePercent
+    case manaHeldDodgeChance
     case dragonPatronage
     case prismaticScales
     case freezeEmpowermentBlockPerMana
@@ -673,6 +688,9 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case excessManaRestorationBlockPerMana
     case stunManaIfNone
     case allyFreezeCardDiscountsNextFreeze
+    case manaOnFrozenSkip
+    case endTurnManaFreezePercent
+    case manaOnPositiveTheft
     case carrionClaim
     case lightFingered
     case goldGainedNextHolyDamage
@@ -743,6 +761,7 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case victoryGoldPerDifferentCardCap
     case goldTheftNextHitBlockBypass
     case firstGoldTheftAllyBlock
+    case goldPreparesHolyCritical
     case contagiousJoy
     case livingArchive
     case marrowmend
@@ -867,6 +886,8 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case cannotBeLeeched
     case attackLeechOverflowBlockCap
     case cardHealAllyThorns
+    case directCardHealBonus
+    case naturalBleedLeechPercent
     case undyingEmber
     case borrowedLife
     case onceDeathReviveHealth
@@ -930,6 +951,7 @@ public enum CombatTriggerField: String, CodingKey, CaseIterable, Sendable {
     case purgeDrawBelowHalf
     case cleanseHolyDamage
     case purgeNextHolyAttackBonus
+    case fullHealthHolyHitCleanse
     case negateFirstEnemyAttack
     case attackDelayEnemyTurnChancePercent
     case bleedingEnemyActionSkipChancePercent
@@ -1188,6 +1210,11 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var attackDamageReductionBelowHalf: Int = 0
         public var bleedAttackVsUnbledBonus: Int = 0
         public var holyAttackBonusAfterAllyHeal: Int = 0
+        public var rangedPartnerAttackBonus: Int = 0
+        public var physicalAttackBleedPotencyPercent: Double = 0
+        public var solePhysicalCardBonusPercent: Double = 0
+        public var leechAttackBonusBelowHalf: Double = 0
+        public var poisonAttackThornsPercent: Double = 0
         public var sealedSarcophagus: Bool = false
         public var retainAllBlockBetweenTurns: Bool = false
         public var blockedAttackBasicOncePerTurn: Bool = false
@@ -1291,6 +1318,10 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var attackStealBlock: Int = 0
         public var allyHitPoisonedExtraBlockRemoval: Int = 0
         public var fullManaBlockRetentionPercent: Double = 0
+        public var openingBlockCard: Bool = false
+        public var partnerPhysicalBlockBreakMultiplier: Double = 0
+        public var protectedBlockPerMana: Int = 0
+        public var blockedPhysicalGrantsThornsPercent: Double = 0
         public var passiveMitigationFlat: Int = 0
         public var passivePhysicalMitigationFlat: Int = 0
         public var thornsPercent: Double = 0
@@ -1402,6 +1433,9 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var bleedDamageVsPoisonedFlat: Int = 0
         public var firstBurnTickPreserveFlat: Int = 0
         public var finalBleedTickAllyHeal: Int = 0
+        public var burnTickOnFreeze: Bool = false
+        public var bleedOnPaidCardHealth: Int = 0
+        public var cardPoisonPotencyAgainstBleed: Int = 0
         public var stunDamageAddsEnemyBlock: Bool = false
         public var stunRetainedBuildupPercent: Double = 0
         public var freezeExtraActionSkips: Int = 0
@@ -1460,6 +1494,8 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var freezeDealPhysicalFlat: Int = 0
         public var fullBlockNextStunBuildup: Int = 0
         public var stunSkipDrawsAllyCard: Bool = false
+        public var blockedFreezeAgainstBurningPercent: Double = 0
+        public var stunConvertsFreezeBuildup: Bool = false
         public var wintersWake: Bool = false
         public var killingGrace: Bool = false
         public var dodgeNextHitPoisonAndBleedPercent: Double = 0
@@ -1535,6 +1571,7 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var partyDodgeWhileBlockedBonus: Double = 0
         public var dodgeNextBleedAttackBonus: Int = 0
         public var allySupportCardDodgePercent: Double = 0
+        public var manaHeldDodgeChance: Double = 0
         public var dragonPatronage: Bool = false
         public var prismaticScales: Bool = false
         public var freezeEmpowermentBlockPerMana: Int = 0
@@ -1622,6 +1659,9 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var excessManaRestorationBlockPerMana: Int = 1
         public var stunManaIfNone: Int = 0
         public var allyFreezeCardDiscountsNextFreeze: Bool = false
+        public var manaOnFrozenSkip: Int = 0
+        public var endTurnManaFreezePercent: Double = 0
+        public var manaOnPositiveTheft: Int = 0
         public var carrionClaim: Bool = false
         public var lightFingered: Bool = false
         public var goldGainedNextHolyDamage: Bool = false
@@ -1692,6 +1732,7 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var victoryGoldPerDifferentCardCap: Int = 0
         public var goldTheftNextHitBlockBypass: Int = 0
         public var firstGoldTheftAllyBlock: Int = 0
+        public var goldPreparesHolyCritical: Bool = false
         public var contagiousJoy: Bool = false
         public var livingArchive: Bool = false
         public var marrowmend: Bool = false
@@ -1816,6 +1857,8 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var cannotBeLeeched: Bool = false
         public var attackLeechOverflowBlockCap: Int = 0
         public var cardHealAllyThorns: Int = 0
+        public var directCardHealBonus: Int = 0
+        public var naturalBleedLeechPercent: Double = 0
         public var undyingEmber: Bool = false
         public var borrowedLife: Bool = false
         public var onceDeathReviveHealth: Int = 0
@@ -1879,6 +1922,7 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         public var purgeDrawBelowHalf: Bool = false
         public var cleanseHolyDamage: Int = 0
         public var purgeNextHolyAttackBonus: Int = 0
+        public var fullHealthHolyHitCleanse: Bool = false
         public var negateFirstEnemyAttack: Bool = false
         public var attackDelayEnemyTurnChancePercent: Double = 0
         public var bleedingEnemyActionSkipChancePercent: Double = 0
@@ -2140,6 +2184,11 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.attackDamageReductionBelowHalf, .attackDamageReductionBelowHalf, default: 0, merging: .add),
         .init(\.bleedAttackVsUnbledBonus, .bleedAttackVsUnbledBonus, default: 0, merging: .add),
         .init(\.holyAttackBonusAfterAllyHeal, .holyAttackBonusAfterAllyHeal, default: 0, merging: .add),
+        .init(\.rangedPartnerAttackBonus, .rangedPartnerAttackBonus, default: 0, merging: .add),
+        .init(\.physicalAttackBleedPotencyPercent, .physicalAttackBleedPotencyPercent, default: 0, merging: .add),
+        .init(\.solePhysicalCardBonusPercent, .solePhysicalCardBonusPercent, default: 0, merging: .add),
+        .init(\.leechAttackBonusBelowHalf, .leechAttackBonusBelowHalf, default: 0, merging: .add),
+        .init(\.poisonAttackThornsPercent, .poisonAttackThornsPercent, default: 0, merging: .add),
         .init(\.sealedSarcophagus, .sealedSarcophagus, default: false, merging: .or),
         .init(\.retainAllBlockBetweenTurns, .retainAllBlockBetweenTurns, default: false, merging: .or),
         .init(\.blockedAttackBasicOncePerTurn, .blockedAttackBasicOncePerTurn, default: false, merging: .or),
@@ -2243,6 +2292,10 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.attackStealBlock, .attackStealBlock, default: 0, merging: .add),
         .init(\.allyHitPoisonedExtraBlockRemoval, .allyHitPoisonedExtraBlockRemoval, default: 0, merging: .add),
         .init(\.fullManaBlockRetentionPercent, .fullManaBlockRetentionPercent, default: 0, merging: .max),
+        .init(\.openingBlockCard, .openingBlockCard, default: false, merging: .or),
+        .init(\.partnerPhysicalBlockBreakMultiplier, .partnerPhysicalBlockBreakMultiplier, default: 0, merging: .add),
+        .init(\.protectedBlockPerMana, .protectedBlockPerMana, default: 0, merging: .add),
+        .init(\.blockedPhysicalGrantsThornsPercent, .blockedPhysicalGrantsThornsPercent, default: 0, merging: .add),
         .init(\.passiveMitigationFlat, .passiveMitigationFlat, default: 0, merging: .add),
         .init(\.passivePhysicalMitigationFlat, .passivePhysicalMitigationFlat, default: 0, merging: .add),
         .init(\.thornsPercent, .thornsPercent, default: 0, merging: .add),
@@ -2354,6 +2407,9 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.bleedDamageVsPoisonedFlat, .bleedDamageVsPoisonedFlat, default: 0, merging: .add),
         .init(\.firstBurnTickPreserveFlat, .firstBurnTickPreserveFlat, default: 0, merging: .add),
         .init(\.finalBleedTickAllyHeal, .finalBleedTickAllyHeal, default: 0, merging: .add),
+        .init(\.burnTickOnFreeze, .burnTickOnFreeze, default: false, merging: .or),
+        .init(\.bleedOnPaidCardHealth, .bleedOnPaidCardHealth, default: 0, merging: .add),
+        .init(\.cardPoisonPotencyAgainstBleed, .cardPoisonPotencyAgainstBleed, default: 0, merging: .add),
         .init(\.stunDamageAddsEnemyBlock, .stunDamageAddsEnemyBlock, default: false, merging: .or),
         .init(\.stunRetainedBuildupPercent, .stunRetainedBuildupPercent, default: 0, merging: .max),
         .init(\.freezeExtraActionSkips, .freezeExtraActionSkips, default: 0, merging: .add),
@@ -2412,6 +2468,8 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.freezeDealPhysicalFlat, .freezeDealPhysicalFlat, default: 0, merging: .add),
         .init(\.fullBlockNextStunBuildup, .fullBlockNextStunBuildup, default: 0, merging: .add),
         .init(\.stunSkipDrawsAllyCard, .stunSkipDrawsAllyCard, default: false, merging: .or),
+        .init(\.blockedFreezeAgainstBurningPercent, .blockedFreezeAgainstBurningPercent, default: 0, merging: .add),
+        .init(\.stunConvertsFreezeBuildup, .stunConvertsFreezeBuildup, default: false, merging: .or),
         .init(\.wintersWake, .wintersWake, default: false, merging: .or),
         .init(\.killingGrace, .killingGrace, default: false, merging: .or),
         .init(\.dodgeNextHitPoisonAndBleedPercent, .dodgeNextHitPoisonAndBleedPercent, default: 0, merging: .max),
@@ -2487,6 +2545,7 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.partyDodgeWhileBlockedBonus, .partyDodgeWhileBlockedBonus, default: 0, merging: .add),
         .init(\.dodgeNextBleedAttackBonus, .dodgeNextBleedAttackBonus, default: 0, merging: .add),
         .init(\.allySupportCardDodgePercent, .allySupportCardDodgePercent, default: 0, merging: .add),
+        .init(\.manaHeldDodgeChance, .manaHeldDodgeChance, default: 0, merging: .add),
         .init(\.dragonPatronage, .dragonPatronage, default: false, merging: .or),
         .init(\.prismaticScales, .prismaticScales, default: false, merging: .or),
         .init(\.freezeEmpowermentBlockPerMana, .freezeEmpowermentBlockPerMana, default: 0, merging: .max),
@@ -2574,6 +2633,9 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.excessManaRestorationBlockPerMana, .excessManaRestorationBlockPerMana, default: 1, merging: .max),
         .init(\.stunManaIfNone, .stunManaIfNone, default: 0, merging: .add),
         .init(\.allyFreezeCardDiscountsNextFreeze, .allyFreezeCardDiscountsNextFreeze, default: false, merging: .or),
+        .init(\.manaOnFrozenSkip, .manaOnFrozenSkip, default: 0, merging: .add),
+        .init(\.endTurnManaFreezePercent, .endTurnManaFreezePercent, default: 0, merging: .add),
+        .init(\.manaOnPositiveTheft, .manaOnPositiveTheft, default: 0, merging: .add),
         .init(\.carrionClaim, .carrionClaim, default: false, merging: .or),
         .init(\.lightFingered, .lightFingered, default: false, merging: .or),
         .init(\.goldGainedNextHolyDamage, .goldGainedNextHolyDamage, default: false, merging: .or),
@@ -2644,6 +2706,7 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.victoryGoldPerDifferentCardCap, .victoryGoldPerDifferentCardCap, default: 0, merging: .max),
         .init(\.goldTheftNextHitBlockBypass, .goldTheftNextHitBlockBypass, default: 0, merging: .add),
         .init(\.firstGoldTheftAllyBlock, .firstGoldTheftAllyBlock, default: 0, merging: .add),
+        .init(\.goldPreparesHolyCritical, .goldPreparesHolyCritical, default: false, merging: .or),
         .init(\.contagiousJoy, .contagiousJoy, default: false, merging: .or),
         .init(\.livingArchive, .livingArchive, default: false, merging: .or),
         .init(\.marrowmend, .marrowmend, default: false, merging: .or),
@@ -2768,6 +2831,8 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.cannotBeLeeched, .cannotBeLeeched, default: false, merging: .or),
         .init(\.attackLeechOverflowBlockCap, .attackLeechOverflowBlockCap, default: 0, merging: .add),
         .init(\.cardHealAllyThorns, .cardHealAllyThorns, default: 0, merging: .add),
+        .init(\.directCardHealBonus, .directCardHealBonus, default: 0, merging: .add),
+        .init(\.naturalBleedLeechPercent, .naturalBleedLeechPercent, default: 0, merging: .add),
         .init(\.undyingEmber, .undyingEmber, default: false, merging: .or),
         .init(\.borrowedLife, .borrowedLife, default: false, merging: .or),
         .init(\.onceDeathReviveHealth, .onceDeathReviveHealth, default: 0, merging: .max),
@@ -2831,6 +2896,7 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.purgeDrawBelowHalf, .purgeDrawBelowHalf, default: false, merging: .or),
         .init(\.cleanseHolyDamage, .cleanseHolyDamage, default: 0, merging: .add),
         .init(\.purgeNextHolyAttackBonus, .purgeNextHolyAttackBonus, default: 0, merging: .add),
+        .init(\.fullHealthHolyHitCleanse, .fullHealthHolyHitCleanse, default: false, merging: .or),
         .init(\.negateFirstEnemyAttack, .negateFirstEnemyAttack, default: false, merging: .or),
         .init(\.attackDelayEnemyTurnChancePercent, .attackDelayEnemyTurnChancePercent, default: 0, merging: .add),
         .init(\.bleedingEnemyActionSkipChancePercent, .bleedingEnemyActionSkipChancePercent, default: 0, merging: .add),

@@ -32,6 +32,7 @@ struct ElementalReactionHit: Equatable {
     let keyword: Keyword
     let before: DamageTargetStatus
     let prepared: ElementalReactionState
+    let quenchBurnID: Int?
     let hasPreparedDoT: Bool
     var shatter = 0
 }
@@ -73,6 +74,7 @@ enum ElementalReactionEngine {
         return ElementalReactionHit(
             sourceID: sourceID, keyword: keyword,
             before: DamageTargetStatus(for: context.enemy, in: context), prepared: context.roster.enemy.reactions,
+            quenchBurnID: UniqueCombatEngine.quenchBurnID(for: keyword, sourceID: sourceID, in: context),
             hasPreparedDoT: preparation.map { isPrepared($0, in: context) } ?? false,
         )
     }
@@ -128,6 +130,13 @@ enum ElementalReactionEngine {
             await release(.shatter, amount: hit.shatter, sourceID: hit.sourceID, in: &context)
             return
         }
+        await finishPreparedReaction(hit, outcome: outcome, in: &context)
+        if let burnID = hit.quenchBurnID, outcome.flags.contains(.controlTriggered) {
+            await UniqueCombatEngine.quenchBurn(burnID, sourceID: hit.sourceID, in: &context)
+        }
+    }
+
+    private static func finishPreparedReaction(_ hit: ElementalReactionHit, outcome: CombatOutcome, in context: inout BattleState) async {
         guard context.resolution.canReleaseReaction, hit.hasPreparedDoT else { return }
         let current = context.roster.enemy.reactions
         if hit.keyword == .freeze, !hit.before.isFrozen, hit.before.isBurning,

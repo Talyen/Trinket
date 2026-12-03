@@ -9,7 +9,7 @@ extension MysteryEventPool {
         artID: "mystery-mana-berries",
         choices: [
             ("harvest-berries", "Pick Berries", [
-                item("sapphire_ring", uniques: ["winters_credit"], guaranteedAffixIDs: ["manabound"]),
+                item("sapphire_ring", uniques: ["winters_credit", "borrowed_time"], guaranteedAffixIDs: ["manabound"]),
                 .gainMaterial(.herbs),
             ]),
             ("gather-crystals", "Study Roots", [
@@ -26,7 +26,7 @@ extension MysteryEventPool {
         artID: "mystery-enchanted-spring",
         choices: [
             ("gather-the-moss", "Break Crust", [
-                item("sapphire_amulet", trinkets: ["icy_heart"], uniques: ["rimeheart_locket"]),
+                item("sapphire_amulet", trinkets: ["icy_heart"], uniques: ["rimeheart_locket", "cold_kiln", "frostscript"]),
                 .gainMaterial(.gems),
             ]),
             ("take-the-charm", "Read Ripples", [
@@ -43,7 +43,7 @@ extension MysteryEventPool {
         artID: "mystery-fungal-grotto",
         choices: [
             ("harvest-mushrooms", "Harvest Caps", [
-                item("emerald_amulet", trinkets: ["parasitic_bloom"]),
+                item("emerald_amulet", trinkets: ["parasitic_bloom", "barbed_fang"], uniques: ["venombriar"]),
                 .gainMaterial(.herbs),
             ]),
             ("collect-crystals", "Study Spores", [
@@ -60,7 +60,11 @@ extension MysteryEventPool {
         artID: "mystery-wisdom-tree",
         choices: [
             ("collect-branches", "Gather Boughs", [
-                item("leather_buckler", trinkets: ["ironwood_buckler"], uniques: ["laughing_guard"]),
+                item(
+                    "leather_buckler",
+                    trinkets: ["ironwood_buckler", "guards_pennant"],
+                    uniques: ["laughing_guard", "stillwater_bastion"],
+                ),
                 .gainMaterial(.wood),
             ]),
             ("forage-herbs", "Read the Rings", [
@@ -77,7 +81,7 @@ extension MysteryEventPool {
         artID: "mystery-fairy-ring",
         choices: [
             ("take-the-gold", "Take the Gift", [
-                item("topaz_ring", trinkets: ["lucky_clover"]),
+                item("topaz_ring", trinkets: ["lucky_clover", "dancers_slipper"]),
                 .gainGold(25),
             ]),
             ("pick-mushrooms", "Learn Dance", [
@@ -94,7 +98,7 @@ extension MysteryEventPool {
         artID: "mystery-sacred-grove",
         choices: [
             ("pick-the-blooms", "Gather Blooms", [
-                item("emerald_amulet", trinkets: ["groves_favor"], uniques: ["wildhearts_favor"]),
+                item("emerald_amulet", trinkets: ["groves_favor"], uniques: ["wildhearts_favor", "bramblewake"]),
                 .gainMaterial(.herbs),
             ]),
             ("take-the-ring", "Learn the Rite", [
@@ -111,11 +115,11 @@ extension MysteryEventPool {
         artID: "mystery-mountain-pass",
         choices: [
             ("mine-the-cliffside", "Search Seam", [
-                item("mace", trinkets: ["thunderstone"], uniques: ["the_lingering_bell"]),
+                item("mace", trinkets: ["thunderstone", "quench_tongs"], uniques: ["the_lingering_bell", "shatterbell"]),
                 .gainMaterial(.iron),
             ]),
             ("gather-herbs", "Clear Trail", [
-                item("hatchet", uniques: ["red_harvest"]),
+                item("hatchet", uniques: ["red_harvest", "blood_channel", "the_reapers_due"]),
                 .gainMaterial(.wood),
             ]),
         ],
@@ -145,7 +149,7 @@ extension MysteryEventPool {
         artID: "mystery-medicinal-herb-garden",
         choices: [
             ("harvest-remedies", "Gather Herbs", [
-                item("emerald_amulet", trinkets: ["mortar_and_pestle"]),
+                item("emerald_amulet", trinkets: ["mortar_and_pestle", "menders_bobbin"]),
                 .gainMaterial(.herbs),
             ]),
             ("take-the-notes", "Read the Notes", [
@@ -179,7 +183,7 @@ extension MysteryEventPool {
         artID: "mystery-the-phoenix",
         choices: [
             ("claim-the-feather", "Search Nest", [
-                item("ruby_ring", uniques: ["bloodfire_signet"]),
+                item("ruby_ring", uniques: ["bloodfire_signet", "blood_hunger"]),
                 .gainMaterial(.gems),
             ]),
             ("take-the-brand", "Gather Embers", [
@@ -196,11 +200,15 @@ extension MysteryEventPool {
         artID: "mystery-the-wolf",
         choices: [
             ("search-the-den", "Search the Kit", [
-                item("leather_buckler", trinkets: ["companions_collar"], uniques: ["the_returning_flight"]),
+                item(
+                    "leather_buckler",
+                    trinkets: ["companions_collar", "packhunters_fletching"],
+                    uniques: ["the_returning_flight", "last_word"],
+                ),
                 .gainMaterial(.hide),
             ]),
             ("open-the-cache", "Open the Cache", [
-                item("recurve_bow", uniques: ["the_returning_gale"]),
+                item("recurve_bow", uniques: ["the_returning_gale", "breachcall"]),
                 .gainMaterial(.food),
             ]),
         ],
@@ -213,7 +221,7 @@ extension MysteryEventPool {
         artID: "mystery-ancient-altar",
         choices: [
             ("take-the-offering", "Take Tribute", [
-                item("topaz_amulet", trinkets: ["merchants_favor"], uniques: ["the_golden_crucible"]),
+                item("topaz_amulet", trinkets: ["merchants_favor"], uniques: ["the_golden_crucible", "the_gilded_seal"]),
                 .gainGold(20),
             ]),
             ("claim-the-relic", "Free the Relic", [
@@ -230,11 +238,11 @@ extension MysteryEventPool {
         artID: "mystery-hidden-cache",
         choices: [
             ("take-coinpurse", "Take the Purse", [
-                item("dagger", trinkets: ["cutpurse_knife"]),
+                item("dagger", trinkets: ["cutpurse_knife", "bloodglass_lancet"]),
                 .gainGold(20),
             ]),
             ("claim-blade", "Search Pack", [
-                item("shortsword", trinkets: ["smugglers_map"], uniques: ["the_patient_edge"]),
+                item("shortsword", trinkets: ["smugglers_map"], uniques: ["the_patient_edge", "paid_in_full"]),
                 .gainMaterial(.hide),
             ]),
         ],
@@ -251,7 +259,7 @@ extension MysteryEventPool {
                 .gainGold(20),
             ]),
             ("take-a-tile", "Clear Rubble", [
-                item("plate_armor", uniques: ["saintfall_plate", "oathkeeper"]),
+                item("plate_armor", uniques: ["saintfall_plate", "the_pilgrims_vow", "oathkeeper"]),
                 .gainMaterial(.stone),
             ]),
         ],

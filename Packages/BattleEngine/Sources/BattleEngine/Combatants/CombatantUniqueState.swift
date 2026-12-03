@@ -16,4 +16,6 @@ struct CombatantUniqueState: Hashable {
     var viperReady = false
     var wildheartReady = false
     var goldDamage = 0
+    var holyCriticalReady = false
+    var frozenSkipMana = 0
 }

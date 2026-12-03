@@ -5,6 +5,9 @@ package extension CombatTriggerEngine {
     static func afterGoldTheft(by actor: Combatant, amount: Int, in context: inout BattleState) async {
         guard context.roster.health(for: actor) > 0 else { return }
         let triggers = context.modifiers(for: actor.id).triggers
+        if amount > 0, triggers.manaOnPositiveTheft > 0, context.roster.enemy.isAlive {
+            await context.restoreManaEmitting(triggers.manaOnPositiveTheft, to: actor, abilityName: "Settled Accounts")
+        }
         afterAffixGoldTheft(by: actor, amount: amount, in: &context)
         goldTheftAllyBlock(amount, by: actor, in: &context)
         await afterCompanionGoldTheft(by: actor, in: &context)

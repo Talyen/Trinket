@@ -331,6 +331,15 @@
       "affix_roll": {
         "reason": "Fixed effect at both equipment tiers."
       }
+    },
+    "manaOnFrozenSkip": {
+      "type": "Int"
+    },
+    "endTurnManaFreezePercent": {
+      "type": "Double"
+    },
+    "manaOnPositiveTheft": {
+      "type": "Int"
     }
   }
 }

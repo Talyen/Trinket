@@ -9,19 +9,29 @@ public enum ContentCopy {
 
     static func itemNameResource(_ baseID: String) -> LocalizedStringResource? {
         switch baseID {
+        case "ashen_coat": L10n.item_bases_ashen_coat_name
+        case "barbed_fang": L10n.item_bases_barbed_fang_name
+        case "bloodglass_lancet": L10n.item_bases_bloodglass_lancet_name
         case "bone_charm": L10n.item_bases_bone_charm_name
         case "brass_censer": L10n.item_bases_brass_censer_name
+        case "chainmail": L10n.item_bases_chainmail_name
+        case "coin_brooch": L10n.item_bases_coin_brooch_name
         case "companions_collar": L10n.item_bases_companions_collar_name
         case "crossbow": L10n.item_bases_crossbow_name
         case "cutpurse_knife": L10n.item_bases_cutpurse_knife_name
         case "dagger": L10n.item_bases_dagger_name
+        case "dancers_slipper": L10n.item_bases_dancers_slipper_name
         case "double_axe": L10n.item_bases_double_axe_name
+        case "dueling_rapier": L10n.item_bases_dueling_rapier_name
         case "emerald_amulet": L10n.item_bases_emerald_amulet_name
         case "emerald_ring": L10n.item_bases_emerald_ring_name
+        case "falconers_whistle": L10n.item_bases_falconers_whistle_name
         case "flail": L10n.item_bases_flail_name
         case "frozen_pocketwatch": L10n.item_bases_frozen_pocketwatch_name
         case "greatsword": L10n.item_bases_greatsword_name
         case "groves_favor": L10n.item_bases_groves_favor_name
+        case "guards_pennant": L10n.item_bases_guards_pennant_name
+        case "harvest_scythe": L10n.item_bases_harvest_scythe_name
         case "hatchet": L10n.item_bases_hatchet_name
         case "icy_heart": L10n.item_bases_icy_heart_name
         case "ironwood_buckler": L10n.item_bases_ironwood_buckler_name
@@ -33,18 +43,23 @@ public enum ContentCopy {
         case "lucky_clover": L10n.item_bases_lucky_clover_name
         case "mace": L10n.item_bases_mace_name
         case "maul": L10n.item_bases_maul_name
+        case "menders_bobbin": L10n.item_bases_menders_bobbin_name
         case "merchants_favor": L10n.item_bases_merchants_favor_name
         case "meteorite": L10n.item_bases_meteorite_name
         case "mortar_and_pestle": L10n.item_bases_mortar_and_pestle_name
         case "obsidian_hammer": L10n.item_bases_obsidian_hammer_name
+        case "packhunters_fletching": L10n.item_bases_packhunters_fletching_name
         case "parasitic_bloom": L10n.item_bases_parasitic_bloom_name
+        case "pilgrims_mantle": L10n.item_bases_pilgrims_mantle_name
         case "plague_doctors_mask": L10n.item_bases_plague_doctors_mask_name
         case "plate_armor": L10n.item_bases_plate_armor_name
+        case "quench_tongs": L10n.item_bases_quench_tongs_name
         case "quiver": L10n.item_bases_quiver_name
         case "recurve_bow": L10n.item_bases_recurve_bow_name
         case "resonant_chimes": L10n.item_bases_resonant_chimes_name
         case "ruby_amulet": L10n.item_bases_ruby_amulet_name
         case "ruby_ring": L10n.item_bases_ruby_ring_name
+        case "runeweave_robe": L10n.item_bases_runeweave_robe_name
         case "runic_quill": L10n.item_bases_runic_quill_name
         case "sapphire_amulet": L10n.item_bases_sapphire_amulet_name
         case "sapphire_ring": L10n.item_bases_sapphire_ring_name
@@ -56,10 +71,13 @@ public enum ContentCopy {
         case "staff": L10n.item_bases_staff_name
         case "sundering_charm": L10n.item_bases_sundering_charm_name
         case "tattered_pages": L10n.item_bases_tattered_pages_name
+        case "thornbow": L10n.item_bases_thornbow_name
+        case "thornwood_shield": L10n.item_bases_thornwood_shield_name
         case "thunderstone": L10n.item_bases_thunderstone_name
         case "topaz_amulet": L10n.item_bases_topaz_amulet_name
         case "topaz_ring": L10n.item_bases_topaz_ring_name
         case "vanguards_crest": L10n.item_bases_vanguards_crest_name
+        case "venom_flask": L10n.item_bases_venom_flask_name
         case "wand": L10n.item_bases_wand_name
         case "wishing_well_coin": L10n.item_bases_wishing_well_coin_name
         default: nil
@@ -767,6 +785,10 @@ public enum ContentCopy {
             return (L10n.affixes_barbed_basic_description(1), [1])
         case "Barbed":
             return (L10n.affixes_barbed_title, [])
+        case "Your Poison card hits add 1 extra Poison to Bleeding enemies":
+            return (L10n.affixes_barbed_fang_astral_description(1), [1])
+        case "Venom Barb":
+            return (L10n.affixes_barbed_fang_title, [])
         case "Start combat with 8 Block":
             return (L10n.affixes_bastioned_astral_description(8), [8])
         case "Start combat with 4 Block":
@@ -815,6 +837,10 @@ public enum ContentCopy {
             return (L10n.affixes_bloodbound_basic_description(1), [1])
         case "Bloodbound":
             return (L10n.affixes_bloodbound_title, [])
+        case "Paying Health for a card applies 1 Bleed to the enemy":
+            return (L10n.affixes_bloodglass_lancet_astral_description(1), [1])
+        case "Blood Sample":
+            return (L10n.affixes_bloodglass_lancet_title, [])
         case "Physical attacks that damage Health have a 30% chance to deal 1 Bleed damage":
             return (L10n.affixes_bloodletting_astral_description(30, 1), [30, 1])
         case "Physical attacks that damage Health have a 15% chance to deal 1 Bleed damage":
@@ -943,6 +969,10 @@ public enum ContentCopy {
             return (L10n.affixes_cutpurse_knife_astral_description(10), [10])
         case "Blood Money":
             return (L10n.affixes_cutpurse_knife_title, [])
+        case "Gain 10% Dodge chance while you have Mana":
+            return (L10n.affixes_dancers_slipper_astral_description(10), [10])
+        case "Light Footwork":
+            return (L10n.affixes_dancers_slipper_title, [])
         case "Deal 4 additional damage while the enemy is Stunned":
             return (L10n.affixes_dazed_astral_description(4), [4])
         case "Deal 2 additional damage while the enemy is Stunned":
@@ -1043,6 +1073,10 @@ public enum ContentCopy {
             return (L10n.affixes_groves_favor_astral_description(2), [2])
         case "Verdant Renewal":
             return (L10n.affixes_groves_favor_title, [])
+        case "Your opening draw includes a card that grants Block if available":
+            return (L10n.affixes_guards_pennant_astral_description, [])
+        case "Rallying Guard":
+            return (L10n.affixes_guards_pennant_title, [])
         case "Increase Maximum Health by 12":
             return (L10n.affixes_hale_astral_description(12), [12])
         case "Increase Maximum Health by 6":
@@ -1161,6 +1195,10 @@ public enum ContentCopy {
             return (L10n.affixes_measured_basic_description(2), [2])
         case "Measured":
             return (L10n.affixes_measured_title, [])
+        case "Your healing cards restore 1 additional Health once per play":
+            return (L10n.affixes_menders_bobbin_astral_description(1), [1])
+        case "Mending Thread":
+            return (L10n.affixes_menders_bobbin_title, [])
         case "On victory, gain 1 Gold for each different card you played, up to 7":
             return (L10n.affixes_merchants_favor_astral_description(1, 7), [1, 7])
         case "Passive Income":
@@ -1193,6 +1231,10 @@ public enum ContentCopy {
             return (L10n.affixes_obsidian_hammer_astral_description, [])
         case "Concussive Force":
             return (L10n.affixes_obsidian_hammer_title, [])
+        case "Your ranged Physical card attacks deal 1 more damage while your ally lives":
+            return (L10n.affixes_packhunters_fletching_astral_description(1), [1])
+        case "Hunting Pair":
+            return (L10n.affixes_packhunters_fletching_title, [])
         case "Poison attacks gain Leech":
             return (L10n.affixes_parasitic_bloom_astral_description, [])
         case "Symbiotic Venom":
@@ -1213,6 +1255,10 @@ public enum ContentCopy {
             return (L10n.affixes_prismatic_basic_description(1), [1])
         case "Prismatic":
             return (L10n.affixes_prismatic_title, [])
+        case "When you Freeze an enemy, its remaining Burn ticks once":
+            return (L10n.affixes_quench_tongs_astral_description, [])
+        case "Thermal Quench":
+            return (L10n.affixes_quench_tongs_title, [])
         case "When your Block breaks, deal 2 Stun damage to the attacker":
             return (L10n.affixes_reactive_astral_description(2), [2])
         case "When your Block breaks, deal 1 Stun damage to the attacker":
@@ -1555,6 +1601,8 @@ public enum ContentCopy {
             return (L10n.authored_0580f476b6077cea, [])
         case "Your ally receives 1% of the Health you restore with Leech":
             return (L10n.authored_0690d4cc7132d673(1), [1])
+        case "The Reaper’s Due":
+            return (L10n.authored_07c853018c6a47f8, [])
         case "Venomflash":
             return (L10n.authored_087bd02c9216a209, [])
         case "Shop":
@@ -1563,6 +1611,8 @@ public enum ContentCopy {
             return (L10n.authored_090301f751942b72, [])
         case "Saintfall Plate":
             return (L10n.authored_091e9b979929164b, [])
+        case "Each unspent Mana protects 2 Block from turn-end decay":
+            return (L10n.authored_094d506477fc6c5b(2), [2])
         case "Drops Bleed items":
             return (L10n.authored_0a45614b0da91d0c, [])
         case "Open the Cache":
@@ -1615,6 +1665,8 @@ public enum ContentCopy {
             return (L10n.authored_165ed83b54fc74be, [])
         case "Deal 1 Freeze damage, twice":
             return (L10n.authored_168295b2ac4c0f17(1), [1])
+        case "Cold Kiln":
+            return (L10n.authored_1707bcb8be5e2367, [])
         case "Predation":
             return (L10n.authored_1773dc680a9dddb1, [])
         case "The Necromancer's Offer":
@@ -1625,6 +1677,8 @@ public enum ContentCopy {
             return (L10n.authored_199b171d36c4671f, [])
         case "Herbalist's Request":
             return (L10n.authored_19dea6fa4a1a8201, [])
+        case "Stillwater Bastion":
+            return (L10n.authored_1a1c49648ddcb1e0, [])
         case "Wrenflight":
             return (L10n.authored_1a2e98b8e26c968a, [])
         case "The Phoenix":
@@ -1691,6 +1745,8 @@ public enum ContentCopy {
             return (L10n.authored_28d1d781324c2c4f(2), [2])
         case "Study Spell":
             return (L10n.authored_2905f26b3ac7b9b1, [])
+        case "Your only Physical attack card in hand deals 50% more Physical damage":
+            return (L10n.authored_29286517fc447d96(50), [50])
         case "Take Weapon":
             return (L10n.authored_29df271ef4ebb34e, [])
         case "Leech Resistance":
@@ -1707,6 +1763,8 @@ public enum ContentCopy {
             return (L10n.authored_2d432e5eac18f64c, [])
         case "The Unclosing Wound":
             return (L10n.authored_2fa567236bcc63e8, [])
+        case "Your natural Bleed ticks Leech 25% of enemy Health lost":
+            return (L10n.authored_2fbfe1d3c5210851(25), [25])
         case "Search Crypt":
             return (L10n.authored_3194d33a508ae24d, [])
         case "Stunning an enemy preserves a quarter of the Stun buildup that triggered it":
@@ -1727,6 +1785,8 @@ public enum ContentCopy {
             return (L10n.authored_35bb6c792f60b660, [])
         case "Vital Pact":
             return (L10n.authored_374513f9145b481a, [])
+        case "Blood Channel":
+            return (L10n.authored_388d155dd1f253fa, [])
         case "Deal 3 Burn or Poison damage at random":
             return (L10n.authored_396d8d761b8ce3b3(3), [3])
         case "Increased Health Damage":
@@ -1747,6 +1807,8 @@ public enum ContentCopy {
             return (L10n.authored_3f950c117798fabf, [])
         case "Increased Stun Damage":
             return (L10n.authored_3fbb930ef9174dc4, [])
+        case "Shatterbell":
+            return (L10n.authored_3ffff1a4414e1d5b, [])
         case "Firecraft":
             return (L10n.authored_412c355abf38d4b8, [])
         case "Your Voyage could not be read\nYour progress is preserved", "Your Voyage could not be read. Your progress is preserved.":
@@ -1769,6 +1831,8 @@ public enum ContentCopy {
             return (L10n.authored_4449bb838ee32271, [])
         case "Deal 6 Holy or Burn damage\nRestore 3 Health to each ally":
             return (L10n.authored_449ef1fc60522bc9(6, 3), [6, 3])
+        case "Last Word":
+            return (L10n.authored_44f00d5787d04ca5, [])
         case "Take Offering":
             return (L10n.authored_45c7365af4740253, [])
         case "Increased Block Damage":
@@ -1793,6 +1857,8 @@ public enum ContentCopy {
             return (L10n.authored_4a9f705d96bd13d1, [])
         case "Rimeheart Locket":
             return (L10n.authored_4acb6ff87e722721, [])
+        case "The Gilded Seal":
+            return (L10n.authored_4bf5e86f5a855bbc, [])
         case "Deal 6 Burn damage\nDetonate all enemy Burn":
             return (L10n.authored_4d63b3ccc30f5966(6), [6])
         case "Deal 3 Burn damage\nGain 4 Block and Thorns":
@@ -1817,6 +1883,8 @@ public enum ContentCopy {
             return (L10n.authored_54365f3bf3e1e4f1, [])
         case "Mysterious Tome":
             return (L10n.authored_54abfe4e5b3559f0, [])
+        case "Physical attacks gain damage equal to 25% of enemy Bleed potency":
+            return (L10n.authored_551b6c243e7d2651(25), [25])
         case "Better Trinket Odds":
             return (L10n.authored_560f49b7943c75be, [])
         case "Amulet Hoard":
@@ -1843,6 +1911,10 @@ public enum ContentCopy {
             return (L10n.authored_5d10a3d56aca45ed, [])
         case "Better Astral Odds":
             return (L10n.authored_5d4584f13cf33e31, [])
+        case "Frostscript":
+            return (L10n.authored_5d80a35eb4462a41, [])
+        case "Bramblewake":
+            return (L10n.authored_5d8ef112e46c5331, [])
         case "Drops a Trinket":
             return (L10n.authored_5db6029ad80ede1e, [])
         case "This Voyage is no longer available", "This Voyage is no longer available.":
@@ -1879,6 +1951,8 @@ public enum ContentCopy {
             return (L10n.authored_691c064c3e43bbe4, [])
         case "Harvest Pact":
             return (L10n.authored_6a177ba3f04a910d, [])
+        case "Your Poison card attacks gain damage equal to 25% of your Thorns":
+            return (L10n.authored_6a664d57c7f1875f(25), [25])
         case "Purge all buffs when you Stun an enemy\nDeal 2 Holy damage per buff removed":
             return (L10n.authored_6ad421ff35f8ad4b(2), [2])
         case "Shop Unavailable":
@@ -1929,18 +2003,24 @@ public enum ContentCopy {
             return (L10n.authored_7a1903f91f40e926, [])
         case "Enchanted Spring":
             return (L10n.authored_7ab5fa70c7469c41, [])
+        case "Stealing Gold from a surviving enemy restores 1 Mana":
+            return (L10n.authored_7b47a6f9235013b0(1), [1])
         case "Drops an Astral item":
             return (L10n.authored_7ba176e486e94443, [])
         case "Drops an Amulet":
             return (L10n.authored_7bfc343ca5b6afd4, [])
         case "Path Closed":
             return (L10n.authored_7cfc8e8c9338f2af, [])
+        case "Settled Accounts":
+            return (L10n.authored_7cfd3ce0fd414d03, [])
         case "Sanctuary":
             return (L10n.authored_7dba23b81be9767b, [])
         case "Iron Writ":
             return (L10n.authored_7dc9187030ef74f0, [])
         case "Floor Cleared":
             return (L10n.authored_7f4507333e6956f3, [])
+        case "Hungering Ruby":
+            return (L10n.authored_806c8eb7ba144234, [])
         case "Crystal Geode":
             return (L10n.authored_810f54d91bb0f8fd, [])
         case "Venom":
@@ -1957,6 +2037,8 @@ public enum ContentCopy {
             return (L10n.authored_84db54a03c7a660e(3), [3])
         case "Study Spores":
             return (L10n.authored_85aa5b8a423af161, [])
+        case "Below half Health, your attacks with guaranteed Leech deal 25% more damage":
+            return (L10n.authored_870d2f791dc3cb38(25), [25])
         case "Take the Salts":
             return (L10n.authored_8773896289988b23, [])
         case "Harvest Caps":
@@ -1979,6 +2061,8 @@ public enum ContentCopy {
             return (L10n.authored_8dbf5b8fa6a4dbf0, [])
         case "Bloodember Pendant":
             return (L10n.authored_8e3456a2a3dbb3fc, [])
+        case "Against Burning enemies, half the Freeze attack damage absorbed by Block still builds Freeze":
+            return (L10n.authored_8ee2bd9e41aa6cdb, [])
         case "Wisdom Tree":
             return (L10n.authored_8ef17f3c9f07adf7, [])
         case "The shop could not be opened\nYour progress is preserved", "The shop could not be opened. Your progress is preserved.":
@@ -2095,6 +2179,8 @@ public enum ContentCopy {
             return (L10n.authored_ac407f97f61aff74(1), [1])
         case "Refresh the board and choose another contract", "Refresh the board and choose another contract.":
             return (L10n.authored_ac6e0bc76ccbb455, [])
+        case "Stun card attacks convert half the enemy’s Freeze buildup into additional damage":
+            return (L10n.authored_acd15c67f7476ae2, [])
         case "Drops Armor":
             return (L10n.authored_ad2cce5b85dde1ce, [])
         case "Toxic Shock":
@@ -2111,6 +2197,8 @@ public enum ContentCopy {
             return (L10n.authored_b24c00a9c96c0939, [])
         case "Oathkeeper":
             return (L10n.authored_b2bb706ded7a2785, [])
+        case "Gain Thorns equal to half the damage enemy Block absorbs from your Physical card attacks":
+            return (L10n.authored_b3c5bcfb247d2d7a, [])
         case "Ossuary":
             return (L10n.authored_b3f14aac09c6dd3f, [])
         case "Sacred Writ":
@@ -2193,6 +2281,8 @@ public enum ContentCopy {
             return (L10n.authored_d4ec48f0ccf3b165, [])
         case "Attacks Purge":
             return (L10n.authored_d5b81540d53688ba, [])
+        case "When Freeze makes the enemy skip an action, restore 1 extra Mana at your next refill":
+            return (L10n.authored_d66f37e0ed393ed2(1), [1])
         case "Fairy Ring":
             return (L10n.authored_d6e03d5a1d3f8397, [])
         case "The first time each turn your Block absorbs attack damage, immediately use your Basic ability":
@@ -2235,10 +2325,14 @@ public enum ContentCopy {
             return (L10n.authored_e1890123b84952fa, [])
         case "Gain 4 Block\nRestore 5 Health to the lowest-Health ally\nDeal 5 Holy damage":
             return (L10n.authored_e490f38a43edadca(4, 5, 5), [4, 5, 5])
+        case "While your ally lives, your Physical card attacks remove twice as much enemy Block":
+            return (L10n.authored_e4d6e43b8e2082da, [])
         case "Bonus XP":
             return (L10n.authored_e597157f439209e2, [])
         case "Anima":
             return (L10n.authored_e5aa59ddaab05e99, [])
+        case "Venombriar":
+            return (L10n.authored_e659015b4a389e4d, [])
         case "Deal 2 Physical damage\nGain 3 Block or Thorns at random":
             return (L10n.authored_e68f3b8807de2555(2, 3), [2, 3])
         case "Sunstone":
@@ -2253,6 +2347,8 @@ public enum ContentCopy {
             return (L10n.authored_e933707d1971c6aa, [])
         case "Deal 7 Burn, Freeze, or Bleed damage":
             return (L10n.authored_e98d4de60587bae6(7), [7])
+        case "Borrowed Time":
+            return (L10n.authored_eb259120f15629d9, [])
         case "Deal 1 bonus Physical damage\nYour Physical damage ignores 1% of enemy damage reduction":
             return (L10n.authored_ed3d3375c0b3d283(1, 1), [1, 1])
         case "Learn Melody":
@@ -2263,10 +2359,16 @@ public enum ContentCopy {
             return (L10n.authored_ef9302e39f3bd3ae, [])
         case "Trinket Hoard":
             return (L10n.authored_ef956b310f7bebe7, [])
+        case "Breachcall":
+            return (L10n.authored_f00f1048e9711837, [])
+        case "At full Health, a damaging Holy attack Cleanses one harmful effect from you":
+            return (L10n.authored_f03f78f2e58c8703, [])
         case "Wild Strikes":
             return (L10n.authored_f07531511a019d4e, [])
         case "Break Crust":
             return (L10n.authored_f0f02bc5904e95bb, [])
+        case "The Pilgrim’s Vow":
+            return (L10n.authored_f19dc8b4405af08e, [])
         case "Pyromancy":
             return (L10n.authored_f1b00ff683214895, [])
         case "Shatter":
@@ -2277,8 +2379,12 @@ public enum ContentCopy {
             return (L10n.authored_f4143fb73016de0a, [])
         case "Scholar's Toll":
             return (L10n.authored_f53556e9290596cc, [])
+        case "Gaining Gold in combat prepares your next damaging Holy card attack to Critically Hit":
+            return (L10n.authored_f58270ce18eb559f, [])
         case "Drops Burn items":
             return (L10n.authored_f60cb0eba27b5239, [])
+        case "At the end of your turn, deal Freeze damage equal to half your unspent Mana":
+            return (L10n.authored_f68c84173781b44a, [])
         case "Siphon":
             return (L10n.authored_f74d743a8ee62ab6, [])
         case "Remedies":
@@ -2959,10 +3065,20 @@ public enum ContentCopy {
             return (L10n.homestead_nodes_wooltailoring_4_bonus_title(20), [20])
         case "Insulated Workroom":
             return (L10n.homestead_nodes_wooltailoring_4_stage_name, [])
+        case "Ashen Coat":
+            return (L10n.item_bases_ashen_coat_name, [])
+        case "Barbed Fang":
+            return (L10n.item_bases_barbed_fang_name, [])
+        case "Bloodglass Lancet":
+            return (L10n.item_bases_bloodglass_lancet_name, [])
         case "Bone Charm":
             return (L10n.item_bases_bone_charm_name, [])
         case "Brass Censer":
             return (L10n.item_bases_brass_censer_name, [])
+        case "Chainmail":
+            return (L10n.item_bases_chainmail_name, [])
+        case "Coin Brooch":
+            return (L10n.item_bases_coin_brooch_name, [])
         case "Companion's Collar":
             return (L10n.item_bases_companions_collar_name, [])
         case "Crossbow":
@@ -2971,12 +3087,18 @@ public enum ContentCopy {
             return (L10n.item_bases_cutpurse_knife_name, [])
         case "Dagger":
             return (L10n.item_bases_dagger_name, [])
+        case "Dancer's Slipper":
+            return (L10n.item_bases_dancers_slipper_name, [])
         case "Double Axe":
             return (L10n.item_bases_double_axe_name, [])
+        case "Dueling Rapier":
+            return (L10n.item_bases_dueling_rapier_name, [])
         case "Emerald Amulet":
             return (L10n.item_bases_emerald_amulet_name, [])
         case "Emerald Ring":
             return (L10n.item_bases_emerald_ring_name, [])
+        case "Falconer’s Whistle":
+            return (L10n.item_bases_falconers_whistle_name, [])
         case "Flail":
             return (L10n.item_bases_flail_name, [])
         case "Frozen Pocketwatch":
@@ -2985,6 +3107,10 @@ public enum ContentCopy {
             return (L10n.item_bases_greatsword_name, [])
         case "Grove's Favor":
             return (L10n.item_bases_groves_favor_name, [])
+        case "Guard's Pennant":
+            return (L10n.item_bases_guards_pennant_name, [])
+        case "Harvest Scythe":
+            return (L10n.item_bases_harvest_scythe_name, [])
         case "Hatchet":
             return (L10n.item_bases_hatchet_name, [])
         case "Icy Heart":
@@ -3005,6 +3131,8 @@ public enum ContentCopy {
             return (L10n.item_bases_lucky_clover_name, [])
         case "Mace":
             return (L10n.item_bases_mace_name, [])
+        case "Mender's Bobbin":
+            return (L10n.item_bases_menders_bobbin_name, [])
         case "Merchant's Favor":
             return (L10n.item_bases_merchants_favor_name, [])
         case "Meteorite":
@@ -3013,12 +3141,18 @@ public enum ContentCopy {
             return (L10n.item_bases_mortar_and_pestle_name, [])
         case "Obsidian Hammer":
             return (L10n.item_bases_obsidian_hammer_name, [])
+        case "Packhunter's Fletching":
+            return (L10n.item_bases_packhunters_fletching_name, [])
         case "Parasitic Bloom":
             return (L10n.item_bases_parasitic_bloom_name, [])
+        case "Pilgrim’s Mantle":
+            return (L10n.item_bases_pilgrims_mantle_name, [])
         case "Plague Doctor's Mask":
             return (L10n.item_bases_plague_doctors_mask_name, [])
         case "Plate Armor":
             return (L10n.item_bases_plate_armor_name, [])
+        case "Quench Tongs":
+            return (L10n.item_bases_quench_tongs_name, [])
         case "Quiver":
             return (L10n.item_bases_quiver_name, [])
         case "Recurve Bow":
@@ -3029,6 +3163,8 @@ public enum ContentCopy {
             return (L10n.item_bases_ruby_amulet_name, [])
         case "Ruby Ring":
             return (L10n.item_bases_ruby_ring_name, [])
+        case "Runeweave Robe":
+            return (L10n.item_bases_runeweave_robe_name, [])
         case "Runic Quill":
             return (L10n.item_bases_runic_quill_name, [])
         case "Sapphire Amulet":
@@ -3051,6 +3187,10 @@ public enum ContentCopy {
             return (L10n.item_bases_sundering_charm_name, [])
         case "Tattered Pages":
             return (L10n.item_bases_tattered_pages_name, [])
+        case "Thornbow":
+            return (L10n.item_bases_thornbow_name, [])
+        case "Thornwood Shield":
+            return (L10n.item_bases_thornwood_shield_name, [])
         case "Thunderstone":
             return (L10n.item_bases_thunderstone_name, [])
         case "Topaz Amulet":
@@ -3059,6 +3199,8 @@ public enum ContentCopy {
             return (L10n.item_bases_topaz_ring_name, [])
         case "Vanguard's Crest":
             return (L10n.item_bases_vanguards_crest_name, [])
+        case "Venom Flask":
+            return (L10n.item_bases_venom_flask_name, [])
         case "Wand":
             return (L10n.item_bases_wand_name, [])
         case "Wishing Well Coin":
@@ -5059,6 +5201,7 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Your Burn deals ", regex: try? NSRegularExpression(pattern: "^Your\\ Burn\\ deals\\ ([0-9]+)\\ additional\\ damage\\ to\\ Poisoned\\ enemies$"), count: 1, make: { values in L10n.affixes_ashen_wake_astral_description(values[0]) }),
         NumericTemplate(prefix: "Your Burn loses up to ", regex: try? NSRegularExpression(pattern: "^Your\\ Burn\\ loses\\ up\\ to\\ ([0-9]+)\\ less\\ potency\\ on\\ its\\ first\\ tick$"), count: 1, make: { values in L10n.affixes_banked_ember_astral_description(values[0]) }),
         NumericTemplate(prefix: "Increase Thorns damage by ", regex: try? NSRegularExpression(pattern: "^Increase\\ Thorns\\ damage\\ by\\ ([0-9]+)$"), count: 1, make: { values in L10n.affixes_barbed_astral_description(values[0]) }),
+        NumericTemplate(prefix: "Your Poison ", regex: try? NSRegularExpression(pattern: "^Your\\ Poison\\ cards?\\ hits\\ add\\ ([0-9]+)\\ extra\\ Poison\\ to\\ Bleeding\\ enemies$"), count: 1, make: { values in L10n.affixes_barbed_fang_astral_description(values[0]) }),
         NumericTemplate(prefix: "Start combat with ", regex: try? NSRegularExpression(pattern: "^Start\\ combat\\ with\\ ([0-9]+)\\ Block$"), count: 1, make: { values in L10n.affixes_bastioned_astral_description(values[0]) }),
         NumericTemplate(prefix: "Your first Holy attack that deals Health damage each ", regex: try? NSRegularExpression(pattern: "^Your\\ first\\ Holy\\ attack\\ that\\ deals\\ Health\\ damage\\ each\\ turns?\\ restores\\ ([0-9]+)\\ Health\\ to\\ the\\ lowest\\-Health\\ ally$"), count: 1, make: { values in L10n.affixes_beacon_astral_description(values[0]) }),
         NumericTemplate(prefix: "Increase your Companion's Physical damage by ", regex: try? NSRegularExpression(pattern: "^Increase\\ your\\ Companion's\\ Physical\\ damage\\ by\\ ([0-9]+)$"), count: 1, make: { values in L10n.affixes_beastbond_astral_description(values[0]) }),
@@ -5067,6 +5210,7 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Your Bleed attacks deal ", regex: try? NSRegularExpression(pattern: "^Your\\ Bleed\\ attacks\\ deal\\ ([0-9]+)\\ additional\\ damage\\ to\\ enemies\\ without\\ Bleed$"), count: 1, make: { values in L10n.affixes_blood_groove_astral_description(values[0]) }),
         NumericTemplate(prefix: "Leech has a ", regex: try? NSRegularExpression(pattern: "^Leech\\ has\\ a\\ ([0-9]+)%\\ chance\\ to\\ grant\\ ([0-9]+)\\ Gold$"), count: 2, make: { values in L10n.affixes_blood_price_astral_description(values[0], values[1]) }),
         NumericTemplate(prefix: "Restore ", regex: try? NSRegularExpression(pattern: "^Restore\\ ([0-9]+)\\ additional\\ Health\\ when\\ you\\ Leech$"), count: 1, make: { values in L10n.affixes_bloodbound_astral_description(values[0]) }),
+        NumericTemplate(prefix: "Paying Health for a ", regex: try? NSRegularExpression(pattern: "^Paying\\ Health\\ for\\ a\\ cards?\\ applies\\ ([0-9]+)\\ Bleed\\ to\\ the\\ enemy$"), count: 1, make: { values in L10n.affixes_bloodglass_lancet_astral_description(values[0]) }),
         NumericTemplate(prefix: "Physical attacks that damage Health have a ", regex: try? NSRegularExpression(pattern: "^Physical\\ attacks\\ that\\ damage\\ Health\\ have\\ a\\ ([0-9]+)%\\ chance\\ to\\ deal\\ ([0-9]+)\\ Bleed\\ damage$"), count: 2, make: { values in L10n.affixes_bloodletting_astral_description(values[0], values[1]) }),
         NumericTemplate(prefix: "When Leech restores Health while you have no Thorns, gain ", regex: try? NSRegularExpression(pattern: "^When\\ Leech\\ restores\\ Health\\ while\\ you\\ have\\ no\\ Thorns,\\ gain\\ ([0-9]+)\\ Thorns$"), count: 1, make: { values in L10n.affixes_bloodroot_astral_description(values[0]) }),
         NumericTemplate(prefix: "Leech restores ", regex: try? NSRegularExpression(pattern: "^Leech\\ restores\\ ([0-9]+)\\ additional\\ Health$"), count: 1, make: { values in L10n.affixes_bloodstone_astral_description(values[0]) }),
@@ -5087,6 +5231,7 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Increase Holy damage by ", regex: try? NSRegularExpression(pattern: "^Increase\\ Holy\\ damage\\ by\\ ([0-9]+)$"), count: 1, make: { values in L10n.affixes_consecrated_astral_description(values[0]) }),
         NumericTemplate(prefix: "Poison has a ", regex: try? NSRegularExpression(pattern: "^Poison\\ has\\ a\\ ([0-9]+)%\\ chance\\ to\\ increase\\ instead\\ of\\ decreasing$"), count: 1, make: { values in L10n.affixes_contagion_astral_description(values[0]) }),
         NumericTemplate(prefix: "Bleed damage has a ", regex: try? NSRegularExpression(pattern: "^Bleed\\ damage\\ has\\ a\\ ([0-9]+)%\\ chance\\ to\\ also\\ steal\\ Gold$"), count: 1, make: { values in L10n.affixes_cutpurse_knife_astral_description(values[0]) }),
+        NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)%\\ Dodge\\ chance\\ while\\ you\\ have\\ Mana$"), count: 1, make: { values in L10n.affixes_dancers_slipper_astral_description(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ additional\\ damage\\ while\\ the\\ enemy\\ is\\ Stunned$"), count: 1, make: { values in L10n.affixes_dazed_astral_description(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Block\\ when\\ on\\ Death's\\ Door$"), count: 1, make: { values in L10n.affixes_deathgrip_astral_description(values[0]) }),
         NumericTemplate(prefix: "While at full Mana, keep ", regex: try? NSRegularExpression(pattern: "^While\\ at\\ full\\ Mana,\\ keep\\ ([0-9]+)%\\ of\\ your\\ Block\\ between\\ turns?$"), count: 1, make: { values in L10n.affixes_deepwell_astral_description(values[0]) }),
@@ -5121,10 +5266,12 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)%\\ Critical\\ chance\\\nGain\\ ([0-9]+)\\ Gold\\ on\\ Critical\\ Hit$"), count: 2, make: { values in L10n.affixes_lucky_clover_astral_description(values[0], values[1]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ bonus\\ Holy\\ damage\\\nTake\\ ([0-9]+)%\\ less\\ Holy\\ damage$"), count: 2, make: { values in L10n.affixes_martyrs_astral_description(values[0], values[1]) }),
         NumericTemplate(prefix: "Attacks gain ", regex: try? NSRegularExpression(pattern: "^Attacks\\ gain\\ ([0-9]+)\\ damage\\ while\\ the\\ enemy\\ has\\ more\\ Block\\ than\\ you$"), count: 1, make: { values in L10n.affixes_measured_astral_description(values[0]) }),
+        NumericTemplate(prefix: "Your healing ", regex: try? NSRegularExpression(pattern: "^Your\\ healing\\ cards?\\ restore\\ ([0-9]+)\\ additional\\ Health\\ once\\ per\\ play$"), count: 1, make: { values in L10n.affixes_menders_bobbin_astral_description(values[0]) }),
         NumericTemplate(prefix: "On victory, gain ", regex: try? NSRegularExpression(pattern: "^On\\ victory,\\ gain\\ ([0-9]+)\\ Gold\\ for\\ each\\ different\\ cards?\\ you\\ played,\\ up\\ to\\ ([0-9]+)$"), count: 2, make: { values in L10n.affixes_merchants_favor_astral_description(values[0], values[1]) }),
         NumericTemplate(prefix: "Restore ", regex: try? NSRegularExpression(pattern: "^Restore\\ ([0-9]+)\\ additional\\ Health\\ while\\ the\\ enemy\\ is\\ Stunned\\ or\\ Frozen$"), count: 1, make: { values in L10n.affixes_merciful_astral_description(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)%\\ more\\ Block\\ while\\ your\\ ally\\ has\\ Block$"), count: 1, make: { values in L10n.affixes_mutual_astral_description(values[0]) }),
         NumericTemplate(prefix: "Purge ", regex: try? NSRegularExpression(pattern: "^Purge\\ ([0-9]+)\\ buffs?\\ when\\ you\\ deal\\ Holy\\ damage$"), count: 1, make: { values in L10n.affixes_nullifying_astral_description(values[0]) }),
+        NumericTemplate(prefix: "Your ranged Physical ", regex: try? NSRegularExpression(pattern: "^Your\\ ranged\\ Physical\\ cards?\\ attacks\\ deal\\ ([0-9]+)\\ more\\ damage\\ while\\ your\\ ally\\ lives$"), count: 1, make: { values in L10n.affixes_packhunters_fletching_astral_description(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Gold\\ when\\ you\\ Dodge$"), count: 1, make: { values in L10n.affixes_payday_astral_description(values[0]) }),
         NumericTemplate(prefix: "Attacks gain ", regex: try? NSRegularExpression(pattern: "^Attacks\\ gain\\ ([0-9]+)\\ damage\\ when\\ their\\ type\\ differs\\ from\\ your\\ previous\\ attack$"), count: 1, make: { values in L10n.affixes_prismatic_astral_description(values[0]) }),
         NumericTemplate(prefix: "When your Block breaks, deal ", regex: try? NSRegularExpression(pattern: "^When\\ your\\ Block\\ breaks,\\ deal\\ ([0-9]+)\\ Stun\\ damage\\ to\\ the\\ attacker$"), count: 1, make: { values in L10n.affixes_reactive_astral_description(values[0]) }),
@@ -5179,6 +5326,7 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Dodging adds ", regex: try? NSRegularExpression(pattern: "^Dodging\\ adds\\ ([0-9]+)\\ damage\\ to\\ your\\ next\\ Stun\\ attack$"), count: 1, make: { values in L10n.affixes_whiplash_astral_description(values[0]) }),
         NumericTemplate(prefix: "Restore ", regex: try? NSRegularExpression(pattern: "^Restore\\ ([0-9]+)\\ Health\\ when\\ you\\ gain\\ Gold$"), count: 1, make: { values in L10n.affixes_windfall_astral_description(values[0]) }),
         NumericTemplate(prefix: "On victory, gain ", regex: try? NSRegularExpression(pattern: "^On\\ victory,\\ gain\\ ([0-9]+)\\ Gold\\ or\\ gain\\ ([0-9]+)\\ Gold$"), count: 2, make: { values in L10n.affixes_wishing_well_coin_astral_description(values[0], values[1]) }),
+        NumericTemplate(prefix: "Each unspent Mana protects ", regex: try? NSRegularExpression(pattern: "^Each\\ unspent\\ Mana\\ protects\\ ([0-9]+)\\ Block\\ from\\ turns?\\-end\\ decay$"), count: 1, make: { values in L10n.authored_094d506477fc6c5b(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Block\\\nGain\\ ([0-9]+)\\ more\\ if\\ you\\ gained\\ Gold\\ this\\ turns?$"), count: 2, make: { values in L10n.authored_0c6b172c72634036(values[0], values[1]) }),
         NumericTemplate(prefix: "Burn, Freeze, or Holy damage has a ", regex: try? NSRegularExpression(pattern: "^Burn,\\ Freeze,\\ or\\ Holy\\ damage\\ has\\ a\\ ([0-9]+)%\\ chance\\ to\\ restore\\ ([0-9]+)\\ Mana\\ to\\ the\\ wearer$"), count: 2, make: { values in L10n.authored_0dcca8be276ca533(values[0], values[1]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Holy\\ damage\\\nPurge\\ ([0-9]+)\\ buffs?\\ from\\ the\\ enemy$"), count: 2, make: { values in L10n.authored_128a299334d9ba34(values[0], values[1]) }),
@@ -5187,23 +5335,30 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Freeze\\ damage\\\nDoubled\\ against\\ Frozen\\ enemies$"), count: 1, make: { values in L10n.authored_1d9a045f72b4811e(values[0]) }),
         NumericTemplate(prefix: "Your next Poison attack gains bonus damage equal to ", regex: try? NSRegularExpression(pattern: "^Your\\ next\\ Poison\\ attack\\ gains\\ bonus\\ damage\\ equal\\ to\\ ([0-9]+)%\\ of\\ your\\ latest\\ healing\\ received$"), count: 1, make: { values in L10n.authored_2342c42e3288a7fd(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Burn\\ damage\\\nDoubled\\ if\\ enemy\\ was\\ not\\ Burning$"), count: 1, make: { values in L10n.authored_28d1d781324c2c4f(values[0]) }),
+        NumericTemplate(prefix: "Your only Physical attack ", regex: try? NSRegularExpression(pattern: "^Your\\ only\\ Physical\\ attack\\ cards?\\ in\\ hand\\ deals\\ ([0-9]+)%\\ more\\ Physical\\ damage$"), count: 1, make: { values in L10n.authored_29286517fc447d96(values[0]) }),
+        NumericTemplate(prefix: "Your natural Bleed ticks Leech ", regex: try? NSRegularExpression(pattern: "^Your\\ natural\\ Bleed\\ ticks\\ Leech\\ ([0-9]+)%\\ of\\ enemy\\ Health\\ lost$"), count: 1, make: { values in L10n.authored_2fbfe1d3c5210851(values[0]) }),
         NumericTemplate(prefix: "Roll an ", regex: try? NSRegularExpression(pattern: "^Roll\\ an\\ ([0-9]+)\\-sided\\ die\\\nGain\\ that\\ much\\ Block\\ and\\ Thorns\\\nDraw\\ a\\ cards?$"), count: 1, make: { values in L10n.authored_33ae3045806f0c59(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Burn\\ or\\ Poison\\ damage\\ at\\ random$"), count: 1, make: { values in L10n.authored_396d8d761b8ce3b3(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Physical\\ damage\\\nCritically\\ Hit\\ enemies\\ at\\ full\\ Health$"), count: 1, make: { values in L10n.authored_42ebbca84976791e(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Holy\\ or\\ Burn\\ damage\\\nRestore\\ ([0-9]+)\\ Health\\ to\\ each\\ ally$"), count: 2, make: { values in L10n.authored_449ef1fc60522bc9(values[0], values[1]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Burn\\ damage\\\nDetonate\\ all\\ enemy\\ Burn$"), count: 1, make: { values in L10n.authored_4d63b3ccc30f5966(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Burn\\ damage\\\nGain\\ ([0-9]+)\\ Block\\ and\\ Thorns$"), count: 2, make: { values in L10n.authored_4ed2da52b01bbd9f(values[0], values[1]) }),
+        NumericTemplate(prefix: "Physical attacks gain damage equal to ", regex: try? NSRegularExpression(pattern: "^Physical\\ attacks\\ gain\\ damage\\ equal\\ to\\ ([0-9]+)%\\ of\\ enemy\\ Bleed\\ potency$"), count: 1, make: { values in L10n.authored_551b6c243e7d2651(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Freeze\\ damage\\\nDraw\\ a\\ cards?\\ if\\ the\\ enemy\\ is\\ Frozen$"), count: 1, make: { values in L10n.authored_571d6a1b2c939913(values[0]) }),
+        NumericTemplate(prefix: "Your Poison ", regex: try? NSRegularExpression(pattern: "^Your\\ Poison\\ cards?\\ attacks\\ gain\\ damage\\ equal\\ to\\ ([0-9]+)%\\ of\\ your\\ Thorns$"), count: 1, make: { values in L10n.authored_6a664d57c7f1875f(values[0]) }),
         NumericTemplate(prefix: "Purge all ", regex: try? NSRegularExpression(pattern: "^Purge\\ all\\ buffs?\\ when\\ you\\ Stun\\ an\\ enemy\\\nDeal\\ ([0-9]+)\\ Holy\\ damage\\ per\\ buffs?\\ removed$"), count: 1, make: { values in L10n.authored_6ad421ff35f8ad4b(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Bleed\\ damage\\\nReduces\\ Health\\ restored\\ by\\ enemies\\ by\\ ([0-9]+)%\\ for\\ ([0-9]+)\\ turns?$"), count: 3, make: { values in L10n.authored_6ee786aa7f7a23c9(values[0], values[1], values[2]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Bleed\\ or\\ Poison\\ damage\\\nLeech$"), count: 1, make: { values in L10n.authored_792968de8ef3ff99(values[0]) }),
+        NumericTemplate(prefix: "Stealing Gold from a surviving enemy restores ", regex: try? NSRegularExpression(pattern: "^Stealing\\ Gold\\ from\\ a\\ surviving\\ enemy\\ restores\\ ([0-9]+)\\ Mana$"), count: 1, make: { values in L10n.authored_7b47a6f9235013b0(values[0]) }),
         NumericTemplate(prefix: "When empowering a Freeze ", regex: try? NSRegularExpression(pattern: "^When\\ empowering\\ a\\ Freeze\\ cards?,\\ spend\\ ([0-9]+)\\ Block\\ per\\ missing\\ Mana$"), count: 1, make: { values in L10n.authored_84db54a03c7a660e(values[0]) }),
+        NumericTemplate(prefix: "Below half Health, your attacks with guaranteed Leech deal ", regex: try? NSRegularExpression(pattern: "^Below\\ half\\ Health,\\ your\\ attacks\\ with\\ guaranteed\\ Leech\\ deal\\ ([0-9]+)%\\ more\\ damage$"), count: 1, make: { values in L10n.authored_870d2f791dc3cb38(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ to\\ ([0-9]+)\\ Burn\\ damage$"), count: 2, make: { values in L10n.authored_a54f62394e652e95(values[0], values[1]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Physical\\ damage\\\nDraw\\ a\\ cards?\\ from\\ your\\ ally's\\ deck\\\nIf\\ unavailable,\\ draw\\ from\\ your\\ deck$"), count: 1, make: { values in L10n.authored_afae16a3cf881d1d(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Bleed\\ or\\ Poison\\ damage$"), count: 1, make: { values in L10n.authored_c080d90520506e89(values[0]) }),
         NumericTemplate(prefix: "Halve enemy Block\nDeal ", regex: try? NSRegularExpression(pattern: "^Halve\\ enemy\\ Block\\\nDeal\\ ([0-9]+)\\ Physical\\ damage$"), count: 1, make: { values in L10n.authored_c1c75f2574d8fb56(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Bleed\\ damage\\\nYour\\ next\\ attack\\ has\\ Leech$"), count: 1, make: { values in L10n.authored_c5ec2efd91341d6c(values[0]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Bleed\\ damage\\\nDeal\\ Stun\\ instead\\ against\\ enemies\\ with\\ Block$"), count: 1, make: { values in L10n.authored_c73204111b3bec52(values[0]) }),
+        NumericTemplate(prefix: "When Freeze makes the enemy skip an action, restore ", regex: try? NSRegularExpression(pattern: "^When\\ Freeze\\ makes\\ the\\ enemy\\ skip\\ an\\ action,\\ restore\\ ([0-9]+)\\ extra\\ Mana\\ at\\ your\\ next\\ refill$"), count: 1, make: { values in L10n.authored_d66f37e0ed393ed2(values[0]) }),
         NumericTemplate(prefix: "Lose ", regex: try? NSRegularExpression(pattern: "^Lose\\ ([0-9]+)\\ Health\\\nDeal\\ ([0-9]+)\\ Bleed\\ damage\\\nDraw\\ a\\ cards?$"), count: 2, make: { values in L10n.authored_d81ccd40d340713a(values[0], values[1]) }),
         NumericTemplate(prefix: "Cleanse the ally with the most ", regex: try? NSRegularExpression(pattern: "^Cleanse\\ the\\ ally\\ with\\ the\\ most\\ debuffs?\\\nRestore\\ ([0-9]+)\\ Health\\\nDraw\\ ([0-9]+)\\ cards?$"), count: 2, make: { values in L10n.authored_d81e4149c4b3b5dd(values[0], values[1]) }),
         NumericTemplate(prefix: "Holy damage causes Stun build-up and steals ", regex: try? NSRegularExpression(pattern: "^Holy\\ damage\\ causes\\ Stun\\ build\\-up\\ and\\ steals\\ ([0-9]+)\\ Gold\\ when\\ it\\ Stuns\\ an\\ enemy$"), count: 1, make: { values in L10n.authored_d8dc8b523964f2d6(values[0]) }),

@@ -62,6 +62,7 @@ package enum CombatActivationClaim: Hashable, Sendable {
     case jackpot
     case lightFingered
     case lingeringBlessing
+    case mendingThread
     case livingArchive
     case loyalCompanion
     case luckyStrike

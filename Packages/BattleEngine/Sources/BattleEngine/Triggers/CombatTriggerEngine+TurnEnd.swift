@@ -9,6 +9,11 @@ package extension CombatTriggerEngine {
             guard context.roster[owner].isAlive else { continue }
             let triggers = context.modifiers(for: actor.id).triggers
             let mana = context.roster[owner].currentMana
+            let freeze = CombatRounding.scaled(mana, multiplier: triggers.endTurnManaFreezePercent)
+            if freeze > 0 {
+                await heroTalentDamage(.freeze, amount: freeze, source: actor, name: "Frostscript", in: &context)
+                guard !context.isBattleOver, context.roster[owner].isAlive else { continue }
+            }
             if triggers.unspentManaConvertsToBlock, context.roster[owner].maxMana > 0, mana > 0 {
                 emitBlock(.unspentManaConvertsToBlock, "Mana Shield", amount: min(mana, 6), to: actor, source: actor, in: &context)
             }
@@ -40,12 +45,15 @@ package extension CombatTriggerEngine {
             guard !context.isBattleOver, context.roster[owner].isAlive else { continue }
             await partyRegenHeal(actor: actor, triggers: triggers, in: &context)
             guard !context.isBattleOver, context.roster[owner].isAlive else { continue }
-            if triggers.blockPerGoldCollectedEvery > 0, context.gold > 0 {
-                let block = min(5, context.gold / triggers.blockPerGoldCollectedEvery)
-                if block > 0 {
-                    emitBlock(.blockPerGoldCollectedEvery, "Hoard Armor", amount: block, to: actor, source: actor, in: &context)
-                }
-            }
+            applyHoardArmor(actor: actor, triggers: triggers, in: &context)
+        }
+    }
+
+    private static func applyHoardArmor(actor: Combatant, triggers: CombatTraitTriggers, in context: inout BattleState) {
+        guard triggers.blockPerGoldCollectedEvery > 0 else { return }
+        let block = min(5, context.gold / triggers.blockPerGoldCollectedEvery)
+        if block > 0 {
+            emitBlock(.blockPerGoldCollectedEvery, "Hoard Armor", amount: block, to: actor, source: actor, in: &context)
         }
     }
 

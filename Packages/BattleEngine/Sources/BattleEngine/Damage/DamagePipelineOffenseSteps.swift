@@ -20,6 +20,7 @@ package extension DamagePipeline {
             )
             state.remaining = SaturatedArithmetic.saturatingAdd(state.remaining, bonus)
         }
+        UniqueCombatEngine.applyExpansionDamage(to: &state, in: &context)
         QuietAffixRules.applyAttackBonuses(to: &state, in: &context)
         EnemyTraitEngine.applyAttackBonuses(to: &state, context: &context)
         applyPercentBonus(to: &state, in: &context)

@@ -493,6 +493,15 @@
         "kind": "int",
         "order": 116
       }
+    },
+    "directCardHealBonus": {
+      "type": "Int",
+      "affix_roll": {
+        "reason": "Fixed collectible Trinket power."
+      }
+    },
+    "naturalBleedLeechPercent": {
+      "type": "Double"
     }
   }
 }

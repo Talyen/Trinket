@@ -33,6 +33,10 @@ extension UniqueCombatEngine {
             prepared.options.guaranteedCritical = true
             context.roster[owner].uniques.patientEdgeReady = false
         }
+        if request.keyword == .holy, request.target.role == .enemy, request.options.isOrdinaryUniqueCardDamage,
+           context.roster.combatant(for: sourceID)?.uniques.holyCriticalReady == true {
+            prepared.options.guaranteedCritical = true
+        }
         if context.uniques.card?.guaranteedCritical == true {
             prepared.options.guaranteedCritical = true
         }
@@ -93,9 +97,15 @@ extension UniqueCombatEngine {
     }
 
     static func gainedGold(_ amount: Int, by actor: Combatant, in context: inout BattleState) {
-        guard amount > 0, context.modifiers(for: actor.id).triggers.goldGainedNextHolyDamage,
+        guard amount > 0,
               let owner = context.roster.participant(for: actor), owner.isPartyMember
         else { return }
-        context.roster[owner].uniques.goldDamage = SaturatedArithmetic.saturatingAdd(context.roster[owner].uniques.goldDamage, amount)
+        let triggers = context.modifiers(for: actor.id).triggers
+        if triggers.goldPreparesHolyCritical {
+            context.roster[owner].uniques.holyCriticalReady = true
+        }
+        if triggers.goldGainedNextHolyDamage {
+            context.roster[owner].uniques.goldDamage = SaturatedArithmetic.saturatingAdd(context.roster[owner].uniques.goldDamage, amount)
+        }
     }
 }

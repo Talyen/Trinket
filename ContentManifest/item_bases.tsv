@@ -52,3 +52,21 @@ tattered_pages	Tattered Pages	trinket		burn
 thunderstone	Thunderstone	trinket		physical,stun
 vanguards_crest	Vanguard's Crest	trinket		physical,block
 wishing_well_coin	Wishing Well Coin	trinket		gold
+dueling_rapier	Dueling Rapier	weapon	one_handed	physical,dodge,bleed
+harvest_scythe	Harvest Scythe	weapon	two_handed	physical,bleed,leech
+thornbow	Thornbow	weapon	two_handed	physical,thorns,bleed
+venom_flask	Venom Flask	weapon	off_hand	poison,bleed
+thornwood_shield	Thornwood Shield	weapon	off_hand	thorns,block
+chainmail	Chainmail	armor		physical,block,health
+runeweave_robe	Runeweave Robe	armor		mana,freeze,block
+pilgrims_mantle	Pilgrim’s Mantle	armor		holy,health,cleanse,block
+ashen_coat	Ashen Coat	armor		burn,block,health
+coin_brooch	Coin Brooch	accessory		gold,mana
+falconers_whistle	Falconer’s Whistle	accessory		physical,health
+dancers_slipper	Dancer's Slipper	trinket		mana,dodge
+packhunters_fletching	Packhunter's Fletching	trinket		physical
+quench_tongs	Quench Tongs	trinket		freeze,burn
+bloodglass_lancet	Bloodglass Lancet	trinket		bleed,health
+barbed_fang	Barbed Fang	trinket		poison,bleed
+guards_pennant	Guard's Pennant	trinket		block
+menders_bobbin	Mender's Bobbin	trinket		health

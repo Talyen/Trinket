@@ -139,6 +139,13 @@ extension BattleTurnEngine {
         actor: Combatant,
         context: inout BattleState,
     ) async -> DamageComponentOutcome {
+        let poisonBonus: Int = if prepared.keyword == .poison, prepared.target.role == .enemy,
+                                  prepared.request.options.isCardAttack,
+                                  context.roster.hasAffliction(.bleed, on: prepared.target) {
+            context.modifiers(for: actor.id).triggers.cardPoisonPotencyAgainstBleed
+        } else {
+            0
+        }
         let damageOutcome = await context.resolveDamage(prepared.request)
         if damageOutcome.isCritical {
             context.resolution.recordCardAttackCritical(by: actor.id)
@@ -174,7 +181,7 @@ extension BattleTurnEngine {
             await applyDoTStackFromDamage(
                 keyword: prepared.keyword,
                 potency: prepared.keyword == .burn || prepared.keyword == .poison
-                    ? dealt : prepared.stackPotency,
+                    ? (dealt > 0 ? SaturatedArithmetic.saturatingAdd(dealt, poisonBonus) : 0) : prepared.stackPotency,
                 to: prepared.target,
                 sourceActorID: actor.id,
                 isCritical: damageOutcome.isCritical,

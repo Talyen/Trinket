@@ -5,7 +5,7 @@ import TrinketCore
 enum ItemAffixCatalogGenerated {
     static let definitions: [ItemAffixDefinition] = {
         var list = [ItemAffixDefinition]()
-        list.reserveCapacity(150)
+        list.reserveCapacity(157)
         list.append(contentsOf: chunk0())
         list.append(contentsOf: chunk1())
         list.append(contentsOf: chunk2())
@@ -1451,6 +1451,69 @@ enum ItemAffixCatalogGenerated {
             weight: 8,
             basic: ItemAffixPower(description: "Draw 1 card from your ally's deck when your Stun makes an enemy skip an action", modifiers: [], triggers: CombatTraitTriggers { $0.stunSkipDrawsAllyCard = true }),
             astral: ItemAffixPower(description: "Draw 1 card from your ally's deck when your Stun makes an enemy skip an action", modifiers: [], triggers: CombatTraitTriggers { $0.stunSkipDrawsAllyCard = true })
+        ),
+        ItemAffixCatalog.affix(
+            id: "dancers_slipper",
+            title: "Light Footwork",
+            slot: .trinket,
+            keywords: [.mana, .dodge],
+            weight: 1,
+            basic: ItemAffixPower(description: "Gain 10% Dodge chance while you have Mana", modifiers: [], triggers: CombatTraitTriggers { $0.manaHeldDodgeChance = 0.10 }),
+            astral: ItemAffixPower(description: "Gain 10% Dodge chance while you have Mana", modifiers: [], triggers: CombatTraitTriggers { $0.manaHeldDodgeChance = 0.10 })
+        ),
+        ItemAffixCatalog.affix(
+            id: "packhunters_fletching",
+            title: "Hunting Pair",
+            slot: .trinket,
+            keywords: [.physical],
+            weight: 1,
+            basic: ItemAffixPower(description: "Your ranged Physical card attacks deal 1 more damage while your ally lives", modifiers: [], triggers: CombatTraitTriggers { $0.rangedPartnerAttackBonus = 1 }),
+            astral: ItemAffixPower(description: "Your ranged Physical card attacks deal 1 more damage while your ally lives", modifiers: [], triggers: CombatTraitTriggers { $0.rangedPartnerAttackBonus = 1 })
+        ),
+        ItemAffixCatalog.affix(
+            id: "quench_tongs",
+            title: "Thermal Quench",
+            slot: .trinket,
+            keywords: [.freeze, .burn],
+            weight: 1,
+            basic: ItemAffixPower(description: "When you Freeze an enemy, its remaining Burn ticks once", modifiers: [], triggers: CombatTraitTriggers { $0.burnTickOnFreeze = true }),
+            astral: ItemAffixPower(description: "When you Freeze an enemy, its remaining Burn ticks once", modifiers: [], triggers: CombatTraitTriggers { $0.burnTickOnFreeze = true })
+        ),
+        ItemAffixCatalog.affix(
+            id: "bloodglass_lancet",
+            title: "Blood Sample",
+            slot: .trinket,
+            keywords: [.bleed, .health],
+            weight: 1,
+            basic: ItemAffixPower(description: "Paying Health for a card applies 1 Bleed to the enemy", modifiers: [], triggers: CombatTraitTriggers { $0.bleedOnPaidCardHealth = 1 }),
+            astral: ItemAffixPower(description: "Paying Health for a card applies 1 Bleed to the enemy", modifiers: [], triggers: CombatTraitTriggers { $0.bleedOnPaidCardHealth = 1 })
+        ),
+        ItemAffixCatalog.affix(
+            id: "barbed_fang",
+            title: "Venom Barb",
+            slot: .trinket,
+            keywords: [.poison, .bleed],
+            weight: 1,
+            basic: ItemAffixPower(description: "Your Poison card hits add 1 extra Poison to Bleeding enemies", modifiers: [], triggers: CombatTraitTriggers { $0.cardPoisonPotencyAgainstBleed = 1 }),
+            astral: ItemAffixPower(description: "Your Poison card hits add 1 extra Poison to Bleeding enemies", modifiers: [], triggers: CombatTraitTriggers { $0.cardPoisonPotencyAgainstBleed = 1 })
+        ),
+        ItemAffixCatalog.affix(
+            id: "guards_pennant",
+            title: "Rallying Guard",
+            slot: .trinket,
+            keywords: [.block],
+            weight: 1,
+            basic: ItemAffixPower(description: "Your opening draw includes a card that grants Block if available", modifiers: [], triggers: CombatTraitTriggers { $0.openingBlockCard = true }),
+            astral: ItemAffixPower(description: "Your opening draw includes a card that grants Block if available", modifiers: [], triggers: CombatTraitTriggers { $0.openingBlockCard = true })
+        ),
+        ItemAffixCatalog.affix(
+            id: "menders_bobbin",
+            title: "Mending Thread",
+            slot: .trinket,
+            keywords: [.health],
+            weight: 1,
+            basic: ItemAffixPower(description: "Your healing cards restore 1 additional Health once per play", modifiers: [], triggers: CombatTraitTriggers { $0.directCardHealBonus = 1 }),
+            astral: ItemAffixPower(description: "Your healing cards restore 1 additional Health once per play", modifiers: [], triggers: CombatTraitTriggers { $0.directCardHealBonus = 1 })
         )
         ]
     }

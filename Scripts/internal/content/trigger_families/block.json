@@ -417,6 +417,21 @@
         "kind": "percent",
         "order": 121
       }
+    },
+    "openingBlockCard": {
+      "type": "Bool",
+      "affix_roll": {
+        "reason": "Fixed collectible Trinket power."
+      }
+    },
+    "partnerPhysicalBlockBreakMultiplier": {
+      "type": "Double"
+    },
+    "protectedBlockPerMana": {
+      "type": "Int"
+    },
+    "blockedPhysicalGrantsThornsPercent": {
+      "type": "Double"
     }
   }
 }

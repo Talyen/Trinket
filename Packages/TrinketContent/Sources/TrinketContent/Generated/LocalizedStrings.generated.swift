@@ -358,6 +358,18 @@ enum L10n {
         LocalizedStringResource("affixes.barbed.title", defaultValue: "Barbed", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func affixes_barbed_fang_astral_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.barbed_fang.astral_description", defaultValue: "Your <keyword id=\"poison\">Poison</keyword> card hits add <value id=\"quantity_1\">\(value1)</value> extra <keyword id=\"poison\">Poison</keyword> to <keyword id=\"bleed\">Bleeding</keyword> enemies", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func affixes_barbed_fang_basic_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.barbed_fang.basic_description", defaultValue: "Your <keyword id=\"poison\">Poison</keyword> card hits add <value id=\"quantity_1\">\(value1)</value> extra <keyword id=\"poison\">Poison</keyword> to <keyword id=\"bleed\">Bleeding</keyword> enemies", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_barbed_fang_title: LocalizedStringResource {
+        LocalizedStringResource("affixes.barbed_fang.title", defaultValue: "Venom Barb", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static func affixes_bastioned_astral_description(_ value1: Int) -> LocalizedStringResource {
         LocalizedStringResource("affixes.bastioned.astral_description", defaultValue: "Start combat with <value id=\"quantity_1\">\(value1)</value> <keyword id=\"block\">Block</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -452,6 +464,18 @@ enum L10n {
 
     static var affixes_bloodbound_title: LocalizedStringResource {
         LocalizedStringResource("affixes.bloodbound.title", defaultValue: "Bloodbound", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func affixes_bloodglass_lancet_astral_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.bloodglass_lancet.astral_description", defaultValue: "Paying <keyword id=\"health\">Health</keyword> for a card applies <value id=\"quantity_1\">\(value1)</value> <keyword id=\"bleed\">Bleed</keyword> to the enemy", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func affixes_bloodglass_lancet_basic_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.bloodglass_lancet.basic_description", defaultValue: "Paying <keyword id=\"health\">Health</keyword> for a card applies <value id=\"quantity_1\">\(value1)</value> <keyword id=\"bleed\">Bleed</keyword> to the enemy", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_bloodglass_lancet_title: LocalizedStringResource {
+        LocalizedStringResource("affixes.bloodglass_lancet.title", defaultValue: "Blood Sample", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static func affixes_bloodletting_astral_description(_ value1: Int, _ value2: Int) -> LocalizedStringResource {
@@ -730,6 +754,18 @@ enum L10n {
         LocalizedStringResource("affixes.cutpurse_knife.title", defaultValue: "Blood Money", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func affixes_dancers_slipper_astral_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.dancers_slipper.astral_description", defaultValue: "Gain <value id=\"quantity_1\">\(value1)</value>% <keyword id=\"dodge\">Dodge</keyword> chance while you have <keyword id=\"mana\">Mana</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func affixes_dancers_slipper_basic_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.dancers_slipper.basic_description", defaultValue: "Gain <value id=\"quantity_1\">\(value1)</value>% <keyword id=\"dodge\">Dodge</keyword> chance while you have <keyword id=\"mana\">Mana</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_dancers_slipper_title: LocalizedStringResource {
+        LocalizedStringResource("affixes.dancers_slipper.title", defaultValue: "Light Footwork", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static func affixes_dazed_astral_description(_ value1: Int) -> LocalizedStringResource {
         LocalizedStringResource("affixes.dazed.astral_description", defaultValue: "Deal <value id=\"quantity_1\">\(value1)</value> additional damage while the enemy is <keyword id=\"stun\">Stunned</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -944,6 +980,18 @@ enum L10n {
 
     static var affixes_groves_favor_title: LocalizedStringResource {
         LocalizedStringResource("affixes.groves_favor.title", defaultValue: "Verdant Renewal", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_guards_pennant_astral_description: LocalizedStringResource {
+        LocalizedStringResource("affixes.guards_pennant.astral_description", defaultValue: "Your opening draw includes a card that grants <keyword id=\"block\">Block</keyword> if available", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_guards_pennant_basic_description: LocalizedStringResource {
+        LocalizedStringResource("affixes.guards_pennant.basic_description", defaultValue: "Your opening draw includes a card that grants <keyword id=\"block\">Block</keyword> if available", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_guards_pennant_title: LocalizedStringResource {
+        LocalizedStringResource("affixes.guards_pennant.title", defaultValue: "Rallying Guard", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static func affixes_hale_astral_description(_ value1: Int) -> LocalizedStringResource {
@@ -1210,6 +1258,18 @@ enum L10n {
         LocalizedStringResource("affixes.measured.title", defaultValue: "Measured", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func affixes_menders_bobbin_astral_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.menders_bobbin.astral_description", defaultValue: "Your healing cards restore <value id=\"quantity_1\">\(value1)</value> additional <keyword id=\"health\">Health</keyword> once per play", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func affixes_menders_bobbin_basic_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.menders_bobbin.basic_description", defaultValue: "Your healing cards restore <value id=\"quantity_1\">\(value1)</value> additional <keyword id=\"health\">Health</keyword> once per play", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_menders_bobbin_title: LocalizedStringResource {
+        LocalizedStringResource("affixes.menders_bobbin.title", defaultValue: "Mending Thread", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static func affixes_merchants_favor_astral_description(_ value1: Int, _ value2: Int) -> LocalizedStringResource {
         LocalizedStringResource("affixes.merchants_favor.astral_description", defaultValue: "On victory, gain <value id=\"quantity_1\">\(value1)</value> <keyword id=\"gold\">Gold</keyword> for each different card you played, up to <value id=\"quantity_2\">\(value2)</value>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -1294,6 +1354,18 @@ enum L10n {
         LocalizedStringResource("affixes.obsidian_hammer.title", defaultValue: "Concussive Force", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func affixes_packhunters_fletching_astral_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.packhunters_fletching.astral_description", defaultValue: "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">\(value1)</value> more damage while your ally lives", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func affixes_packhunters_fletching_basic_description(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("affixes.packhunters_fletching.basic_description", defaultValue: "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">\(value1)</value> more damage while your ally lives", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_packhunters_fletching_title: LocalizedStringResource {
+        LocalizedStringResource("affixes.packhunters_fletching.title", defaultValue: "Hunting Pair", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var affixes_parasitic_bloom_astral_description: LocalizedStringResource {
         LocalizedStringResource("affixes.parasitic_bloom.astral_description", defaultValue: "<keyword id=\"poison\">Poison</keyword> attacks gain <keyword id=\"leech\">Leech</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -1340,6 +1412,18 @@ enum L10n {
 
     static var affixes_prismatic_title: LocalizedStringResource {
         LocalizedStringResource("affixes.prismatic.title", defaultValue: "Prismatic", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_quench_tongs_astral_description: LocalizedStringResource {
+        LocalizedStringResource("affixes.quench_tongs.astral_description", defaultValue: "When you <keyword id=\"freeze\">Freeze</keyword> an enemy, its remaining <keyword id=\"burn\">Burn</keyword> ticks once", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_quench_tongs_basic_description: LocalizedStringResource {
+        LocalizedStringResource("affixes.quench_tongs.basic_description", defaultValue: "When you <keyword id=\"freeze\">Freeze</keyword> an enemy, its remaining <keyword id=\"burn\">Burn</keyword> ticks once", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var affixes_quench_tongs_title: LocalizedStringResource {
+        LocalizedStringResource("affixes.quench_tongs.title", defaultValue: "Thermal Quench", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static func affixes_reactive_astral_description(_ value1: Int) -> LocalizedStringResource {
@@ -2118,6 +2202,10 @@ enum L10n {
         LocalizedStringResource("authored.0690d4cc7132d673", defaultValue: "Your ally receives <value id=\"quantity_1\">\(value1)</value>% of the <keyword id=\"health\">Health</keyword> you restore with <keyword id=\"leech\">Leech</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_07c853018c6a47f8: LocalizedStringResource {
+        LocalizedStringResource("authored.07c853018c6a47f8", defaultValue: "The Reaper’s Due", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_07f255b968b3bc0f: LocalizedStringResource {
         LocalizedStringResource("authored.07f255b968b3bc0f", defaultValue: "<keyword id=\"mana\">Mana</keyword> Berries", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -2144,6 +2232,10 @@ enum L10n {
 
     static var authored_091e9b979929164b: LocalizedStringResource {
         LocalizedStringResource("authored.091e9b979929164b", defaultValue: "Saintfall Plate", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func authored_094d506477fc6c5b(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.094d506477fc6c5b", defaultValue: "Each unspent <keyword id=\"mana\">Mana</keyword> protects <value id=\"quantity_1\">\(value1)</value> <keyword id=\"block\">Block</keyword> from turn-end decay", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_0a45614b0da91d0c: LocalizedStringResource {
@@ -2274,6 +2366,10 @@ enum L10n {
         LocalizedStringResource("authored.16e8ca25942c1fef", defaultValue: "A deserted lodge shelters “\(value1)”, and split logs surround “\(value2)” outside", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_1707bcb8be5e2367: LocalizedStringResource {
+        LocalizedStringResource("authored.1707bcb8be5e2367", defaultValue: "Cold Kiln", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_1773dc680a9dddb1: LocalizedStringResource {
         LocalizedStringResource("authored.1773dc680a9dddb1", defaultValue: "Predation", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -2292,6 +2388,10 @@ enum L10n {
 
     static var authored_19dea6fa4a1a8201: LocalizedStringResource {
         LocalizedStringResource("authored.19dea6fa4a1a8201", defaultValue: "Herbalist's Request", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_1a1c49648ddcb1e0: LocalizedStringResource {
+        LocalizedStringResource("authored.1a1c49648ddcb1e0", defaultValue: "Stillwater Bastion", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_1a2e98b8e26c968a: LocalizedStringResource {
@@ -2454,6 +2554,10 @@ enum L10n {
         LocalizedStringResource("authored.2905f26b3ac7b9b1", defaultValue: "Study Spell", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func authored_29286517fc447d96(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.29286517fc447d96", defaultValue: "Your only <keyword id=\"physical\">Physical</keyword> attack card in hand deals <value id=\"quantity_1\">\(value1)</value>% more <keyword id=\"physical\">Physical</keyword> damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_29df271ef4ebb34e: LocalizedStringResource {
         LocalizedStringResource("authored.29df271ef4ebb34e", defaultValue: "Take Weapon", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -2492,6 +2596,10 @@ enum L10n {
 
     static var authored_2fa567236bcc63e8: LocalizedStringResource {
         LocalizedStringResource("authored.2fa567236bcc63e8", defaultValue: "The Unclosing Wound", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func authored_2fbfe1d3c5210851(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.2fbfe1d3c5210851", defaultValue: "Your natural <keyword id=\"bleed\">Bleed</keyword> ticks <keyword id=\"leech\">Leech</keyword> <value id=\"quantity_1\">\(value1)</value>% of enemy <keyword id=\"health\">Health</keyword> lost", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static func authored_314177feec6f4a17(_ value1: String, _ value2: String) -> LocalizedStringResource {
@@ -2548,6 +2656,10 @@ enum L10n {
 
     static var authored_374513f9145b481a: LocalizedStringResource {
         LocalizedStringResource("authored.374513f9145b481a", defaultValue: "Vital Pact", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_388d155dd1f253fa: LocalizedStringResource {
+        LocalizedStringResource("authored.388d155dd1f253fa", defaultValue: "Blood Channel", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_38c94a3062ce47cc: LocalizedStringResource {
@@ -2610,6 +2722,10 @@ enum L10n {
         LocalizedStringResource("authored.3fbb930ef9174dc4", defaultValue: "Increased <keyword id=\"stun\">Stun</keyword> Damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_3ffff1a4414e1d5b: LocalizedStringResource {
+        LocalizedStringResource("authored.3ffff1a4414e1d5b", defaultValue: "Shatterbell", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_412c355abf38d4b8: LocalizedStringResource {
         LocalizedStringResource("authored.412c355abf38d4b8", defaultValue: "Firecraft", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -2664,6 +2780,10 @@ enum L10n {
 
     static func authored_449ef1fc60522bc9(_ value1: Int, _ value2: Int) -> LocalizedStringResource {
         LocalizedStringResource("authored.449ef1fc60522bc9", defaultValue: "Deal <value id=\"quantity_1\">\(value1)</value> <keyword id=\"holy\">Holy</keyword> or <keyword id=\"burn\">Burn</keyword> damage\nRestore <value id=\"quantity_2\">\(value2)</value> <keyword id=\"health\">Health</keyword> to each ally", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_44f00d5787d04ca5: LocalizedStringResource {
+        LocalizedStringResource("authored.44f00d5787d04ca5", defaultValue: "Last Word", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_45c7365af4740253: LocalizedStringResource {
@@ -2724,6 +2844,10 @@ enum L10n {
 
     static func authored_4afd173b91d4ab0d(_ value1: Int, _ value2: Int) -> LocalizedStringResource {
         LocalizedStringResource("authored.4afd173b91d4ab0d", defaultValue: "<keyword id=\"leech\">Leech</keyword> has a <value id=\"quantity_1\">\(value1)</value>% chance to grant <value id=\"quantity_2\">\(value2)</value> <keyword id=\"gold\">Gold</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_4bf5e86f5a855bbc: LocalizedStringResource {
+        LocalizedStringResource("authored.4bf5e86f5a855bbc", defaultValue: "The Gilded Seal", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_4c3fbea9fa729627: LocalizedStringResource {
@@ -2806,6 +2930,10 @@ enum L10n {
         LocalizedStringResource("authored.55140ece668db90e", defaultValue: "Fallen boughs shelter “\(value1)”, and carved rings whisper lessons around “\(value2)”", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func authored_551b6c243e7d2651(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.551b6c243e7d2651", defaultValue: "<keyword id=\"physical\">Physical</keyword> attacks gain damage equal to <value id=\"quantity_1\">\(value1)</value>% of enemy <keyword id=\"bleed\">Bleed</keyword> potency", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_5609d461965f8f16: LocalizedStringResource {
         LocalizedStringResource("authored.5609d461965f8f16", defaultValue: "Sniff Out", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -2876,6 +3004,14 @@ enum L10n {
 
     static var authored_5d4584f13cf33e31: LocalizedStringResource {
         LocalizedStringResource("authored.5d4584f13cf33e31", defaultValue: "Better Astral Odds", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_5d80a35eb4462a41: LocalizedStringResource {
+        LocalizedStringResource("authored.5d80a35eb4462a41", defaultValue: "Frostscript", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_5d8ef112e46c5331: LocalizedStringResource {
+        LocalizedStringResource("authored.5d8ef112e46c5331", defaultValue: "Bramblewake", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_5db6029ad80ede1e: LocalizedStringResource {
@@ -2980,6 +3116,10 @@ enum L10n {
 
     static func authored_6a206b91727070b3(_ value1: String, _ value2: String) -> LocalizedStringResource {
         LocalizedStringResource("authored.6a206b91727070b3", defaultValue: "Medicinal blooms surround “\(value1)”, and exposed roots trace healing rites near “\(value2)”", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func authored_6a664d57c7f1875f(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.6a664d57c7f1875f", defaultValue: "Your <keyword id=\"poison\">Poison</keyword> card attacks gain damage equal to <value id=\"quantity_1\">\(value1)</value>% of your <keyword id=\"thorns\">Thorns</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static func authored_6ad421ff35f8ad4b(_ value1: Int) -> LocalizedStringResource {
@@ -3106,6 +3246,10 @@ enum L10n {
         LocalizedStringResource("authored.7ab5fa70c7469c41", defaultValue: "Enchanted Spring", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func authored_7b47a6f9235013b0(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.7b47a6f9235013b0", defaultValue: "Stealing <keyword id=\"gold\">Gold</keyword> from a surviving enemy restores <value id=\"quantity_1\">\(value1)</value> <keyword id=\"mana\">Mana</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_7b693c00de664145: LocalizedStringResource {
         LocalizedStringResource("authored.7b693c00de664145", defaultValue: "This battle is not ready yet.", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -3126,6 +3270,10 @@ enum L10n {
         LocalizedStringResource("authored.7cfc8e8c9338f2af", defaultValue: "Path Closed", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_7cfd3ce0fd414d03: LocalizedStringResource {
+        LocalizedStringResource("authored.7cfd3ce0fd414d03", defaultValue: "Settled Accounts", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_7dba23b81be9767b: LocalizedStringResource {
         LocalizedStringResource("authored.7dba23b81be9767b", defaultValue: "Sanctuary", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -3136,6 +3284,10 @@ enum L10n {
 
     static var authored_7f4507333e6956f3: LocalizedStringResource {
         LocalizedStringResource("authored.7f4507333e6956f3", defaultValue: "Floor Cleared", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_806c8eb7ba144234: LocalizedStringResource {
+        LocalizedStringResource("authored.806c8eb7ba144234", defaultValue: "Hungering Ruby", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_810f54d91bb0f8fd: LocalizedStringResource {
@@ -3176,6 +3328,10 @@ enum L10n {
 
     static var authored_85ea82a2b5a42590: LocalizedStringResource {
         LocalizedStringResource("authored.85ea82a2b5a42590", defaultValue: "Recruit", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func authored_870d2f791dc3cb38(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.870d2f791dc3cb38", defaultValue: "Below half <keyword id=\"health\">Health</keyword>, your attacks with guaranteed <keyword id=\"leech\">Leech</keyword> deal <value id=\"quantity_1\">\(value1)</value>% more damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_8745554e5bda03e2: LocalizedStringResource {
@@ -3228,6 +3384,10 @@ enum L10n {
 
     static var authored_8e3456a2a3dbb3fc: LocalizedStringResource {
         LocalizedStringResource("authored.8e3456a2a3dbb3fc", defaultValue: "Bloodember Pendant", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_8ee2bd9e41aa6cdb: LocalizedStringResource {
+        LocalizedStringResource("authored.8ee2bd9e41aa6cdb", defaultValue: "Against <keyword id=\"burn\">Burning</keyword> enemies, half the <keyword id=\"freeze\">Freeze</keyword> attack damage absorbed by <keyword id=\"block\">Block</keyword> still builds <keyword id=\"freeze\">Freeze</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_8ef17f3c9f07adf7: LocalizedStringResource {
@@ -3526,6 +3686,10 @@ enum L10n {
         LocalizedStringResource("authored.ac9f43b426f17668", defaultValue: "Combustion", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_acd15c67f7476ae2: LocalizedStringResource {
+        LocalizedStringResource("authored.acd15c67f7476ae2", defaultValue: "<keyword id=\"stun\">Stun</keyword> card attacks convert half the enemy’s <keyword id=\"freeze\">Freeze</keyword> buildup into additional damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_ad2cce5b85dde1ce: LocalizedStringResource {
         LocalizedStringResource("authored.ad2cce5b85dde1ce", defaultValue: "Drops Armor", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -3564,6 +3728,10 @@ enum L10n {
 
     static var authored_b2bb706ded7a2785: LocalizedStringResource {
         LocalizedStringResource("authored.b2bb706ded7a2785", defaultValue: "Oathkeeper", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_b3c5bcfb247d2d7a: LocalizedStringResource {
+        LocalizedStringResource("authored.b3c5bcfb247d2d7a", defaultValue: "Gain <keyword id=\"thorns\">Thorns</keyword> equal to half the damage enemy <keyword id=\"block\">Block</keyword> absorbs from your <keyword id=\"physical\">Physical</keyword> card attacks", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_b3f14aac09c6dd3f: LocalizedStringResource {
@@ -3802,6 +3970,10 @@ enum L10n {
         LocalizedStringResource("authored.d5bed7cb85a909a6", defaultValue: "Pixie Dust", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func authored_d66f37e0ed393ed2(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.d66f37e0ed393ed2", defaultValue: "When <keyword id=\"freeze\">Freeze</keyword> makes the enemy skip an action, restore <value id=\"quantity_1\">\(value1)</value> extra <keyword id=\"mana\">Mana</keyword> at your next refill", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_d6e03d5a1d3f8397: LocalizedStringResource {
         LocalizedStringResource("authored.d6e03d5a1d3f8397", defaultValue: "Fairy Ring", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -3914,6 +4086,10 @@ enum L10n {
         LocalizedStringResource("authored.e490f38a43edadca", defaultValue: "Gain <value id=\"quantity_1\">\(value1)</value> <keyword id=\"block\">Block</keyword>\nRestore <value id=\"quantity_2\">\(value2)</value> <keyword id=\"health\">Health</keyword> to the lowest-<keyword id=\"health\">Health</keyword> ally\nDeal <value id=\"quantity_3\">\(value3)</value> <keyword id=\"holy\">Holy</keyword> damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_e4d6e43b8e2082da: LocalizedStringResource {
+        LocalizedStringResource("authored.e4d6e43b8e2082da", defaultValue: "While your ally lives, your <keyword id=\"physical\">Physical</keyword> card attacks remove twice as much enemy <keyword id=\"block\">Block</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static func authored_e50fac6e0e71e51c(_ value1: String, _ value2: String) -> LocalizedStringResource {
         LocalizedStringResource("authored.e50fac6e0e71e51c", defaultValue: "Red crystals cradle “\(value1)” as phoenix embers warm “\(value2)”", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -3928,6 +4104,10 @@ enum L10n {
 
     static var authored_e5aa59ddaab05e99: LocalizedStringResource {
         LocalizedStringResource("authored.e5aa59ddaab05e99", defaultValue: "Anima", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_e659015b4a389e4d: LocalizedStringResource {
+        LocalizedStringResource("authored.e659015b4a389e4d", defaultValue: "Venombriar", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_e67be0847c4edd5b: LocalizedStringResource {
@@ -3974,6 +4154,10 @@ enum L10n {
         LocalizedStringResource("authored.ea47cfb1b4c62e70", defaultValue: "Feint", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_eb259120f15629d9: LocalizedStringResource {
+        LocalizedStringResource("authored.eb259120f15629d9", defaultValue: "Borrowed Time", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static func authored_ed3d3375c0b3d283(_ value1: Int, _ value2: Int) -> LocalizedStringResource {
         LocalizedStringResource("authored.ed3d3375c0b3d283", defaultValue: "Deal <value id=\"quantity_1\">\(value1)</value> bonus <keyword id=\"physical\">Physical</keyword> damage\nYour <keyword id=\"physical\">Physical</keyword> damage ignores <value id=\"quantity_2\">\(value2)</value>% of enemy damage reduction", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -3994,6 +4178,14 @@ enum L10n {
         LocalizedStringResource("authored.ef956b310f7bebe7", defaultValue: "Trinket Hoard", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_f00f1048e9711837: LocalizedStringResource {
+        LocalizedStringResource("authored.f00f1048e9711837", defaultValue: "Breachcall", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_f03f78f2e58c8703: LocalizedStringResource {
+        LocalizedStringResource("authored.f03f78f2e58c8703", defaultValue: "At full <keyword id=\"health\">Health</keyword>, a damaging <keyword id=\"holy\">Holy</keyword> attack Cleanses one harmful effect from you", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_f07531511a019d4e: LocalizedStringResource {
         LocalizedStringResource("authored.f07531511a019d4e", defaultValue: "Wild Strikes", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -4004,6 +4196,10 @@ enum L10n {
 
     static var authored_f141564811b7fdb2: LocalizedStringResource {
         LocalizedStringResource("authored.f141564811b7fdb2", defaultValue: "<keyword id=\"mana\">Mana</keyword> Berries", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_f19dc8b4405af08e: LocalizedStringResource {
+        LocalizedStringResource("authored.f19dc8b4405af08e", defaultValue: "The Pilgrim’s Vow", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_f1b00ff683214895: LocalizedStringResource {
@@ -4034,12 +4230,20 @@ enum L10n {
         LocalizedStringResource("authored.f53556e9290596cc", defaultValue: "Scholar's Toll", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var authored_f58270ce18eb559f: LocalizedStringResource {
+        LocalizedStringResource("authored.f58270ce18eb559f", defaultValue: "Gaining <keyword id=\"gold\">Gold</keyword> in combat prepares your next damaging <keyword id=\"holy\">Holy</keyword> card attack to Critically Hit", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_f5bd03c4a365f929: LocalizedStringResource {
         LocalizedStringResource("authored.f5bd03c4a365f929", defaultValue: "Your next <keyword id=\"poison\">Poison</keyword> attack gains bonus damage equal to half your latest healing received", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_f60cb0eba27b5239: LocalizedStringResource {
         LocalizedStringResource("authored.f60cb0eba27b5239", defaultValue: "Drops <keyword id=\"burn\">Burn</keyword> items", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var authored_f68c84173781b44a: LocalizedStringResource {
+        LocalizedStringResource("authored.f68c84173781b44a", defaultValue: "At the end of your turn, deal <keyword id=\"freeze\">Freeze</keyword> damage equal to half your unspent <keyword id=\"mana\">Mana</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_f74d743a8ee62ab6: LocalizedStringResource {
@@ -5962,12 +6166,32 @@ enum L10n {
         LocalizedStringResource("homestead_nodes.wooltailoring.4.title", defaultValue: "Outfitter", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var item_bases_ashen_coat_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.ashen_coat.name", defaultValue: "Ashen Coat", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_barbed_fang_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.barbed_fang.name", defaultValue: "Barbed Fang", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_bloodglass_lancet_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.bloodglass_lancet.name", defaultValue: "Bloodglass Lancet", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var item_bases_bone_charm_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.bone_charm.name", defaultValue: "Bone Charm", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_brass_censer_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.brass_censer.name", defaultValue: "Brass Censer", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_chainmail_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.chainmail.name", defaultValue: "Chainmail", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_coin_brooch_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.coin_brooch.name", defaultValue: "Coin Brooch", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_companions_collar_name: LocalizedStringResource {
@@ -5986,8 +6210,16 @@ enum L10n {
         LocalizedStringResource("item_bases.dagger.name", defaultValue: "Dagger", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var item_bases_dancers_slipper_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.dancers_slipper.name", defaultValue: "Dancer's Slipper", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var item_bases_double_axe_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.double_axe.name", defaultValue: "Double Axe", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_dueling_rapier_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.dueling_rapier.name", defaultValue: "Dueling Rapier", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_emerald_amulet_name: LocalizedStringResource {
@@ -5996,6 +6228,10 @@ enum L10n {
 
     static var item_bases_emerald_ring_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.emerald_ring.name", defaultValue: "Emerald Ring", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_falconers_whistle_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.falconers_whistle.name", defaultValue: "Falconer’s Whistle", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_flail_name: LocalizedStringResource {
@@ -6012,6 +6248,14 @@ enum L10n {
 
     static var item_bases_groves_favor_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.groves_favor.name", defaultValue: "Grove's Favor", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_guards_pennant_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.guards_pennant.name", defaultValue: "Guard's Pennant", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_harvest_scythe_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.harvest_scythe.name", defaultValue: "Harvest Scythe", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_hatchet_name: LocalizedStringResource {
@@ -6058,6 +6302,10 @@ enum L10n {
         LocalizedStringResource("item_bases.maul.name", defaultValue: "Maul", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var item_bases_menders_bobbin_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.menders_bobbin.name", defaultValue: "Mender's Bobbin", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var item_bases_merchants_favor_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.merchants_favor.name", defaultValue: "Merchant's Favor", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -6074,8 +6322,16 @@ enum L10n {
         LocalizedStringResource("item_bases.obsidian_hammer.name", defaultValue: "Obsidian Hammer", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var item_bases_packhunters_fletching_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.packhunters_fletching.name", defaultValue: "Packhunter's Fletching", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var item_bases_parasitic_bloom_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.parasitic_bloom.name", defaultValue: "Parasitic Bloom", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_pilgrims_mantle_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.pilgrims_mantle.name", defaultValue: "Pilgrim’s Mantle", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_plague_doctors_mask_name: LocalizedStringResource {
@@ -6084,6 +6340,10 @@ enum L10n {
 
     static var item_bases_plate_armor_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.plate_armor.name", defaultValue: "Plate Armor", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_quench_tongs_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.quench_tongs.name", defaultValue: "Quench Tongs", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_quiver_name: LocalizedStringResource {
@@ -6104,6 +6364,10 @@ enum L10n {
 
     static var item_bases_ruby_ring_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.ruby_ring.name", defaultValue: "Ruby Ring", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_runeweave_robe_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.runeweave_robe.name", defaultValue: "Runeweave Robe", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_runic_quill_name: LocalizedStringResource {
@@ -6150,6 +6414,14 @@ enum L10n {
         LocalizedStringResource("item_bases.tattered_pages.name", defaultValue: "Tattered Pages", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var item_bases_thornbow_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.thornbow.name", defaultValue: "Thornbow", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_thornwood_shield_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.thornwood_shield.name", defaultValue: "Thornwood Shield", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var item_bases_thunderstone_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.thunderstone.name", defaultValue: "Thunderstone", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -6164,6 +6436,10 @@ enum L10n {
 
     static var item_bases_vanguards_crest_name: LocalizedStringResource {
         LocalizedStringResource("item_bases.vanguards_crest.name", defaultValue: "Vanguard's Crest", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static var item_bases_venom_flask_name: LocalizedStringResource {
+        LocalizedStringResource("item_bases.venom_flask.name", defaultValue: "Venom Flask", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var item_bases_wand_name: LocalizedStringResource {

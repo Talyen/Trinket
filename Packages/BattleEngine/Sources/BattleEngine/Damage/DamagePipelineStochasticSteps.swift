@@ -84,6 +84,9 @@ package extension DamagePipeline {
         var chance = 0.10 + Double(history?.dodgeGrowth ?? 0) / 100
         let profile = context.modifiers(for: combatant.id)
         chance += profile.triggers.dodgeChanceBonus
+        if (context.roster.runtime(for: combatant)?.currentMana ?? 0) > 0 {
+            chance += profile.triggers.manaHeldDodgeChance
+        }
         let currentHealth = context.roster.health(for: combatant)
         let maxHealth = context.roster.maxHealth(for: combatant)
         let isFullHealth = maxHealth > 0 && currentHealth == maxHealth
@@ -126,18 +129,22 @@ package extension DamagePipeline {
         if isFullHealth {
             chance += profile.triggers.dodgeAtFullHealthBonus
         }
-        if context.roster.companion.isAlive {
-            let companion = context.companionModifiers.triggers
-            chance += companion.partyDodgeChanceBonus
-            if companion.partyDodgeWhileBlockedBonus > 0,
-               DefensePoolEngine.blockPoints(in: context.roster.activeEffects(for: combatant)) > 0 {
-                chance += companion.partyDodgeWhileBlockedBonus
-            }
-            if isFullHealth {
-                chance += companion.partyDodgeAtFullHealthBonus
-            }
-        }
+        chance += companionDodgeBonus(for: combatant, atFullHealth: isFullHealth, in: context)
         return min(0.75, max(0, chance))
+    }
+
+    private static func companionDodgeBonus(for combatant: Combatant, atFullHealth isFullHealth: Bool, in context: BattleState) -> Double {
+        guard context.roster.companion.isAlive else { return 0 }
+        let companion = context.companionModifiers.triggers
+        var chance = companion.partyDodgeChanceBonus
+        if companion.partyDodgeWhileBlockedBonus > 0,
+           DefensePoolEngine.blockPoints(in: context.roster.activeEffects(for: combatant)) > 0 {
+            chance += companion.partyDodgeWhileBlockedBonus
+        }
+        if isFullHealth {
+            chance += companion.partyDodgeAtFullHealthBonus
+        }
+        return chance
     }
 
     static func applyCriticalGate(

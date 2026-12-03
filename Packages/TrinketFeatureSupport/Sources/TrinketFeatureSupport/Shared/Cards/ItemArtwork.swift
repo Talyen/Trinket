@@ -29,7 +29,7 @@ public struct ItemArtwork: View {
                     artReference,
                     displaySize: variant == .thumbnail ? .compact : .full,
                 )
-                .aspectRatio(contentMode: contentMode)
+                .aspectRatio(contentMode: item.templateID == "quench_tongs" ? .fit : contentMode)
                 .decorativePreparedArtwork()
             } else {
                 placeholderArt

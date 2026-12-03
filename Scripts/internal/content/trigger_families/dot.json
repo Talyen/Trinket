@@ -337,6 +337,24 @@
         "kind": "int",
         "order": 120
       }
+    },
+    "burnTickOnFreeze": {
+      "type": "Bool",
+      "affix_roll": {
+        "reason": "Fixed collectible Trinket power."
+      }
+    },
+    "bleedOnPaidCardHealth": {
+      "type": "Int",
+      "affix_roll": {
+        "reason": "Fixed collectible Trinket power."
+      }
+    },
+    "cardPoisonPotencyAgainstBleed": {
+      "type": "Int",
+      "affix_roll": {
+        "reason": "Fixed collectible Trinket power."
+      }
     }
   }
 }

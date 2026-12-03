@@ -8,6 +8,7 @@ package struct UniqueBattleState {
         var returnName: String?
         var draws: [String] = []
         var attackBonus = 0
+        var solePhysicalBonus = 0.0
         var guaranteedCritical = false
         var repeatDamage = false
         var damageRequests: [RepeatedDamage] = []

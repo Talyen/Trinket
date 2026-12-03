@@ -241,6 +241,12 @@
       "affix_roll": {
         "reason": "Fixed effect at both equipment tiers."
       }
+    },
+    "blockedFreezeAgainstBurningPercent": {
+      "type": "Double"
+    },
+    "stunConvertsFreezeBuildup": {
+      "type": "Bool"
     }
   }
 }

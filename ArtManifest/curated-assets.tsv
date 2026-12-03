@@ -331,3 +331,42 @@ talent	cleanse	talent_cleanse	2d Assets/Game Sources/Interface/Talents/Cleanse.j
 talent	mana	talent_mana	2d Assets/Game Sources/Interface/Talents/Mana.jpeg	0.50	0.49
 talent	deathsDoor	talent_deaths_door	2d Assets/Game Sources/Interface/Talents/Death's Door.jpeg	0.50	0.51
 background	gameModeVoyage	bg_game_mode_voyage	2d Assets/Game Sources/Interface/Mode Artwork/Voyage.png	0.50	0.50
+item	dueling_rapier-basic	item_dueling_rapier_basic	2d Assets/Game Sources/Items/Equipment/Dueling Rapier/Dueling Rapier - Basic.png	0.50	0.50
+item	dueling_rapier-astral	item_dueling_rapier_astral	2d Assets/Game Sources/Items/Equipment/Dueling Rapier/Dueling Rapier - Astral.png	0.50	0.50
+item	harvest_scythe-basic	item_harvest_scythe_basic	2d Assets/Game Sources/Items/Equipment/Harvest Scythe/Harvest Scythe - Basic.png	0.50	0.50
+item	harvest_scythe-astral	item_harvest_scythe_astral	2d Assets/Game Sources/Items/Equipment/Harvest Scythe/Harvest Scythe - Astral.png	0.50	0.50
+item	thornbow-basic	item_thornbow_basic	2d Assets/Game Sources/Items/Equipment/Thornbow/Thornbow - Basic.png	0.50	0.50
+item	thornbow-astral	item_thornbow_astral	2d Assets/Game Sources/Items/Equipment/Thornbow/Thornbow - Astral.png	0.50	0.50
+item	venom_flask-basic	item_venom_flask_basic	2d Assets/Game Sources/Items/Equipment/Venom Flask/Venom Flask - Basic.png	0.50	0.50
+item	venom_flask-astral	item_venom_flask_astral	2d Assets/Game Sources/Items/Equipment/Venom Flask/Venom Flask - Astral.png	0.50	0.50
+item	thornwood_shield-basic	item_thornwood_shield_basic	2d Assets/Game Sources/Items/Equipment/Thornwood Shield/Thornwood Shield - Basic.png	0.50	0.50
+item	thornwood_shield-astral	item_thornwood_shield_astral	2d Assets/Game Sources/Items/Equipment/Thornwood Shield/Thornwood Shield - Astral.png	0.50	0.50
+item	chainmail-basic	item_chainmail_basic	2d Assets/Game Sources/Items/Equipment/Chainmail/Chainmail - Basic.png	0.50	0.50
+item	chainmail-astral	item_chainmail_astral	2d Assets/Game Sources/Items/Equipment/Chainmail/Chainmail - Astral.png	0.50	0.50
+item	runeweave_robe-basic	item_runeweave_robe_basic	2d Assets/Game Sources/Items/Equipment/Runeweave Robe/Runeweave Robe - Basic.png	0.50	0.50
+item	runeweave_robe-astral	item_runeweave_robe_astral	2d Assets/Game Sources/Items/Equipment/Runeweave Robe/Runeweave Robe - Astral.png	0.50	0.50
+item	pilgrims_mantle-basic	item_pilgrims_mantle_basic	2d Assets/Game Sources/Items/Equipment/Pilgrim’s Mantle/Pilgrim’s Mantle - Basic.png	0.50	0.50
+item	pilgrims_mantle-astral	item_pilgrims_mantle_astral	2d Assets/Game Sources/Items/Equipment/Pilgrim’s Mantle/Pilgrim’s Mantle - Astral.png	0.50	0.50
+item	ashen_coat-basic	item_ashen_coat_basic	2d Assets/Game Sources/Items/Equipment/Ashen Coat/Ashen Coat - Basic.png	0.50	0.50
+item	ashen_coat-astral	item_ashen_coat_astral	2d Assets/Game Sources/Items/Equipment/Ashen Coat/Ashen Coat - Astral.png	0.50	0.50
+item	coin_brooch-basic	item_coin_brooch_basic	2d Assets/Game Sources/Items/Equipment/Coin Brooch/Coin Brooch - Basic.png	0.50	0.50
+item	coin_brooch-astral	item_coin_brooch_astral	2d Assets/Game Sources/Items/Equipment/Coin Brooch/Coin Brooch - Astral.png	0.50	0.50
+item	falconers_whistle-basic	item_falconers_whistle_basic	2d Assets/Game Sources/Items/Equipment/Falconer’s Whistle/Falconer’s Whistle - Basic.png	0.50	0.50
+item	falconers_whistle-astral	item_falconers_whistle_astral	2d Assets/Game Sources/Items/Equipment/Falconer’s Whistle/Falconer’s Whistle - Astral.png	0.50	0.50
+item	dancers_slipper	item_dancers_slipper	2d Assets/Game Sources/Items/Trinkets/Dancer's Slipper.png	0.50	0.50
+item	packhunters_fletching	item_packhunters_fletching	2d Assets/Game Sources/Items/Trinkets/Packhunter's Fletching.png	0.50	0.50
+item	quench_tongs	item_quench_tongs	2d Assets/Game Sources/Items/Trinkets/Quench Tongs.png	0.50	0.50
+item	bloodglass_lancet	item_bloodglass_lancet	2d Assets/Game Sources/Items/Trinkets/Bloodglass Lancet.png	0.50	0.50
+item	barbed_fang	item_barbed_fang	2d Assets/Game Sources/Items/Trinkets/Barbed Fang.png	0.50	0.50
+item	guards_pennant	item_guards_pennant	2d Assets/Game Sources/Items/Trinkets/Guard's Pennant.png	0.50	0.50
+item	menders_bobbin	item_menders_bobbin	2d Assets/Game Sources/Items/Trinkets/Mender's Bobbin.png	0.50	0.50
+item	blood_channel	item_blood_channel	2d Assets/Game Sources/Items/Equipment/Unique/Blood Channel.png	0.50	0.50
+item	cold_kiln	item_cold_kiln	2d Assets/Game Sources/Items/Equipment/Unique/Cold Kiln.png	0.50	0.50
+item	breachcall	item_breachcall	2d Assets/Game Sources/Items/Equipment/Unique/Breachcall.png	0.50	0.50
+item	shatterbell	item_shatterbell	2d Assets/Game Sources/Items/Equipment/Unique/Shatterbell.png	0.50	0.50
+item	stillwater_bastion	item_stillwater_bastion	2d Assets/Game Sources/Items/Equipment/Unique/Stillwater Bastion.png	0.50	0.50
+item	last_word	item_last_word	2d Assets/Game Sources/Items/Equipment/Unique/Last Word.png	0.50	0.50
+item	blood_hunger	item_blood_hunger	2d Assets/Game Sources/Items/Equipment/Unique/Blood Hunger.png	0.50	0.50
+item	borrowed_time	item_borrowed_time	2d Assets/Game Sources/Items/Equipment/Unique/Borrowed Time.png	0.50	0.50
+item	venombriar	item_venombriar	2d Assets/Game Sources/Items/Equipment/Unique/Venombriar.png	0.50	0.50
+item	the_gilded_seal	item_the_gilded_seal	2d Assets/Game Sources/Items/Equipment/Unique/The Gilded Seal.png	0.50	0.50

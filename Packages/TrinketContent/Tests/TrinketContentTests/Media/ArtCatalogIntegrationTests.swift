@@ -68,14 +68,18 @@ struct ArtCatalogIntegrationTests {
             )
         }
 
+        let dedicated: Set = [
+            "blood_channel", "cold_kiln", "breachcall", "shatterbell", "stillwater_bastion",
+            "last_word", "blood_hunger", "borrowed_time", "venombriar", "the_gilded_seal",
+        ]
         for item in GameContent.uniqueItems {
             let art = try #require(
                 item.artReference,
                 "Missing art for unique item \(item.templateID)",
             )
             #expect(
-                art == ArtCatalog.itemArtByID["\(item.baseType.id)-astral"],
-                "Unique item \(item.templateID) should use base item Astral art",
+                art == ArtCatalog.itemArtByID[dedicated.contains(item.templateID) ? item.templateID : "\(item.baseType.id)-astral"],
+                "Unique item \(item.templateID) should use its selected portrait",
             )
         }
 

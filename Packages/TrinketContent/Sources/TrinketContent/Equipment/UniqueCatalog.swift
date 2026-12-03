@@ -54,7 +54,7 @@ enum UniqueCatalog {
             },
             supports: ["stunning", "lucky", "absolving"],
         ),
-    ] + meleeDefinitions + rangedDefinitions + offhandDefinitions + accessoryDefinitions
+    ] + meleeDefinitions + rangedDefinitions + offhandDefinitions + accessoryDefinitions + expansionDefinitions
 
     private static let bloodfireSignet = unique(
         id: "bloodfire_signet",

@@ -27,6 +27,12 @@ package enum HealingEngine {
         let sourceTriggers = request.sourceActorID.map { context.modifiers(for: $0).triggers }
         var isCritical = false
         let incomingMultiplier = CombatTriggerEngine.incomingHealMultiplier(for: request.target, in: context)
+        var request = request
+        if incomingMultiplier > 0, request.isDirectCardHeal, let sourceID = request.sourceActorID,
+           let bonus = sourceTriggers?.directCardHealBonus, bonus > 0,
+           context.claimTalentAbility(.mendingThread, actorID: sourceID) {
+            request.amount = SaturatedArithmetic.saturatingAdd(request.amount, bonus)
+        }
         let baseAmount = incomingMultiplier > 0
             ? resolvedAmount(request, sourceTriggers: sourceTriggers, isCritical: &isCritical, in: &context) : 0
         let boostedAmount = incomingMultiplier > 0

@@ -15,6 +15,8 @@ package struct CommittedDamage: DamageSourceFacts {
     let blockedAmount: Int
     let isCritical: Bool
     let isDodged: Bool
+    let targetWasBurning: Bool
+    let hasElementalHit: Bool
     let targetWasStunnedAtHit: Bool
     let sourceHadNoBlockAtHit: Bool
     let talentAttackHasLeech: Bool
@@ -37,6 +39,8 @@ package struct CommittedDamage: DamageSourceFacts {
         blockedAmount = state.blockedAmount
         isCritical = state.isCritical
         isDodged = state.isDodged
+        targetWasBurning = state.targetStatus.isBurning
+        hasElementalHit = state.elementalHit != nil
         targetWasStunnedAtHit = state.targetStatus.isStunned
         sourceHadNoBlockAtHit = state.sourceHadNoBlockAtHit
         talentAttackHasLeech = state.talentAttackHasLeech

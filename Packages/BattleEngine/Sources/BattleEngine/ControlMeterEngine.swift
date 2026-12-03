@@ -18,6 +18,7 @@ package enum ControlMeterEngine {
         applyFightPacing: Bool = true,
         preservingTriggeredStatus: Bool = false,
         setupHealthDamage: Int = 0,
+        defersQuench: Bool = false,
         in context: inout BattleState,
     ) async -> ControlMeterOutcome {
         guard amount > 0, context.roster.health(for: combatant) > 0 else { return .empty }
@@ -62,6 +63,11 @@ package enum ControlMeterEngine {
             on: combatant, sourceActorID: sourceActorID, in: &context,
         )
         if triggered {
+            let burnID = !defersQuench && combatant == context.enemy ? UniqueCombatEngine.quenchBurnID(
+                for: keyword,
+                sourceID: sourceActorID,
+                in: context,
+            ) : nil
             if keyword == .stun, combatant.role == .enemy, let sourceActorID,
                context.modifiers(for: sourceActorID).triggers.stunSkipDrawsAllyCard,
                let effectID = meter(.stun, on: combatant, in: context)?.id {
@@ -71,6 +77,9 @@ package enum ControlMeterEngine {
                 keyword, on: combatant, sourceActorID: sourceActorID,
                 triggeredAmount: effectiveThreshold, setupHealthDamage: setupHealthDamage, in: &context,
             )
+            if let burnID, let sourceActorID {
+                await UniqueCombatEngine.quenchBurn(burnID, sourceID: sourceActorID, in: &context)
+            }
         }
         return ControlMeterOutcome(didApply: true, didTrigger: triggered)
     }

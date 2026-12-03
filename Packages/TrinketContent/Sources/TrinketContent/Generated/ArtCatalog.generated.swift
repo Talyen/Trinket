@@ -764,6 +764,123 @@ public enum ArtCatalog {
         "wishing_well_coin": ItemArtReference(
             imageName: "item_wishing_well_coin"
         ),
+        "dueling_rapier-basic": ItemArtReference(
+            imageName: "item_dueling_rapier_basic"
+        ),
+        "dueling_rapier-astral": ItemArtReference(
+            imageName: "item_dueling_rapier_astral"
+        ),
+        "harvest_scythe-basic": ItemArtReference(
+            imageName: "item_harvest_scythe_basic"
+        ),
+        "harvest_scythe-astral": ItemArtReference(
+            imageName: "item_harvest_scythe_astral"
+        ),
+        "thornbow-basic": ItemArtReference(
+            imageName: "item_thornbow_basic"
+        ),
+        "thornbow-astral": ItemArtReference(
+            imageName: "item_thornbow_astral"
+        ),
+        "venom_flask-basic": ItemArtReference(
+            imageName: "item_venom_flask_basic"
+        ),
+        "venom_flask-astral": ItemArtReference(
+            imageName: "item_venom_flask_astral"
+        ),
+        "thornwood_shield-basic": ItemArtReference(
+            imageName: "item_thornwood_shield_basic"
+        ),
+        "thornwood_shield-astral": ItemArtReference(
+            imageName: "item_thornwood_shield_astral"
+        ),
+        "chainmail-basic": ItemArtReference(
+            imageName: "item_chainmail_basic"
+        ),
+        "chainmail-astral": ItemArtReference(
+            imageName: "item_chainmail_astral"
+        ),
+        "runeweave_robe-basic": ItemArtReference(
+            imageName: "item_runeweave_robe_basic"
+        ),
+        "runeweave_robe-astral": ItemArtReference(
+            imageName: "item_runeweave_robe_astral"
+        ),
+        "pilgrims_mantle-basic": ItemArtReference(
+            imageName: "item_pilgrims_mantle_basic"
+        ),
+        "pilgrims_mantle-astral": ItemArtReference(
+            imageName: "item_pilgrims_mantle_astral"
+        ),
+        "ashen_coat-basic": ItemArtReference(
+            imageName: "item_ashen_coat_basic"
+        ),
+        "ashen_coat-astral": ItemArtReference(
+            imageName: "item_ashen_coat_astral"
+        ),
+        "coin_brooch-basic": ItemArtReference(
+            imageName: "item_coin_brooch_basic"
+        ),
+        "coin_brooch-astral": ItemArtReference(
+            imageName: "item_coin_brooch_astral"
+        ),
+        "falconers_whistle-basic": ItemArtReference(
+            imageName: "item_falconers_whistle_basic"
+        ),
+        "falconers_whistle-astral": ItemArtReference(
+            imageName: "item_falconers_whistle_astral"
+        ),
+        "dancers_slipper": ItemArtReference(
+            imageName: "item_dancers_slipper"
+        ),
+        "packhunters_fletching": ItemArtReference(
+            imageName: "item_packhunters_fletching"
+        ),
+        "quench_tongs": ItemArtReference(
+            imageName: "item_quench_tongs"
+        ),
+        "bloodglass_lancet": ItemArtReference(
+            imageName: "item_bloodglass_lancet"
+        ),
+        "barbed_fang": ItemArtReference(
+            imageName: "item_barbed_fang"
+        ),
+        "guards_pennant": ItemArtReference(
+            imageName: "item_guards_pennant"
+        ),
+        "menders_bobbin": ItemArtReference(
+            imageName: "item_menders_bobbin"
+        ),
+        "blood_channel": ItemArtReference(
+            imageName: "item_blood_channel"
+        ),
+        "cold_kiln": ItemArtReference(
+            imageName: "item_cold_kiln"
+        ),
+        "breachcall": ItemArtReference(
+            imageName: "item_breachcall"
+        ),
+        "shatterbell": ItemArtReference(
+            imageName: "item_shatterbell"
+        ),
+        "stillwater_bastion": ItemArtReference(
+            imageName: "item_stillwater_bastion"
+        ),
+        "last_word": ItemArtReference(
+            imageName: "item_last_word"
+        ),
+        "blood_hunger": ItemArtReference(
+            imageName: "item_blood_hunger"
+        ),
+        "borrowed_time": ItemArtReference(
+            imageName: "item_borrowed_time"
+        ),
+        "venombriar": ItemArtReference(
+            imageName: "item_venombriar"
+        ),
+        "the_gilded_seal": ItemArtReference(
+            imageName: "item_the_gilded_seal"
+        ),
     ]
 
     public static let slotBackgroundArtByID: [ItemSlot: SlotBackgroundArtReference] = [
@@ -1336,7 +1453,7 @@ extension Keyword {
 extension InventoryItem {
     public var artReference: ItemArtReference? {
         // Catalog keys are template ids (e.g. crossbow-basic), not per-instance ids.
-        // Uniques share their base item's Astral artwork.
+        // Named Unique portraits take precedence over their base's Astral portrait.
         ArtCatalog.itemArtByID[templateID]
             ?? (rarity == .unique ? ArtCatalog.itemArtByID["\(baseType.id)-astral"] : nil)
             ?? ArtCatalog.itemArtByID["\(baseType.id)-\(rarity.rawValue)"]

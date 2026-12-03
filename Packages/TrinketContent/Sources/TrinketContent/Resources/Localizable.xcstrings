@@ -1247,6 +1247,48 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "倒刺"}}
       }
     },
+    "affixes.barbed_fang.astral_description": {
+      "comment": "ContentManifest/affixes.tsv: barbed_fang, astral_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Treffer mit deinen <keyword id=\"poison\">Gift</keyword>-Karten fügen Gegnern mit <keyword id=\"bleed\">Blutung</keyword> zusätzlich <value id=\"quantity_1\">%1$lld</value> <keyword id=\"poison\">Gift</keyword> zu"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your <keyword id=\"poison\">Poison</keyword> card hits add <value id=\"quantity_1\">%1$lld</value> extra <keyword id=\"poison\">Poison</keyword> to <keyword id=\"bleed\">Bleeding</keyword> enemies"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cada golpe de tus cartas de <keyword id=\"poison\">Veneno</keyword> aplica <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"poison\">Veneno</keyword> extra a los enemigos con <keyword id=\"bleed\">Sangrado</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "À chaque impact, vos cartes de <keyword id=\"poison\">Poison</keyword> ajoutent <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"poison\">Poison</keyword> en plus à l’ennemi touché s’il subit déjà un <keyword id=\"bleed\">Saignement</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分の<keyword id=\"poison\">毒</keyword>カードの攻撃が<keyword id=\"bleed\">出血</keyword>中の敵に命中するたび、その敵に<keyword id=\"poison\">毒</keyword>を追加で<value id=\"quantity_1\">%1$lld</value>付与する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"poison\">독</keyword> 카드로 <keyword id=\"bleed\">출혈</keyword> 상태인 적을 맞힐 때마다 그 적에게 <keyword id=\"poison\">독</keyword>을 <value id=\"quantity_1\">%1$lld</value>만큼 추가로 부여합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cada acerto das suas cartas de <keyword id=\"poison\">Veneno</keyword> aplica mais <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"poison\">Veneno</keyword> ao alvo se ele estiver com <keyword id=\"bleed\">Sangramento</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的<keyword id=\"poison\">中毒</keyword>牌命中正在<keyword id=\"bleed\">流血</keyword>的敵人時，額外施加 <value id=\"quantity_1\">%1$lld</value> 層<keyword id=\"poison\">中毒</keyword>"}}
+      }
+    },
+    "affixes.barbed_fang.basic_description": {
+      "comment": "ContentManifest/affixes.tsv: barbed_fang, basic_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Treffer mit deinen <keyword id=\"poison\">Gift</keyword>-Karten fügen Gegnern mit <keyword id=\"bleed\">Blutung</keyword> zusätzlich <value id=\"quantity_1\">%1$lld</value> <keyword id=\"poison\">Gift</keyword> zu"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your <keyword id=\"poison\">Poison</keyword> card hits add <value id=\"quantity_1\">%1$lld</value> extra <keyword id=\"poison\">Poison</keyword> to <keyword id=\"bleed\">Bleeding</keyword> enemies"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cada golpe de tus cartas de <keyword id=\"poison\">Veneno</keyword> aplica <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"poison\">Veneno</keyword> extra a los enemigos con <keyword id=\"bleed\">Sangrado</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "À chaque impact, vos cartes de <keyword id=\"poison\">Poison</keyword> ajoutent <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"poison\">Poison</keyword> en plus à l’ennemi touché s’il subit déjà un <keyword id=\"bleed\">Saignement</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分の<keyword id=\"poison\">毒</keyword>カードの攻撃が<keyword id=\"bleed\">出血</keyword>中の敵に命中するたび、その敵に<keyword id=\"poison\">毒</keyword>を追加で<value id=\"quantity_1\">%1$lld</value>付与する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"poison\">독</keyword> 카드로 <keyword id=\"bleed\">출혈</keyword> 상태인 적을 맞힐 때마다 그 적에게 <keyword id=\"poison\">독</keyword>을 <value id=\"quantity_1\">%1$lld</value>만큼 추가로 부여합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cada acerto das suas cartas de <keyword id=\"poison\">Veneno</keyword> aplica mais <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"poison\">Veneno</keyword> ao alvo se ele estiver com <keyword id=\"bleed\">Sangramento</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的<keyword id=\"poison\">中毒</keyword>牌命中正在<keyword id=\"bleed\">流血</keyword>的敵人時，額外施加 <value id=\"quantity_1\">%1$lld</value> 層<keyword id=\"poison\">中毒</keyword>"}}
+      }
+    },
+    "affixes.barbed_fang.title": {
+      "comment": "ContentManifest/affixes.tsv: barbed_fang, title",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Giftstachel"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Venom Barb"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Púa venenosa"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Aiguillon venimeux"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "毒の棘"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "맹독 가시"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Espinho venenoso"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "劇毒倒刺"}}
+      }
+    },
     "affixes.bastioned.astral_description": {
       "comment": "ContentManifest/affixes.tsv: bastioned, astral_description",
       "extractionState": "manual",
@@ -1581,6 +1623,48 @@
         "ko": {"stringUnit": {"state": "translated", "value": "피의 유대"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Laço de Sangue"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "血之羈絆"}}
+      }
+    },
+    "affixes.bloodglass_lancet.astral_description": {
+      "comment": "ContentManifest/affixes.tsv: bloodglass_lancet, astral_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Wenn du eine Karte mit <keyword id=\"health\">Gesundheit</keyword> bezahlst, fügst du dem Gegner <value id=\"quantity_1\">%1$lld</value> <keyword id=\"bleed\">Blutung</keyword> zu"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Paying <keyword id=\"health\">Health</keyword> for a card applies <value id=\"quantity_1\">%1$lld</value> <keyword id=\"bleed\">Bleed</keyword> to the enemy"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Al pagar <keyword id=\"health\">Salud</keyword> por una carta, aplicas <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"bleed\">Sangrado</keyword> al enemigo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Quand vous dépensez de la <keyword id=\"health\">Santé</keyword> pour jouer une carte, vous infligez <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"bleed\">Saignement</keyword> à l’ennemi"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "カードのコストとして<keyword id=\"health\">体力</keyword>を支払うと、敵に<keyword id=\"bleed\">出血</keyword>を<value id=\"quantity_1\">%1$lld</value>付与する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "카드 비용으로 <keyword id=\"health\">체력</keyword>을 소모하면 적에게 <keyword id=\"bleed\">출혈</keyword>을 <value id=\"quantity_1\">%1$lld</value>만큼 부여합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ao gastar <keyword id=\"health\">Vida</keyword> para jogar uma carta, você aplica <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"bleed\">Sangramento</keyword> ao inimigo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "消耗<keyword id=\"health\">生命值</keyword>出牌時，對敵人施加 <value id=\"quantity_1\">%1$lld</value> 層<keyword id=\"bleed\">流血</keyword>"}}
+      }
+    },
+    "affixes.bloodglass_lancet.basic_description": {
+      "comment": "ContentManifest/affixes.tsv: bloodglass_lancet, basic_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Wenn du eine Karte mit <keyword id=\"health\">Gesundheit</keyword> bezahlst, fügst du dem Gegner <value id=\"quantity_1\">%1$lld</value> <keyword id=\"bleed\">Blutung</keyword> zu"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Paying <keyword id=\"health\">Health</keyword> for a card applies <value id=\"quantity_1\">%1$lld</value> <keyword id=\"bleed\">Bleed</keyword> to the enemy"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Al pagar <keyword id=\"health\">Salud</keyword> por una carta, aplicas <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"bleed\">Sangrado</keyword> al enemigo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Quand vous dépensez de la <keyword id=\"health\">Santé</keyword> pour jouer une carte, vous infligez <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"bleed\">Saignement</keyword> à l’ennemi"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "カードのコストとして<keyword id=\"health\">体力</keyword>を支払うと、敵に<keyword id=\"bleed\">出血</keyword>を<value id=\"quantity_1\">%1$lld</value>付与する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "카드 비용으로 <keyword id=\"health\">체력</keyword>을 소모하면 적에게 <keyword id=\"bleed\">출혈</keyword>을 <value id=\"quantity_1\">%1$lld</value>만큼 부여합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ao gastar <keyword id=\"health\">Vida</keyword> para jogar uma carta, você aplica <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"bleed\">Sangramento</keyword> ao inimigo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "消耗<keyword id=\"health\">生命值</keyword>出牌時，對敵人施加 <value id=\"quantity_1\">%1$lld</value> 層<keyword id=\"bleed\">流血</keyword>"}}
+      }
+    },
+    "affixes.bloodglass_lancet.title": {
+      "comment": "ContentManifest/affixes.tsv: bloodglass_lancet, title",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Blutprobe"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Blood Sample"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Muestra de sangre"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Échantillon de sang"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "血液サンプル"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "혈액 표본"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Amostra de sangue"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "血液樣本"}}
       }
     },
     "affixes.bloodletting.astral_description": {
@@ -2549,6 +2633,48 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "血腥錢財"}}
       }
     },
+    "affixes.dancers_slipper.astral_description": {
+      "comment": "ContentManifest/affixes.tsv: dancers_slipper, astral_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Solange du <keyword id=\"mana\">Mana</keyword> hast, erhältst du zusätzlich <value id=\"quantity_1\">%1$lld</value> %% Chance auf <keyword id=\"dodge\">Ausweichen</keyword>"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Gain <value id=\"quantity_1\">%1$lld</value>%% <keyword id=\"dodge\">Dodge</keyword> chance while you have <keyword id=\"mana\">Mana</keyword>"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Ganas un <value id=\"quantity_1\">%1$lld</value> %% de probabilidad de <keyword id=\"dodge\">esquivar</keyword> mientras tengas <keyword id=\"mana\">Maná</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Vous gagnez <value id=\"quantity_1\">%1$lld</value> %% de chances d’<keyword id=\"dodge\">Esquive</keyword> tant qu’il vous reste du <keyword id=\"mana\">Mana</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">マナ</keyword>がある間、<keyword id=\"dodge\">回避</keyword>率が<value id=\"quantity_1\">%1$lld</value>%%上昇する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">마나</keyword>가 남아 있는 동안 <value id=\"quantity_1\">%1$lld</value>%%의 <keyword id=\"dodge\">회피</keyword> 확률을 얻습니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ganhe <value id=\"quantity_1\">%1$lld</value>%% de chance de <keyword id=\"dodge\">Esquiva</keyword> enquanto tiver <keyword id=\"mana\">Mana</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你有<keyword id=\"mana\">魔力</keyword>時，額外獲得 <value id=\"quantity_1\">%1$lld</value>%% 的<keyword id=\"dodge\">閃避</keyword>機率"}}
+      }
+    },
+    "affixes.dancers_slipper.basic_description": {
+      "comment": "ContentManifest/affixes.tsv: dancers_slipper, basic_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Solange du <keyword id=\"mana\">Mana</keyword> hast, erhältst du zusätzlich <value id=\"quantity_1\">%1$lld</value> %% Chance auf <keyword id=\"dodge\">Ausweichen</keyword>"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Gain <value id=\"quantity_1\">%1$lld</value>%% <keyword id=\"dodge\">Dodge</keyword> chance while you have <keyword id=\"mana\">Mana</keyword>"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Ganas un <value id=\"quantity_1\">%1$lld</value> %% de probabilidad de <keyword id=\"dodge\">esquivar</keyword> mientras tengas <keyword id=\"mana\">Maná</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Vous gagnez <value id=\"quantity_1\">%1$lld</value> %% de chances d’<keyword id=\"dodge\">Esquive</keyword> tant qu’il vous reste du <keyword id=\"mana\">Mana</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">マナ</keyword>がある間、<keyword id=\"dodge\">回避</keyword>率が<value id=\"quantity_1\">%1$lld</value>%%上昇する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">마나</keyword>가 남아 있는 동안 <value id=\"quantity_1\">%1$lld</value>%%의 <keyword id=\"dodge\">회피</keyword> 확률을 얻습니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ganhe <value id=\"quantity_1\">%1$lld</value>%% de chance de <keyword id=\"dodge\">Esquiva</keyword> enquanto tiver <keyword id=\"mana\">Mana</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你有<keyword id=\"mana\">魔力</keyword>時，額外獲得 <value id=\"quantity_1\">%1$lld</value>%% 的<keyword id=\"dodge\">閃避</keyword>機率"}}
+      }
+    },
+    "affixes.dancers_slipper.title": {
+      "comment": "ContentManifest/affixes.tsv: dancers_slipper, title",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Leichter Schritt"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Light Footwork"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Pasos ligeros"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Pas léger"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "軽やかな足さばき"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "가벼운 발놀림"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Passos leves"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "輕盈步法"}}
+      }
+    },
     "affixes.dazed.astral_description": {
       "comment": "ContentManifest/affixes.tsv: dazed, astral_description",
       "extractionState": "manual",
@@ -3303,6 +3429,48 @@
         "ko": {"stringUnit": {"state": "translated", "value": "푸른 재생"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Renovação Verdejante"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "翠綠復甦"}}
+      }
+    },
+    "affixes.guards_pennant.astral_description": {
+      "comment": "ContentManifest/affixes.tsv: guards_pennant, astral_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Deine Starthand enthält eine Karte, die <keyword id=\"block\">Block</keyword> gewährt, sofern eine solche Karte verfügbar ist"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your opening draw includes a card that grants <keyword id=\"block\">Block</keyword> if available"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tu mano inicial incluye una carta que otorga <keyword id=\"block\">Bloqueo</keyword> si hay alguna disponible"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Si une carte qui confère du <keyword id=\"block\">Blocage</keyword> est disponible, elle fait partie des cartes que vous piochez au départ"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"block\">ブロック</keyword>を得られるカードがあれば、最初に引くカードにそのうちの1枚が含まれる"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"block\">방어도</keyword>를 부여하는 카드를 뽑을 수 있으면 첫 손패에 그런 카드가 한 장 이상 들어옵니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Sua mão inicial inclui uma carta que concede <keyword id=\"block\">Bloqueio</keyword>, se houver alguma disponível"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "若有可提供<keyword id=\"block\">格擋</keyword>的牌，起手抽牌時必定抽到其中一張"}}
+      }
+    },
+    "affixes.guards_pennant.basic_description": {
+      "comment": "ContentManifest/affixes.tsv: guards_pennant, basic_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Deine Starthand enthält eine Karte, die <keyword id=\"block\">Block</keyword> gewährt, sofern eine solche Karte verfügbar ist"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your opening draw includes a card that grants <keyword id=\"block\">Block</keyword> if available"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tu mano inicial incluye una carta que otorga <keyword id=\"block\">Bloqueo</keyword> si hay alguna disponible"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Si une carte qui confère du <keyword id=\"block\">Blocage</keyword> est disponible, elle fait partie des cartes que vous piochez au départ"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"block\">ブロック</keyword>を得られるカードがあれば、最初に引くカードにそのうちの1枚が含まれる"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"block\">방어도</keyword>를 부여하는 카드를 뽑을 수 있으면 첫 손패에 그런 카드가 한 장 이상 들어옵니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Sua mão inicial inclui uma carta que concede <keyword id=\"block\">Bloqueio</keyword>, se houver alguma disponível"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "若有可提供<keyword id=\"block\">格擋</keyword>的牌，起手抽牌時必定抽到其中一張"}}
+      }
+    },
+    "affixes.guards_pennant.title": {
+      "comment": "ContentManifest/affixes.tsv: guards_pennant, title",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Sammelruf der Wache"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Rallying Guard"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Llamada a la guardia"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Garde de ralliement"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "守りの号令"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "수비대 집결"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Guarda inspiradora"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "集結防守"}}
       }
     },
     "affixes.hale.astral_description": {
@@ -4229,6 +4397,48 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "審慎"}}
       }
     },
+    "affixes.menders_bobbin.astral_description": {
+      "comment": "ContentManifest/affixes.tsv: menders_bobbin, astral_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Deine Heilkarten stellen einmal pro Ausspielen zusätzlich <value id=\"quantity_1\">%1$lld</value> <keyword id=\"health\">Gesundheit</keyword> wieder her"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your healing cards restore <value id=\"quantity_1\">%1$lld</value> additional <keyword id=\"health\">Health</keyword> once per play"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tus cartas de curación restauran <value id=\"quantity_1\">%1$lld</value> más de <keyword id=\"health\">Salud</keyword>. La bonificación se aplica una sola vez cada vez que juegas una de esas cartas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Vos cartes de soin restaurent <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Santé</keyword> en plus. Ce bonus s’applique une seule fois par carte jouée"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "回復カードを使うたびに1度だけ、<keyword id=\"health\">体力</keyword>を追加で<value id=\"quantity_1\">%1$lld</value>回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "치유 카드를 낼 때마다 한 번씩 <keyword id=\"health\">체력</keyword>을 <value id=\"quantity_1\">%1$lld</value>만큼 추가로 회복합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Suas cartas de cura restauram <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Vida</keyword> a mais, uma vez por carta jogada"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你每打出一張治療牌，該牌便額外恢復 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"health\">生命值</keyword>"}}
+      }
+    },
+    "affixes.menders_bobbin.basic_description": {
+      "comment": "ContentManifest/affixes.tsv: menders_bobbin, basic_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Deine Heilkarten stellen einmal pro Ausspielen zusätzlich <value id=\"quantity_1\">%1$lld</value> <keyword id=\"health\">Gesundheit</keyword> wieder her"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your healing cards restore <value id=\"quantity_1\">%1$lld</value> additional <keyword id=\"health\">Health</keyword> once per play"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tus cartas de curación restauran <value id=\"quantity_1\">%1$lld</value> más de <keyword id=\"health\">Salud</keyword>. La bonificación se aplica una sola vez cada vez que juegas una de esas cartas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Vos cartes de soin restaurent <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Santé</keyword> en plus. Ce bonus s’applique une seule fois par carte jouée"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "回復カードを使うたびに1度だけ、<keyword id=\"health\">体力</keyword>を追加で<value id=\"quantity_1\">%1$lld</value>回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "치유 카드를 낼 때마다 한 번씩 <keyword id=\"health\">체력</keyword>을 <value id=\"quantity_1\">%1$lld</value>만큼 추가로 회복합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Suas cartas de cura restauram <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Vida</keyword> a mais, uma vez por carta jogada"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你每打出一張治療牌，該牌便額外恢復 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"health\">生命值</keyword>"}}
+      }
+    },
+    "affixes.menders_bobbin.title": {
+      "comment": "ContentManifest/affixes.tsv: menders_bobbin, title",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Heilender Faden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Mending Thread"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Hilo sanador"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Fil réparateur"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "繕いの糸"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "치유의 실"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Fio restaurador"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "癒合之線"}}
+      }
+    },
     "affixes.merchants_favor.astral_description": {
       "comment": "ContentManifest/affixes.tsv: merchants_favor, astral_description",
       "extractionState": "manual",
@@ -4523,6 +4733,48 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "震盪之力"}}
       }
     },
+    "affixes.packhunters_fletching.astral_description": {
+      "comment": "ContentManifest/affixes.tsv: packhunters_fletching, astral_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Solange dein Verbündeter lebt, verursachen deine <keyword id=\"physical\">physischen</keyword> Fernangriffe mit Karten <value id=\"quantity_1\">%1$lld</value> mehr Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">%1$lld</value> more damage while your ally lives"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tus ataques de carta a distancia de tipo <keyword id=\"physical\">físico</keyword> infligen <value id=\"quantity_1\">%1$lld</value> de daño adicional mientras tu aliado siga con vida"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Les attaques à distance de vos cartes de type <keyword id=\"physical\">Physique</keyword> infligent <value id=\"quantity_1\">%1$lld</value> de dégâts en plus tant que votre allié est en vie"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "味方が生きている間、自分のカードによる遠距離<keyword id=\"physical\">物理</keyword>攻撃のダメージが<value id=\"quantity_1\">%1$lld</value>増える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "동료가 살아 있는 동안 원거리 <keyword id=\"physical\">물리</keyword> 카드로 공격하면 피해를 <value id=\"quantity_1\">%1$lld</value>만큼 더 줍니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Os ataques <keyword id=\"physical\">físicos</keyword> à distância feitos com suas cartas causam <value id=\"quantity_1\">%1$lld</value> de dano a mais enquanto seu aliado estiver vivo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "同伴存活時，你的遠程<keyword id=\"physical\">物理</keyword>牌發動的攻擊額外造成 <value id=\"quantity_1\">%1$lld</value> 點傷害"}}
+      }
+    },
+    "affixes.packhunters_fletching.basic_description": {
+      "comment": "ContentManifest/affixes.tsv: packhunters_fletching, basic_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Solange dein Verbündeter lebt, verursachen deine <keyword id=\"physical\">physischen</keyword> Fernangriffe mit Karten <value id=\"quantity_1\">%1$lld</value> mehr Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">%1$lld</value> more damage while your ally lives"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Los ataques <keyword id=\"physical\">físicos</keyword> a distancia de tus cartas infligen <value id=\"quantity_1\">%1$lld</value> de daño adicional mientras tu aliado siga con vida"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Les attaques à distance de vos cartes de type <keyword id=\"physical\">Physique</keyword> infligent <value id=\"quantity_1\">%1$lld</value> de dégâts en plus tant que votre allié est en vie"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "味方が生きている間、自分のカードによる遠距離<keyword id=\"physical\">物理</keyword>攻撃のダメージが<value id=\"quantity_1\">%1$lld</value>増える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "동료가 살아 있는 동안 원거리 <keyword id=\"physical\">물리</keyword> 카드로 공격하면 피해를 <value id=\"quantity_1\">%1$lld</value>만큼 더 줍니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Os ataques <keyword id=\"physical\">físicos</keyword> à distância das suas cartas causam <value id=\"quantity_1\">%1$lld</value> de dano a mais enquanto seu aliado estiver vivo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "同伴存活時，你的遠程<keyword id=\"physical\">物理</keyword>牌發動的攻擊額外造成 <value id=\"quantity_1\">%1$lld</value> 點傷害"}}
+      }
+    },
+    "affixes.packhunters_fletching.title": {
+      "comment": "ContentManifest/affixes.tsv: packhunters_fletching, title",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Jagdduo"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Hunting Pair"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Dúo de caza"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Duo de chasse"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "狩りのコンビ"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "사냥 단짝"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Dupla de caça"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "狩獵搭檔"}}
+      }
+    },
     "affixes.parasitic_bloom.astral_description": {
       "comment": "ContentManifest/affixes.tsv: parasitic_bloom, astral_description",
       "extractionState": "manual",
@@ -4689,6 +4941,48 @@
         "ko": {"stringUnit": {"state": "translated", "value": "다채"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Prismático"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "虹彩"}}
+      }
+    },
+    "affixes.quench_tongs.astral_description": {
+      "comment": "ContentManifest/affixes.tsv: quench_tongs, astral_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Wenn du einen Gegner mit <keyword id=\"freeze\">Frost</keyword> einfrierst, verursacht sein verbleibender <keyword id=\"burn\">Brand</keyword> einmal Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "When you <keyword id=\"freeze\">Freeze</keyword> an enemy, its remaining <keyword id=\"burn\">Burn</keyword> ticks once"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cuando <keyword id=\"freeze\">congelas</keyword> a un enemigo, la <keyword id=\"burn\">quemadura</keyword> que le queda inflige daño una vez"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Lorsque vous infligez le <keyword id=\"freeze\">Gel</keyword> à un ennemi, la <keyword id=\"burn\">Brûlure</keyword> qui l’affecte encore lui inflige ses dégâts une fois"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "敵を<keyword id=\"freeze\">凍結</keyword>させると、その敵は残っている<keyword id=\"burn\">炎上</keyword>のダメージを1回分受ける"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "적을 <keyword id=\"freeze\">빙결</keyword>시키면 그 적에게 남아 있는 <keyword id=\"burn\">화상</keyword> 효과가 한 번 발동합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Quando você <keyword id=\"freeze\">congela</keyword> um inimigo, a <keyword id=\"burn\">Queimadura</keyword> que resta nele causa dano uma vez"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "當你使敵人<keyword id=\"freeze\">冰凍</keyword>時，該敵人身上剩餘的<keyword id=\"burn\">燃燒</keyword>會立即造成一次傷害"}}
+      }
+    },
+    "affixes.quench_tongs.basic_description": {
+      "comment": "ContentManifest/affixes.tsv: quench_tongs, basic_description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Wenn du einen Gegner mit <keyword id=\"freeze\">Frost</keyword> einfrierst, verursacht sein verbleibender <keyword id=\"burn\">Brand</keyword> einmal Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "When you <keyword id=\"freeze\">Freeze</keyword> an enemy, its remaining <keyword id=\"burn\">Burn</keyword> ticks once"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cuando <keyword id=\"freeze\">congelas</keyword> a un enemigo, la <keyword id=\"burn\">quemadura</keyword> que le queda inflige daño una vez"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Lorsque vous infligez le <keyword id=\"freeze\">Gel</keyword> à un ennemi, la <keyword id=\"burn\">Brûlure</keyword> qui l’affecte encore lui inflige ses dégâts une fois"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "敵を<keyword id=\"freeze\">凍結</keyword>させると、その敵は残っている<keyword id=\"burn\">炎上</keyword>のダメージを1回分受ける"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "적을 <keyword id=\"freeze\">빙결</keyword>시키면 그 적에게 남아 있는 <keyword id=\"burn\">화상</keyword> 효과가 한 번 발동합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Quando você <keyword id=\"freeze\">congela</keyword> um inimigo, a <keyword id=\"burn\">Queimadura</keyword> que resta nele causa dano uma vez"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "當你使敵人<keyword id=\"freeze\">冰凍</keyword>時，該敵人身上剩餘的<keyword id=\"burn\">燃燒</keyword>會立即造成一次傷害"}}
+      }
+    },
+    "affixes.quench_tongs.title": {
+      "comment": "ContentManifest/affixes.tsv: quench_tongs, title",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Abschrecken"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Thermal Quench"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Temple térmico"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Trempe thermique"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "焼き入れ"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "담금질"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Resfriamento Brusco"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "淬火"}}
       }
     },
     "affixes.reactive.astral_description": {
@@ -7407,6 +7701,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "你透過<keyword id=\"leech\">吸血</keyword>恢復的<keyword id=\"health\">生命值</keyword>，其中<value id=\"quantity_1\">%1$lld</value>%%也會恢復給隊友"}}
       }
     },
+    "authored.07c853018c6a47f8": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Tribut an den Sensenmann"}},
+        "en": {"stringUnit": {"state": "translated", "value": "The Reaper’s Due"}},
+        "es": {"stringUnit": {"state": "translated", "value": "El tributo a la Parca"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Le dû de la Faucheuse"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "死神の取り分"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "사신의 몫"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "O Quinhão do Ceifador"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "死神應得之物"}}
+      }
+    },
     "authored.07f255b968b3bc0f": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Abilities/AbilityCatalog+Basic.swift: name",
       "extractionState": "manual",
@@ -7503,6 +7811,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "성자의 몰락 갑옷"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Armadura da Queda Santa"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "聖者殞落板甲"}}
+      }
+    },
+    "authored.094d506477fc6c5b": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Jeder unverbrauchte <keyword id=\"mana\">Mana</keyword>punkt schützt <value id=\"quantity_1\">%1$lld</value> <keyword id=\"block\">Block</keyword> am Zugende vor dem Verfall"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Each unspent <keyword id=\"mana\">Mana</keyword> protects <value id=\"quantity_1\">%1$lld</value> <keyword id=\"block\">Block</keyword> from turn-end decay"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Por cada punto de <keyword id=\"mana\">maná</keyword> sin gastar, conservas <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"block\">bloqueo</keyword> que perderías al final del turno"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "En fin de tour, chaque point de <keyword id=\"mana\">Mana</keyword> non dépensé protège <value id=\"quantity_1\">%1$lld</value> de votre <keyword id=\"block\">Blocage</keyword> contre la diminution habituelle"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "ターン終了時、未使用の<keyword id=\"mana\">マナ</keyword>1点につき、<keyword id=\"block\">ブロック</keyword>の減少を<value id=\"quantity_1\">%1$lld</value>点防ぐ"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "턴 종료 시 남은 <keyword id=\"mana\">마나</keyword> 1당 <keyword id=\"block\">방어도</keyword>가 <value id=\"quantity_1\">%1$lld</value>만큼 덜 감소합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "No fim do turno, cada ponto de <keyword id=\"mana\">Mana</keyword> não gasto evita a perda de <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"block\">Bloqueio</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "回合結束時，每剩下 1 點<keyword id=\"mana\">魔力</keyword>，就有 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"block\">格擋</keyword>免於衰減"}}
       }
     },
     "authored.0a45614b0da91d0c": {
@@ -7953,6 +8275,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "廢棄小屋庇護著「%1$@」，屋外劈開的木頭圍繞著「%2$@」"}}
       }
     },
+    "authored.1707bcb8be5e2367": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Kalter Brennofen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Cold Kiln"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Horno frío"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Four froid"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "冷気の窯"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "차가운 가마"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Forno Frio"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "寒窯"}}
+      }
+    },
     "authored.1773dc680a9dddb1": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Roster/CombatantTalentCatalog.swift: name",
       "extractionState": "manual",
@@ -8021,6 +8357,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "약초사의 부탁"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Pedido do Herbalista"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "藥草師的請求"}}
+      }
+    },
+    "authored.1a1c49648ddcb1e0": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Stillwasserbastion"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Stillwater Bastion"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Bastión de las aguas quietas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Bastion des eaux calmes"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "静水の砦"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "고요한 물의 보루"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Bastião das Águas Calmas"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "靜水堡壘"}}
       }
     },
     "authored.1a2e98b8e26c968a": {
@@ -8583,6 +8933,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "研究法術"}}
       }
     },
+    "authored.29286517fc447d96": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Hast du genau eine <keyword id=\"physical\">physische</keyword> Angriffskarte auf der Hand, verursacht sie <value id=\"quantity_1\">%1$lld</value> %% mehr <keyword id=\"physical\">physischen</keyword> Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your only <keyword id=\"physical\">Physical</keyword> attack card in hand deals <value id=\"quantity_1\">%1$lld</value>%% more <keyword id=\"physical\">Physical</keyword> damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Si solo tienes una carta de ataque <keyword id=\"physical\">físico</keyword> en la mano, esa carta inflige un <value id=\"quantity_1\">%1$lld</value> %% más de daño <keyword id=\"physical\">físico</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Si vous n’avez qu’une carte d’attaque de type <keyword id=\"physical\">Physique</keyword> en main, elle inflige <value id=\"quantity_1\">%1$lld</value> %% de dégâts de type <keyword id=\"physical\">Physique</keyword> en plus"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "手札の<keyword id=\"physical\">物理</keyword>攻撃カードが1枚だけなら、そのカードが与える<keyword id=\"physical\">物理</keyword>ダメージが<value id=\"quantity_1\">%1$lld</value>%%増加する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "손패에 <keyword id=\"physical\">물리</keyword> 공격 카드가 한 장뿐이면 그 카드가 주는 <keyword id=\"physical\">물리</keyword> 피해가 <value id=\"quantity_1\">%1$lld</value>%% 증가합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Se houver uma única carta de ataque <keyword id=\"physical\">Físico</keyword> na sua mão, ela causa <value id=\"quantity_1\">%1$lld</value>%% mais dano <keyword id=\"physical\">Físico</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "若手牌中只有一張<keyword id=\"physical\">物理</keyword>攻擊牌，該牌造成的<keyword id=\"physical\">物理</keyword>傷害提高 <value id=\"quantity_1\">%1$lld</value>%%"}}
+      }
+    },
     "authored.29df271ef4ebb34e": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Encounters/Mystery/MysteryEventPool+Events.swift: Mystery choice label",
       "extractionState": "manual",
@@ -8721,6 +9085,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "아물지 않는 상처"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "A Ferida que Não Fecha"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "不癒之傷"}}
+      }
+    },
+    "authored.2fbfe1d3c5210851": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Wenn deine <keyword id=\"bleed\">Blutung</keyword> regulär Schaden verursacht, heilt dich <keyword id=\"leech\">Lebensraub</keyword> um <value id=\"quantity_1\">%1$lld</value> %% der <keyword id=\"health\">Gesundheit</keyword>, die der Gegner dabei verliert"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your natural <keyword id=\"bleed\">Bleed</keyword> ticks <keyword id=\"leech\">Leech</keyword> <value id=\"quantity_1\">%1$lld</value>%% of enemy <keyword id=\"health\">Health</keyword> lost"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cada vez que tu <keyword id=\"bleed\">sangrado</keyword> inflige su daño periódico de forma natural, <keyword id=\"leech\">recuperas</keyword> una cantidad de salud equivalente al <value id=\"quantity_1\">%1$lld</value> %% de la <keyword id=\"health\">salud</keyword> que pierde el enemigo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "À chaque déclenchement naturel de votre <keyword id=\"bleed\">Saignement</keyword>, le <keyword id=\"leech\">Vol de vie</keyword> vous rend <value id=\"quantity_1\">%1$lld</value> %% de la <keyword id=\"health\">Santé</keyword> ainsi perdue par l’ennemi"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分が与えた<keyword id=\"bleed\">出血</keyword>のダメージが通常のタイミングで発生すると、そのダメージで敵が失った<keyword id=\"health\">体力</keyword>の<value id=\"quantity_1\">%1$lld</value>%%を<keyword id=\"leech\">吸収</keyword>する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "자신이 건 <keyword id=\"bleed\">출혈</keyword>이 원래 주기에 따라 피해를 줄 때마다 그 피해로 적이 잃은 <keyword id=\"health\">체력</keyword>의 <value id=\"quantity_1\">%1$lld</value>%%를 <keyword id=\"leech\">흡혈</keyword>합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cada vez que seu <keyword id=\"bleed\">Sangramento</keyword> causa dano naturalmente, você recupera por <keyword id=\"leech\">drenagem</keyword> o equivalente a <value id=\"quantity_1\">%1$lld</value>%% da <keyword id=\"health\">Vida</keyword> que o inimigo perdeu com esse dano"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你施加的<keyword id=\"bleed\">流血</keyword>每次自然造成傷害時，你都會<keyword id=\"leech\">吸血</keyword>，回復量等於敵人該次損失的<keyword id=\"health\">生命值</keyword>的 <value id=\"quantity_1\">%1$lld</value>%%"}}
       }
     },
     "authored.314177feec6f4a17": {
@@ -8917,6 +9295,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "생명의 계약"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Pacto Vital"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "生命契約"}}
+      }
+    },
+    "authored.388d155dd1f253fa": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Blutkanal"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Blood Channel"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cauce de sangre"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Canal de sang"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "血の導管"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "피의 통로"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Canal de Sangue"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "引血之脈"}}
       }
     },
     "authored.38c94a3062ce47cc": {
@@ -9129,6 +9521,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "<keyword id=\"stun\">暈眩</keyword>傷害提高"}}
       }
     },
+    "authored.3ffff1a4414e1d5b": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Splitterglocke"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Shatterbell"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Campana demoledora"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Cloche du fracas"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "粉砕の鐘"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "분쇄의 종"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Sino Estilhaçador"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "震裂之鐘"}}
+      }
+    },
     "authored.412c355abf38d4b8": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Roster/CombatantTalentCatalog.swift: name",
       "extractionState": "manual",
@@ -9323,6 +9729,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"holy\">신성</keyword> 또는 <keyword id=\"burn\">화상</keyword> 피해 <value id=\"quantity_1\">%1$lld</value>\n각 아군의 <keyword id=\"health\">체력</keyword> <value id=\"quantity_2\">%2$lld</value> 회복"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Cause <value id=\"quantity_1\">%1$lld</value> de dano <keyword id=\"holy\">Sagrado</keyword> ou de <keyword id=\"burn\">Queimadura</keyword>\nRestaure <value id=\"quantity_2\">%2$lld</value> de <keyword id=\"health\">Vida</keyword> de cada aliado"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "造成<value id=\"quantity_1\">%1$lld</value>點<keyword id=\"holy\">神聖</keyword>或<keyword id=\"burn\">燃燒</keyword>傷害\n為每名友方恢復<value id=\"quantity_2\">%2$lld</value>點<keyword id=\"health\">生命值</keyword>"}}
+      }
+    },
+    "authored.44f00d5787d04ca5": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Das letzte Wort"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Last Word"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Última palabra"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Dernier mot"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "最後の一言"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "마지막 한마디"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Última Palavra"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "終言"}}
       }
     },
     "authored.45c7365af4740253": {
@@ -9533,6 +9953,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"leech\">흡혈</keyword> 시 <value id=\"quantity_1\">%1$lld</value>%% 확률로 <keyword id=\"gold\">골드</keyword> <value id=\"quantity_2\">%2$lld</value> 획득"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "A <keyword id=\"leech\">Drenagem</keyword> tem <value id=\"quantity_1\">%1$lld</value>%% de chance de conceder <value id=\"quantity_2\">%2$lld</value> de <keyword id=\"gold\">Ouro</keyword>"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "<keyword id=\"leech\">吸血</keyword>時有<value id=\"quantity_1\">%1$lld</value>%%機率獲得<value id=\"quantity_2\">%2$lld</value><keyword id=\"gold\">金幣</keyword>"}}
+      }
+    },
+    "authored.4bf5e86f5a855bbc": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Das vergoldete Siegel"}},
+        "en": {"stringUnit": {"state": "translated", "value": "The Gilded Seal"}},
+        "es": {"stringUnit": {"state": "translated", "value": "El sello dorado"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Le sceau doré"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "金箔押しの印章"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "금박 인장"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "O Selo Dourado"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "鎏金印璽"}}
       }
     },
     "authored.4c3fbea9fa729627": {
@@ -9815,6 +10249,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "倒下的枝條庇護著「%1$@」，刻出的年輪在「%2$@」四周低語教誨"}}
       }
     },
+    "authored.551b6c243e7d2651": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "<keyword id=\"physical\">Physische</keyword> Angriffe verursachen zusätzlichen Schaden in Höhe von <value id=\"quantity_1\">%1$lld</value> %% der <keyword id=\"bleed\">Blutung</keyword>sstärke des Gegners"}},
+        "en": {"stringUnit": {"state": "translated", "value": "<keyword id=\"physical\">Physical</keyword> attacks gain damage equal to <value id=\"quantity_1\">%1$lld</value>%% of enemy <keyword id=\"bleed\">Bleed</keyword> potency"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Los ataques <keyword id=\"physical\">físicos</keyword> infligen daño adicional equivalente al <value id=\"quantity_1\">%1$lld</value> %% de la potencia del <keyword id=\"bleed\">sangrado</keyword> que sufre el enemigo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Les attaques de type <keyword id=\"physical\">Physique</keyword> infligent des dégâts supplémentaires égaux à <value id=\"quantity_1\">%1$lld</value> %% de l’intensité du <keyword id=\"bleed\">Saignement</keyword> qui affecte l’ennemi"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "敵にかかっている<keyword id=\"bleed\">出血</keyword>の威力の<value id=\"quantity_1\">%1$lld</value>%%に相当するダメージを、<keyword id=\"physical\">物理</keyword>攻撃に加算する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"physical\">물리</keyword> 공격은 적에게 걸린 <keyword id=\"bleed\">출혈</keyword> 강도의 <value id=\"quantity_1\">%1$lld</value>%%만큼 추가 피해를 줍니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ataques <keyword id=\"physical\">Físicos</keyword> causam dano adicional igual a <value id=\"quantity_1\">%1$lld</value>%% da potência do <keyword id=\"bleed\">Sangramento</keyword> no inimigo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "<keyword id=\"physical\">物理</keyword>攻擊造成額外傷害，數值等於敵人身上<keyword id=\"bleed\">流血</keyword>強度的 <value id=\"quantity_1\">%1$lld</value>%%"}}
+      }
+    },
     "authored.5609d461965f8f16": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Abilities/AbilityCatalog+Basic.swift: name",
       "extractionState": "manual",
@@ -10065,6 +10513,34 @@
         "ko": {"stringUnit": {"state": "translated", "value": "성운 등급 확률 증가"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Maior chance Astral"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "星界級機率提高"}}
+      }
+    },
+    "authored.5d80a35eb4462a41": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Frostschrift"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Frostscript"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Escritura de escarcha"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Écriture de givre"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "霜の刻文"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "서리 글귀"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Escrita de Geada"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "霜文"}}
+      }
+    },
+    "authored.5d8ef112e46c5331": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Dornenspur"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Bramblewake"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Estela de zarzas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Sillage de ronces"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "茨の目覚め"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "가시덤불의 자취"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Rastro de Espinheiros"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "荊棘之痕"}}
       }
     },
     "authored.5db6029ad80ede1e": {
@@ -10429,6 +10905,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "약용 꽃이 ‘%1$@’ 주위를 둘러싸고, 드러난 뿌리가 ‘%2$@’ 근처에 치유 의식을 그립니다"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Flores medicinais cercam “%1$@”, e raízes expostas traçam ritos de cura perto de “%2$@”"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "藥用花朵圍繞著「%1$@」，外露的根鬚在「%2$@」附近勾勒出療癒儀式"}}
+      }
+    },
+    "authored.6a664d57c7f1875f": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Angriffe mit deinen <keyword id=\"poison\">Gift</keyword>karten verursachen zusätzlichen Schaden in Höhe von <value id=\"quantity_1\">%1$lld</value> %% deiner <keyword id=\"thorns\">Dornen</keyword>"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your <keyword id=\"poison\">Poison</keyword> card attacks gain damage equal to <value id=\"quantity_1\">%1$lld</value>%% of your <keyword id=\"thorns\">Thorns</keyword>"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Los ataques de tus cartas de <keyword id=\"poison\">veneno</keyword> infligen daño adicional equivalente al <value id=\"quantity_1\">%1$lld</value> %% de tus <keyword id=\"thorns\">espinas</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Les attaques de vos cartes de <keyword id=\"poison\">Poison</keyword> infligent des dégâts supplémentaires égaux à <value id=\"quantity_1\">%1$lld</value> %% de vos <keyword id=\"thorns\">Épines</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分の<keyword id=\"poison\">毒</keyword>カードによる攻撃に、自分の<keyword id=\"thorns\">棘</keyword>の<value id=\"quantity_1\">%1$lld</value>%%に相当するダメージを加算する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"poison\">독</keyword> 카드로 공격하면 자신의 <keyword id=\"thorns\">가시</keyword> 수치의 <value id=\"quantity_1\">%1$lld</value>%%만큼 추가 피해를 줍니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ataques com suas cartas de <keyword id=\"poison\">Veneno</keyword> causam dano adicional igual a <value id=\"quantity_1\">%1$lld</value>%% dos seus <keyword id=\"thorns\">Espinhos</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你使用<keyword id=\"poison\">中毒</keyword>牌攻擊時，會造成額外傷害，數值等於你的<keyword id=\"thorns\">荊棘</keyword>值的 <value id=\"quantity_1\">%1$lld</value>%%"}}
       }
     },
     "authored.6ad421ff35f8ad4b": {
@@ -10865,6 +11355,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "魔法泉水"}}
       }
     },
+    "authored.7b47a6f9235013b0": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Stiehlst du einem Gegner <keyword id=\"gold\">Gold</keyword> und er überlebt, erhältst du <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> zurück"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Stealing <keyword id=\"gold\">Gold</keyword> from a surviving enemy restores <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword>"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Si robas <keyword id=\"gold\">oro</keyword> a un enemigo y este sobrevive, recuperas <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">maná</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Si vous volez de l’<keyword id=\"gold\">Or</keyword> à un ennemi et qu’il survit, vous récupérez <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "生き残った敵から<keyword id=\"gold\">ゴールド</keyword>を盗むと、<keyword id=\"mana\">マナ</keyword>が<value id=\"quantity_1\">%1$lld</value>回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "살아남은 적에게서 <keyword id=\"gold\">골드</keyword>를 훔치면 <keyword id=\"mana\">마나</keyword>를 <value id=\"quantity_1\">%1$lld</value>만큼 회복합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Roubar <keyword id=\"gold\">Ouro</keyword> de um inimigo que sobreviver restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你從倖存的敵人身上偷到<keyword id=\"gold\">金幣</keyword>時，會回復 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"mana\">魔力</keyword>"}}
+      }
+    },
     "authored.7b693c00de664145": {
       "comment": "Packages/TrinketAppState/Sources/TrinketAppState/Play/Modes/SpiresPlayMode.swift: player-facing failure message",
       "extractionState": "manual",
@@ -10935,6 +11439,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "路徑已封閉"}}
       }
     },
+    "authored.7cfd3ce0fd414d03": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Beglichene Rechnungen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Settled Accounts"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cuentas saldadas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Comptes réglés"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "借りの清算"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "청산된 빚"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Contas Acertadas"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "舊帳兩清"}}
+      }
+    },
     "authored.7dba23b81be9767b": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Roster/CombatantTalentCatalog.swift: name",
       "extractionState": "manual",
@@ -10975,6 +11493,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "층 완료"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Andar concluído"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "樓層已通關"}}
+      }
+    },
+    "authored.806c8eb7ba144234": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Hungriger Rubin"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Hungering Ruby"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Rubí voraz"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Rubis affamé"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "飢えたルビー"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "굶주린 루비"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Rubi Faminto"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "飢餓的紅寶石"}}
       }
     },
     "authored.810f54d91bb0f8fd": {
@@ -11115,6 +11647,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "영입"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Recrutar"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "招募"}}
+      }
+    },
+    "authored.870d2f791dc3cb38": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Hast du weniger als die Hälfte deiner <keyword id=\"health\">Gesundheit</keyword>, verursachen deine Angriffe mit garantiertem <keyword id=\"leech\">Lebensraub</keyword> <value id=\"quantity_1\">%1$lld</value> %% mehr Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Below half <keyword id=\"health\">Health</keyword>, your attacks with guaranteed <keyword id=\"leech\">Leech</keyword> deal <value id=\"quantity_1\">%1$lld</value>%% more damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Si te queda menos de la mitad de tu <keyword id=\"health\">salud</keyword>, tus ataques con <keyword id=\"leech\">robo de vida</keyword> garantizado infligen un <value id=\"quantity_1\">%1$lld</value> %% más de daño"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Quand il vous reste moins de la moitié de votre <keyword id=\"health\">Santé</keyword>, vos attaques avec <keyword id=\"leech\">Vol de vie</keyword> garanti infligent <value id=\"quantity_1\">%1$lld</value> %% de dégâts en plus"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分の<keyword id=\"health\">体力</keyword>が半分未満の間、<keyword id=\"leech\">吸収</keyword>が必ず発動する自分の攻撃のダメージが<value id=\"quantity_1\">%1$lld</value>%%増加する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "내 <keyword id=\"health\">체력</keyword>이 절반 미만이면 <keyword id=\"leech\">흡혈</keyword>이 반드시 발동하는 내 공격의 피해가 <value id=\"quantity_1\">%1$lld</value>%% 증가합니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Quando você tem menos da metade da <keyword id=\"health\">Vida</keyword>, seus ataques com <keyword id=\"leech\">Roubo de Vida</keyword> garantido causam <value id=\"quantity_1\">%1$lld</value>%% a mais de dano"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "當你的<keyword id=\"health\">生命值</keyword>低於一半時，你必定觸發<keyword id=\"leech\">吸血</keyword>的攻擊所造成的傷害提高 <value id=\"quantity_1\">%1$lld</value>%%"}}
       }
     },
     "authored.8745554e5bda03e2": {
@@ -11297,6 +11843,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "피의 잿불 펜던트"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Pingente de Sangue e Brasa"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "血燼墜飾"}}
+      }
+    },
+    "authored.8ee2bd9e41aa6cdb": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Bei Gegnern mit <keyword id=\"burn\">Brand</keyword> zählt die Hälfte des Schadens, den ihr <keyword id=\"block\">Block</keyword> bei <keyword id=\"freeze\">Frost</keyword>angriffen abfängt, dennoch zum Aufbau von <keyword id=\"freeze\">Frost</keyword>"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Against <keyword id=\"burn\">Burning</keyword> enemies, half the <keyword id=\"freeze\">Freeze</keyword> attack damage absorbed by <keyword id=\"block\">Block</keyword> still builds <keyword id=\"freeze\">Freeze</keyword>"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Contra enemigos <keyword id=\"burn\">en llamas</keyword>, la mitad del daño de los ataques de <keyword id=\"freeze\">congelación</keyword> absorbido por el <keyword id=\"block\">bloqueo</keyword> sigue contribuyendo a llenar el medidor de <keyword id=\"freeze\">congelación</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Contre les ennemis affectés par la <keyword id=\"burn\">Brûlure</keyword>, la moitié des dégâts des attaques de <keyword id=\"freeze\">Gel</keyword> absorbés par le <keyword id=\"block\">Blocage</keyword> contribue tout de même à remplir leur jauge de <keyword id=\"freeze\">Gel</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"burn\">炎上</keyword>中の敵への<keyword id=\"freeze\">凍結</keyword>攻撃では、<keyword id=\"block\">ブロック</keyword>で防がれたダメージの半分も<keyword id=\"freeze\">凍結</keyword>の蓄積に加わる"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"burn\">화상</keyword> 상태인 적에게 <keyword id=\"freeze\">빙결</keyword> 공격을 가하면 적의 <keyword id=\"block\">방어도</keyword>가 흡수한 피해도 절반은 <keyword id=\"freeze\">빙결</keyword> 축적에 반영됩니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Contra inimigos <keyword id=\"burn\">em chamas</keyword>, metade do dano de ataques de <keyword id=\"freeze\">Congelamento</keyword> absorvido pelo <keyword id=\"block\">Bloqueio</keyword> ainda conta para o acúmulo de <keyword id=\"freeze\">Congelamento</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "對<keyword id=\"burn\">燃燒</keyword>中的敵人發動<keyword id=\"freeze\">冰凍</keyword>攻擊時，敵方<keyword id=\"block\">格擋</keyword>吸收的傷害仍有一半會計入<keyword id=\"freeze\">冰凍</keyword>累積值"}}
       }
     },
     "authored.8ef17f3c9f07adf7": {
@@ -12335,6 +12895,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "爆燃"}}
       }
     },
+    "authored.acd15c67f7476ae2": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Angriffe mit <keyword id=\"stun\">Betäubung</keyword>skarten wandeln die Hälfte des beim Gegner aufgebauten <keyword id=\"freeze\">Frosts</keyword> in zusätzlichen Schaden um"}},
+        "en": {"stringUnit": {"state": "translated", "value": "<keyword id=\"stun\">Stun</keyword> card attacks convert half the enemy’s <keyword id=\"freeze\">Freeze</keyword> buildup into additional damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Los ataques con cartas de <keyword id=\"stun\">aturdimiento</keyword> convierten en daño adicional la mitad de la <keyword id=\"freeze\">congelación</keyword> que tenga acumulada el enemigo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Les attaques des cartes d’<keyword id=\"stun\">Étourdissement</keyword> convertissent la moitié du <keyword id=\"freeze\">Gel</keyword> accumulé sur l’ennemi en dégâts supplémentaires"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"stun\">スタン</keyword>カードで攻撃すると、敵の<keyword id=\"freeze\">凍結</keyword>蓄積量の半分を追加ダメージに変換する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"stun\">기절</keyword> 카드로 공격하면 적에게 쌓인 <keyword id=\"freeze\">빙결</keyword>의 절반을 추가 피해로 전환합니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ataques com cartas de <keyword id=\"stun\">Atordoamento</keyword> convertem metade do <keyword id=\"freeze\">Congelamento</keyword> acumulado no inimigo em dano adicional"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "使用<keyword id=\"stun\">暈眩</keyword>卡牌攻擊時，會將敵人的<keyword id=\"freeze\">冰凍</keyword>累積值的一半轉為額外傷害"}}
+      }
+    },
     "authored.ad2cce5b85dde1ce": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Encounters/Rewards/RewardModifier.swift: computed description",
       "extractionState": "manual",
@@ -12473,6 +13047,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "맹세의 수호자"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Guardião do Juramento"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "守誓者"}}
+      }
+    },
+    "authored.b3c5bcfb247d2d7a": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Du erhältst <keyword id=\"thorns\">Dornen</keyword> in Höhe der Hälfte des Schadens, den der gegnerische <keyword id=\"block\">Block</keyword> bei deinen <keyword id=\"physical\">physischen</keyword> Kartenangriffen abfängt"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Gain <keyword id=\"thorns\">Thorns</keyword> equal to half the damage enemy <keyword id=\"block\">Block</keyword> absorbs from your <keyword id=\"physical\">Physical</keyword> card attacks"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Obtienes una cantidad de <keyword id=\"thorns\">espinas</keyword> igual a la mitad del daño que el <keyword id=\"block\">bloqueo</keyword> del enemigo absorba de tus ataques con cartas de daño <keyword id=\"physical\">físico</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Gagnez des <keyword id=\"thorns\">Épines</keyword> à hauteur de la moitié des dégâts absorbés par le <keyword id=\"block\">Blocage</keyword> de l’ennemi lors des attaques de vos cartes de type <keyword id=\"physical\">Physique</keyword>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分の<keyword id=\"physical\">物理</keyword>カードで攻撃すると、敵の<keyword id=\"block\">ブロック</keyword>で防がれたダメージの半分に相当する<keyword id=\"thorns\">棘</keyword>を得る"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"physical\">물리</keyword> 카드로 공격하면 적의 <keyword id=\"block\">방어도</keyword>가 흡수한 피해의 절반만큼 <keyword id=\"thorns\">가시</keyword>를 얻습니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ganhe <keyword id=\"thorns\">Espinhos</keyword> equivalentes à metade do dano que o <keyword id=\"block\">Bloqueio</keyword> do inimigo absorve dos seus ataques com cartas de dano <keyword id=\"physical\">Físico</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "當敵方<keyword id=\"block\">格擋</keyword>吸收你的<keyword id=\"physical\">物理</keyword>卡牌攻擊傷害時，你會獲得等同於所吸收傷害一半的<keyword id=\"thorns\">荊棘</keyword>"}}
       }
     },
     "authored.b3f14aac09c6dd3f": {
@@ -13301,6 +13889,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "精靈粉塵"}}
       }
     },
+    "authored.d66f37e0ed393ed2": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Verliert der Gegner durch <keyword id=\"freeze\">Frost</keyword> eine Aktion, erhältst du bei deinem nächsten Auffüllen zusätzlich <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword>"}},
+        "en": {"stringUnit": {"state": "translated", "value": "When <keyword id=\"freeze\">Freeze</keyword> makes the enemy skip an action, restore <value id=\"quantity_1\">%1$lld</value> extra <keyword id=\"mana\">Mana</keyword> at your next refill"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cuando la <keyword id=\"freeze\">congelación</keyword> hace que el enemigo pierda una acción, recuperas <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">maná</keyword> extra en tu próxima recarga"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Quand le <keyword id=\"freeze\">Gel</keyword> fait perdre une action à l’ennemi, récupérez <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword> en plus à votre prochaine recharge"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"freeze\">凍結</keyword>で敵が行動を1回失うと、次の補充時に自分の<keyword id=\"mana\">マナ</keyword>が追加で<value id=\"quantity_1\">%1$lld</value>回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "적이 <keyword id=\"freeze\">빙결</keyword>로 행동을 건너뛰면 다음 충전 시 <keyword id=\"mana\">마나</keyword>를 <value id=\"quantity_1\">%1$lld</value>만큼 추가로 회복합니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Quando o <keyword id=\"freeze\">Congelamento</keyword> fizer o inimigo perder uma ação, recupere <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword> a mais na sua próxima recarga"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "當<keyword id=\"freeze\">冰凍</keyword>使敵人跳過一次行動時，你會在下次補充魔力時額外恢復 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"mana\">魔力</keyword>"}}
+      }
+    },
     "authored.d6e03d5a1d3f8397": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Encounters/Mystery/MysteryEventPool+Events.swift: title",
       "extractionState": "manual",
@@ -13693,6 +14295,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "獲得<value id=\"quantity_1\">%1$lld</value>點<keyword id=\"block\">格擋</keyword>\n為<keyword id=\"health\">生命值</keyword>最低的友方恢復<value id=\"quantity_2\">%2$lld</value>點<keyword id=\"health\">生命值</keyword>\n造成<value id=\"quantity_3\">%3$lld</value>點<keyword id=\"holy\">神聖</keyword>傷害"}}
       }
     },
+    "authored.e4d6e43b8e2082da": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Solange dein Verbündeter lebt, bauen deine <keyword id=\"physical\">physischen</keyword> Kartenangriffe doppelt so viel gegnerischen <keyword id=\"block\">Block</keyword> ab"}},
+        "en": {"stringUnit": {"state": "translated", "value": "While your ally lives, your <keyword id=\"physical\">Physical</keyword> card attacks remove twice as much enemy <keyword id=\"block\">Block</keyword>"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mientras tu aliado siga con vida, tus ataques con cartas de daño <keyword id=\"physical\">físico</keyword> le quitan al enemigo el doble de <keyword id=\"block\">bloqueo</keyword>"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Tant que votre allié est en vie, les attaques de vos cartes de type <keyword id=\"physical\">Physique</keyword> retirent deux fois plus de <keyword id=\"block\">Blocage</keyword> à l’ennemi"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "味方が生きている間、自分の<keyword id=\"physical\">物理</keyword>カードで攻撃すると、敵の<keyword id=\"block\">ブロック</keyword>を通常の2倍削る"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "아군이 살아 있는 동안 내 <keyword id=\"physical\">물리</keyword> 카드 공격이 적의 <keyword id=\"block\">방어도</keyword>를 평소의 두 배만큼 제거합니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Enquanto seu aliado estiver vivo, seus ataques com cartas de dano <keyword id=\"physical\">Físico</keyword> removem o dobro de <keyword id=\"block\">Bloqueio</keyword> do inimigo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的盟友存活時，你的<keyword id=\"physical\">物理</keyword>卡牌攻擊削減的敵方<keyword id=\"block\">格擋</keyword>量加倍"}}
+      }
+    },
     "authored.e50fac6e0e71e51c": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Encounters/Mystery/MysteryEventPool+Events.swift: narrative",
       "extractionState": "manual",
@@ -13747,6 +14363,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "아니마"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Ânima"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "靈魂之力"}}
+      }
+    },
+    "authored.e659015b4a389e4d": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Giftdorn"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Venombriar"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Zarza venenosa"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Roncevenin"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "毒茨"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "독가시덩굴"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Sarça Venenosa"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "毒荊棘"}}
       }
     },
     "authored.e67be0847c4edd5b": {
@@ -13903,6 +14533,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "佯攻"}}
       }
     },
+    "authored.eb259120f15629d9": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Geliehene Zeit"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Borrowed Time"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tiempo prestado"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Sursis"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "命の猶予"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "빌린 시간"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Tempo Emprestado"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "借來的時光"}}
+      }
+    },
     "authored.ed3d3375c0b3d283": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/InventoryItem+Compatibility.swift: canonical numeric compatibility description",
       "extractionState": "manual",
@@ -13973,6 +14617,34 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "飾物寶庫"}}
       }
     },
+    "authored.f00f1048e9711837": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ruf zum Durchbruch"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Breachcall"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Llamada de la brecha"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Appel de la brèche"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "突破の号令"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "돌파의 함성"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Clamor da Brecha"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "破陣之聲"}}
+      }
+    },
+    "authored.f03f78f2e58c8703": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Verursachst du bei voller <keyword id=\"health\">Gesundheit</keyword> mit einem <keyword id=\"holy\">heiligen</keyword> Angriff Schaden, befreist du dich von einem schädlichen Effekt"}},
+        "en": {"stringUnit": {"state": "translated", "value": "At full <keyword id=\"health\">Health</keyword>, a damaging <keyword id=\"holy\">Holy</keyword> attack Cleanses one harmful effect from you"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Si tienes la <keyword id=\"health\">salud</keyword> al máximo, un ataque <keyword id=\"holy\">sagrado</keyword> que inflija daño te purifica de un efecto perjudicial"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Quand votre <keyword id=\"health\">Santé</keyword> est au maximum, une attaque de type <keyword id=\"holy\">Sacré</keyword> qui inflige des dégâts vous purifie d’un effet néfaste"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分の<keyword id=\"health\">体力</keyword>が満タンの時、<keyword id=\"holy\">聖</keyword>属性の攻撃でダメージを与えると、自分にかかっている有害な効果を1つ浄化する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"health\">체력</keyword>이 가득 찬 상태에서 <keyword id=\"holy\">신성</keyword> 공격으로 피해를 주면 자신에게 걸린 해로운 효과 하나를 정화합니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Com sua <keyword id=\"health\">Vida</keyword> cheia, causar dano com um ataque <keyword id=\"holy\">Sagrado</keyword> remove um efeito prejudicial de você"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的<keyword id=\"health\">生命值</keyword>全滿時，若你的<keyword id=\"holy\">神聖</keyword>攻擊造成傷害，就會淨化你身上的一個有害效果"}}
+      }
+    },
     "authored.f07531511a019d4e": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Roster/CombatantTalentCatalog.swift: name",
       "extractionState": "manual",
@@ -14013,6 +14685,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">마나</keyword> 열매"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Frutas de <keyword id=\"mana\">Mana</keyword>"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">魔力</keyword>莓果"}}
+      }
+    },
+    "authored.f19dc8b4405af08e": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Das Gelübde des Pilgers"}},
+        "en": {"stringUnit": {"state": "translated", "value": "The Pilgrim’s Vow"}},
+        "es": {"stringUnit": {"state": "translated", "value": "El voto del peregrino"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Le vœu du pèlerin"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "巡礼者の誓い"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "순례자의 서약"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "O Voto do Peregrino"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "朝聖者的誓言"}}
       }
     },
     "authored.f1b00ff683214895": {
@@ -14113,6 +14799,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "學者的代價"}}
       }
     },
+    "authored.f58270ce18eb559f": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Erhältst du im Kampf <keyword id=\"gold\">Gold</keyword>, ist dein nächster <keyword id=\"holy\">heiliger</keyword> Kartenangriff, der Schaden verursacht, ein kritischer Treffer"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Gaining <keyword id=\"gold\">Gold</keyword> in combat prepares your next damaging <keyword id=\"holy\">Holy</keyword> card attack to Critically Hit"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Al ganar <keyword id=\"gold\">oro</keyword> en combate, el próximo ataque que hagas con una carta <keyword id=\"holy\">sagrada</keyword> y que inflija daño será un golpe crítico"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Si vous gagnez de l’<keyword id=\"gold\">Or</keyword> en combat, votre prochaine attaque de carte infligeant des dégâts de type <keyword id=\"holy\">Sacré</keyword> sera un coup critique"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "戦闘中に<keyword id=\"gold\">ゴールド</keyword>を得ると、次に<keyword id=\"holy\">聖</keyword>属性のカード攻撃でダメージを与える際、その攻撃がクリティカルヒットになる"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "전투 중 <keyword id=\"gold\">골드</keyword>를 얻으면 다음에 <keyword id=\"holy\">신성</keyword> 카드 공격으로 피해를 줄 때 반드시 치명타가 발생합니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ganhar <keyword id=\"gold\">Ouro</keyword> em combate garante um acerto crítico no seu próximo ataque que causar dano com uma carta <keyword id=\"holy\">Sagrada</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "在戰鬥中獲得<keyword id=\"gold\">金幣</keyword>後，你下一次造成傷害的<keyword id=\"holy\">神聖</keyword>卡牌攻擊必定暴擊"}}
+      }
+    },
     "authored.f5bd03c4a365f929": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/InventoryItem+Compatibility.swift: canonical numeric compatibility description",
       "extractionState": "manual",
@@ -14139,6 +14839,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"burn\">화상</keyword> 아이템 드롭"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Concede itens de <keyword id=\"burn\">Queimadura</keyword>"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "掉落<keyword id=\"burn\">燃燒</keyword>物品"}}
+      }
+    },
+    "authored.f68c84173781b44a": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/UniqueCatalog+Expansion.swift: description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Am Ende deines Zuges verursachst du <keyword id=\"freeze\">Frost</keyword>schaden in Höhe der Hälfte deines ungenutzten <keyword id=\"mana\">Manas</keyword>"}},
+        "en": {"stringUnit": {"state": "translated", "value": "At the end of your turn, deal <keyword id=\"freeze\">Freeze</keyword> damage equal to half your unspent <keyword id=\"mana\">Mana</keyword>"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Al final de tu turno, infliges daño de <keyword id=\"freeze\">congelación</keyword> equivalente a la mitad del <keyword id=\"mana\">maná</keyword> que te queda"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "À la fin de votre tour, infligez des dégâts de <keyword id=\"freeze\">Gel</keyword> égaux à la moitié de votre <keyword id=\"mana\">Mana</keyword> restant"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分のターン終了時、残った<keyword id=\"mana\">マナ</keyword>の半分に相当する<keyword id=\"freeze\">凍結</keyword>ダメージを与える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "내 턴이 끝날 때 남은 <keyword id=\"mana\">마나</keyword>의 절반만큼 <keyword id=\"freeze\">빙결</keyword> 피해를 줍니다"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "No fim do seu turno, cause dano de <keyword id=\"freeze\">Congelamento</keyword> igual à metade do <keyword id=\"mana\">Mana</keyword> que você não gastou"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的回合結束時，造成等同於剩餘<keyword id=\"mana\">魔力</keyword>一半的<keyword id=\"freeze\">冰凍</keyword>傷害"}}
       }
     },
     "authored.f74d743a8ee62ab6": {
@@ -20861,6 +21575,48 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "裝備工坊"}}
       }
     },
+    "item_bases.ashen_coat.name": {
+      "comment": "ContentManifest/item_bases.tsv: ashen_coat, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Aschenmantel"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Ashen Coat"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Abrigo ceniciento"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Manteau cendré"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "灰色の外套"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "잿빛 외투"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Casaco Cinéreo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "灰燼外套"}}
+      }
+    },
+    "item_bases.barbed_fang.name": {
+      "comment": "ContentManifest/item_bases.tsv: barbed_fang, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Fangzahn mit Widerhaken"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Barbed Fang"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Colmillo con púas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Croc barbelé"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "返しのついた牙"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "미늘 달린 송곳니"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Presa Farpada"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "倒鉤獠牙"}}
+      }
+    },
+    "item_bases.bloodglass_lancet.name": {
+      "comment": "ContentManifest/item_bases.tsv: bloodglass_lancet, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Lanzette aus Blutglas"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Bloodglass Lancet"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Lanceta de cristal de sangre"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Lancette en verre de sang"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "血硝子の瀉血刀"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "핏빛 유리 사혈침"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Lanceta de Vidro de Sangue"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "血琉璃刺血刀"}}
+      }
+    },
     "item_bases.bone_charm.name": {
       "comment": "ContentManifest/item_bases.tsv: bone_charm, name",
       "extractionState": "manual",
@@ -20887,6 +21643,34 @@
         "ko": {"stringUnit": {"state": "translated", "value": "황동 향로"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Incensário de Latão"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "黃銅香爐"}}
+      }
+    },
+    "item_bases.chainmail.name": {
+      "comment": "ContentManifest/item_bases.tsv: chainmail, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Kettenhemd"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Chainmail"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cota de malla"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Cotte de mailles"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "鎖帷子"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "사슬 갑옷"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cota de Malha"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "鎖子甲"}}
+      }
+    },
+    "item_bases.coin_brooch.name": {
+      "comment": "ContentManifest/item_bases.tsv: coin_brooch, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Münzbrosche"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Coin Brooch"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Broche de moneda"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Pièce de monnaie montée en broche"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "硬貨のブローチ"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "동전 브로치"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Broche de Moeda"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "錢幣胸針"}}
       }
     },
     "item_bases.companions_collar.name": {
@@ -20945,6 +21729,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "匕首"}}
       }
     },
+    "item_bases.dancers_slipper.name": {
+      "comment": "ContentManifest/item_bases.tsv: dancers_slipper, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Tanzschläppchen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Dancer's Slipper"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Zapatilla de baile"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Chausson de danse"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "踊り子の舞靴"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "무용수의 무용화"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Sapatilha da dançarina"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "舞者軟鞋"}}
+      }
+    },
     "item_bases.double_axe.name": {
       "comment": "ContentManifest/item_bases.tsv: double_axe, name",
       "extractionState": "manual",
@@ -20957,6 +21755,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "양날도끼"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Machado Duplo"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "雙刃斧"}}
+      }
+    },
+    "item_bases.dueling_rapier.name": {
+      "comment": "ContentManifest/item_bases.tsv: dueling_rapier, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Duellrapier"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Dueling Rapier"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Espada ropera de duelo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Rapière de duel"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "決闘用のレイピア"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "결투용 레이피어"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Rapieira de duelo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "決鬥刺劍"}}
       }
     },
     "item_bases.emerald_amulet.name": {
@@ -20985,6 +21797,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "에메랄드 반지"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Anel de Esmeralda"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "祖母綠戒指"}}
+      }
+    },
+    "item_bases.falconers_whistle.name": {
+      "comment": "ContentManifest/item_bases.tsv: falconers_whistle, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Falknerpfeife"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Falconer’s Whistle"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Silbato de halconero"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Sifflet de fauconnier"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "鷹匠の笛"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "매사냥꾼의 호루라기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Apito do falcoeiro"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "馴鷹人的哨子"}}
       }
     },
     "item_bases.flail.name": {
@@ -21041,6 +21867,34 @@
         "ko": {"stringUnit": {"state": "translated", "value": "숲의 은총"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Favor do Bosque"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "林地恩惠"}}
+      }
+    },
+    "item_bases.guards_pennant.name": {
+      "comment": "ContentManifest/item_bases.tsv: guards_pennant, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Wimpel der Wache"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Guard's Pennant"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Banderín del guardia"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Fanion du garde"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "衛兵の三角旗"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "경비병의 삼각기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Flâmula do guarda"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "衛兵的三角旗"}}
+      }
+    },
+    "item_bases.harvest_scythe.name": {
+      "comment": "ContentManifest/item_bases.tsv: harvest_scythe, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Erntesense"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Harvest Scythe"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Guadaña de siega"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Faux de moisson"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "刈り取り用の大鎌"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "수확용 대낫"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Gadanha de colheita"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "收割長鐮"}}
       }
     },
     "item_bases.hatchet.name": {
@@ -21197,6 +22051,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "大錘"}}
       }
     },
+    "item_bases.menders_bobbin.name": {
+      "comment": "ContentManifest/item_bases.tsv: menders_bobbin, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Garnspule des Flickschneiders"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Mender's Bobbin"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Carrete del remendón"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Bobine de la ravaudeuse"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "繕い屋の糸巻き"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "수선공의 실토리"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Carretel da remendeira"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "縫補匠的線軸"}}
+      }
+    },
     "item_bases.merchants_favor.name": {
       "comment": "ContentManifest/item_bases.tsv: merchants_favor, name",
       "extractionState": "manual",
@@ -21253,6 +22121,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "黑曜石戰錘"}}
       }
     },
+    "item_bases.packhunters_fletching.name": {
+      "comment": "ContentManifest/item_bases.tsv: packhunters_fletching, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Pfeilbefiederung des Rudeljägers"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Packhunter's Fletching"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Emplumado del cazador en manada"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Empennage du chasseur en meute"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "群れで狩る者の矢羽根"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "무리 사냥꾼의 화살깃"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Empenagem do caçador do bando"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "群獵者的箭羽"}}
+      }
+    },
     "item_bases.parasitic_bloom.name": {
       "comment": "ContentManifest/item_bases.tsv: parasitic_bloom, name",
       "extractionState": "manual",
@@ -21265,6 +22147,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "기생 꽃"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Flor Parasita"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "寄生之花"}}
+      }
+    },
+    "item_bases.pilgrims_mantle.name": {
+      "comment": "ContentManifest/item_bases.tsv: pilgrims_mantle, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Pilgermantel"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Pilgrim’s Mantle"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Manto de peregrino"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Cape de pèlerin"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "巡礼者の外套"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "순례자의 망토"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Manto do peregrino"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "朝聖者披風"}}
       }
     },
     "item_bases.plague_doctors_mask.name": {
@@ -21293,6 +22189,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "판금 갑옷"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Armadura de Placas"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "板甲"}}
+      }
+    },
+    "item_bases.quench_tongs.name": {
+      "comment": "ContentManifest/item_bases.tsv: quench_tongs, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Abschreckzange"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Quench Tongs"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tenazas para templar"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Pince de trempe"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "焼き入れ用の火ばさみ"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "담금질 집게"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Tenaz de têmpera"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "淬火鉗"}}
       }
     },
     "item_bases.quiver.name": {
@@ -21363,6 +22273,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "루비 반지"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Anel de Rubi"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "紅寶石戒指"}}
+      }
+    },
+    "item_bases.runeweave_robe.name": {
+      "comment": "ContentManifest/item_bases.tsv: runeweave_robe, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Robe aus Runengewebe"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Runeweave Robe"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Túnica de tejido rúnico"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Robe à trame runique"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "ルーン織りのローブ"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "룬을 짜 넣은 로브"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Túnica de trama rúnica"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "符文織袍"}}
       }
     },
     "item_bases.runic_quill.name": {
@@ -21519,6 +22443,34 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "殘破書頁"}}
       }
     },
+    "item_bases.thornbow.name": {
+      "comment": "ContentManifest/item_bases.tsv: thornbow, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Dornenbogen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Thornbow"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Arco de espinas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Arc d’épines"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "茨の弓"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "가시활"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Arco de espinhos"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "荊棘弓"}}
+      }
+    },
+    "item_bases.thornwood_shield.name": {
+      "comment": "ContentManifest/item_bases.tsv: thornwood_shield, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Dornholzschild"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Thornwood Shield"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Escudo de madera de espino"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Bouclier en bois d’épineux"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "茨材の盾"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "가시나무 방패"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Escudo de madeira de espinheiro"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "棘木盾"}}
+      }
+    },
     "item_bases.thunderstone.name": {
       "comment": "ContentManifest/item_bases.tsv: thunderstone, name",
       "extractionState": "manual",
@@ -21573,6 +22525,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "선봉대의 문장"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Brasão da Vanguarda"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "先鋒徽記"}}
+      }
+    },
+    "item_bases.venom_flask.name": {
+      "comment": "ContentManifest/item_bases.tsv: venom_flask, name",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Giftfläschchen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Venom Flask"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Frasco de veneno"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Fiole de venin"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "毒液の小瓶"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "독액이 든 병"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Frasco de peçonha"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "毒液瓶"}}
       }
     },
     "item_bases.wand.name": {

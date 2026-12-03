@@ -18,6 +18,12 @@ package enum UniqueCombatEngine {
         var owner = context.roster[card.owner].uniques
         owner.turn.cardsPlayed += 1
         var play = UniqueBattleState.CardPlay(owner: card.owner, originalCopyID: card.deckCopyID)
+        if triggers.solePhysicalCardBonusPercent > 0,
+           !context.hand.cards.contains(where: { other in
+               other.owner == card.owner && canDealPhysicalDamage(other.ability)
+           }) {
+            play.solePhysicalBonus = triggers.solePhysicalCardBonusPercent
+        }
         if triggers.secondCardDrawAndDodgePercent > 0, owner.turn.cardsPlayed == 2 {
             owner.turn.wrenflightDodge = triggers.secondCardDrawAndDodgePercent
             play.draws.append("Wrenflight")

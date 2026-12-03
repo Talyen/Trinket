@@ -304,9 +304,14 @@ def validate_art_ids() -> None:
         'item': [GENERATED / 'GameContentItemBases.generated.swift'],
     }
     ids = {kind: {match for file in files for match in re.findall(r'id: "([^"\n]+)"', (ROOT / file).read_text())} for kind, files in owners.items()}
+    equipment = ROOT / 'Packages/TrinketContent/Sources/TrinketContent/Equipment'
+    unique_ids = {identifier for catalog in equipment.glob('UniqueCatalog*.swift')
+                  for identifier in re.findall(r'\bunique\(\s*id: "([^"]+)"', catalog.read_text())}
     for row in rows('art'):
         kind = row['kind']
         identifier = re.sub(r'-(?:basic|astral)$', '', row['id']) if kind == 'item' else row['id']
+        if kind == 'item' and row['id'] in unique_ids:
+            continue
         if kind in ids and identifier not in ids[kind]:
             raise ValueError(f'Art selection {kind} "{identifier}" has no backing game content.')
 

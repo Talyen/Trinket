@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "item_quench_tongs.heic",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

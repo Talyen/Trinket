@@ -261,6 +261,12 @@
         "kind": "percent",
         "order": 117
       }
+    },
+    "manaHeldDodgeChance": {
+      "type": "Double",
+      "affix_roll": {
+        "reason": "Fixed collectible Trinket power."
+      }
     }
   }
 }

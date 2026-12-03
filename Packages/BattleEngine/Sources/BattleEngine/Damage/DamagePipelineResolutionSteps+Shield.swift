@@ -68,16 +68,29 @@ package extension DamagePipeline {
         let unstripped = max(0, buffer - stripBeforeAbsorption)
         let scaledBlock = CombatRounding.scaled(unstripped, multiplier: blockMultiplier)
         let effectiveBlock = flatBypass > 0 ? min(scaledBlock, max(0, unstripped - flatBypass)) : scaledBlock
-        let available = CombatRounding.scaled(effectiveBlock, multiplier: absorptionMultiplier)
+        let breachMultiplier = if state.options.isCardAttack, state.damageKeyword == .physical,
+                                  owner.role == .enemy, let source = state.partySource(in: context),
+                                  (sourceTriggers?.partnerPhysicalBlockBreakMultiplier ?? 0) > 1,
+                                  (source.role == .hero ? context.roster.companion : context.roster.hero).isAlive {
+            2
+        } else {
+            1
+        }
+        let availableBlock = effectiveBlock / breachMultiplier + effectiveBlock % breachMultiplier
+        let available = CombatRounding.scaled(availableBlock, multiplier: absorptionMultiplier)
         let absorbed = min(state.remaining, available)
         let consumedBlock = max(absorbed > 0 ? 1 : 0, CombatRounding.scaled(absorbed, multiplier: 1 / absorptionMultiplier))
-        let blockRemoval = consumedBlock + extraBlockRemoval(
+        let breachRemoval = breachMultiplier == 1 ? consumedBlock : min(
+            effectiveBlock,
+            SaturatedArithmetic.saturatingMul(consumedBlock, breachMultiplier),
+        )
+        let blockRemoval = SaturatedArithmetic.saturatingAdd(breachRemoval, extraBlockRemoval(
             consumedBlock: consumedBlock,
             buffer: buffer,
             sourceTriggers: sourceTriggers,
             damageKeyword: state.damageKeyword,
             isAttackHit: state.options.isAttackHit,
-        )
+        ))
         var blockBroken = false
         if blockRemoval > 0 {
             context.roster.mutateEffects(for: owner) {

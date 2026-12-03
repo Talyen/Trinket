@@ -20,20 +20,7 @@ package enum DamagePipeline {
             return []
         }
         if state.options.isHealthCost {
-            state.remaining = state.amount
-            await applyTakeDamage(to: &state, in: &context)
-            await applyDeathsDoor(to: &state, in: &context)
-            if state.healthLost > 0,
-               let sourceActorID = state.sourceActorID,
-               let source = context.roster.combatant(for: sourceActorID)?.combatant,
-               context.modifiers(for: sourceActorID).triggers.healthCostEmpowerDiscount > 0 {
-                let discount = context.modifiers(for: sourceActorID).triggers.healthCostEmpowerDiscount
-                context.roster.mutateRuntime(for: source) {
-                    $0.talents.pending.nextManaEmpowerDiscount = max(
-                        $0.talents.pending.nextManaEmpowerDiscount, discount,
-                    )
-                }
-            }
+            await resolveHealthCost(to: &state, in: &context)
             return []
         }
 
@@ -68,12 +55,41 @@ package enum DamagePipeline {
             ElementalReactionEngine.recordNaturalTick(keyword, amount: state.healthLost, sourceID: state.sourceActorID, in: &context)
         }
 
+        if state.healthLost > 0, state.damageKeyword == .holy, state.options.isOrdinaryUniqueCardDamage,
+           let sourceID = state.sourceActorID, let source = context.roster.combatant(for: sourceID) {
+            context.roster.mutateRuntime(for: source.combatant) { $0.uniques.holyCriticalReady = false }
+        }
         let hit = CommittedDamage(state)
         applyResourceful(to: hit, in: &context)
         applyCrackedGuard(to: hit, in: &context)
         let flags = await applyCommittedDamageReactions(to: hit, in: &context)
         await finishEnemyHit(state, landed: true, in: &context)
         return flags
+    }
+
+    private static func resolveHealthCost(to state: inout DamageResolutionState, in context: inout BattleState) async {
+        state.remaining = state.amount
+        await applyTakeDamage(to: &state, in: &context)
+        await applyDeathsDoor(to: &state, in: &context)
+        if state.healthLost > 0, let sourceID = state.sourceActorID,
+           UniqueCombatEngine.isOrdinaryAction(actorID: sourceID, in: context),
+           context.modifiers(for: sourceID).triggers.bleedOnPaidCardHealth > 0, !context.isBattleOver {
+            await DoTApplicator.applyBleed(
+                potency: context.modifiers(for: sourceID).triggers.bleedOnPaidCardHealth,
+                to: context.enemy, sourceActorID: sourceID, application: .attached, in: &context,
+            )
+        }
+        if state.healthLost > 0,
+           let sourceActorID = state.sourceActorID,
+           let source = context.roster.combatant(for: sourceActorID)?.combatant,
+           context.modifiers(for: sourceActorID).triggers.healthCostEmpowerDiscount > 0 {
+            let discount = context.modifiers(for: sourceActorID).triggers.healthCostEmpowerDiscount
+            context.roster.mutateRuntime(for: source) {
+                $0.talents.pending.nextManaEmpowerDiscount = max(
+                    $0.talents.pending.nextManaEmpowerDiscount, discount,
+                )
+            }
+        }
     }
 
     private static func finishEnemyHit(_ state: DamageResolutionState, landed: Bool, in context: inout BattleState) async {
@@ -92,6 +108,7 @@ package enum DamagePipeline {
     /// mirrored ticks count toward the same hit; keyword reactions stay last
     /// among pipeline-owned steps so wards see final healthLost.
     private static func applyCommittedDamageReactions(to state: CommittedDamage, in context: inout BattleState) async -> CombatFlags {
+        await UniqueCombatEngine.applyExpansionHitRewards(state, in: &context)
         await applyAttackRewards(to: state, in: &context)
         if state.options.isCardAttack, state.amount > 0, state.combatant.role == .enemy {
             await CombatTriggerEngine.afterHeroCardHit(

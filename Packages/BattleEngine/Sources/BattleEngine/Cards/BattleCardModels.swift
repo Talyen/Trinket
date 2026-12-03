@@ -66,6 +66,32 @@ public struct CombatDeck: Hashable, Sendable {
         return drawPile.removeFirst()
     }
 
+    mutating func prioritizeOpeningBlock(in draws: Int) {
+        func grantsBlock(_ operations: [AbilityOperation]) -> Bool {
+            operations.contains { operation in
+                guard let targeted = operation.targetedEffect, targeted.target != .enemy,
+                      targeted.chance == 1, targeted.condition == nil else { return false }
+                if case let .shield(_, points) = targeted.effect {
+                    return points > 0
+                }
+                return false
+            }
+        }
+        func qualifies(_ entry: Entry) -> Bool {
+            let ability = entry.ability
+            if let branches = ability.outcomeBranches, !branches.isEmpty {
+                return branches.allSatisfy { grantsBlock($0.operations) }
+            }
+            if let conditional = ability.conditionalOutcome, !grantsBlock(conditional.operations) {
+                return false
+            }
+            return grantsBlock(ability.operations)
+        }
+        guard draws > 0, let index = drawPile.firstIndex(where: qualifies), index >= draws else { return }
+        let entry = drawPile.remove(at: index)
+        drawPile.insert(entry, at: draws - 1)
+    }
+
     package mutating func drawFirstEntry(where predicate: (Ability) -> Bool) -> Entry? {
         guard let index = drawPile.firstIndex(where: { predicate($0.ability) }) else { return nil }
         return drawPile.remove(at: index)

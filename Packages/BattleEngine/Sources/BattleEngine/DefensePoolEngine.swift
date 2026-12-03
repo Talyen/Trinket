@@ -159,7 +159,7 @@ package enum DefensePoolEngine {
         } else {
             0
         }
-        let retained: Int = if triggers.retainAllBlockBetweenTurns
+        let ordinaryRetention: Int = if triggers.retainAllBlockBetweenTurns
             || triggers.retainAllBlockDuringDeathsDoor && context.roster.isDeathsDoorActive(for: target) {
             current
         } else if triggers.blockRetainsThreeQuarters {
@@ -171,6 +171,8 @@ package enum DefensePoolEngine {
         } else {
             current / 2
         }
+        let protected = min(current, SaturatedArithmetic.saturatingMul(runtime?.currentMana ?? 0, triggers.protectedBlockPerMana))
+        let retained = protected > 0 ? max(ordinaryRetention, protected + (current - protected) / 2) : ordinaryRetention
         if retained != current {
             set(retained, on: target, in: &context)
         }

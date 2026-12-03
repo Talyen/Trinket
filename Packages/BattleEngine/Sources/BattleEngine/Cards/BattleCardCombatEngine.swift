@@ -23,6 +23,12 @@ package enum BattleCardCombatEngine {
     ) async {
         guard case let .opening(draws) = context.turnState else { return }
         context.turnState = .resolving
+        if context.heroModifiers.triggers.openingBlockCard {
+            context.heroDeck.prioritizeOpeningBlock(in: draws.count(where: { $0 == .hero }))
+        }
+        if context.companionModifiers.triggers.openingBlockCard {
+            context.companionDeck.prioritizeOpeningBlock(in: draws.count(where: { $0 == .companion }))
+        }
         for owner in draws {
             drawOne(for: owner, context: &context)
         }
@@ -80,7 +86,9 @@ package enum BattleCardCombatEngine {
             let runtime = context.roster[owner]
             guard runtime.isAlive, runtime.maxMana > 0 else { continue }
             let combatant = runtime.combatant
-            await context.restoreManaEmitting(1, to: combatant, abilityName: Keyword.mana.rawValue)
+            let refill = SaturatedArithmetic.saturatingAdd(1, runtime.uniques.frozenSkipMana)
+            context.roster[owner].uniques.frozenSkipMana = 0
+            await context.restoreManaEmitting(refill, to: combatant, abilityName: Keyword.mana.rawValue)
         }
     }
 
