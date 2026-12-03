@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs pinned git-cliff to .tools/git-cliff if not already present, then execs it.
+# Reuse a verified git-cliff in the task or primary checkout, or install it locally.
 # Tarball download/verify/marker mechanics are shared with ensure-ci-tools.sh
 # via Scripts/lib/tool-install.sh; only the git-cliff platform mapping lives here.
 set -euo pipefail
@@ -38,9 +38,19 @@ case "$os-$arch" in
     ;;
 esac
 
-if trinket_tool_marker_fresh git-cliff "$BIN" "$checksum" \
-  && [[ "$("$BIN" --version 2>/dev/null || true)" == *"$VERSION"* ]]; then
-  exec "$BIN" "$@"
+exec_verified_git_cliff() {
+  local TOOLS_DIR="$1" bin="$1/git-cliff"
+  shift
+  if trinket_tool_marker_fresh git-cliff "$bin" "$checksum" \
+    && [[ "$("$bin" --version)" == "git-cliff $VERSION" ]]; then
+    exec "$bin" "$@"
+  fi
+}
+
+exec_verified_git_cliff "$TOOLS_DIR" "$@"
+if [[ -f "$ROOT/.git" ]]; then
+  primary="$(PYTHONPATH="$ROOT/Scripts" python3 -c 'from internal.cli import ROOT, primary_worktree_root; print(primary_worktree_root(ROOT))')"
+  exec_verified_git_cliff "$primary/.tools" "$@"
 fi
 
 mkdir -p "$TOOLS_DIR"
