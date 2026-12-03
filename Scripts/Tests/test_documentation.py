@@ -153,6 +153,17 @@ class DocumentationTests(ScriptRegressionTestCase):
             (root / 'Docs/Incoming.md').write_text('[target](Folder/#old-heading)\n')
             run('check-docs.py', '--paths', 'Docs/Folder/README.md', status=1, message='missing heading')
             (root / 'Docs/Incoming.md').unlink()
+            guide = root / "Packages/First/Tests/README.md"
+            suite = root / "Packages/Second/Tests/SecondTests/Feature.swift"
+            guide.parent.mkdir(parents=True)
+            suite.parent.mkdir(parents=True)
+            guide.write_text("Covered by `FeatureTests`.")
+            suite.write_text("struct FeatureTests {}")
+            run("check-docs.py", "--paths", str(guide))
+            suite.unlink()
+            run("check-docs.py", "--paths", str(suite), status=1, message="FeatureTests does not exist")
+            run("check-docs.py", "--paths", "README.md")
+            guide.unlink()
             # Changing checker implementation broadens structural validation,
             # but final closure still belongs to this task's supplied scope.
             run('check-docs.py', '--final', '--paths', 'Scripts/check-docs.py')
@@ -166,23 +177,29 @@ class DocumentationTests(ScriptRegressionTestCase):
             run('check-docs.py', status=1, message='expected suite|key|class')
             self.assertEqual(plan.read_text(), original)
 
-    def test_proposal_evidence_identifier_resolution(self) -> None:
+    def test_proposal_evidence_resolves_in_the_linked_authored_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-            scripts = root / "Scripts"
-            scripts.mkdir()
-            (root / ".gitignore").write_text("Scripts/ignored.py\n")
-            (scripts / "tracked.py").write_text("def tracked_evidence(): pass\n")
-            subprocess.run(["git", "add", "Scripts/tracked.py"], cwd=root, check=True)
-            (scripts / "new.py").write_text("def new_evidence(): pass\n")
-            (scripts / "ignored.py").write_text("def ignored_evidence(): pass\n")
-            (scripts / "README.md").write_text("Retired: removed_evidence\n")
+            root = Path(directory).resolve()
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            owner = root / "owner.py"
+            owner.write_text("def settle(): pass")
+            proposals = root / "Proposals.md"
+            proposals.write_text("| 02 | Settlement | [`settle`](owner.py) | Review |")
             with patch.object(self.check_docs, "ROOT", root):
-                self.assertTrue(self.check_docs.source_contains_identifier("tracked_evidence"))
-                self.assertTrue(self.check_docs.source_contains_identifier("new_evidence"))
-                self.assertFalse(self.check_docs.source_contains_identifier("ignored_evidence"))
-                self.assertFalse(self.check_docs.source_contains_identifier("removed_evidence"))
+                def failures():
+                    return self.check_docs.proposal_evidence_failures(proposals)
+
+                self.assertEqual(failures(), [])
+                (root / ".gitignore").write_text("owner.py\n")
+                self.assertIn("nonignored source", failures()[0])
+                (root / ".gitignore").unlink()
+                subprocess.run(["git", "add", "owner.py"], cwd=root, check=True)
+                self.assertEqual(failures(), [])
+                (root / "decoy.py").write_text(owner.read_text())
+                owner.write_text("def settle_later(): pass")
+                self.assertIn("owner.py does not contain 'settle'", failures()[0])
+                proposals.write_text("| 02 | Settlement | `owner.py:1` | Review |")
+                self.assertIn("must link a code identifier", failures()[0])
 
     def test_audit_inventory_matches_ownership_table(self) -> None:
         self.assertEqual(self.check_docs.audit_inventory_failures(), [])

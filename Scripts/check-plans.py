@@ -106,6 +106,8 @@ def plan_failures(
     failures: list[str] = []
     plans_dir = ROOT / "Docs" / "Plans"
     parallel_plan_paths = sorted((ROOT / ".agents" / "plans").glob("*.md"))
+    if scoped and paths is not None:
+        files = [path for path in files if path.resolve() in paths]
     parallel_plan_paths.extend(
         path
         for path in files
