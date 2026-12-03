@@ -10,15 +10,15 @@
 .release-strip strong { display: block; color: var(--paper); font-size: 1rem; }
 .press-resources, .gallery-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
 .press-resources { justify-content: center; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
-.press-resources a, .media-action, .gallery-tools a, .gallery-index a, .detail-link { padding: .55rem .9rem; border: 1px solid #655445; border-radius: 5px; text-decoration: none; color: var(--paper); font-weight: 600; min-height: 44px; }
-.press-resources a[download][href$=".zip"], .media-action { color: var(--gold); background: #302823; }
-.press-resources a:hover, .media-action:hover, .gallery-tools a:hover, .gallery-index a:hover, .detail-link:hover { border-color: var(--gold); background: #392e26; }
-.about > img { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 1.2rem; }
-.price-panel { padding: 1.1rem 1.25rem; background: #27241f; border: 1px solid #5a4a38; border-radius: 7px; }
+.press-resources a, .media-action, .gallery-tools a, .gallery-index a, .detail-link { padding: .55rem .95rem; border: 1px solid var(--line-strong); border-radius: .5rem; text-decoration: none; color: var(--paper); background: var(--surface); font-weight: 600; min-height: 44px; transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.press-resources a[download][href$=".zip"], .media-action { color: var(--gold); background: rgba(242, 198, 116, 0.1); border-color: rgba(242, 198, 116, 0.45); }
+.press-resources a:hover, .media-action:hover, .gallery-tools a:hover, .gallery-index a:hover, .detail-link:hover { border-color: var(--gold); background: rgba(242, 198, 116, 0.16); color: var(--gold-hover); }
+.about > img { display: block; width: 100%; height: auto; border-radius: .75rem; border: 1px solid var(--line-strong); margin-bottom: 1.2rem; }
+.price-panel { padding: 1.25rem 1.35rem; background: linear-gradient(155deg, rgba(242, 198, 116, 0.08), var(--surface) 60%); border: 1px solid var(--line-strong); border-radius: .85rem; }
 .price-stats { display: grid; grid-template-columns: 1fr 1.3fr; align-items: start; }
 .price-stats p { margin: 0; font-size: .875rem; color: var(--muted); }
-.price-stats p + p { padding-left: 1rem; border-left: 1px solid #64543f; }
-.price-stats strong { display: block; font: 500 clamp(2.2rem,4vw,3.3rem)/1 Baskerville, Georgia, serif; color: var(--gold); margin-bottom: .3rem; }
+.price-stats p + p { padding-left: 1rem; border-left: 1px solid var(--line-strong); }
+.price-stats strong { display: block; font: 400 clamp(2.1rem, 1.5rem + 2vw, 3.1rem)/1 var(--font-display); color: var(--gold); margin-bottom: .3rem; }
 .price-stats + p { margin-top: 1rem; }
 .glance-list { margin-top: .55rem; }
 .glance-list > div { grid-template-columns: 7.4rem 1fr; }
@@ -47,9 +47,13 @@
   gap: clamp(16px, 2.7vw, 38px);
   align-items: center;
   padding: clamp(16px, 2vw, 28px);
-  background: radial-gradient(ellipse at 15% 35%, #392a27, transparent 50%), linear-gradient(110deg, #231e20, #171619 58%, #292024);
-  border: 1px solid #58463d;
-  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 46% 62% at 50% 50%, rgba(242, 198, 116, 0.12), transparent 72%),
+    radial-gradient(ellipse 40% 52% at 14% 26%, rgba(82, 52, 42, 0.32), transparent 68%),
+    radial-gradient(ellipse 40% 52% at 86% 24%, rgba(56, 72, 98, 0.22), transparent 68%),
+    linear-gradient(180deg, #15131c 0%, #0e0d14 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 1rem;
 }
 .premiere-intro { grid-area: intro; }
 .premiere-intro h1 { margin: 0 0 1.25rem; line-height: 0; }
@@ -81,7 +85,60 @@
 .phone-media { position: relative; }
 .phone-player:has(video:focus-visible) { outline: 3px solid white; outline-offset: 3px; }
 .phone-player video:focus-visible { outline: none; }
-.phone-player video { display: block; width: 100%; height: auto; background: #151316; }
+.phone-player video { display: block; width: 100%; height: auto; background: #141317; }
+.video-play-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle at center, rgba(12, 11, 16, 0.26) 0%, rgba(12, 11, 16, 0.56) 100%);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.video-play-cover[hidden] { display: none; }
+.video-play-badge {
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 999px;
+  background: rgba(12, 11, 16, 0.78);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(242, 198, 116, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.video-play-badge svg { width: 1.65rem; height: 1.65rem; margin-left: 0.18rem; fill: currentColor; }
+.video-play-cover:hover .video-play-badge,
+.video-play-cover:focus-visible .video-play-badge {
+  transform: scale(1.07);
+  background: var(--gold);
+  color: #0c0b10;
+}
+.video-play-duration {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(12, 11, 16, 0.82);
+  border: 1px solid var(--line-strong);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.key-features { margin: 1.35rem 0 0; padding: 1.1rem 1.25rem 1.1rem 2.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.75rem; }
+.key-features li { color: var(--paper); margin-bottom: 0.45rem; }
+.key-features li:last-child { margin-bottom: 0; }
+.key-features li::marker { color: var(--gold); }
 .premiere-guide { grid-area: guide; min-width: 0; }
 .premiere-guide > img { display: block; width: 100%; height: auto; border-radius: 5px; }
 .premiere-guide h2 { margin: 1rem 0 .25rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }

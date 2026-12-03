@@ -7,15 +7,15 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-# Campaign order, with each boss's song title.
+# Campaign order, with each boss's song title and track duration.
 BOSS_SONGS = (
-    ("blight_treant", "The Blight Treant", "A Second Scar"),
-    ("iron_bear", "The Iron Bear", "A Stronger Shape"),
-    ("forge_golem", "The Forge Golem", "Rust Is My Crown"),
-    ("frostwarden", "The Frostwarden", "What Freezes You"),
-    ("blood_countess", "The Blood Countess", "One More Heartbeat"),
-    ("seraph", "The Seraph", "Be Not Afraid"),
-    ("stone_titan", "The Stone Titan", "Stone Reclaims"),
+    ("blight_treant", "The Blight Treant", "A Second Scar", 360, "6:00"),
+    ("iron_bear", "The Iron Bear", "A Stronger Shape", 302, "5:02"),
+    ("forge_golem", "The Forge Golem", "Rust Is My Crown", 214, "3:34"),
+    ("frostwarden", "The Frostwarden", "What Freezes You", 342, "5:42"),
+    ("blood_countess", "The Blood Countess", "One More Heartbeat", 265, "4:25"),
+    ("seraph", "The Seraph", "Be Not Afraid", 225, "3:45"),
+    ("stone_titan", "The Stone Titan", "Stone Reclaims", 223, "3:43"),
 )
 
 
@@ -25,21 +25,22 @@ def song_list(html, prefix, *, downloads):
         raise ValueError("Expected one boss song list in a fresh page")
     rows = []
     controls_list = "" if downloads else ' controlslist="nodownload"'
-    for slug, boss, song in BOSS_SONGS:
+    for slug, boss, song, seconds, duration in BOSS_SONGS:
         filename = slug.replace("_", "-")
         audio = f"{prefix}music/{filename}.m4a"
         artwork = f"{prefix}previews/bosses/{filename}.webp"
         title = escape(boss)
         subtitle = f"<em>{escape(song)}</em>" if song else ""
         download_link = (
-            f'<a href="{audio}" download aria-label="Download M4A for {title}">Download M4A</a>'
+            f'<a class="boss-download" href="{audio}" download aria-label="Download M4A for {title}">Download M4A</a>'
             if downloads else ""
         )
         rows.append(
-            f'<li><img src="{artwork}" width="750" height="560" alt="" loading="lazy" decoding="async">'
+            f'<li><img src="{artwork}" width="750" height="560" alt="{title} boss illustration" loading="lazy" decoding="async">'
             f'<div class="boss-card-body"><div class="song-title">'
             f'<h3 id="song-{slug}">{title}</h3>{subtitle}</div>'
-            f'<audio controls{controls_list} preload="none" aria-labelledby="song-{slug}" src="{audio}"></audio>'
+            f'<audio controls{controls_list} preload="none" data-duration="{duration}" data-seconds="{seconds}" '
+            f'aria-labelledby="song-{slug}" src="{audio}"></audio>'
             f'{download_link}</div></li>'
         )
     return html.replace(marker, '<ul class="boss-songs">\n' + "\n".join(rows) + '\n</ul>')
@@ -68,7 +69,7 @@ def package(press, master, preview, *, output=None, homepage=None):
 
     music = press / "music"
     music.mkdir(exist_ok=True)
-    for slug, _, _ in BOSS_SONGS:
+    for slug, *_ in BOSS_SONGS:
         source = ROOT / f"Trinket/Media/Music/music_boss_{slug}.m4a"
         shutil.copyfile(source, music / (slug.replace("_", "-") + ".m4a"))
 
@@ -89,8 +90,8 @@ def package(press, master, preview, *, output=None, homepage=None):
         offline_page = offline_html.replace(full_marker, "").replace(image_marker, captions_link)
         archive.writestr(str(page.relative_to(base)), offline_page)
 
-    image_link = f'<a href="{image_zip.name}" download>Download images, captions and credits (.zip, {image_zip.stat().st_size / 1e6:.0f} MB)</a>'
-    full_link = f'<a href="{full_url}" download>Download press kit (.zip, {full.stat().st_size / 1e6:.0f} MB)</a>'
+    image_link = f'<a href="{image_zip.name}" download>Download images, captions, and credits (.zip, {image_zip.stat().st_size / 1e6:.0f} MB)</a>'
+    full_link = f'<a href="{full_url}" download>Download full press kit with video (.zip, {full.stat().st_size / 1e6:.0f} MB)</a>'
     hosted_html = html.replace(full_marker, full_link).replace(image_marker, image_link)
     page.write_text(hosted_html.replace(hosted_footer_marker, ""))
     if homepage is not None:

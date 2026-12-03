@@ -9,12 +9,39 @@
     window.addEventListener("scroll", syncHeader, { passive: true });
   }
 
-  // Trailer player preloading and interactive chapter seeking
+  // Trailer player preloading, custom play overlay, and interactive chapter seeking
   const player = document.querySelector("[data-trailer-player]");
   if (player) {
     const video = player.querySelector("video");
+    const mediaBox = player.querySelector(".phone-media");
     const chapters = [...document.querySelectorAll(".chapter-list [data-seek]")];
     const chapterList = document.querySelector(".chapter-list");
+    let playCover = null;
+
+    const revealVideoControls = () => {
+      if (!video) return;
+      video.controls = true;
+      if (playCover) playCover.hidden = true;
+    };
+
+    if (video && mediaBox) {
+      video.controls = false;
+      playCover = document.createElement("button");
+      playCover.type = "button";
+      playCover.className = "video-play-cover";
+      playCover.setAttribute("aria-label", "Play Trinket! narrated feature trailer (1 minute 33 seconds)");
+      playCover.innerHTML =
+        '<span class="video-play-badge" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>' +
+        '</span><span class="video-play-duration" aria-hidden="true">1:33</span>';
+      mediaBox.appendChild(playCover);
+      playCover.addEventListener("click", () => {
+        revealVideoControls();
+        video.play().catch(() => video.focus());
+        video.focus({ preventScroll: true });
+      });
+      video.addEventListener("play", revealVideoControls, { once: true });
+    }
 
     if (video && !navigator.connection?.saveData) {
       const warmVideo = () => {
@@ -24,8 +51,6 @@
       player.addEventListener("focusin", warmVideo, { once: true });
       chapterList?.addEventListener("pointerenter", warmVideo, { once: true });
       chapterList?.addEventListener("focusin", warmVideo, { once: true });
-      if (document.readyState === "complete") warmVideo();
-      else window.addEventListener("load", warmVideo, { once: true });
     }
 
     if (video && chapters.length) {
@@ -33,6 +58,7 @@
         chapter.addEventListener("click", (event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
+          revealVideoControls();
           video.currentTime = Number(chapter.dataset.seek);
           video.play().catch(() => video.focus());
           video.focus({ preventScroll: true });

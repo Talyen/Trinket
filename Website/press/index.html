@@ -26,11 +26,17 @@
     <style>
       :root {
         color-scheme: dark;
-        --paper: #f8edda;
-        --ink: #16171a;
-        --muted: #c9c0b4;
-        --line: #454039;
-        --gold: #eec78b;
+        --paper: #f7efe2;
+        --ink: #0c0b10;
+        --surface: #14131a;
+        --surface-raised: #1d1b25;
+        --muted: #c4bab0;
+        --line: rgba(242, 198, 116, 0.16);
+        --line-strong: rgba(242, 198, 116, 0.36);
+        --gold: #f2c674;
+        --gold-hover: #ffe3a8;
+        --font-display: Baskerville, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        --font-body: "Avenir Next", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -39,18 +45,24 @@
         margin: 0;
         background: var(--ink);
         color: var(--paper);
-        font:
-          16px/1.55 "Avenir Next",
-          system-ui,
-          sans-serif;
+        font-family: var(--font-body);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
       }
       a {
         color: var(--gold);
-        text-underline-offset: 0.2em;
+        text-underline-offset: 0.22em;
+        transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      a:hover {
+        color: var(--gold-hover);
       }
       a:focus-visible,
+      button:focus-visible,
       video:focus-visible {
-        outline: 3px solid white;
+        outline: 2px solid var(--gold-hover);
         outline-offset: 3px;
       }
       main,
@@ -72,39 +84,44 @@
         min-height: 66px;
       }
       header strong {
-        font:
-          24px Baskerville,
-          Georgia,
-          serif;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 400;
+        letter-spacing: -0.01em;
       }
       nav {
-        gap: 18px;
+        gap: 1.15rem;
       }
       nav a {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
-        font-size: 14px;
+        font-size: 0.9375rem;
         color: var(--paper);
         text-decoration: none;
+      }
+      nav a:hover {
+        color: var(--gold-hover);
       }
       h1,
       h2,
       h3 {
-        font-family: Baskerville, Georgia, serif;
+        font-family: var(--font-display);
         font-weight: 400;
         line-height: 1.08;
+        text-wrap: balance;
       }
       h1 {
-        font-size: clamp(68px, 8vw, 104px);
+        font-size: clamp(2.8rem, 1.8rem + 4vw, 5rem);
         margin: 0 0 14px;
       }
       h2 {
-        font-size: clamp(36px, 5vw, 54px);
+        font-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+        letter-spacing: -0.02em;
         margin: 0 0 24px;
       }
       h3 {
-        font-size: 28px;
+        font-size: 1.65rem;
         margin: 0 0 9px;
       }
       .gallery-index { display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -148,8 +165,11 @@
       }
       .launch-panel {
         min-width: 0;
-        background: #201e20;
+        background: var(--surface);
         border: 1px solid var(--line);
+        border-radius: 0.85rem;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       }
       .launch-art {
         display: flex;
@@ -210,15 +230,56 @@
       }
       .assets {
         display: grid;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        gap: 24px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        align-items: stretch;
       }
-      .assets img {
-        display: block;
+      .assets figure {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.85rem;
+        padding: 1.1rem;
+      }
+      .assets .asset-frame {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 3 / 2;
         width: 100%;
-        height: auto;
-        margin-bottom: 6px;
-        background: #242427;
+        padding: 1rem;
+        margin-bottom: 0.9rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
+          linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
+          #16151c;
+        background-position: 0 0, 10px 10px;
+        background-size: 20px 20px;
+        overflow: hidden;
+      }
+      .assets .asset-frame img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: 100%;
+        margin: 0;
+        background: transparent;
+        object-fit: contain;
+        border-radius: 0.45rem;
+      }
+      .assets figure > a {
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .assets figure > a:hover .asset-label {
+        text-decoration: underline;
+      }
+      .assets .asset-label {
+        display: block;
       }
       footer {
         padding-top: 32px;
@@ -451,6 +512,13 @@
           <img src="previews/campaign-world.webp" width="940" height="701" loading="lazy" alt="Campaign artwork" />
           <p>Pair a hero with a companion and share one hand of cards each turn, combining their abilities, gear, and talent trees to set up combos across seven Campaign chapters, from Goldpine Forest to Shattered Pass. Each of the seven bosses features an original vocal theme with live lyrics in combat.</p>
           <p>Beyond the Campaign, climb seven Spires, push into an endless Labyrinth, chart a Voyage, or take a single-fight Contract with its reward shown up front. Between runs, build up your Homestead to grow herbs, forge gear, and strengthen your roster.</p>
+          <ul class="key-features" aria-label="Key features">
+            <li><strong>Shared-hand turn-based combat:</strong> Play hero and companion cards from one hand each turn to trigger elemental, bleed, poison, and stun combos.</li>
+            <li><strong>Original vocal boss tracks:</strong> Seven Campaign bosses, each with an original song and synchronized live lyrics during battle.</li>
+            <li><strong>Deep builds and loot:</strong> 8 heroes, 13 companions, 65 abilities, 446 talents, 150 item affixes, 24 trinkets, and 29 unique items.</li>
+            <li><strong>Five playable modes:</strong> 70-stage Campaign, seven 20-floor Spires, endless Labyrinth, repeatable Voyages, and single-battle Contracts.</li>
+            <li><strong>Player-friendly pricing:</strong> Free to start with no ads, subscriptions, or energy timers; US$4.99 one-time Full Game unlock with Apple Family Sharing.</li>
+          </ul>
         </div>
         <div class="glance">
           <h2>At a glance</h2>
@@ -465,6 +533,7 @@
             <div><dt><svg class="press-icon" aria-hidden="true" focusable="false"><use href="#icon-book"></use></svg>Languages</dt><dd>English, French, German, Japanese, Korean, Spanish, Portuguese (Brazil), Traditional Chinese</dd></div>
             <div><dt><svg class="press-icon" aria-hidden="true" focusable="false"><use href="#icon-offline"></use></svg>Offline</dt><dd>Play offline with no account required<br>iCloud sync supported</dd></div>
             <div><dt><svg class="press-icon" aria-hidden="true" focusable="false"><use href="#icon-person"></use></svg>Developer</dt><dd>Solo indie developer</dd></div>
+            <div><dt><svg class="press-icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>Review</dt><dd><a href="#contact">Request review access or interviews</a></dd></div>
           </dl>
           <a class="detail-link" href="#content">Explore the modes and what’s free</a>
         </div>
@@ -483,7 +552,7 @@
                     controls
                     playsinline
                     loading="lazy"
-                    preload="metadata"
+                    preload="none"
                     poster="previews/trailer.jpg"
                     aria-labelledby="footage-trailer-title"
                   >
@@ -512,7 +581,7 @@
             <div class="phone-player">
               <div class="phone-screen">
                 <div class="phone-media">
-                  <video width="1180" height="2376" style="aspect-ratio: 1180 / 2376" controls playsinline loading="lazy" preload="metadata"
+                  <video width="1180" height="2376" style="aspect-ratio: 1180 / 2376" controls playsinline loading="lazy" preload="none"
                     poster="previews/blight-treant-gameplay.jpg" aria-labelledby="footage-treant-title">
                     <source src="video/Trinket-creator-footage.mp4" type="video/mp4" />
                   </video>
@@ -532,7 +601,7 @@
             <div class="phone-player">
               <div class="phone-screen">
                 <div class="phone-media">
-                  <video width="886" height="1920" style="aspect-ratio: 886 / 1920" controls playsinline loading="lazy" preload="metadata"
+                  <video width="886" height="1920" style="aspect-ratio: 886 / 1920" controls playsinline loading="lazy" preload="none"
                     poster="previews/short-trailer.jpg" aria-labelledby="footage-short-title">
                     <source src="video/Trinket-short-trailer.mp4" type="video/mp4" />
                   </video>
@@ -574,9 +643,9 @@
                   <div><dt>Spires</dt><dd>Seven Spires with 20 floors each (140 floors total). The first 10 floors of every Spire are free.</dd></div>
                   <div><dt>Labyrinth</dt><dd>An endless dungeon. The first three floors are free.</dd></div>
                   <div><dt>Contracts</dt><dd>Three single-battle jobs on the board at a time. Contracts are unlimited in free play.</dd></div>
-                  <div><dt>Voyage</dt><dd>Repeatable routes of 8, 10 or 12 stops. Goldpine Forest, The Underkeep, and Ember Dunes are free. The full game adds Frostpeak, Crimson Vale, Sun Abbey, and Shattered Pass.</dd></div>
+                  <div><dt>Voyage</dt><dd>Repeatable routes of 8, 10, or 12 stops. Goldpine Forest, The Underkeep, and Ember Dunes are free. The full game adds Frostpeak, Crimson Vale, Sun Abbey, and Shattered Pass.</dd></div>
                   <div><dt>Enemies</dt><dd>39 enemies, including 7 bosses.</dd></div>
-                  <div><dt>Homestead</dt><dd>20 projects across Farming, Crafting, Alchemy, Training and Arcana. Together they have 80 tiers, including 20 initial builds and 60 upgrades.</dd></div>
+                  <div><dt>Homestead</dt><dd>20 projects across Farming, Crafting, Alchemy, Training, and Arcana. Together they have 80 tiers, including 20 initial builds and 60 upgrades.</dd></div>
                 </dl>
               </details>
             </div>
@@ -601,10 +670,10 @@
                 <dl>
                   <div><dt>Heroes</dt><dd>8 heroes. Ranger, Knight, Rogue, Wizard, Druid, Warlock, Alchemist, Wildcard.</dd></div>
                   <div><dt>Companions</dt><dd>13 companions. Wolf, Bear, Frost Whelp, Lizard Scout, Panther, Phoenix, Golden Retriever, Library Owl, Risen Skeleton, Mana Moth, Pixie, Shield Scarab, Fox.</dd></div>
-                  <div><dt>Abilities</dt><dd>65 distinct equippable abilities across the roster, including 20 basics, 26 skills and 19 ultimates.</dd></div>
-                  <div><dt>Talents</dt><dd>446 talents across 63 trees, three trees per character. The Wizard can specialize in Cryomancy, Pyromancy or Arcana.</dd></div>
+                  <div><dt>Abilities</dt><dd>65 distinct equippable abilities across the roster, including 20 basics, 26 skills, and 19 ultimates.</dd></div>
+                  <div><dt>Talents</dt><dd>446 talents across 63 trees, three trees per character. The Wizard can specialize in Cryomancy, Pyromancy, or Arcana.</dd></div>
                 </dl>
-                <p class="roster-access">Free play includes the Knight, Ranger, Rogue and Wizard, plus the Wolf, Bear, Frost Whelp and Library Owl. Each has their full ability and talent progression. A full-game purchase opens the rest of the roster for recruitment.</p>
+                <p class="roster-access">Free play includes the Knight, Ranger, Rogue, and Wizard, plus the Wolf, Bear, Frost Whelp, and Library Owl. Each has their full ability and talent progression. A full-game purchase opens the rest of the roster for recruitment.</p>
               </details>
             </div>
           </article>
@@ -621,8 +690,8 @@
               <details class="launch-details">
                 <summary>Equipment and recipe details</summary>
                 <dl>
-                  <div><dt>Equipment</dt><dd>Basic and Astral gear draws from 150 item affixes. Basic gear rolls 1–2 affixes per item and Astral gear rolls 3–4. There are also 24 trinkets and 29 unique items.</dd></div>
-                  <div><dt>Crafting</dt><dd>The Homestead offers 14 Blacksmith Forge recipes, 8 Archery Range recipes and 4 Wool Tailoring recipes.</dd></div>
+                  <div><dt>Equipment</dt><dd>Basic and Astral gear draws from 150 item affixes. Basic gear rolls 1 to 2 affixes per item and Astral gear rolls 3 to 4. There are also 24 trinkets and 29 unique items.</dd></div>
+                  <div><dt>Crafting</dt><dd>The Homestead offers 14 Blacksmith Forge recipes, 8 Archery Range recipes, and 4 Wool Tailoring recipes.</dd></div>
                 </dl>
               </details>
             </div>
@@ -743,11 +812,17 @@
         <h2>Logo &amp; artwork</h2>
         <div class="assets">
           <figure>
-            <a href="art/trinket-logo.png" download><img loading="lazy" src="previews/ambush-wordmark.webp" width="1080" height="720" alt="" />Transparent logo (Ranger and Fox)</a>
+            <a href="art/trinket-logo.png" download>
+              <span class="asset-frame"><img loading="lazy" src="previews/ambush-wordmark.webp" width="1080" height="720" alt="Trinket! transparent logo featuring the Ranger and Fox" /></span>
+              <span class="asset-label">Transparent logo (Ranger and Fox)</span>
+            </a>
             <figcaption>6144 × 4096 PNG, <a href="previews/trinket-logo.png" download="Trinket-logo-1440.png">Smaller logo (1440 × 960 PNG)</a></figcaption>
           </figure>
           <figure>
-            <a href="art/trinket-icon.jpg" download><img loading="lazy" src="previews/trinket-icon.jpg" width="420" height="420" alt="" />App icon artwork (Ranger and Wolf)</a>
+            <a href="art/trinket-icon.jpg" download>
+              <span class="asset-frame"><img loading="lazy" src="previews/trinket-icon.jpg" width="420" height="420" alt="Trinket! app icon artwork featuring the Ranger and Wolf" /></span>
+              <span class="asset-label">App icon artwork (Ranger and Wolf)</span>
+            </a>
             <figcaption>2048 × 2048 JPG</figcaption>
           </figure>
         </div>
@@ -777,7 +852,7 @@
     <footer id="contact">
       <h2>Press contact</h2>
       <p>
-        For interviews, review access or questions about using the footage, contact the developer of <i>Trinket!</i>
+        For interviews, review access, or questions about using the footage, contact the developer of <i>Trinket!</i>
       </p>
       <p><a class="media-action" href="mailto:rymcintire@gmail.com"><svg class="press-icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>rymcintire@gmail.com</a>
       </p>
