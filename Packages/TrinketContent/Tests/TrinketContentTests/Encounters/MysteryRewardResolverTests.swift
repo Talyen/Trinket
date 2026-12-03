@@ -25,11 +25,15 @@ struct MysteryRewardResolverTests {
     @Test func `special reward pools filter ownership independently and retain gear fallback`() throws {
         let event = try #require(GameContent.mysteryEvent(matching: "enchanted-spring"))
         let choice = event.choices[0]
+        let pool = try #require(choice.itemPool)
+        #expect(pool.uniqueIDs.isSuperset(of: ["rimeheart_locket", "cold_kiln", "frostscript"]))
         let scenarios: [(RewardOwnership, Set<ItemDropTier>)] = [
             (RewardOwnership(), [.basic, .astral, .trinket, .unique]),
-            (RewardOwnership(ownedTrinketIDs: ["icy_heart"]), [.basic, .astral, .unique]),
-            (RewardOwnership(ownedUniqueIDs: ["rimeheart_locket"]), [.basic, .astral, .trinket]),
-            (RewardOwnership(ownedTrinketIDs: ["icy_heart"], ownedUniqueIDs: ["rimeheart_locket"]), [.basic, .astral]),
+            (RewardOwnership(ownedTrinketIDs: pool.trinketIDs), [.basic, .astral, .unique]),
+            (RewardOwnership(ownedUniqueIDs: ["rimeheart_locket"]), [.basic, .astral, .trinket, .unique]),
+            (RewardOwnership(ownedUniqueIDs: pool.uniqueIDs.subtracting(["frostscript"])), [.basic, .astral, .trinket, .unique]),
+            (RewardOwnership(ownedUniqueIDs: pool.uniqueIDs), [.basic, .astral, .trinket]),
+            (RewardOwnership(ownedTrinketIDs: pool.trinketIDs, ownedUniqueIDs: pool.uniqueIDs), [.basic, .astral]),
         ]
         let unownedWeights = ItemLootPolicy.probabilities(
             level: 20, bossContent: false, astralChanceBonusPercent: 0,
@@ -63,9 +67,9 @@ struct MysteryRewardResolverTests {
                 guard available.contains(tier) else { continue }
                 switch tier {
                 case .trinket:
-                    #expect(offer.item.templateID == "icy_heart")
+                    #expect(pool.trinketIDs.contains(offer.item.templateID))
                 case .unique:
-                    #expect(offer.item.templateID == "rimeheart_locket")
+                    #expect(pool.uniqueIDs.contains(offer.item.templateID))
                 case .basic, .astral:
                     #expect(offer.item.baseType.id == "sapphire_amulet")
                     #expect(offer.item.rarity == (tier == .basic ? .basic : .astral))
