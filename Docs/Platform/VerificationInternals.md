@@ -83,8 +83,9 @@ Routine XCTest teardown releases its app proxy; the next `launch()` replaces the
 existing app; managed host cleanup still owns remaining XCTest guests. Explicit lifecycle
 termination tests retain their shutdown actions. Functional runtime downloads are capped at ten minutes;
 selected-runtime dyld cache preparation has a separate five-minute limit.
-The Battle package shard allows 30 minutes (other package shards allow 25), and
-exact-build UI diagnostics allow 30. Each keeps the three-minute diagnostic reserve.
+State and Persistence package shards allow 35 minutes for cold iOS builds.
+The Battle shard and exact-build UI diagnostics allow 30 minutes, and other
+package shards allow 25. Each keeps the three-minute diagnostic reserve.
 
 CI Smoke, FullUI and explicitly selected qualified release journeys enable XCTest's
 five-minute per-method execution limit. Standalone hosted reward-return checks use
