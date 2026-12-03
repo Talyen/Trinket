@@ -57,11 +57,11 @@ public enum MysteryEffectApplier {
         _ offer: MysteryOffer, save: inout PlayerSave, at date: Date = Date(),
         goldOverflowExperience: Int = 0, allowOwnedItem: Bool = false,
     ) -> MysteryEffectResult {
-        guard allowOwnedItem || isAvailable(offer.item, in: save.inventory),
-              MysteryRewardResolver(save: save, at: date).hasCurrentHomesteadReward(offer) else { return MysteryEffectResult() }
-        var result = MysteryEffectResult()
+        guard MysteryRewardResolver(save: save, at: date).hasCurrentHomesteadReward(offer) else { return MysteryEffectResult() }
+        let inserted = save.inventory.appendUniqueItem(offer.item)
+        guard inserted || allowOwnedItem else { return MysteryEffectResult() }
+        var result = MysteryEffectResult(grantedItems: inserted ? [offer.item] : [])
         consumeHomesteadReward(offer.homesteadReward, save: &save)
-        append(offer.item, save: &save, result: &result)
         switch offer.bonus {
         case let .gold(amount):
             applyPinnedGold(
@@ -121,7 +121,9 @@ public enum MysteryEffectApplier {
                     id: "\(stageID)-\(choiceID)-\(result.grantedItems.count)",
                     using: &randomNumberGenerator,
                 )
-                append(item, save: &save, result: &result)
+                if save.inventory.appendUniqueItem(item) {
+                    result.grantedItems.append(item)
+                }
             case let .unlockCombatant(id):
                 if save.roster.unlockCombatant(id: id) {
                     result.unlockedCombatantIDs.append(id)
@@ -149,21 +151,11 @@ public enum MysteryEffectApplier {
         return result
     }
 
-    static func isAvailable(_ item: InventoryItem, in inventory: PlayerInventoryState) -> Bool {
-        !InventoryDuplicatePolicy.containsDuplicate(of: item, in: inventory.items)
-    }
-
     private static func consumeHomesteadReward(_ reward: HomesteadMysteryReward?, save: inout PlayerSave) {
         guard let reward else { return }
         var remainders = save.homestead.rewardRemainders ?? .zero
         _ = reward.resolve(remainders: &remainders)
         save.homestead.rewardRemainders = remainders == .zero ? nil : remainders
-    }
-
-    private static func append(_ item: InventoryItem, save: inout PlayerSave, result: inout MysteryEffectResult) {
-        guard isAvailable(item, in: save.inventory) else { return }
-        save.inventory.appendUniqueItem(item)
-        result.grantedItems.append(item)
     }
 
     private static func apply(

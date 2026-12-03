@@ -20,7 +20,9 @@ enum ContractsCompletion {
         let encounterLevel = rewards.encounterLevel(or: EncounterScaling.contract(offer.difficulty)
             .resolve(partyAverageLevel: save.roster.activePartyAverageLevel).level)
         let settlement = rewards.resolve { overrides in
-            let loot = overrides.loot ?? BattleLootContext(save: save).contract(for: offer, encounterLevel: encounterLevel)
+            let loot = overrides.resolveLoot {
+                BattleLootContext(save: save).contract(for: offer, encounterLevel: encounterLevel)
+            }
             let modifier = RewardOwnership(save).resolved(
                 offer.rewardModifier,
                 enemyIsBoss: GameContent.enemy(matching: offer.enemyID)?.isBoss == true,
@@ -31,8 +33,8 @@ enum ContractsCompletion {
                 stageGold: loot.gold,
                 battleGold: overrides.battleGold,
                 experienceEarnedPercent: modifier.experienceBonusPercent,
-                materialRewards: overrides.materialRewards ?? loot.materials,
-                item: overrides.rewardItem ?? loot.item,
+                materialRewards: loot.materials,
+                item: loot.item,
                 save: save,
             )
         }

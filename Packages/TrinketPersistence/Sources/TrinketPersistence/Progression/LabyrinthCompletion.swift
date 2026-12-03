@@ -43,22 +43,21 @@ public enum LabyrinthCompletion {
         let isCombat = node.type.isCombat
         let settlement = rewards.resolve { overrides in
             let effects = save.labyrinth.effects(for: nodeID)
-            let resolvedLoot = isCombat
-                ? overrides.loot ?? BattleLootContext(save: save, worldSeed: save.labyrinth.worldSeed).labyrinth(
-                    for: node,
-                    effects: effects,
-                    encounterLevel: encounterLevel,
+            let loot = overrides.resolveLoot {
+                guard isCombat else { return nil }
+                return BattleLootContext(save: save, worldSeed: save.labyrinth.worldSeed).labyrinth(
+                    for: node, effects: effects, encounterLevel: encounterLevel,
                 )
-                : overrides.loot
+            }
             return VictoryRewardApplier.settleVictoryRewards(
                 party: (hero, companion),
                 encounterLevel: encounterLevel,
-                stageGold: isCombat ? resolvedLoot?.gold ?? 0 : nonCombatGoldStipend(for: node),
+                stageGold: isCombat ? loot.gold : nonCombatGoldStipend(for: node),
                 battleGold: overrides.battleGold,
                 grantsCombatExperience: isCombat,
                 experienceEarnedPercent: isCombat ? effects.experienceEarnedPercent : 0,
-                materialRewards: overrides.materialRewards ?? resolvedLoot?.materials ?? [],
-                item: overrides.rewardItem ?? resolvedLoot?.item,
+                materialRewards: loot.materials,
+                item: loot.item,
                 save: save,
             )
         }

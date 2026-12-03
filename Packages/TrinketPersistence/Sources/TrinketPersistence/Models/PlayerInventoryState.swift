@@ -32,9 +32,11 @@ public struct PlayerInventoryState: Equatable, Hashable, Sendable {
         appendUniqueItem(template.rewardInstance(for: stage.id))
     }
 
-    public mutating func appendUniqueItem(_ item: InventoryItem) {
-        guard !InventoryDuplicatePolicy.containsDuplicate(of: item, in: items) else { return }
+    @discardableResult
+    public mutating func appendUniqueItem(_ item: InventoryItem) -> Bool {
+        guard !InventoryDuplicatePolicy.containsDuplicate(of: item, in: items) else { return false }
         items.append(item)
+        return true
     }
 
     public mutating func removeItem(id: String) {

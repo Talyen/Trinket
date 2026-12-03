@@ -29,14 +29,16 @@ enum SpireCompletion {
         let scaling = EncounterScaling.spire(authoredLevel: EncounterLevelResolver.spireEnemyLevel(for: floor))
         let encounterLevel = rewards.encounterLevel(or: scaling.resolve(partyAverageLevel: save.roster.activePartyAverageLevel).level)
         let settlement = rewards.resolve { overrides in
-            let resolvedLoot = overrides.loot ?? BattleLootContext(save: save).spire(for: floor, encounterLevel: encounterLevel)
+            let loot = overrides.resolveLoot {
+                BattleLootContext(save: save).spire(for: floor, encounterLevel: encounterLevel)
+            }
             return VictoryRewardApplier.settleVictoryRewards(
                 party: (hero, companion),
                 encounterLevel: encounterLevel,
-                stageGold: resolvedLoot.gold,
+                stageGold: loot.gold,
                 battleGold: overrides.battleGold,
-                materialRewards: overrides.materialRewards ?? resolvedLoot.materials,
-                item: overrides.rewardItem ?? resolvedLoot.item,
+                materialRewards: loot.materials,
+                item: loot.item,
                 save: save,
             )
         }

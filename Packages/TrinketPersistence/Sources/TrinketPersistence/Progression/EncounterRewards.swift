@@ -30,4 +30,12 @@ struct EncounterRewardOverrides {
     var rewardItem: InventoryItem?
     var loot: BattleLootResult?
     var enemyEncounterLevel: Int?
+
+    func resolveLoot(
+        fallbackMaterials: [ResourceAmount] = [],
+        rolling: () -> BattleLootResult?,
+    ) -> (gold: Int, materials: [ResourceAmount], item: InventoryItem?) {
+        let rolled = loot ?? rolling()
+        return (rolled?.gold ?? 0, materialRewards ?? rolled?.materials ?? fallbackMaterials, rewardItem ?? rolled?.item)
+    }
 }

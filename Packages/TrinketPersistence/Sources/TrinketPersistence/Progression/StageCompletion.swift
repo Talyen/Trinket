@@ -57,48 +57,29 @@ enum StageCompletion {
         }
 
         let encounterLevel = rewards.encounterLevel(or: partyAdjustedEncounterLevel(for: stage, save: save))
+        let isCombat = stage.encounter.isCombat
         var grantsAuthoredItems = false
         let settlement = rewards.resolve { overrides in
-            let resolvedLoot: BattleLootResult? = {
-                if let loot = overrides.loot {
-                    return loot
-                }
-                guard stage.encounter.isCombat else {
-                    return nil
-                }
+            let loot = overrides.resolveLoot(fallbackMaterials: isCombat ? [] : stage.rewards.resolvedMaterials) {
+                guard isCombat else { return nil }
                 return BattleLootContext(save: save).journey(for: stage, encounterLevel: encounterLevel)
-            }()
-
-            let stageGold: Int
-            let materialFallback: [ResourceAmount]
-            if stage.encounter.isCombat {
-                // Combat payouts come entirely from the seeded loot roll; authored
-                // stage rewards never stack on top (all shipped stages author
-                // `.empty` — see JourneyCatalogTests). Non-combat stages have no
-                // loot roll, so their authored rewards apply directly.
-                stageGold = resolvedLoot?.gold ?? 0
-                materialFallback = []
-            } else {
-                stageGold = stage.rewards.gold
-                materialFallback = stage.rewards.resolvedMaterials
             }
-            let item = overrides.rewardItem ?? resolvedLoot?.item
-            grantsAuthoredItems = item == nil
+            grantsAuthoredItems = loot.item == nil
             return VictoryRewardApplier.settleVictoryRewards(
                 party: (hero, companion),
                 encounterLevel: encounterLevel,
-                stageGold: stageGold,
+                stageGold: isCombat ? loot.gold : stage.rewards.gold,
                 battleGold: overrides.battleGold,
-                grantsCombatExperience: stage.encounter.isCombat,
-                materialRewards: overrides.materialRewards ?? resolvedLoot?.materials ?? materialFallback,
-                item: item,
+                grantsCombatExperience: isCombat,
+                materialRewards: loot.materials,
+                item: loot.item,
                 save: save,
             )
         }
         VictoryRewardApplier.apply(
             settlement, hero: hero, companion: companion, save: &save,
         )
-        if stage.encounter.isCombat {
+        if isCombat {
             save.contracts.recordVictory(encounterLevel: encounterLevel)
         }
         if grantsAuthoredItems {
