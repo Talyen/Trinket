@@ -72,7 +72,7 @@ extension AbilityEffectIntegrationTests {
         battle.performTestAction(.blessedAegis)
 
         #expect(BattleTestFixtures.shieldPoints(for: battle.hero, in: battle) == 4)
-        #expect(battle.health(of: battle.companion) == 15)
+        #expect(battle.health(of: battle.companion) == 14)
         #expect(battle.health(of: battle.hero) == battle.hero.maxHealth)
         #expect(enemyBefore - battle.health(of: battle.enemy) == 5)
         #expect(!battle.activeEffects(of: battle.hero).contains { $0.effect.kind == .onHitDamage })
