@@ -1,8 +1,9 @@
 # Unique equipment
 
-The collection has one Unique for each of the weapon, armor, and accessory
-bases. Trinkets remain a separate category. Uniques use their base item's Astral artwork
-and the existing singleton ownership, equipment, reward, and corruption rules.
+A weapon, armor, or accessory base can have zero, one, or several named Uniques.
+Each named Unique has its own collectible identity and singleton ownership.
+Trinkets have their own collection. The current Unique collection uses each
+base item's Astral artwork and the existing equipment, reward, and corruption rules.
 
 Collection shows the full authored Unique and Trinket catalogs, with owned items
 first and missing entries locked in catalog order. Locked cards share the hero and
