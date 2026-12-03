@@ -86,7 +86,7 @@ Each row gives the Alchemy identity, a proposed Trinket signature and three **ex
 | The Pilgrim’s Vow · Pilgrim’s Mantle | At full Health, each Holy attack hit dealing enemy Health damage Cleanses one harmful effect from the wearer. Recheck Health per hit and use the existing Cleanse resolver. | vital, hallowguard, absolving |
 | Paid in Full · Coin Brooch | Use **Settled Accounts** as its display name. A successful positive theft against a surviving enemy restores 1 wearer Mana through the normal cap. The Wildcard already has a different Paid in Full talent. | lucky, gilded, tolltaker |
 
-Keep stable source-derived template IDs (`blood_hunger`, `paid_in_full`) even with the proposed display names. Keep the source filenames as well. Use Trinket rounding and combat attribution throughout. Run the highest-impact interactions first: Last Word with Returning Flight, Cold Kiln with Quench Tongs and Frostfire, Stillwater with Deepwell and Ironbriar, and the Seal with Gold-on-Crit effects.
+Keep stable source-derived template IDs (`blood_hunger`, `paid_in_full`) even with the proposed display names. Keep the source filenames as well. Use Trinket rounding and combat attribution throughout. Run the highest-impact interactions first: Last Word with Breachcall (The Returning Flight occupies the same Quiver slot), Cold Kiln with Quench Tongs and Frostfire, Stillwater with Deepwell and Ironbriar, and the Seal with Gold-on-Crit effects.
 
 | Omitted Unique and base | Reason |
 |---|---|
