@@ -211,8 +211,11 @@ only if that attack removes enemy Health.
 
 Cinderbound adds flat Burn damage against Bleeding enemies at each damage event,
 including resolved ticks, without creating a secondary hit or new stack.
-Steadfast and Arcane reward their wearer's completed Stun only when that wearer
-has no Block or Mana respectively; Mana restoration still requires capacity.
+Steadfast grants Block on a completed Stun when the wearer has none. On the wearer's
+completed Stun, Arcane restores Mana to the living party member missing the most
+points of Mana. The wearer wins ties. Packhunter’s Fletching on either living ally
+adds damage to direct hits from Fire Arrow, Ice Shot, Venom Arrow, Bounty Shot,
+and Astral Arrow while both party members live.
 Shattering deals Physical reaction damage after its wearer completes a Freeze.
 Resolute heals its wearer at the existing Block-break checkpoint; Reactive deals
 Stun reaction damage to the surviving attacker. Both can repeat on subsequent

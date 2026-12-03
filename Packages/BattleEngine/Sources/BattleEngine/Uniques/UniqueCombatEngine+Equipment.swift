@@ -2,6 +2,10 @@ import TrinketContent
 import TrinketCore
 
 extension UniqueCombatEngine {
+    private static let archeryCardIDs: Set<String> = [
+        Ability.fireArrow.id, Ability.iceShot.id, Ability.venomArrow.id, Ability.bountyShot.id, Ability.astralArrow.id,
+    ]
+
     static func canDealPhysicalDamage(_ ability: Ability) -> Bool {
         func includesPhysical(_ operations: [AbilityOperation]) -> Bool {
             operations.contains { $0.damageKeyword == .physical }
@@ -26,10 +30,6 @@ extension UniqueCombatEngine {
                 }
                 bonus = CombatRounding.scaled(bleed, multiplier: triggers.physicalAttackBleedPotencyPercent)
             }
-            if hit.options.isCardAttack, triggers.rangedPartnerAttackBonus > 0,
-               (source.role == .hero ? context.roster.companion : context.roster.hero).isAlive {
-                bonus = SaturatedArithmetic.saturatingAdd(bonus, triggers.rangedPartnerAttackBonus)
-            }
         case .stun where triggers.stunConvertsFreezeBuildup && hit.options.isCardAttack:
             context.roster.mutateEffects(for: hit.combatant) { effects in
                 guard let index = effects.firstIndex(where: { $0.keyword == .freeze && $0.effect.kind == .controlMeter }),
@@ -46,6 +46,14 @@ extension UniqueCombatEngine {
             let thorns = source.activeEffects.first { $0.effect.kind == .thorns }?.effect.potency ?? 0
             bonus = CombatRounding.scaled(thorns, multiplier: triggers.poisonAttackThornsPercent)
         default: break
+        }
+        if hit.options.isCardAttack, source.isAlive,
+           let facts = context.resolution.actionOutcome, archeryCardIDs.contains(facts.originalAbility.id) {
+            let partner = source.role == .hero ? context.roster.companion : context.roster.hero
+            if partner.isAlive {
+                bonus = SaturatedArithmetic.saturatingAdd(bonus, triggers.rangedPartnerAttackBonus)
+                bonus = SaturatedArithmetic.saturatingAdd(bonus, context.modifiers(for: partner.id).triggers.rangedPartnerAttackBonus)
+            }
         }
         hit.remaining = SaturatedArithmetic.saturatingAdd(hit.remaining, bonus)
         if hit.damageKeyword == .physical, hit.options.isOrdinaryUniqueCardDamage,

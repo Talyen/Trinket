@@ -97,10 +97,26 @@ extension InventoryItem {
             description = "Blocking an attack makes your next manually played attack Critically Hit"
         case "red_harvest", "huntsmasters_call", "threefold_grace", "golden_verdict", "vipers_courtesy":
             return Self.normalizedReworkedUnique(original, affixID: affixID)
+        case "arcane", "packhunters_fletching":
+            return normalizedPartyEquipmentPower(original, affixID: affixID)
         default:
             return original
         }
         return original.replacing(description: description, triggers: triggers)
+    }
+
+    private static func normalizedPartyEquipmentPower(_ original: ItemAffixPower, affixID: String) -> ItemAffixPower {
+        let description: String
+        if affixID == "arcane" {
+            let actual = original.triggers.stunManaIfNone
+            guard actual > 0 else { return original }
+            description = "Your Stuns restore \(actual) Mana to the ally missing the most"
+        } else {
+            let actual = original.triggers.rangedPartnerAttackBonus
+            guard actual > 0 else { return original }
+            description = "While both allies live, Archery cards deal +\(actual) damage"
+        }
+        return original.replacing(description: description)
     }
 
     private static func normalizedLeechPower(_ power: ItemAffixPower) -> ItemAffixPower {

@@ -8,6 +8,7 @@ mode="${BALANCE_MODE:-identity}"
 tier="${BALANCE_TIER:-all}"
 samples="${BALANCE_SAMPLES:-}"
 seed="${BALANCE_SEED:-}"
+focus="${BALANCE_FOCUS:-}"
 
 case "$mode" in
   identity|ability-contrast|affix-contrast|talent-contrast|mode-progression|all) ;;
@@ -26,16 +27,23 @@ if [[ -n "$seed" ]] && { [[ ! "$seed" =~ ^(0|[1-9][0-9]{0,9})$ ]] || (( seed > 4
   exit 2
 fi
 
+if [[ -n "$focus" && ! "$focus" =~ ^[a-z0-9_-]+(,[a-z0-9_-]+)*$ ]]; then
+  echo "error: invalid contrast focus IDs" >&2
+  exit 2
+fi
+
 mkdir -p .DerivedData/BalanceSweepResults
 output_dir="$(mktemp -d .DerivedData/BalanceSweepResults/run.XXXXXXXX)"
 args=(--mode "$mode" --jobs 2 --output-dir "$output_dir")
 [[ "$tier" == all ]] || args+=(--tiers "$tier")
 [[ -z "$samples" ]] || args+=(--samples "$samples")
 [[ -z "$seed" ]] || args+=(--seed "$seed")
+[[ -z "$focus" ]] || args+=(--focus "$focus")
 
 {
   printf 'Revision: %s\nMode: %s\nTier: %s\nSamples: %s\nSeed: %s\nJobs: 2\n' \
     "$(git rev-parse HEAD)" "$mode" "$tier" "${samples:-CLI default}" "${seed:-CLI default}"
+  printf 'Focus: %s\n' "${focus:-all}"
   swift --version
 } > "$output_dir/run-info.txt"
 

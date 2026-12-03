@@ -755,9 +755,9 @@ public enum ContentCopy {
             return (L10n.affixes_antidotal_basic_description(20), [20])
         case "Antidotal":
             return (L10n.affixes_antidotal_title, [])
-        case "When you Stun with no Mana, restore 2 Mana":
+        case "Your Stuns restore 2 Mana to the ally missing the most":
             return (L10n.affixes_arcane_astral_description(2), [2])
-        case "When you Stun with no Mana, restore 1 Mana":
+        case "Your Stuns restore 1 Mana to the ally missing the most":
             return (L10n.affixes_arcane_basic_description(1), [1])
         case "Arcane":
             return (L10n.affixes_arcane_title, [])
@@ -1231,7 +1231,7 @@ public enum ContentCopy {
             return (L10n.affixes_obsidian_hammer_astral_description, [])
         case "Concussive Force":
             return (L10n.affixes_obsidian_hammer_title, [])
-        case "Your ranged Physical card attacks deal 1 more damage while your ally lives":
+        case "While both allies live, Archery cards deal +1 damage":
             return (L10n.affixes_packhunters_fletching_astral_description(1), [1])
         case "Hunting Pair":
             return (L10n.affixes_packhunters_fletching_title, [])
@@ -5196,7 +5196,7 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Cleanse ", regex: try? NSRegularExpression(pattern: "^Cleanse\\ ([0-9]+)\\ debuffs?\\ when\\ you\\ deal\\ Holy\\ damage$"), count: 1, make: { values in L10n.affixes_absolving_astral_description(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Block\\ when\\ you\\ spend\\ Mana$"), count: 1, make: { values in L10n.affixes_aetherward_astral_description(values[0]) }),
         NumericTemplate(prefix: "Take ", regex: try? NSRegularExpression(pattern: "^Take\\ ([0-9]+)%\\ less\\ Poison\\ damage$"), count: 1, make: { values in L10n.affixes_antidotal_astral_description(values[0]) }),
-        NumericTemplate(prefix: "When you Stun with no Mana, restore ", regex: try? NSRegularExpression(pattern: "^When\\ you\\ Stun\\ with\\ no\\ Mana,\\ restore\\ ([0-9]+)\\ Mana$"), count: 1, make: { values in L10n.affixes_arcane_astral_description(values[0]) }),
+        NumericTemplate(prefix: "Your Stuns restore ", regex: try? NSRegularExpression(pattern: "^Your\\ Stuns\\ restore\\ ([0-9]+)\\ Mana\\ to\\ the\\ ally\\ missing\\ the\\ most$"), count: 1, make: { values in L10n.affixes_arcane_astral_description(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Block\\ when\\ you\\ gain\\ Mana$"), count: 1, make: { values in L10n.affixes_arcane_ward_astral_description(values[0]) }),
         NumericTemplate(prefix: "Your Burn deals ", regex: try? NSRegularExpression(pattern: "^Your\\ Burn\\ deals\\ ([0-9]+)\\ additional\\ damage\\ to\\ Poisoned\\ enemies$"), count: 1, make: { values in L10n.affixes_ashen_wake_astral_description(values[0]) }),
         NumericTemplate(prefix: "Your Burn loses up to ", regex: try? NSRegularExpression(pattern: "^Your\\ Burn\\ loses\\ up\\ to\\ ([0-9]+)\\ less\\ potency\\ on\\ its\\ first\\ tick$"), count: 1, make: { values in L10n.affixes_banked_ember_astral_description(values[0]) }),
@@ -5271,7 +5271,7 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Restore ", regex: try? NSRegularExpression(pattern: "^Restore\\ ([0-9]+)\\ additional\\ Health\\ while\\ the\\ enemy\\ is\\ Stunned\\ or\\ Frozen$"), count: 1, make: { values in L10n.affixes_merciful_astral_description(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)%\\ more\\ Block\\ while\\ your\\ ally\\ has\\ Block$"), count: 1, make: { values in L10n.affixes_mutual_astral_description(values[0]) }),
         NumericTemplate(prefix: "Purge ", regex: try? NSRegularExpression(pattern: "^Purge\\ ([0-9]+)\\ buffs?\\ when\\ you\\ deal\\ Holy\\ damage$"), count: 1, make: { values in L10n.affixes_nullifying_astral_description(values[0]) }),
-        NumericTemplate(prefix: "Your ranged Physical ", regex: try? NSRegularExpression(pattern: "^Your\\ ranged\\ Physical\\ cards?\\ attacks\\ deal\\ ([0-9]+)\\ more\\ damage\\ while\\ your\\ ally\\ lives$"), count: 1, make: { values in L10n.affixes_packhunters_fletching_astral_description(values[0]) }),
+        NumericTemplate(prefix: "While both allies live, Archery ", regex: try? NSRegularExpression(pattern: "^While\\ both\\ allies\\ live,\\ Archery\\ cards?\\ deal\\ \\+([0-9]+)\\ damage$"), count: 1, make: { values in L10n.affixes_packhunters_fletching_astral_description(values[0]) }),
         NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Gold\\ when\\ you\\ Dodge$"), count: 1, make: { values in L10n.affixes_payday_astral_description(values[0]) }),
         NumericTemplate(prefix: "Attacks gain ", regex: try? NSRegularExpression(pattern: "^Attacks\\ gain\\ ([0-9]+)\\ damage\\ when\\ their\\ type\\ differs\\ from\\ your\\ previous\\ attack$"), count: 1, make: { values in L10n.affixes_prismatic_astral_description(values[0]) }),
         NumericTemplate(prefix: "When your Block breaks, deal ", regex: try? NSRegularExpression(pattern: "^When\\ your\\ Block\\ breaks,\\ deal\\ ([0-9]+)\\ Stun\\ damage\\ to\\ the\\ attacker$"), count: 1, make: { values in L10n.affixes_reactive_astral_description(values[0]) }),

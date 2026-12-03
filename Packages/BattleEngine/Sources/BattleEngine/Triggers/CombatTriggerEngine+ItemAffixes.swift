@@ -108,13 +108,15 @@ package extension CombatTriggerEngine {
         let actor = source.combatant
         let triggers = context.modifiers(for: sourceActorID).triggers
         let hadNoBlock = DefensePoolEngine.blockPoints(in: source.activeEffects) == 0
-        let hadNoMana = source.currentMana == 0 && source.maxMana > 0
         if hadNoBlock, triggers.stunBlockIfNone > 0 {
             emitBlock(.stunBlockIfNone, "Steadfast", amount: triggers.stunBlockIfNone, to: actor, source: actor, in: &context)
         }
-        if hadNoMana, triggers.stunManaIfNone > 0, context.health(of: actor) > 0 {
-            await emitMana(.stunManaIfNone, "Arcane", amount: triggers.stunManaIfNone, to: actor, in: &context)
-        }
+        guard triggers.stunManaIfNone > 0, context.health(of: actor) > 0 else { return }
+        let partner = source.role == .hero ? context.roster.companion : context.roster.hero
+        let partnerNeedsMore = partner.isAlive && partner.maxMana - partner.currentMana > source.maxMana - source.currentMana
+        let recipient = partnerNeedsMore ? partner : source
+        guard recipient.currentMana < recipient.maxMana else { return }
+        await emitMana(.stunManaIfNone, "Arcane", amount: triggers.stunManaIfNone, to: recipient.combatant, nameFrom: actor, in: &context)
     }
 
     static func afterAffixFreeze(sourceActorID: String?, in context: inout BattleState) async {

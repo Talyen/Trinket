@@ -1178,8 +1178,8 @@ enum ItemAffixCatalogGenerated {
             slot: .accessory,
             keywords: [.stun, .mana],
             weight: 8,
-            basic: ItemAffixPower(description: "When you Stun with no Mana, restore 1 Mana", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 1 }, triggerRollRanges: [.stunManaIfNone: 1 ... 1]),
-            astral: ItemAffixPower(description: "When you Stun with no Mana, restore 2 Mana", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 2 }, triggerRollRanges: [.stunManaIfNone: 1 ... 2])
+            basic: ItemAffixPower(description: "Your Stuns restore 1 Mana to the ally missing the most", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 1 }, triggerRollRanges: [.stunManaIfNone: 1 ... 1]),
+            astral: ItemAffixPower(description: "Your Stuns restore 2 Mana to the ally missing the most", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 2 }, triggerRollRanges: [.stunManaIfNone: 1 ... 2])
         ),
         ItemAffixCatalog.affix(
             id: "shattering",
@@ -1467,8 +1467,8 @@ enum ItemAffixCatalogGenerated {
             slot: .trinket,
             keywords: [.physical],
             weight: 1,
-            basic: ItemAffixPower(description: "Your ranged Physical card attacks deal 1 more damage while your ally lives", modifiers: [], triggers: CombatTraitTriggers { $0.rangedPartnerAttackBonus = 1 }),
-            astral: ItemAffixPower(description: "Your ranged Physical card attacks deal 1 more damage while your ally lives", modifiers: [], triggers: CombatTraitTriggers { $0.rangedPartnerAttackBonus = 1 })
+            basic: ItemAffixPower(description: "While both allies live, Archery cards deal +1 damage", modifiers: [], triggers: CombatTraitTriggers { $0.rangedPartnerAttackBonus = 1 }),
+            astral: ItemAffixPower(description: "While both allies live, Archery cards deal +1 damage", modifiers: [], triggers: CombatTraitTriggers { $0.rangedPartnerAttackBonus = 1 })
         ),
         ItemAffixCatalog.affix(
             id: "quench_tongs",

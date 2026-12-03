@@ -52,10 +52,10 @@ exit "${FAKE_EXIT:-0}"
         self.assertNotIn('--tiers', args)
         self.assertNotIn('--seed', args)
         result = self.run_diagnostic(BALANCE_MODE='ability-contrast', BALANCE_TIER='lateGame',
-                                     BALANCE_SAMPLES='512', BALANCE_SEED='4294967295')
+                                     BALANCE_SAMPLES='512', BALANCE_SEED='4294967295', BALANCE_FOCUS='fire-arrow,ice-shot')
         self.assertEqual(result.returncode, 0, result.stderr)
         args = (self.root / 'invocation.txt').read_text().splitlines()
-        self.assertEqual(args[-6:], ['--tiers', 'lateGame', '--samples', '512', '--seed', '4294967295'])
+        self.assertEqual(args[-8:], ['--tiers', 'lateGame', '--samples', '512', '--seed', '4294967295', '--focus', 'fire-arrow,ice-shot'])
         infos = list((self.root / '.DerivedData/BalanceSweepResults').glob('*/run-info.txt'))
         self.assertEqual(len(infos), 2)
         self.assertTrue(any('Revision: revision123\nMode: ability-contrast' in p.read_text()

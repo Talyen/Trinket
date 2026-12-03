@@ -1041,28 +1041,28 @@
       "comment": "ContentManifest/affixes.tsv: arcane, astral_description",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Wenn du ohne <keyword id=\"mana\">Mana</keyword> einen Gegner <keyword id=\"stun\">betäubst</keyword>, stelle <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> wieder her"}},
-        "en": {"stringUnit": {"state": "translated", "value": "When you <keyword id=\"stun\">Stun</keyword> with no <keyword id=\"mana\">Mana</keyword>, restore <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword>"}},
-        "es": {"stringUnit": {"state": "translated", "value": "Sin <keyword id=\"mana\">Maná</keyword>, <keyword id=\"stun\">aturdir</keyword> a un enemigo restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Maná</keyword>"}},
-        "fr": {"stringUnit": {"state": "translated", "value": "Sans <keyword id=\"mana\">Mana</keyword>, <keyword id=\"stun\">étourdir</keyword> un ennemi restaure <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword>"}},
-        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">マナ</keyword>がないときに敵を<keyword id=\"stun\">スタン</keyword>させると、<keyword id=\"mana\">マナ</keyword>を<value id=\"quantity_1\">%1$lld</value>回復"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">마나</keyword>가 없을 때 적을 <keyword id=\"stun\">기절</keyword>시키면 <keyword id=\"mana\">마나</keyword> <value id=\"quantity_1\">%1$lld</value> 회복"}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "Sem <keyword id=\"mana\">Mana</keyword>, <keyword id=\"stun\">atordoar</keyword> um inimigo restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword>"}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "沒有<keyword id=\"mana\">魔力</keyword>時使敵人<keyword id=\"stun\">暈眩</keyword>，恢復<value id=\"quantity_1\">%1$lld</value>點<keyword id=\"mana\">魔力</keyword>"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Bei jeder deiner Betäubungen erhält der Verbündete, dem am meisten Mana fehlt, <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> zurück"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your Stuns restore <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> to the ally missing the most"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cada aturdimiento que aplicas restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Maná</keyword> al aliado al que más le falte"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Chacun de vos étourdissements rend <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword> à l’allié à qui il en manque le plus"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分がスタンを付与するたびに、マナの不足量が最も大きい味方の<keyword id=\"mana\">マナ</keyword>を<value id=\"quantity_1\">%1$lld</value>回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "자신이 기절을 부여할 때마다 마나가 가장 많이 부족한 아군의 <keyword id=\"mana\">마나</keyword>를 <value id=\"quantity_1\">%1$lld</value>만큼 회복합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "A cada atordoamento que você causa, o aliado a quem falta mais Mana recupera <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "每當你造成暈眩，便為缺少魔力最多的同伴恢復 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"mana\">魔力</keyword>"}}
       }
     },
     "affixes.arcane.basic_description": {
       "comment": "ContentManifest/affixes.tsv: arcane, basic_description",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Wenn du ohne <keyword id=\"mana\">Mana</keyword> einen Gegner <keyword id=\"stun\">betäubst</keyword>, stelle <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> wieder her"}},
-        "en": {"stringUnit": {"state": "translated", "value": "When you <keyword id=\"stun\">Stun</keyword> with no <keyword id=\"mana\">Mana</keyword>, restore <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword>"}},
-        "es": {"stringUnit": {"state": "translated", "value": "Sin <keyword id=\"mana\">Maná</keyword>, <keyword id=\"stun\">aturdir</keyword> a un enemigo restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Maná</keyword>"}},
-        "fr": {"stringUnit": {"state": "translated", "value": "Sans <keyword id=\"mana\">Mana</keyword>, <keyword id=\"stun\">étourdir</keyword> un ennemi restaure <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword>"}},
-        "ja": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">マナ</keyword>がないときに敵を<keyword id=\"stun\">スタン</keyword>させると、<keyword id=\"mana\">マナ</keyword>を<value id=\"quantity_1\">%1$lld</value>回復"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "<keyword id=\"mana\">마나</keyword>가 없을 때 적을 <keyword id=\"stun\">기절</keyword>시키면 <keyword id=\"mana\">마나</keyword> <value id=\"quantity_1\">%1$lld</value> 회복"}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "Sem <keyword id=\"mana\">Mana</keyword>, <keyword id=\"stun\">atordoar</keyword> um inimigo restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword>"}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "沒有<keyword id=\"mana\">魔力</keyword>時使敵人<keyword id=\"stun\">暈眩</keyword>，恢復<value id=\"quantity_1\">%1$lld</value>點<keyword id=\"mana\">魔力</keyword>"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Bei jeder deiner Betäubungen erhält der Verbündete, dem am meisten Mana fehlt, <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> zurück"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your Stuns restore <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> to the ally missing the most"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cada aturdimiento que aplicas restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Maná</keyword> al aliado al que más le falte"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Chacun de vos étourdissements rend <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword> à l’allié à qui il en manque le plus"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分がスタンを付与するたびに、マナの不足量が最も大きい味方の<keyword id=\"mana\">マナ</keyword>を<value id=\"quantity_1\">%1$lld</value>回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "자신이 기절을 부여할 때마다 마나가 가장 많이 부족한 아군의 <keyword id=\"mana\">마나</keyword>를 <value id=\"quantity_1\">%1$lld</value>만큼 회복합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "A cada atordoamento que você causa, o aliado a quem falta mais Mana recupera <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "每當你造成暈眩，便為缺少魔力最多的同伴恢復 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"mana\">魔力</keyword>"}}
       }
     },
     "affixes.arcane.title": {
@@ -4737,28 +4737,28 @@
       "comment": "ContentManifest/affixes.tsv: packhunters_fletching, astral_description",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Solange dein Verbündeter lebt, verursachen deine <keyword id=\"physical\">physischen</keyword> Fernangriffe mit Karten <value id=\"quantity_1\">%1$lld</value> mehr Schaden"}},
-        "en": {"stringUnit": {"state": "translated", "value": "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">%1$lld</value> more damage while your ally lives"}},
-        "es": {"stringUnit": {"state": "translated", "value": "Tus ataques de carta a distancia de tipo <keyword id=\"physical\">físico</keyword> infligen <value id=\"quantity_1\">%1$lld</value> de daño adicional mientras tu aliado siga con vida"}},
-        "fr": {"stringUnit": {"state": "translated", "value": "Les attaques à distance de vos cartes de type <keyword id=\"physical\">Physique</keyword> infligent <value id=\"quantity_1\">%1$lld</value> de dégâts en plus tant que votre allié est en vie"}},
-        "ja": {"stringUnit": {"state": "translated", "value": "味方が生きている間、自分のカードによる遠距離<keyword id=\"physical\">物理</keyword>攻撃のダメージが<value id=\"quantity_1\">%1$lld</value>増える"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "동료가 살아 있는 동안 원거리 <keyword id=\"physical\">물리</keyword> 카드로 공격하면 피해를 <value id=\"quantity_1\">%1$lld</value>만큼 더 줍니다."}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "Os ataques <keyword id=\"physical\">físicos</keyword> à distância feitos com suas cartas causam <value id=\"quantity_1\">%1$lld</value> de dano a mais enquanto seu aliado estiver vivo"}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "同伴存活時，你的遠程<keyword id=\"physical\">物理</keyword>牌發動的攻擊額外造成 <value id=\"quantity_1\">%1$lld</value> 點傷害"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Solange beide Verbündeten leben, verursachen Bogenschießkarten <value id=\"quantity_1\">%1$lld</value> mehr Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "While both allies live, Archery cards deal +<value id=\"quantity_1\">%1$lld</value> damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mientras ambos aliados sigan con vida, las cartas de tiro con arco infligen <value id=\"quantity_1\">%1$lld</value> de daño adicional"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Tant que les deux alliés sont en vie, les dégâts des cartes de tir à l’arc augmentent de <value id=\"quantity_1\">%1$lld</value>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "味方が2人とも生きている間、弓術カードが与えるダメージが<value id=\"quantity_1\">%1$lld</value>増える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "아군 두 명이 모두 살아 있는 동안 궁술 카드가 주는 피해가 <value id=\"quantity_1\">%1$lld</value>만큼 증가합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Enquanto os dois aliados estiverem vivos, as cartas de arquearia causam <value id=\"quantity_1\">%1$lld</value> de dano a mais"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "兩名同伴都存活時，射箭牌額外造成 <value id=\"quantity_1\">%1$lld</value> 點傷害"}}
       }
     },
     "affixes.packhunters_fletching.basic_description": {
       "comment": "ContentManifest/affixes.tsv: packhunters_fletching, basic_description",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Solange dein Verbündeter lebt, verursachen deine <keyword id=\"physical\">physischen</keyword> Fernangriffe mit Karten <value id=\"quantity_1\">%1$lld</value> mehr Schaden"}},
-        "en": {"stringUnit": {"state": "translated", "value": "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">%1$lld</value> more damage while your ally lives"}},
-        "es": {"stringUnit": {"state": "translated", "value": "Los ataques <keyword id=\"physical\">físicos</keyword> a distancia de tus cartas infligen <value id=\"quantity_1\">%1$lld</value> de daño adicional mientras tu aliado siga con vida"}},
-        "fr": {"stringUnit": {"state": "translated", "value": "Les attaques à distance de vos cartes de type <keyword id=\"physical\">Physique</keyword> infligent <value id=\"quantity_1\">%1$lld</value> de dégâts en plus tant que votre allié est en vie"}},
-        "ja": {"stringUnit": {"state": "translated", "value": "味方が生きている間、自分のカードによる遠距離<keyword id=\"physical\">物理</keyword>攻撃のダメージが<value id=\"quantity_1\">%1$lld</value>増える"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "동료가 살아 있는 동안 원거리 <keyword id=\"physical\">물리</keyword> 카드로 공격하면 피해를 <value id=\"quantity_1\">%1$lld</value>만큼 더 줍니다."}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "Os ataques <keyword id=\"physical\">físicos</keyword> à distância das suas cartas causam <value id=\"quantity_1\">%1$lld</value> de dano a mais enquanto seu aliado estiver vivo"}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "同伴存活時，你的遠程<keyword id=\"physical\">物理</keyword>牌發動的攻擊額外造成 <value id=\"quantity_1\">%1$lld</value> 點傷害"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Solange beide Verbündeten leben, verursachen Bogenschießkarten <value id=\"quantity_1\">%1$lld</value> mehr Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "While both allies live, Archery cards deal +<value id=\"quantity_1\">%1$lld</value> damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mientras ambos aliados sigan con vida, las cartas de tiro con arco infligen <value id=\"quantity_1\">%1$lld</value> de daño adicional"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Tant que les deux alliés sont en vie, les dégâts des cartes de tir à l’arc augmentent de <value id=\"quantity_1\">%1$lld</value>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "味方が2人とも生きている間、弓術カードが与えるダメージが<value id=\"quantity_1\">%1$lld</value>増える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "아군 두 명이 모두 살아 있는 동안 궁술 카드가 주는 피해가 <value id=\"quantity_1\">%1$lld</value>만큼 증가합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Enquanto os dois aliados estiverem vivos, as cartas de arquearia causam <value id=\"quantity_1\">%1$lld</value> de dano a mais"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "兩名同伴都存活時，射箭牌額外造成 <value id=\"quantity_1\">%1$lld</value> 點傷害"}}
       }
     },
     "affixes.packhunters_fletching.title": {
@@ -8751,6 +8751,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "搜尋石堆"}}
       }
     },
+    "authored.24869cd58cdcf576": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/InventoryItem+Compatibility.swift: canonical numeric compatibility description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Solange beide Verbündeten leben, verursachen Bogenschießkarten <value id=\"quantity_1\">%1$lld</value> mehr Schaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "While both allies live, Archery cards deal +<value id=\"quantity_1\">%1$lld</value> damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mientras ambos aliados sigan con vida, las cartas de tiro con arco infligen <value id=\"quantity_1\">%1$lld</value> de daño adicional"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Tant que les deux alliés sont en vie, les dégâts des cartes de tir à l’arc augmentent de <value id=\"quantity_1\">%1$lld</value>"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "味方が2人とも生きている間、弓術カードが与えるダメージが<value id=\"quantity_1\">%1$lld</value>増える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "아군 두 명이 모두 살아 있는 동안 궁술 카드가 주는 피해가 <value id=\"quantity_1\">%1$lld</value>만큼 증가합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Enquanto os dois aliados estiverem vivos, as cartas de arquearia causam <value id=\"quantity_1\">%1$lld</value> de dano a mais"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "兩名同伴都存活時，射箭牌額外造成 <value id=\"quantity_1\">%1$lld</value> 點傷害"}}
+      }
+    },
     "authored.2489c77670c79188": {
       "comment": "Packages/TrinketContent/Sources/TrinketContent/Abilities/AbilityCatalog+Ultimate.swift: name",
       "extractionState": "manual",
@@ -12067,6 +12081,20 @@
         "ko": {"stringUnit": {"state": "translated", "value": "치명타가 남아 있는 모든 <keyword id=\"bleed\">출혈</keyword> 및 <keyword id=\"poison\">독</keyword> 피해를 폭발시키고 소모"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Golpes críticos detonam e consomem todo o dano restante de <keyword id=\"bleed\">Sangramento</keyword> e de <keyword id=\"poison\">Veneno</keyword>"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "暴擊時引爆並消耗所有剩餘<keyword id=\"bleed\">流血</keyword>與<keyword id=\"poison\">中毒</keyword>傷害"}}
+      }
+    },
+    "authored.95473be2c172e884": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Equipment/InventoryItem+Compatibility.swift: canonical numeric compatibility description",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Bei jeder deiner Betäubungen erhält der Verbündete, dem am meisten Mana fehlt, <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> zurück"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your Stuns restore <value id=\"quantity_1\">%1$lld</value> <keyword id=\"mana\">Mana</keyword> to the ally missing the most"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cada aturdimiento que aplicas restaura <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Maná</keyword> al aliado al que más le falte"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Chacun de vos étourdissements rend <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword> à l’allié à qui il en manque le plus"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "自分がスタンを付与するたびに、マナの不足量が最も大きい味方の<keyword id=\"mana\">マナ</keyword>を<value id=\"quantity_1\">%1$lld</value>回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "자신이 기절을 부여할 때마다 마나가 가장 많이 부족한 아군의 <keyword id=\"mana\">마나</keyword>를 <value id=\"quantity_1\">%1$lld</value>만큼 회복합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "A cada atordoamento que você causa, o aliado a quem falta mais Mana recupera <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"mana\">Mana</keyword>"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "每當你造成暈眩，便為缺少魔力最多的同伴恢復 <value id=\"quantity_1\">%1$lld</value> 點<keyword id=\"mana\">魔力</keyword>"}}
       }
     },
     "authored.962596a25b5ec18f": {

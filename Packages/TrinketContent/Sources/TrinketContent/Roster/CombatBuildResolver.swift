@@ -24,9 +24,6 @@ public enum CombatBuildResolver {
         }
         profile.merge(additionalModifiers)
         let hasRanged = equippedItems.contains(where: \.baseType.isRanged)
-        if !hasRanged {
-            profile.triggers.rangedPartnerAttackBonus = 0
-        }
         if profile.rangedDamageDealtBonus != 0, hasRanged {
             profile.damageDealtBonus[.physical] = SaturatedArithmetic.saturatingAdd(
                 profile.damageDealtBonus[.physical, default: 0], profile.rangedDamageDealtBonus,

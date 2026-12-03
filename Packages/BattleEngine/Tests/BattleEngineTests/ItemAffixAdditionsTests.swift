@@ -5,7 +5,7 @@ import TrinketCore
 @testable import BattleEngine
 
 struct ItemAffixAdditionsTests {
-    @Test func `Bastioned is an opening grant and Stun rewards require actual control and empty resources`() throws {
+    @Test func `Bastioned is an opening grant and Stun rewards require completed control`() throws {
         var profile = try profile(["bastioned", "steadfast", "arcane"])
         profile.triggers.startBattleBlock = 4
         var battle = BattleStateTestFactory.makeMinimalBattle(
@@ -26,6 +26,72 @@ struct ItemAffixAdditionsTests {
         #expect(block(battle) == 3 && battle.roster.hero.currentMana == 1)
         _ = battle.chargeTestControl(30, keyword: .stun, to: battle.enemy, sourceActorID: battle.hero.id, applyFightPacing: false)
         #expect(block(battle) == 3 && battle.roster.hero.currentMana == 1)
+    }
+
+    @Test(arguments: [
+        (0, 0, 2, 30, 0, 3), // A noncaster can supply the partner.
+        (5, 2, 2, 30, 2, 3), // The partner is missing more Mana.
+        (5, 2, 5, 30, 3, 5), // The wearer is missing more.
+        (5, 2, 4, 30, 3, 4), // Both are missing three; the wearer takes the tie.
+        (5, 2, 2, 0, 3, 2), // A defeated partner is ineligible.
+        (5, 5, 7, 30, 5, 7), // Both Mana pools are full.
+    ])
+    func `Arcane restores Mana to the living ally missing the most`(
+        capacity: Int, wearerMana: Int, partnerMana: Int, partnerHealth: Int, expectedWearer: Int, expectedPartner: Int,
+    ) throws {
+        var battle = try BattleStateTestFactory.makeMinimalBattle(
+            hero: CombatantFixtures.passiveHero(maxMana: capacity),
+            companion: CombatantFixtures.passiveCompanion(maxHealth: 30, maxMana: 7),
+            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            companionHealth: partnerHealth, heroMana: wearerMana, companionMana: partnerMana,
+            heroModifiers: profile(["arcane"]), appliesFightPacing: false,
+        )
+        _ = battle.chargeTestControl(30, keyword: .stun, to: battle.enemy, sourceActorID: battle.hero.id, applyFightPacing: false)
+        #expect(battle.roster.hero.currentMana == expectedWearer)
+        #expect(battle.roster.companion.currentMana == expectedPartner)
+    }
+
+    @Test(arguments: [Ability.fireArrow, .iceShot, .venomArrow, .bountyShot, .astralArrow, .slash, .fireball])
+    func `Fletching buffs Archery hits from either ally while both live`(card: Ability) throws {
+        func remainingHealth(
+            equipped: Bool,
+            wearer: BattleParticipant,
+            attacker: BattleParticipant = .hero,
+            companionHealth: Int,
+        ) throws -> Int {
+            var hero = CombatModifierProfile.zero
+            var companion = CombatModifierProfile.zero
+            if equipped {
+                let item = try #require(GameContent.itemTemplate(matching: "packhunters_fletching"))
+                let owner = wearer == .hero ? CombatantFixtures.passiveHero() : CombatantFixtures.passiveCompanion()
+                var equipment = EquipmentLoadout()
+                equipment.equip(item, in: .trinket, inventory: [item])
+                let build = CombatBuildResolver.build(combatant: owner, equipmentLoadout: equipment, inventory: [item])
+                if wearer == .hero {
+                    hero = build.modifiers
+                } else {
+                    companion = build.modifiers
+                }
+            }
+            hero.triggers.criticalChanceBonus = -1
+            companion.triggers.criticalChanceBonus = -1
+            var battle = BattleStateTestFactory.makeMinimalBattle(
+                enemy: CombatantFixtures.passiveEnemy(maxHealth: 100), companionHealth: companionHealth,
+                heroModifiers: hero, companionModifiers: companion, appliesFightPacing: false,
+            )
+            let dealt = BattleCardCombatEngine.deal(card, owner: attacker, context: &battle)
+            _ = try battle.playCard(cardID: dealt.id)
+            return battle.roster.enemy.currentHealth
+        }
+        let bonus = [Ability.slash.id, Ability.fireball.id].contains(card.id) ? 0 : 1
+        for attacker in [BattleParticipant.hero, .companion] {
+            let base = try remainingHealth(equipped: false, wearer: .hero, attacker: attacker, companionHealth: 10)
+            for wearer in [BattleParticipant.hero, .companion] {
+                #expect(try remainingHealth(equipped: true, wearer: wearer, attacker: attacker, companionHealth: 10) == base - bonus)
+            }
+        }
+        let solo = try remainingHealth(equipped: false, wearer: .hero, companionHealth: 0)
+        #expect(try remainingHealth(equipped: true, wearer: .hero, companionHealth: 0) == solo)
     }
 
     @Test func `Shattering needs completed Freeze and Cinderbound strengthens existing Burn ticks`() throws {

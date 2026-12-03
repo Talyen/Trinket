@@ -27,6 +27,10 @@ on:
         description: Samples per matchup, 1–512; blank uses the CLI default
         type: string
         default: ''
+      focus:
+        description: Comma-separated card, talent, or affix IDs for contrast modes
+        type: string
+        default: ''
       seed:
         description: Seed, 0–4294967295; blank uses the CLI default
         type: string
@@ -50,6 +54,7 @@ jobs:
           BALANCE_MODE: ${{ inputs.mode }}
           BALANCE_TIER: ${{ inputs.tier }}
           BALANCE_SAMPLES: ${{ inputs.samples }}
+          BALANCE_FOCUS: ${{ inputs.focus }}
           BALANCE_SEED: ${{ inputs.seed }}
         run: python3 Scripts/ci-run-budget.py -- ./Scripts/ci-balance-sweep.sh
       - name: Keep reports and run information

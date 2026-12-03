@@ -4,6 +4,20 @@ import TrinketCore
 @testable import TrinketContent
 
 struct CombatProcCompatibilityTests {
+    @Test(arguments: [
+        ("arcane", Rarity.basic, "When you Stun with no Mana, restore 1 Mana"),
+        ("arcane", .astral, "When you Stun with no Mana, restore 2 Mana"),
+        ("packhunters_fletching", .basic, "Your ranged Physical card attacks deal 1 more damage while your ally lives"),
+    ])
+    func `existing party equipment rolls use the current rule text`(id: String, rarity: Rarity, oldText: String) throws {
+        let definition = try #require(GameContent.itemAffixDefinition(matching: id))
+        let current = definition.power(for: rarity)
+        let saved = ItemAffixPower(
+            description: oldText, modifiers: current.modifiers, triggers: current.triggers, triggerRollRanges: current.triggerRollRanges,
+        )
+        #expect(InventoryItem.normalizedPower(saved, affixID: id) == current)
+    }
+
     @Test(arguments: ["keen", "beacon", "beastbond", "the_returning_gale", "red_harvest", "blood_price", "infected", "denouncing"])
     func `compatibility transforms retain unrelated saved roll ranges`(id: String) throws {
         let original = ItemAffixPower(

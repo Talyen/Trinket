@@ -299,11 +299,11 @@ enum L10n {
     }
 
     static func affixes_arcane_astral_description(_ value1: Int) -> LocalizedStringResource {
-        LocalizedStringResource("affixes.arcane.astral_description", defaultValue: "When you <keyword id=\"stun\">Stun</keyword> with no <keyword id=\"mana\">Mana</keyword>, restore <value id=\"quantity_1\">\(value1)</value> <keyword id=\"mana\">Mana</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        LocalizedStringResource("affixes.arcane.astral_description", defaultValue: "Your Stuns restore <value id=\"quantity_1\">\(value1)</value> <keyword id=\"mana\">Mana</keyword> to the ally missing the most", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static func affixes_arcane_basic_description(_ value1: Int) -> LocalizedStringResource {
-        LocalizedStringResource("affixes.arcane.basic_description", defaultValue: "When you <keyword id=\"stun\">Stun</keyword> with no <keyword id=\"mana\">Mana</keyword>, restore <value id=\"quantity_1\">\(value1)</value> <keyword id=\"mana\">Mana</keyword>", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        LocalizedStringResource("affixes.arcane.basic_description", defaultValue: "Your Stuns restore <value id=\"quantity_1\">\(value1)</value> <keyword id=\"mana\">Mana</keyword> to the ally missing the most", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var affixes_arcane_title: LocalizedStringResource {
@@ -1355,11 +1355,11 @@ enum L10n {
     }
 
     static func affixes_packhunters_fletching_astral_description(_ value1: Int) -> LocalizedStringResource {
-        LocalizedStringResource("affixes.packhunters_fletching.astral_description", defaultValue: "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">\(value1)</value> more damage while your ally lives", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        LocalizedStringResource("affixes.packhunters_fletching.astral_description", defaultValue: "While both allies live, Archery cards deal +<value id=\"quantity_1\">\(value1)</value> damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static func affixes_packhunters_fletching_basic_description(_ value1: Int) -> LocalizedStringResource {
-        LocalizedStringResource("affixes.packhunters_fletching.basic_description", defaultValue: "Your ranged <keyword id=\"physical\">Physical</keyword> card attacks deal <value id=\"quantity_1\">\(value1)</value> more damage while your ally lives", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        LocalizedStringResource("affixes.packhunters_fletching.basic_description", defaultValue: "While both allies live, Archery cards deal +<value id=\"quantity_1\">\(value1)</value> damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var affixes_packhunters_fletching_title: LocalizedStringResource {
@@ -2502,6 +2502,10 @@ enum L10n {
         LocalizedStringResource("authored.236327be98d09af6", defaultValue: "Search Stones", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static func authored_24869cd58cdcf576(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.24869cd58cdcf576", defaultValue: "While both allies live, Archery cards deal +<value id=\"quantity_1\">\(value1)</value> damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static var authored_2489c77670c79188: LocalizedStringResource {
         LocalizedStringResource("authored.2489c77670c79188", defaultValue: "Blessed Aegis", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
@@ -3448,6 +3452,10 @@ enum L10n {
 
     static var authored_95448989a64f2d08: LocalizedStringResource {
         LocalizedStringResource("authored.95448989a64f2d08", defaultValue: "Critical Hits detonate and consume all remaining <keyword id=\"bleed\">Bleed</keyword> and <keyword id=\"poison\">Poison</keyword> damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func authored_95473be2c172e884(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.95473be2c172e884", defaultValue: "Your Stuns restore <value id=\"quantity_1\">\(value1)</value> <keyword id=\"mana\">Mana</keyword> to the ally missing the most", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_962596a25b5ec18f: LocalizedStringResource {
