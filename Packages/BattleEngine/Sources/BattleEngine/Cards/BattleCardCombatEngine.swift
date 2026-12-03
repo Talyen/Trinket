@@ -273,16 +273,9 @@ package enum BattleCardCombatEngine {
         return !context.roster.hasPendingActionSkip(for: combatant)
     }
 
-    static func isDeckEmpty(for owner: BattleParticipant, in context: BattleState) -> Bool {
-        switch owner {
-        case .hero: context.heroDeck.isEmpty
-        case .companion: context.companionDeck.isEmpty
-        case .enemy: true
-        }
-    }
-
-    static func firstDeckAbility(for owner: BattleParticipant, in context: BattleState) -> Ability? {
-        switch owner {
+    static func nextDrawableAbility(for owner: BattleParticipant, in context: BattleState) -> Ability? {
+        guard canDrawFromDeck(for: owner, in: context) else { return nil }
+        return switch owner {
         case .hero: context.heroDeck.firstAbility
         case .companion: context.companionDeck.firstAbility
         case .enemy: nil

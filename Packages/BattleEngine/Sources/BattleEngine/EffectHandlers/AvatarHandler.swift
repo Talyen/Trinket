@@ -55,10 +55,8 @@ extension EffectHandlers {
 }
 
 extension EffectApplication {
-    func applyAvatar(in context: inout BattleState) async -> EffectApplyOutcome {
-        guard case let .avatar(holyDamage, blockPerTurn, turns) = effect,
-              holyDamage > 0, blockPerTurn >= 0, turns > 0
-        else {
+    func applyAvatar(holyDamage: Int, blockPerTurn: Int, turns: Int, in context: inout BattleState) async -> EffectApplyOutcome {
+        guard holyDamage > 0, blockPerTurn >= 0, turns > 0 else {
             return EffectApplyOutcome(didApply: false)
         }
         let application = store(

@@ -43,21 +43,3 @@ extension EffectHandlers {
         )
     }
 }
-
-extension EffectApplication {
-    func applyMultiplyControlMeter(in context: inout BattleState) async -> EffectApplyOutcome {
-        guard case let .multiplyControlMeter(keyword, factor) = effect else {
-            return EffectApplyOutcome(didApply: false)
-        }
-
-        let didApply = await ControlMeterEngine.multiplyBuildup(
-            factor,
-            keyword: keyword,
-            to: target,
-            sourceActorID: source.id,
-            abilityID: ability.id, abilityName: ability.name,
-            in: &context,
-        )
-        return EffectApplyOutcome(didApply: didApply)
-    }
-}

@@ -216,8 +216,8 @@ extension EffectHandlers {
 }
 
 extension EffectApplication {
-    func applyRecurringDamage(in context: inout BattleState) async -> EffectApplyOutcome {
-        guard case let .recurringDamage(keyword, potency, turns) = effect, potency > 0, turns > 0 else {
+    func applyRecurringDamage(keyword: Keyword, potency: Int, turns: Int, in context: inout BattleState) async -> EffectApplyOutcome {
+        guard potency > 0, turns > 0 else {
             return EffectApplyOutcome(didApply: false)
         }
         let application = store(

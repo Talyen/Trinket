@@ -6,8 +6,8 @@ private func isDetonatableDoT(_ effect: Effect, keyword: Keyword) -> Bool {
 }
 
 extension EffectApplication {
-    func applyMultiplyDoT(in context: inout BattleState) -> EffectApplyOutcome {
-        guard case let .multiplyDoT(keyword, factor) = effect, factor > 1 else {
+    func applyMultiplyDoT(keyword: Keyword, factor: Int, in context: inout BattleState) -> EffectApplyOutcome {
+        guard factor > 1 else {
             return EffectApplyOutcome(didApply: false)
         }
         guard let first = context.roster.activeEffects(for: target).first(where: { isDetonatableDoT($0.effect, keyword: keyword) }),
@@ -37,8 +37,8 @@ extension EffectApplication {
         return EffectApplyOutcome(didApply: true)
     }
 
-    func applyDetonateDoT(in context: inout BattleState) async -> EffectApplyOutcome {
-        guard case let .detonateDoT(keyword, factor) = effect, factor > 0 else {
+    func applyDetonateDoT(keyword: Keyword, factor: Int, in context: inout BattleState) async -> EffectApplyOutcome {
+        guard factor > 0 else {
             return EffectApplyOutcome(didApply: false)
         }
         guard context.resolution.depth(.detonation) == 0 else {

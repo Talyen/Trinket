@@ -21,8 +21,7 @@ extension EffectApplication {
         guard Self.selectsDrawPartner(abilityID: ability.id),
               let owner = context.roster.participant(for: source), owner.isPartyMember else { return target }
         let partner: BattleParticipant = owner == .hero ? .companion : .hero
-        return BattleCardCombatEngine.canDrawFromDeck(for: partner, in: context)
-            && !BattleCardCombatEngine.isDeckEmpty(for: partner, in: context)
+        return BattleCardCombatEngine.nextDrawableAbility(for: partner, in: context) != nil
             ? context.roster[partner].combatant : source
     }
 }

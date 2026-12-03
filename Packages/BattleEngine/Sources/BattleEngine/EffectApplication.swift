@@ -69,8 +69,10 @@ struct EffectApplication {
             )
             return EffectApplyOutcome(didApply: gain > 0, grantedGold: gain)
         case .resourceGain: return EffectApplyOutcome(didApply: false)
-        case .drawCards: return applyDrawCards(in: &context)
-        case .drawAndPlayCards: return await applyDrawAndPlayCards(in: &context)
+        case let .drawCards(count):
+            return applyDrawCards(count: count, in: &context)
+        case let .drawAndPlayCards(count):
+            return await applyDrawAndPlayCards(count: count, in: &context)
         case let .dodgeChanceUntilNextTurn(amount):
             guard amount.isFinite, amount > 0, target.role != .enemy, context.health(of: target) > 0 else {
                 return EffectApplyOutcome(didApply: false)
@@ -150,12 +152,22 @@ struct EffectApplication {
             context.resolution.preparePartyDamage(amount, recipientID: recipient.id)
             emit(.partyDamagePreparationApplied, amount: amount, keyword: .physical, target: recipient, in: &context)
             return EffectApplyOutcome(didApply: true)
-        case .multiplyControlMeter: return await applyMultiplyControlMeter(in: &context)
-        case .multiplyDoT: return applyMultiplyDoT(in: &context)
-        case .detonateDoT: return await applyDetonateDoT(in: &context)
-        case .recurringDamage: return await applyRecurringDamage(in: &context)
-        case .avatar: return await applyAvatar(in: &context)
-        case .blessedAegis: return await applyBlessedAegis(in: &context)
+        case let .multiplyControlMeter(keyword, factor):
+            let didApply = await ControlMeterEngine.multiplyBuildup(
+                factor, keyword: keyword, to: target, sourceActorID: source.id,
+                abilityID: ability.id, abilityName: ability.name, in: &context,
+            )
+            return EffectApplyOutcome(didApply: didApply)
+        case let .multiplyDoT(keyword, factor):
+            return applyMultiplyDoT(keyword: keyword, factor: factor, in: &context)
+        case let .detonateDoT(keyword, factor):
+            return await applyDetonateDoT(keyword: keyword, factor: factor, in: &context)
+        case let .recurringDamage(keyword, potency, turns):
+            return await applyRecurringDamage(keyword: keyword, potency: potency, turns: turns, in: &context)
+        case let .avatar(holyDamage, blockPerTurn, turns):
+            return await applyAvatar(holyDamage: holyDamage, blockPerTurn: blockPerTurn, turns: turns, in: &context)
+        case let .blessedAegis(block, holyDamage):
+            return await applyBlessedAegis(block: block, holyDamage: holyDamage, in: &context)
         case let .revive(health):
             let restored = context.reviveEmitting(
                 target,

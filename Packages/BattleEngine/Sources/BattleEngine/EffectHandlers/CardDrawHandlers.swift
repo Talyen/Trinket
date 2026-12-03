@@ -2,8 +2,8 @@ import TrinketContent
 import TrinketCore
 
 extension EffectApplication {
-    func applyDrawCards(in context: inout BattleState) -> EffectApplyOutcome {
-        guard case let .drawCards(count) = effect, count > 0 else {
+    func applyDrawCards(count: Int, in context: inout BattleState) -> EffectApplyOutcome {
+        guard count > 0 else {
             return EffectApplyOutcome(didApply: false)
         }
         let drawTarget = drawRecipient(in: context)
@@ -18,8 +18,8 @@ extension EffectApplication {
         return EffectApplyOutcome(didApply: true)
     }
 
-    func applyDrawAndPlayCards(in context: inout BattleState) async -> EffectApplyOutcome {
-        guard case let .drawAndPlayCards(count) = effect, count > 0 else {
+    func applyDrawAndPlayCards(count: Int, in context: inout BattleState) async -> EffectApplyOutcome {
+        guard count > 0 else {
             return EffectApplyOutcome(didApply: false)
         }
         guard context.resolution.depth(.draw) < BattleState.maxDrawAndPlayDepth else {
@@ -29,11 +29,7 @@ extension EffectApplication {
         guard let firstOwner = context.roster.participant(for: target), firstOwner.isPartyMember else {
             return EffectApplyOutcome(didApply: false)
         }
-        let drawnCards = collectDrawnCards(
-            targetCount: count, firstOwner: firstOwner,
-            allowFallback: count > 1,
-            in: &context,
-        )
+        let drawnCards = collectDrawnCards(targetCount: count, firstOwner: firstOwner, in: &context)
         guard !drawnCards.isEmpty else {
             return EffectApplyOutcome(didApply: false)
         }
@@ -56,19 +52,17 @@ extension EffectApplication {
     private func collectDrawnCards(
         targetCount: Int,
         firstOwner: BattleParticipant,
-        allowFallback: Bool,
         in context: inout BattleState,
     ) -> [BattleCard] {
         var drawnCards: [BattleCard] = []
         let otherOwner: BattleParticipant = firstOwner == .hero ? .companion : .hero
 
         for index in 0 ..< targetCount {
-            let owner = index.isMultiple(of: 2) ? firstOwner : otherOwner
-            let fallback: BattleParticipant = owner == .hero ? .companion : .hero
+            let (owner, fallback) = index.isMultiple(of: 2) ? (firstOwner, otherOwner) : (otherOwner, firstOwner)
             let candidate: BattleParticipant
             if canDrawAndPlay(owner, in: context) {
                 candidate = owner
-            } else if allowFallback, canDrawAndPlay(fallback, in: context) {
+            } else if targetCount > 1, canDrawAndPlay(fallback, in: context) {
                 candidate = fallback
             } else {
                 // Collection cannot restore exhausted or blocked decks.
@@ -82,10 +76,9 @@ extension EffectApplication {
     }
 
     private func canDrawAndPlay(_ owner: BattleParticipant, in context: BattleState) -> Bool {
-        guard BattleCardCombatEngine.canDrawFromDeck(for: owner, in: context) else { return false }
-        guard !context.ownersSkippingThisPlayerTurn.contains(owner) else { return false }
-        let ability = BattleCardCombatEngine.firstDeckAbility(for: owner, in: context)
-        guard let ability else { return false }
+        guard !context.ownersSkippingThisPlayerTurn.contains(owner),
+              let ability = BattleCardCombatEngine.nextDrawableAbility(for: owner, in: context)
+        else { return false }
         let actor = context.roster[owner].combatant
         return BattleAbilityRules.canPayHealthCost(ability, actor: actor, in: context)
             && BattleAbilityRules.canPayBlockCost(ability, actor: actor, in: context)
