@@ -12,9 +12,9 @@ public extension AbilityCatalog {
 
     static let bloodOffering = Ability(
         id: "blood-offering", name: "Blood Offering", tier: .skill,
-        description: "Lose 2 Health\nDeal 1 Bleed damage\nDraw a card",
+        description: "Lose 1 Health\nDeal 1 Bleed damage\nDraw a card",
         damageComponents: [
-            DamageComponent(2, keyword: .physical, target: .actor),
+            DamageComponent(1, keyword: .physical, target: .actor),
             DamageComponent(1, keyword: .bleed),
         ],
         targetedEffects: [TargetedEffect(.drawCards(1), target: .actor)],

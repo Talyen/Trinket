@@ -13,10 +13,10 @@ public extension AbilityCatalog {
 
     static let blessedAegis = Ability(
         id: "blessed-aegis", name: "Blessed Aegis", tier: .ultimate,
-        description: "Gain 4 Block\nRestore 5 Health to the lowest-Health ally\nDeal 5 Holy damage",
+        description: "Gain 4 Block\nRestore 4 Health to the lowest-Health ally\nDeal 5 Holy damage",
         operations: [
             .effect(TargetedEffect(.shield(.block, 4), target: .actor)),
-            .effect(TargetedEffect(.instantHeal(.health, 5))),
+            .effect(TargetedEffect(.instantHeal(.health, 4))),
             .damage(DamageComponent(5, keyword: .holy)),
         ],
     )
@@ -65,7 +65,7 @@ public extension AbilityCatalog {
     static let faustianBargain = Ability(
         id: "faustian-bargain", name: "Faustian Bargain", tier: .ultimate,
         damageComponents: [
-            DamageComponent(2, keyword: .physical, target: .actor),
+            DamageComponent(1, keyword: .physical, target: .actor),
             DamageComponent(4, keyword: .burn),
         ],
         targetedEffects: [
@@ -75,11 +75,14 @@ public extension AbilityCatalog {
 
     static let goldenPlate = Ability(
         id: "golden-plate", name: "Golden Plate", tier: .ultimate,
-        description: "Gain 8 Block\nGain 4 more if you gained Gold this turn",
+        description: "Gain 8 Block\nDraw a card if you gained Gold this turn",
         targetedEffects: [TargetedEffect(.shield(.block, 8))],
         conditionalOutcome: AbilityConditionalOutcome(
             condition: .actorGainedGoldThisTurn,
-            operations: [.effect(TargetedEffect(.shield(.block, 12)))],
+            operations: [
+                .effect(TargetedEffect(.shield(.block, 8))),
+                .effect(TargetedEffect(.drawCards(1), target: .actor)),
+            ],
             contributesToIdentity: false,
         ),
     )

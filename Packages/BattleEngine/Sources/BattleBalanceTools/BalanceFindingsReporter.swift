@@ -78,6 +78,7 @@ public enum BalanceFindingsReporter {
             lines.append("")
         }
         if !report.progressionPlayerStates.isEmpty {
+            lines.append(BalanceProgressionReportFormatter.levelRangeSummary(report.progressionRecords))
             let flagged = report.progressionHotspots.count(where: \.isFlagged)
             lines.append(
                 "- Progression nodes: `\(report.progressionHotspots.count)`, "

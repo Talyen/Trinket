@@ -101,7 +101,7 @@ struct ThreeCardTurnTests {
         let card = BattleCardCombatEngine.deal(.bloodOffering, owner: .hero, context: &state)
         let health = state.health(of: state.hero)
         _ = try state.playCard(cardID: card.id)
-        #expect(state.health(of: state.hero) == health - 2)
+        #expect(state.health(of: state.hero) == health - 1)
         #expect(state.hand.cards.map(\.ability.id) == [Ability.block.id])
     }
 

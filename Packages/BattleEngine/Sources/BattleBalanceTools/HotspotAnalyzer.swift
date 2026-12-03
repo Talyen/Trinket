@@ -9,6 +9,10 @@ public struct ProgressionBattleRecord: Equatable, Codable, Sendable {
     public var enemyLevel: Int
     public var seed: UInt64
     public var result: BattleSimResult
+
+    var isWithinBalanceLevelRange: Bool {
+        abs(enemyLevel - playerLevel) <= BalanceEncounterTargets.maximumLevelGap
+    }
 }
 
 public enum HotspotStatus: String, CaseIterable, Codable, Sendable {
@@ -75,7 +79,7 @@ public enum HotspotAnalyzer {
         guard !records.isEmpty else { return [] }
         // Recovery jobs award XP but are not advancing-content difficulty nodes.
         var buckets: [EncounterKey: EncounterTally] = [:]
-        for record in records where record.step.mode != .contract {
+        for record in records where record.step.mode != .contract && record.isWithinBalanceLevelRange {
             let key = EncounterKey(stepID: record.step.id, enemyID: record.step.enemyID)
             buckets[key, default: EncounterTally(step: record.step)].record(record)
         }

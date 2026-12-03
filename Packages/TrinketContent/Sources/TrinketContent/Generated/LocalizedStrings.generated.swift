@@ -2258,8 +2258,8 @@ enum L10n {
         LocalizedStringResource("authored.0c0a3c941491af03", defaultValue: "Thunder Writ", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
-    static func authored_0c6b172c72634036(_ value1: Int, _ value2: Int) -> LocalizedStringResource {
-        LocalizedStringResource("authored.0c6b172c72634036", defaultValue: "Gain <value id=\"quantity_1\">\(value1)</value> <keyword id=\"block\">Block</keyword>\nGain <value id=\"quantity_2\">\(value2)</value> more if you gained <keyword id=\"gold\">Gold</keyword> this turn", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    static func authored_0c6b172c72634036(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("authored.0c6b172c72634036", defaultValue: "Gain <value id=\"quantity_1\">\(value1)</value> <keyword id=\"block\">Block</keyword>\nDraw a card if you gained <keyword id=\"gold\">Gold</keyword> this turn", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var authored_0ca0cc5d15f73c74: LocalizedStringResource {

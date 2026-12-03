@@ -86,7 +86,10 @@ final class InterleavingPlayerController {
         let available = modes.indices.filter { modes[$0].nextStep != nil }
         guard !available.isEmpty else { return nil }
 
-        let unblocked = available.filter { modes[$0].consecutiveLosses < 2 }
+        let unblocked = available.filter { index in
+            guard modes[index].consecutiveLosses < 2, let step = modes[index].nextStep else { return false }
+            return encounterLevel(for: step) - partyAverageLevel <= BalanceEncounterTargets.maximumLevelGap
+        }
         if unblocked.isEmpty {
             return selectRecoveryStep()
         }
@@ -230,7 +233,7 @@ final class InterleavingPlayerController {
         return NodeModifierEffects.combining([modifier]).combatModifiers
     }
 
-    private var partyAverageLevel: Int {
+    var partyAverageLevel: Int {
         // Floored party mean in integer arithmetic (exact for level ranges).
         state.heroLevel / 2 + state.companionLevel / 2
             + (state.heroLevel % 2 + state.companionLevel % 2) / 2

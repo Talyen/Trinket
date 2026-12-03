@@ -1621,8 +1621,8 @@ public enum ContentCopy {
             return (L10n.authored_0b56b6f180a9efc4, [])
         case "Thunder Writ":
             return (L10n.authored_0c0a3c941491af03, [])
-        case "Gain 8 Block\nGain 4 more if you gained Gold this turn":
-            return (L10n.authored_0c6b172c72634036(8, 4), [8, 4])
+        case "Gain 8 Block\nDraw a card if you gained Gold this turn":
+            return (L10n.authored_0c6b172c72634036(8), [8])
         case "That choice isn't available anymore", "That choice isn't available anymore.":
             return (L10n.authored_0ca0cc5d15f73c74, [])
         case "Blackfletch":
@@ -2289,8 +2289,8 @@ public enum ContentCopy {
             return (L10n.authored_d7fcd6019bb54548, [])
         case "Toxin":
             return (L10n.authored_d7fe3c3e2cf4d495, [])
-        case "Lose 2 Health\nDeal 1 Bleed damage\nDraw a card":
-            return (L10n.authored_d81ccd40d340713a(2, 1), [2, 1])
+        case "Lose 1 Health\nDeal 1 Bleed damage\nDraw a card":
+            return (L10n.authored_d81ccd40d340713a(1, 1), [1, 1])
         case "Cleanse the ally with the most debuffs\nRestore 6 Health\nDraw 1 card":
             return (L10n.authored_d81e4149c4b3b5dd(6, 1), [6, 1])
         case "Hellfire":
@@ -2323,8 +2323,8 @@ public enum ContentCopy {
             return (L10n.authored_e1848aeb08aa125f, [])
         case "Read the Notes":
             return (L10n.authored_e1890123b84952fa, [])
-        case "Gain 4 Block\nRestore 5 Health to the lowest-Health ally\nDeal 5 Holy damage":
-            return (L10n.authored_e490f38a43edadca(4, 5, 5), [4, 5, 5])
+        case "Gain 4 Block\nRestore 4 Health to the lowest-Health ally\nDeal 5 Holy damage":
+            return (L10n.authored_e490f38a43edadca(4, 4, 5), [4, 4, 5])
         case "While your ally lives, your Physical card attacks remove twice as much enemy Block":
             return (L10n.authored_e4d6e43b8e2082da, [])
         case "Bonus XP":
@@ -5327,7 +5327,7 @@ public enum ContentCopy {
         NumericTemplate(prefix: "Restore ", regex: try? NSRegularExpression(pattern: "^Restore\\ ([0-9]+)\\ Health\\ when\\ you\\ gain\\ Gold$"), count: 1, make: { values in L10n.affixes_windfall_astral_description(values[0]) }),
         NumericTemplate(prefix: "On victory, gain ", regex: try? NSRegularExpression(pattern: "^On\\ victory,\\ gain\\ ([0-9]+)\\ Gold\\ or\\ gain\\ ([0-9]+)\\ Gold$"), count: 2, make: { values in L10n.affixes_wishing_well_coin_astral_description(values[0], values[1]) }),
         NumericTemplate(prefix: "Each unspent Mana protects ", regex: try? NSRegularExpression(pattern: "^Each\\ unspent\\ Mana\\ protects\\ ([0-9]+)\\ Block\\ from\\ turns?\\-end\\ decay$"), count: 1, make: { values in L10n.authored_094d506477fc6c5b(values[0]) }),
-        NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Block\\\nGain\\ ([0-9]+)\\ more\\ if\\ you\\ gained\\ Gold\\ this\\ turns?$"), count: 2, make: { values in L10n.authored_0c6b172c72634036(values[0], values[1]) }),
+        NumericTemplate(prefix: "Gain ", regex: try? NSRegularExpression(pattern: "^Gain\\ ([0-9]+)\\ Block\\\nDraw\\ a\\ cards?\\ if\\ you\\ gained\\ Gold\\ this\\ turns?$"), count: 1, make: { values in L10n.authored_0c6b172c72634036(values[0]) }),
         NumericTemplate(prefix: "Burn, Freeze, or Holy damage has a ", regex: try? NSRegularExpression(pattern: "^Burn,\\ Freeze,\\ or\\ Holy\\ damage\\ has\\ a\\ ([0-9]+)%\\ chance\\ to\\ restore\\ ([0-9]+)\\ Mana\\ to\\ the\\ wearer$"), count: 2, make: { values in L10n.authored_0dcca8be276ca533(values[0], values[1]) }),
         NumericTemplate(prefix: "Deal ", regex: try? NSRegularExpression(pattern: "^Deal\\ ([0-9]+)\\ Holy\\ damage\\\nPurge\\ ([0-9]+)\\ buffs?\\ from\\ the\\ enemy$"), count: 2, make: { values in L10n.authored_128a299334d9ba34(values[0], values[1]) }),
         NumericTemplate(prefix: "Playing your second ", regex: try? NSRegularExpression(pattern: "^Playing\\ your\\ second\\ cards?\\ each\\ turns?\\ draws\\ a\\ cards?\\ and\\ grants\\ ([0-9]+)%\\ Dodge\\ until\\ your\\ next\\ turns?$"), count: 1, make: { values in L10n.authored_12fdafc7a89108bc(values[0]) }),

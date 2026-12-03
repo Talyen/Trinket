@@ -22,6 +22,7 @@ public enum BalanceProgressionReportFormatter {
         lines.append("- **Total Battles Simulated**: \(records.count)")
         lines.append("- **Decided Battles**: \(records.count { $0.result.isDecided })")
         lines.append("- **Unfinished Battles**: \(records.count { $0.result.timedOut }) (excluded from win rates; investigate stalls)")
+        lines.append(levelRangeSummary(records))
         lines.append("- **Elapsed Time**: \(String(format: "%.2f", elapsedSeconds))s")
         if truncatedRuns > 0 {
             lines
@@ -42,6 +43,12 @@ public enum BalanceProgressionReportFormatter {
         lines.append("| Difficulty Hotspots Flagged | \(flagged.count) |")
         lines.append("")
         return (lines + flaggedHotspots(flagged) + modeDetails(hotspots)).joined(separator: "\n")
+    }
+
+    static func levelRangeSummary(_ records: [ProgressionBattleRecord]) -> String {
+        let eligible = records.count { $0.step.mode != .contract && $0.isWithinBalanceLevelRange }
+        let advancing = records.count { $0.step.mode != .contract }
+        return "Difficulty sample: \(eligible)/\(advancing) advancing battles within \(BalanceEncounterTargets.maximumLevelGap) party levels of the enemy."
     }
 
     private static func cells(_ hotspot: NodeHotspotSummary)

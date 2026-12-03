@@ -149,6 +149,15 @@ guideline. This card-count heuristic does not measure actual damage, talent or
 gear contributions, or play quality, so investigate stalls even in eligible
 parties.
 
+Use the resolved enemy level and floored active-party average for balance decisions.
+Include encounters up to five levels apart in either direction. Fixed-tier identity,
+card, talent, and equipment comparisons use equal levels. Progression and earned
+checkpoint careers defer advancing encounters more than five levels above the
+party and earn XP and equipment in other available modes or Easy Contracts.
+Overleveled clears still advance the route and remain in raw records. Exclude
+them from difficulty estimates. Report first attempts separately from retries
+when recommending a change to an encounter.
+
 Identity runs use the same rotating Hero/Companion schedule for every enemy.
 Both rosters cycle evenly before repeated pairings shift to cover filtered rosters
 with shared divisors. The default screen represents every Hero and Companion;

@@ -76,7 +76,7 @@ public enum BalanceProgressionRunner {
             battle: &battle, policy: policy, maxRounds: config.maxRounds, maxActions: config.maxActions,
         )
         let record = ProgressionBattleRecord(
-            step: step, playerLevel: Int(controller.state.averageLevel.rounded()),
+            step: step, playerLevel: controller.partyAverageLevel,
             enemyLevel: controller.encounterLevel(for: step), seed: seed, result: result,
         )
         controller.recordOutcome(

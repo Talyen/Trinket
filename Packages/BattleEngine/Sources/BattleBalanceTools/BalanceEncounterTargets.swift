@@ -1,5 +1,7 @@
 /// Reporting goals apply to every loadout tier and advancing progression encounter.
 enum BalanceEncounterTargets {
+    static let maximumLevelGap = 5
+
     static func winBand(isBoss: Bool) -> (lower: Double, upper: Double) {
         isBoss ? (0.70, 0.90) : (0.90, 0.98)
     }

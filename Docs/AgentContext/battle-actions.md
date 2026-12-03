@@ -142,7 +142,7 @@ Targeted effects can carry a fixed chance, rolled once after their condition pas
 A failed roll grants no resource or gain feedback; preceding card damage still resolves.
 Empowerment and talent transformations preserve the chance.
 Gold effect summaries use the ability's theft marker and report the actual grant
-after equipment and talent bonuses. Golden Plate grants 8 Block, or 12 if its
+after equipment and talent bonuses. Golden Plate grants 8 Block and draws a card if its
 wearer gained positive Gold during the current turn. Gold from the partner or a
 previous turn does not qualify. The condition resolves one Block grant, so
 Block-gain bonuses and reactions apply once; Golden Plate never grants or spends Gold.
@@ -344,4 +344,4 @@ empowerment. Card-wide Leech retains its existing all-hit rule.
   visible preparation and detail summary, independently of the source's survival.
 
 Cold Snap deals Freeze damage before checking Frozen for its draw; newly applied
-Frozen qualifies. Blood Offering pays 2 Health, deals 1 Bleed, then draws a card.
+Frozen qualifies. Blood Offering pays 1 Health, deals 1 Bleed, then draws a card.

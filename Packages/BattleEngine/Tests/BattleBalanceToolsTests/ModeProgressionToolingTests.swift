@@ -25,6 +25,37 @@ struct ModeProgressionToolingTests {
         #expect(!controller.isComplete)
     }
 
+    @Test func `career earns levels before attempting a distant floor`() throws {
+        let floor = BalanceTestFixtures.step(mode: .spire, enemyLevel: 7)
+        let nearby = BalanceTestFixtures.step(enemyLevel: 1)
+        let controller = InterleavingPlayerController(
+            campaignTracker: .init(steps: [nearby]), spireTracker: .init(steps: [floor]),
+            labyrinthTracker: .init(steps: []),
+        )
+        #expect(controller.selectNextStep() == nearby)
+        controller.recordOutcome(step: nearby, won: true)
+        while controller.partyAverageLevel == 1 {
+            let contract = try #require(controller.selectNextStep())
+            try #require(contract.mode == .contract)
+            controller.recordOutcome(step: contract, won: true)
+            try #require(controller.state.totalBattles < 20)
+        }
+        #expect(controller.selectNextStep() == floor)
+    }
+
+    @Test func `difficulty includes both five-level boundaries and excludes larger gaps`() throws {
+        let records = [4, 5, 15, 16].map { level in
+            ProgressionBattleRecord(
+                step: BalanceTestFixtures.step(), playerLevel: 10, enemyLevel: level, seed: 42,
+                result: BalanceTestFixtures.result(outcome: level == 5 ? .defeat : .victory),
+            )
+        }
+        let summary = try #require(HotspotAnalyzer.analyze(records: records).first)
+        #expect(summary.battles == 2)
+        #expect(summary.wins == 1)
+        #expect(summary.averageEnemyLevel == 10)
+    }
+
     @Test func `incremental talent investment preserves the seeded selection order`() {
         for owner in GameContent.heroes + GameContent.companions {
             var wholeRNG = SeededRandomNumberGenerator(seed: 43)

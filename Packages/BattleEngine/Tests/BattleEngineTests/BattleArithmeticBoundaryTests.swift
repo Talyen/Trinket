@@ -46,7 +46,7 @@ struct BattleArithmeticBoundaryTests {
         profile.triggers.criticalChanceBonus = -1
         var battle = makeBattle(profile: profile, enemyMaxHealth: Int.max)
         let events = battle.performTestAction(AbilityCatalog.bloodOffering)
-        #expect(battle.health(of: battle.hero) == 18)
+        #expect(battle.health(of: battle.hero) == 19)
         #expect(battle.isEnemyDefeated)
         #expect(events.first { $0.kind == .ability }?.amount == Int.max)
     }

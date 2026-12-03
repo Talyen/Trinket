@@ -20,8 +20,12 @@ struct GoldDefenseRegressionTests {
         let gold = battle.gold
         for _ in 0 ..< 2 {
             DefensePoolEngine.set(0, on: actor, in: &battle)
+            battle.heroDeck = CombatDeck(abilities: [.slash])
+            battle.companionDeck = CombatDeck(abilities: [.slash])
             try play(.goldenPlate, owner: owner, in: &battle)
-            #expect(BattleTestFixtures.shieldPoints(for: actor, in: battle) == (amount > 0 ? 12 : 8))
+            #expect(BattleTestFixtures.shieldPoints(for: actor, in: battle) == 8)
+            let deck = owner == .hero ? battle.heroDeck : battle.companionDeck
+            #expect(deck.abilities.isEmpty == (amount > 0))
             #expect(battle.gold == gold)
         }
         _ = battle.endTurn()

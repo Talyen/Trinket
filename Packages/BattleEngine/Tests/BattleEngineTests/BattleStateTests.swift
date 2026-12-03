@@ -158,7 +158,7 @@ struct BattleStateTests {
 
     @Test func `faustian bargain self damage does not wipe party when companion survives`() throws {
         var battle = BattleStateTestFactory.makeBattle(
-            hero: CombatantFixtures.combatant(id: "warlock", role: .hero, maxHealth: 3, abilities: [.faustianBargain]),
+            hero: CombatantFixtures.combatant(id: "warlock", role: .hero, maxHealth: 2, abilities: [.faustianBargain]),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 50),
         )
 
