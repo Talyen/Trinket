@@ -27,6 +27,7 @@ struct ShopEncounterView: View {
     private let columns = TrinketDesign.Layout.collectionGridItems
 
     var body: some View {
+        let availability = ShopPurchaseApplier.availabilityByOfferID(encounter: session.encounter, save: playerSave.currentSave)
         NavigationStack {
             EncounterReadingShell(
                 artVisible: artAppeared,
@@ -40,7 +41,7 @@ struct ShopEncounterView: View {
                     }
                 },
                 content: {
-                    offerGrid
+                    offerGrid(availability: availability)
                         .trinketPresentationVisibility(offersAppeared)
                         .offset(y: offersAppeared ? 0 : 10)
                 },
@@ -78,13 +79,14 @@ struct ShopEncounterView: View {
         .preparedArtworkSheet(item: $selectedOffer, artworkNames: { offer in
             [offer.item.artReference?.imageName, offer.item.artReference?.thumbnailImageName].compactMap(\.self)
         }, content: { offer in
+            let status = availability[offer.id] ?? .unavailable(.invalidOffer)
             NavigationStack {
                 ItemDetailView(
                     item: offer.item,
                     purchasePrice: offer.price,
                     canAfford: playerSave.roster.gold >= offer.price,
-                    isPurchaseDisabled: playerSave.isRetryingSaveAction || session.isPurchasing || !availability(offer).canPurchase,
-                    purchaseButtonTitleOverride: isSoldOut(offer) ? String(localized: L10n.ui_shopencounterview_sold_out_5b92d)
+                    isPurchaseDisabled: playerSave.isRetryingSaveAction || session.isPurchasing || !status.canPurchase,
+                    purchaseButtonTitleOverride: isSoldOut(status) ? String(localized: L10n.ui_shopencounterview_sold_out_5b92d)
                         : rejectedOfferID == offer.id ? String(localized: L10n.ui_trinketapp_retry_94208) : nil,
                     onPurchase: {
                         attemptPurchase(offerID: offer.id, dismissDetail: true)
@@ -137,12 +139,13 @@ struct ShopEncounterView: View {
         }
     }
 
-    private var offerGrid: some View {
+    private func offerGrid(availability: [String: ShopOfferAvailability]) -> some View {
         LazyVGrid(columns: columns, spacing: TrinketDesign.Spacing.large) {
             ForEach(session.offers) { offer in
-                let soldOut = isSoldOut(offer)
+                let status = availability[offer.id] ?? .unavailable(.invalidOffer)
+                let soldOut = isSoldOut(status)
                 let canAfford = playerSave.roster.gold >= offer.price
-                let canBuy = availability(offer).canPurchase
+                let canBuy = status.canPurchase
                 VStack(spacing: TrinketDesign.Layout.sectionHeaderSpacing) {
                     EncounterItemTile(
                         item: offer.item,
@@ -193,12 +196,8 @@ struct ShopEncounterView: View {
         .animation(TrinketMotion.Interaction.stateChange, value: soldOut)
     }
 
-    private func availability(_ offer: ShopOffer) -> ShopOfferAvailability {
-        ShopPurchaseApplier.availability(offerID: offer.id, encounter: session.encounter, save: playerSave.currentSave)
-    }
-
-    private func isSoldOut(_ offer: ShopOffer) -> Bool {
-        switch availability(offer) {
+    private func isSoldOut(_ status: ShopOfferAvailability) -> Bool {
+        switch status {
         case .unavailable(.soldOut), .unavailable(.alreadyOwned): true
         case .available, .unavailable(.insufficientGold), .unavailable(.invalidOffer): false
         }

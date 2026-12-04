@@ -35,11 +35,11 @@ final class ArtworkDecodeScheduler {
     @MainActor
     private final class Job {
         let name: String
-        let sequence: UInt64
+        let sequence: Int
         var requests: [Request] = []
         var priority: Priority = .deferred
 
-        init(name: String, sequence: UInt64) {
+        init(name: String, sequence: Int) {
             self.name = name
             self.sequence = sequence
         }
@@ -51,11 +51,13 @@ final class ArtworkDecodeScheduler {
     /// oversubscribing the cooperative pool; deferred work additionally
     /// yields while any deferred decode is already running.
     private static let maxConcurrentDecodes = 2
-    // The index includes running jobs so overlapping callers share their decode.
-    // Request cancellation detaches consumers without releasing running decode slots.
-    // Jobs not present in runningPriorities are queued; keep a single job index.
+    /// The index includes running jobs so overlapping callers share their decode.
+    /// Request cancellation detaches consumers without releasing running decode slots.
     private var jobsByName: [String: Job] = [:]
-    private var nextSequence: UInt64 = 0
+    // Sequence numbers retain FIFO order even when a waiting job changes priority.
+    private var pendingSequences: [Priority: IndexSet] = [:]
+    private var pendingJobs: [Int: Job] = [:]
+    private var nextSequence = 0
     private var runningPriorities: [String: Priority] = [:]
 
     init(
@@ -81,15 +83,18 @@ final class ArtworkDecodeScheduler {
                     let job: Job
                     if let existing = jobsByName[name] {
                         job = existing
+                        if request.priority.rawValue < job.priority.rawValue, runningPriorities[name] == nil {
+                            setPendingPriority(request.priority, for: job)
+                        }
                     } else {
                         job = Job(name: name, sequence: nextSequence)
                         nextSequence += 1
                         jobsByName[name] = job
+                        pendingJobs[job.sequence] = job
+                        job.priority = priority
+                        pendingSequences[priority, default: IndexSet()].insert(job.sequence)
                     }
                     job.requests.append(request)
-                    if request.priority.rawValue < job.priority.rawValue {
-                        job.priority = request.priority
-                    }
                     request.pendingNames.insert(name)
                 }
                 startAvailableJobs()
@@ -102,10 +107,10 @@ final class ArtworkDecodeScheduler {
     private func startAvailableJobs() {
         while runningPriorities.count < Self.maxConcurrentDecodes {
             let hasDeferred = runningPriorities.values.contains(.deferred)
-            guard let next = jobsByName.values.lazy.filter({ self.runningPriorities[$0.name] == nil }).min(by: precedes)
-            else { return }
-            // A deferred candidate means no higher-priority work remains queued.
-            guard !hasDeferred || next.priority != .deferred else { return }
+            guard let sequence = pendingSequences[.imminent]?.first ?? pendingSequences[.viewport]?.first
+                ?? (hasDeferred ? nil : pendingSequences[.deferred]?.first),
+                let next = pendingJobs.removeValue(forKey: sequence) else { return }
+            pendingSequences[next.priority]?.remove(sequence)
             runningPriorities[next.name] = next.priority
             let priority = next.priority
             Task(priority: priority == Priority.deferred ? .utility : .userInitiated) {
@@ -125,11 +130,11 @@ final class ArtworkDecodeScheduler {
         }
     }
 
-    private func precedes(_ lhs: Job, _ rhs: Job) -> Bool {
-        if lhs.priority != rhs.priority {
-            return lhs.priority.rawValue < rhs.priority.rawValue
-        }
-        return lhs.sequence < rhs.sequence
+    private func setPendingPriority(_ priority: Priority, for job: Job) {
+        guard job.priority != priority else { return }
+        pendingSequences[job.priority]?.remove(job.sequence)
+        job.priority = priority
+        pendingSequences[priority, default: IndexSet()].insert(job.sequence)
     }
 
     private func cancel(_ request: Request) {
@@ -141,10 +146,13 @@ final class ArtworkDecodeScheduler {
             // Shared started jobs still publish and occupy their slots until decoding ends.
             guard runningPriorities[name] == nil else { continue }
             guard !job.requests.isEmpty else {
+                pendingSequences[job.priority]?.remove(job.sequence)
+                pendingJobs.removeValue(forKey: job.sequence)
                 jobsByName.removeValue(forKey: name)
                 continue
             }
-            job.priority = job.requests.lazy.map(\.priority).min { $0.rawValue < $1.rawValue } ?? .deferred
+            let remainingPriority = job.requests.lazy.map(\.priority).min { $0.rawValue < $1.rawValue } ?? .deferred
+            setPendingPriority(remainingPriority, for: job)
         }
         request.resume()
         startAvailableJobs()

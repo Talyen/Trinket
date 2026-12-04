@@ -209,6 +209,20 @@ def install_directory(staged: Path, destination: Path) -> None:
         raise
 
 
+def art_aspect_ratios(paths):
+    ratios = {}
+    for start in range(0, len(paths), 128):
+        batch = paths[start:start + 128]
+        output = command('sips', '-g', 'pixelWidth', '-g', 'pixelHeight', *map(str, batch))
+        dimensions = re.findall(r'^(/[^\n]+)\n\s+pixelWidth: (\d+)\n\s+pixelHeight: (\d+)$', output, re.MULTILINE)
+        for path, width, height in dimensions:
+            ratios[Path(path).stem] = int(width) / int(height)
+        for path in batch:
+            if path.stem not in ratios:
+                raise ValueError(f'Missing image dimensions for {path}')
+    return ratios
+
+
 def prepare_art(rows, snapshot):
     run = Preparation('art', snapshot)
     quality = run.settings['ART_HEIC_QUALITY']
@@ -216,9 +230,9 @@ def prepare_art(rows, snapshot):
     full_only = {line.strip() for line in config.read_text().splitlines() if line.strip() and not line.startswith('#')} if config.is_file() else {'resource', 'slot_background'}
     entries = {kind: [] for kind in ART}
     active = set()
+    aspect_paths = []
     for row in rows:
         kind, name = row['kind'], row['asset_name']
-        reference, key_type, crop = ART[kind]
         dimension = run.settings[f'ART_{kind.upper()}_DIMENSION']
         thumb = run.settings['ART_PORTRAIT_THUMB_DIMENSION' if kind == 'portrait_background' else 'ART_THUMB_DIMENSION']
         want_thumb = str(kind not in full_only).lower()
@@ -231,10 +245,15 @@ def prepare_art(rows, snapshot):
             if run.stale(name, source_hash, profile, [output]) or output.parent in run.damaged_imagesets:
                 imageset(output.parent, source, size, quality)
         active.update(f'{variant}.imageset' for variant, _ in variants)
+        if ART[kind][2] == 'aspect':
+            aspect_paths.append(outputs[0])
+    ratios = art_aspect_ratios(aspect_paths)
+    for row in rows:
+        kind, name = row['kind'], row['asset_name']
+        reference, key_type, crop = ART[kind]
         fields = [f'imageName: {swift(name)}']
         if crop == 'aspect':
-            dimensions = dict(re.findall(r'(pixelWidth|pixelHeight):\s*(\d+)', command('sips', '-g', 'pixelWidth', '-g', 'pixelHeight', str(outputs[0]))))
-            fields.append(f"sourceAspectRatio: {int(dimensions['pixelWidth']) / int(dimensions['pixelHeight']):.12f}")
+            fields.append(f'sourceAspectRatio: {ratios[name]:.12f}')
         if crop != 'none':
             fields.append(f"focalPoint: ArtFocalPoint(x: {row['focal_x']}, y: {row['focal_y']})")
         key = swift(row['id']) if key_type == 'String' else '.' + row['id']

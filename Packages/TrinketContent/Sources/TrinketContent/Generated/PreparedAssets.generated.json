@@ -1,6 +1,6 @@
 {
   "app-icon": {
-    "input_hash": "b1277d0d017c738504da622484ad7a8b8f2bb54e0fd9880528696b19bebed4e0",
+    "input_hash": "5c16a8db019fd7bef8024a751f3a4f3a4d4359ce2b99c0fc5976805a18feacb8",
     "outputs": {
       "Packages/TrinketContent/Sources/TrinketContent/Generated/AppIconSourceHashes.generated.tsv": "c7ec3e9f737e9570ef1dc76fe9ef6fbb2a3cdd6b80890665b8e085f2ad3103ad",
       "Trinket/AppIcon.icon/Assets/Trinket App Icon.jpg": "5d1746f8a848e773c2be9cef9f16933aadf6a7cdb913d937853892ad198be7c2",
@@ -12,7 +12,7 @@
     }
   },
   "art": {
-    "input_hash": "92308a52c79d6b3b09c46d070fb5008ba163418f649c52354da89c606c0d9b05",
+    "input_hash": "b082d229560b3afc1af1cdd66f6423013b28489c98f94eb617e8d878089eed02",
     "outputs": {
       "Packages/TrinketContent/Sources/TrinketContent/Generated/ArtCatalog.generated.swift": "907b1c8143c0dd5cec2b2387dbba8ff1591c4252d2b17efb8467af36e09c31c8",
       "Packages/TrinketContent/Sources/TrinketContent/Generated/ArtSourceHashes.generated.tsv": "13671b20f99c59d9b57f1dcc38ede8b2869f2d4a5ac951c736e011330492081e",
@@ -1850,7 +1850,7 @@
     }
   },
   "music": {
-    "input_hash": "3cc43bde1318c6a0f10ce4512fea094620c244c2baa8fed96c4cb4ae89143eef",
+    "input_hash": "4d03c7fc734c3e60d2eb8046c42dc5f3ff6843787e2f9ef239d235cf4c3b4a96",
     "outputs": {
       "Packages/TrinketContent/Sources/TrinketContent/Generated/MusicCatalog.generated.swift": "d75a4bd67d52bcf7800b53e0d396ffded2210e0c4e34e92186a04417e076323b",
       "Packages/TrinketContent/Sources/TrinketContent/Generated/MusicSourceHashes.generated.tsv": "89e1d99f05927c141639b4c854232e24a8387666343e916ef34b4768f9971a50",
@@ -1889,7 +1889,7 @@
     }
   },
   "sfx": {
-    "input_hash": "a7ba871a8799d72a5771707a962dbd91964e873a4e65bf1e90e723856c5aa02d",
+    "input_hash": "edaa01ce8ff596599d383898924fea67293640565d4e4f753f06066ee239fb2c",
     "outputs": {
       "Packages/TrinketContent/Sources/TrinketContent/Generated/SFXCatalog.generated.swift": "a699272df2f7031488ee907f1095ab4243a62c64b25045ceae688caa82c85789",
       "Packages/TrinketContent/Sources/TrinketContent/Generated/SFXSourceHashes.generated.tsv": "e90174eeeb37f88edc695c173ef3b1232d45e44b1e153e119073e7955eabc1fd",

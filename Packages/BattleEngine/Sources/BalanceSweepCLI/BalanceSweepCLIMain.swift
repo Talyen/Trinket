@@ -5,7 +5,7 @@ import TrinketContent
 
 @main
 enum BalanceSweepCLI {
-    static func main() {
+    static func main() async {
         do {
             let arguments = Array(CommandLine.arguments.dropFirst())
             if arguments.contains("--help") || arguments.contains("-h") {
@@ -42,7 +42,7 @@ enum BalanceSweepCLI {
 
             let report: BalanceSweepReport
             #if os(macOS)
-            report = try BalanceSweepProcessOrchestrator.run(
+            report = try await BalanceSweepProcessOrchestrator.run(
                 config: parsed.config,
                 executablePath: CommandLine.arguments[0],
             )

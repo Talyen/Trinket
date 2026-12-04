@@ -23,15 +23,24 @@ public enum ShopPurchaseApplier {
         encounter: EncounterIdentity,
         save: PlayerSave,
     ) -> ShopOfferAvailability {
-        guard encounter.isPlayable(in: save) else { return .unavailable(.invalidOffer) }
+        guard let stock = playableStock(encounter: encounter, save: save),
+              let offer = stock.offers.first(where: { $0.id == offerID }) else { return .unavailable(.invalidOffer) }
+        return availability(of: offer, stock: stock, save: save)
+    }
+
+    public static func availabilityByOfferID(encounter: EncounterIdentity, save: PlayerSave) -> [String: ShopOfferAvailability] {
+        guard let stock = playableStock(encounter: encounter, save: save) else { return [:] }
+        return Dictionary(uniqueKeysWithValues: stock.offers.map { offer in
+            (offer.id, availability(of: offer, stock: stock, save: save))
+        })
+    }
+
+    private static func playableStock(encounter: EncounterIdentity, save: PlayerSave) -> ShopStock? {
+        guard encounter.isPlayable(in: save) else { return nil }
         do {
-            guard let stock = try ShopStockPersistence.stock(encounter: encounter, save: save) else { return .unavailable(.invalidOffer) }
-            _ = try purchasableOffer(offerID: offerID, stock: stock, save: save)
-            return .available
-        } catch let failure as ShopPurchaseFailure {
-            return .unavailable(failure)
+            return try ShopStockPersistence.stock(encounter: encounter, save: save)
         } catch {
-            return .unavailable(.invalidOffer)
+            return nil
         }
     }
 
@@ -43,7 +52,10 @@ public enum ShopPurchaseApplier {
         guard encounter.isPlayable(in: save) else { return .failure(.invalidOffer) }
         do {
             guard var stock = try ShopStockPersistence.stock(encounter: encounter, save: save) else { return .failure(.invalidOffer) }
-            let offer = try purchasableOffer(offerID: offerID, stock: stock, save: save)
+            guard let offer = stock.offers.first(where: { $0.id == offerID }) else { return .failure(.invalidOffer) }
+            if case let .unavailable(reason) = availability(of: offer, stock: stock, save: save) {
+                return .failure(reason)
+            }
             stock.purchasedOfferIDs.insert(offerID)
             let payload = try ShopStockPersistence.encode(stock, encounter: encounter)
             // Publish money, item and sold stock together only after admission succeeds.
@@ -60,12 +72,12 @@ public enum ShopPurchaseApplier {
         }
     }
 
-    private static func purchasableOffer(offerID: String, stock: ShopStock, save: PlayerSave) throws -> ShopOffer {
-        guard let offer = stock.offers.first(where: { $0.id == offerID }), offer.price >= 0 else { throw ShopPurchaseFailure.invalidOffer }
-        guard !stock.purchasedOfferIDs.contains(offerID) else { throw ShopPurchaseFailure.soldOut }
+    private static func availability(of offer: ShopOffer, stock: ShopStock, save: PlayerSave) -> ShopOfferAvailability {
+        guard offer.price >= 0 else { return .unavailable(.invalidOffer) }
+        guard !stock.purchasedOfferIDs.contains(offer.id) else { return .unavailable(.soldOut) }
         guard !InventoryDuplicatePolicy.containsDuplicate(of: offer.item, in: save.inventory.items)
-        else { throw ShopPurchaseFailure.alreadyOwned }
-        guard save.roster.gold >= offer.price else { throw ShopPurchaseFailure.insufficientGold }
-        return offer
+        else { return .unavailable(.alreadyOwned) }
+        guard save.roster.gold >= offer.price else { return .unavailable(.insufficientGold) }
+        return .available
     }
 }

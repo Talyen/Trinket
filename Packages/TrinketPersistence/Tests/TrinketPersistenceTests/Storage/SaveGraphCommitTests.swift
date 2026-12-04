@@ -125,7 +125,8 @@ struct SaveGraphCommitTests {
         #expect(reloaded.cloudDeviceState == store.cloudDeviceState)
     }
 
-    @Test @MainActor func `refused graph write restores original opaque item power bytes`() throws {
+    @Test(arguments: [false, true])
+    @MainActor func `refused graph write preserves opaque powers for removed and retained rows`(retainItem: Bool) throws {
         let fixture = try PersistenceTestContext()
         let store = try fixture.makeSaveStore()
         let template = try #require(PlayerSave.testSeed.inventory.items.first { !$0.isTrinket && $0.rarity != .unique })
@@ -141,16 +142,23 @@ struct SaveGraphCommitTests {
         let opaque = Data("unreadable-item-powers".utf8)
         item.affixPowersJSON = opaque
         var candidate = before
-        candidate.inventory.items.removeAll()
+        if retainItem {
+            candidate.inventory.items.insert(template, at: 0)
+        } else {
+            candidate.inventory.items.removeAll()
+        }
         store.forcesNextSaveFailure = true
 
         #expect(throws: PlayerSavePersistenceError.writeFailed) {
-            try store.commitGraph(candidate, replacing: before, slices: .inventory, cloudState: store.cloudDeviceState)
+            try store.commitGraph(
+                candidate, replacing: before, slices: .inventory, cloudState: store.cloudDeviceState, previousInventory: before.inventory,
+            )
         }
         #expect(store.currentSave == before)
         #expect(store.root.inventory?.items?.first(where: { $0.id == itemID })?.affixPowersJSON == opaque)
         try store.context.save()
         let reloaded = try fixture.makeReloadedStore()
+        #expect(reloaded.inventory.items.map(\.id) == before.inventory.items.map(\.id))
         #expect(reloaded.root.inventory?.items?.first(where: { $0.id == itemID })?.affixPowersJSON == opaque)
     }
 

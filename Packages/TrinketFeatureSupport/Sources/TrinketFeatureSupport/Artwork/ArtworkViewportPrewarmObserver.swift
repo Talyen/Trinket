@@ -32,6 +32,7 @@ public struct ArtworkViewportPrewarmObserver<ID: Hashable>: View {
 
     let entries: [ArtworkViewportEntry<ID>]
     @State private var orderedEntries: [ArtworkViewportEntry<ID>] = []
+    @State private var positions: [ID: [Int]] = [:]
     @State private var generation = 0
     let viewport: ArtworkViewportTracker<ID>
     let prefetchRows: Int
@@ -54,7 +55,8 @@ public struct ArtworkViewportPrewarmObserver<ID: Hashable>: View {
             .frame(width: 0, height: 0)
             .onChange(of: entries, initial: true) { _, entries in
                 orderedEntries = entries
-                viewport.visibleIDs.formIntersection(entries.map(\.id))
+                positions = Dictionary(grouping: entries.indices, by: { entries[$0].id })
+                viewport.visibleIDs.formIntersection(positions.keys)
                 generation &+= 1
             }
             .task(id: Key(
@@ -64,12 +66,17 @@ public struct ArtworkViewportPrewarmObserver<ID: Hashable>: View {
                 estimatedColumns: estimatedColumns,
             )) {
                 await ArtworkViewportPrewarm.prewarm(
-                    orderedItems: orderedEntries,
                     visibleIDs: viewport.visibleIDs,
                     currentVisibleIDs: { viewport.visibleIDs },
-                    thumbnailName: { $0.name },
-                    prefetchRows: prefetchRows,
-                    estimatedColumns: estimatedColumns,
+                    window: { visible in
+                        ArtworkViewportPrewarm.windowNames(
+                            orderedItems: orderedEntries,
+                            visibleIndices: visible.flatMap { positions[$0] ?? [] }.sorted(),
+                            thumbnailName: { $0.name },
+                            prefetchRows: prefetchRows,
+                            estimatedColumns: estimatedColumns,
+                        )
+                    },
                 )
             }
     }

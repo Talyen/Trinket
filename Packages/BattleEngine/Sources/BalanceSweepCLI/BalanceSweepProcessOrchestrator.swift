@@ -6,7 +6,7 @@ enum BalanceSweepProcessOrchestrator {
     static func run(
         config: BalanceSweepConfig,
         executablePath: String,
-    ) throws -> BalanceSweepReport {
+    ) async throws -> BalanceSweepReport {
         let jobs = BalanceSweepWorkPlan.workerJobs(config: config)
         let started = ContinuousClock.now
         let fileManager = FileManager.default
@@ -22,23 +22,44 @@ enum BalanceSweepProcessOrchestrator {
             """.utf8,
         ))
 
-        var slices: [BalanceSweepReport] = []
-        slices.reserveCapacity(jobs.count)
-        var nextIndex = 0
-        var chunkIndex = 0
-        while nextIndex < jobs.count {
-            let waveEnd = min(nextIndex + config.resolvedJobs, jobs.count)
-            let waveSlices = try runWave(
-                jobs: jobs[nextIndex ..< waveEnd],
-                config: config,
-                executablePath: executablePath,
-                tempRoot: tempRoot,
-                chunkIndex: &chunkIndex,
-            )
-            slices.append(contentsOf: waveSlices)
-            nextIndex = waveEnd
+        let completions = AsyncStream<Int>.makeStream()
+        var finished = completions.stream.makeAsyncIterator()
+        var running: [Int: Process] = [:]
+        defer {
+            completions.continuation.finish()
+            terminateWorkers(running.values)
+        }
+        func output(at index: Int) -> URL {
+            tempRoot.appendingPathComponent("chunk-\(index).json")
         }
 
+        var nextIndex = 0
+        while nextIndex < jobs.count || !running.isEmpty {
+            while nextIndex < jobs.count, running.count < config.resolvedJobs {
+                let index = nextIndex
+                let process = try worker(
+                    for: jobs[index], config: config, executablePath: executablePath, output: output(at: index),
+                )
+                process.terminationHandler = { [continuation = completions.continuation] _ in
+                    continuation.yield(index)
+                }
+                try process.run()
+                running[index] = process
+                nextIndex += 1
+            }
+            if let index = await finished.next(), let process = running.removeValue(forKey: index) {
+                guard process.terminationStatus == 0 else {
+                    throw OrchestratorError.workerFailed(status: process.terminationStatus, output: output(at: index).path)
+                }
+            } else {
+                throw CancellationError()
+            }
+        }
+
+        let slices = try jobs.indices.map { index in
+            let data = try Data(contentsOf: output(at: index))
+            return try JSONDecoder().decode(BalanceSweepReport.self, from: data)
+        }
         let elapsed = ContinuousClock.now - started
         let elapsedSeconds = Double(elapsed.components.seconds)
             + Double(elapsed.components.attoseconds) / 1e18
@@ -50,52 +71,30 @@ enum BalanceSweepProcessOrchestrator {
         )
     }
 
-    private static func runWave(
-        jobs: ArraySlice<BalanceSweepWorkerJob>,
+    private static func worker(
+        for job: BalanceSweepWorkerJob,
         config: BalanceSweepConfig,
         executablePath: String,
-        tempRoot: URL,
-        chunkIndex: inout Int,
-    ) throws -> [BalanceSweepReport] {
-        var launched: [(process: Process, output: URL)] = []
-        launched.reserveCapacity(jobs.count)
-        defer {
-            for item in launched where item.process.isRunning {
-                item.process.terminate()
-                item.process.waitUntilExit()
-            }
-        }
-        for job in jobs {
-            let output = tempRoot.appendingPathComponent("chunk-\(chunkIndex).json")
-            chunkIndex += 1
-            let process = Process()
-            process.executableURL = URL(fileURLWithPath: executablePath)
-            let input = output.deletingPathExtension().appendingPathExtension("config.json")
-            var workerConfig = config
-            workerConfig.mode = job.mode
-            workerConfig.jobs = 1
-            workerConfig.workOffset = job.offset
-            workerConfig.workLimit = job.limit
-            try JSONEncoder().encode(workerConfig).write(to: input)
-            process.arguments = ["--worker", input.path, output.path]
-            process.standardOutput = FileHandle.nullDevice
-            try process.run()
-            launched.append((process, output))
-        }
-        var waveError: OrchestratorError?
-        for item in launched {
-            item.process.waitUntilExit()
-            let status = item.process.terminationStatus
-            if status != 0, waveError == nil {
-                waveError = .workerFailed(status: status, output: item.output.path)
-            }
-        }
-        if let waveError {
-            throw waveError
-        }
-        return try launched.map { item in
-            let data = try Data(contentsOf: item.output)
-            return try JSONDecoder().decode(BalanceSweepReport.self, from: data)
+        output: URL,
+    ) throws -> Process {
+        let input = output.deletingPathExtension().appendingPathExtension("config.json")
+        var workerConfig = config
+        workerConfig.mode = job.mode
+        workerConfig.jobs = 1
+        workerConfig.workOffset = job.offset
+        workerConfig.workLimit = job.limit
+        try JSONEncoder().encode(workerConfig).write(to: input)
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: executablePath)
+        process.arguments = ["--worker", input.path, output.path]
+        process.standardOutput = FileHandle.nullDevice
+        return process
+    }
+
+    private static func terminateWorkers(_ processes: some Sequence<Process>) {
+        for process in processes where process.isRunning {
+            process.terminate()
+            process.waitUntilExit()
         }
     }
 }

@@ -15,9 +15,10 @@ struct PlayerSaveGraphWrite {
     let contractsPayload: Data?
     let voyagePayload: Data?
     let libraryPayload: Data?
+    let unchangedItemIDs: Set<String>
     let itemPowerPayloads: [String: Data]
 
-    init(save: PlayerSave, slices: PlayerSaveSlice) throws {
+    init(save: PlayerSave, slices: PlayerSaveSlice, previousInventory: PlayerInventoryState? = nil) throws {
         self.save = save
         self.slices = slices
         if slices.contains(.labyrinth), !save.labyrinth.isMapPayloadUnreadable {
@@ -37,9 +38,15 @@ struct PlayerSaveGraphWrite {
             voyagePayload = nil
         }
         libraryPayload = slices.contains(.library) ? try save.library.encodedPayload() : nil
+        if slices.contains(.inventory), let previousInventory {
+            let previous = Dictionary(previousInventory.items.lazy.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            unchangedItemIDs = Set(save.inventory.items.lazy.filter { previous[$0.id] == $0 }.map(\.id))
+        } else {
+            unchangedItemIDs = []
+        }
         var powers: [String: Data] = [:]
         if slices.contains(.inventory) {
-            for item in save.inventory.items {
+            for item in save.inventory.items where !unchangedItemIDs.contains(item.id) {
                 if let affixPowers = item.affixPowers {
                     powers[item.id] = try ItemAffixPowerCoding.encode(affixPowers)
                 }
@@ -50,7 +57,8 @@ struct PlayerSaveGraphWrite {
 
     /// Capture original bytes, including unreadable payloads, so a refused
     /// write cannot lose them or fail while serializing compensation.
-    init(restoring save: PlayerSave, slices: PlayerSaveSlice, root: PlayerSaveRoot) {
+    init(restoring save: PlayerSave, slices: PlayerSaveSlice, root: PlayerSaveRoot, unchangedItemIDs: Set<String> = []) {
+        self.unchangedItemIDs = unchangedItemIDs
         self.save = save
         self.slices = slices
         labyrinthPayload = slices.contains(.labyrinth) ? .replace(root.labyrinth?.mapPayload) : .preserve
@@ -59,7 +67,7 @@ struct PlayerSaveGraphWrite {
         libraryPayload = slices.contains(.library) ? root.libraryPayload : nil
         var powers: [String: Data] = [:]
         if slices.contains(.inventory) {
-            for item in root.inventory?.items ?? [] {
+            for item in root.inventory?.items ?? [] where !unchangedItemIDs.contains(item.id) {
                 powers[item.id] = item.affixPowersJSON
             }
         }

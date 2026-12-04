@@ -25,6 +25,7 @@ extension PlayerSaveStore {
         replacing snapshot: PlayerSave,
         slices: PlayerSaveSlice,
         cloudState: CloudDeviceState,
+        previousInventory: PlayerInventoryState? = nil,
         durability: SaveGraphDurability = .recoverable,
     ) throws {
         try requireCommitAdmission()
@@ -33,8 +34,12 @@ extension PlayerSaveStore {
         let interval = Self.performanceSignposter.beginInterval("ModelContextSave")
         defer { Self.performanceSignposter.endInterval("ModelContextSave", interval) }
         do {
-            let graphWrite = try PlayerSaveGraphWrite(save: candidate, slices: slices)
-            let compensation = PlayerSaveGraphWrite(restoring: snapshot, slices: slices, root: root)
+            let graphWrite = try PlayerSaveGraphWrite(
+                save: candidate, slices: slices, previousInventory: hasWrittenInventory && root.inventory != nil ? previousInventory : nil,
+            )
+            let compensation = PlayerSaveGraphWrite(
+                restoring: snapshot, slices: slices, root: root, unchangedItemIDs: graphWrite.unchangedItemIDs,
+            )
             let update: CloudSaveOutbox.Update?
             if preservesUnreadableCloudState {
                 update = nil
@@ -49,25 +54,7 @@ extension PlayerSaveStore {
             }
             root.apply(graphWrite, context: context)
             do {
-                #if DEBUG
-                if let failure = nextSaveFailure {
-                    nextSaveFailure = nil
-                    throw failure
-                }
-                if forcesNextSaveFailure {
-                    forcesNextSaveFailure = false
-                    throw PlayerSavePersistenceError.writeFailed
-                }
-                #endif
-                switch durability {
-                case .recoverable:
-                    try saveGraphWithRecovery()
-                    isPersistenceDegraded = usesMemoryFallback || pendingSaveRecovery?.hasPendingSave == true
-                    lastPersistenceError = nil
-                case .primaryOnly:
-                    try savePrimaryGraph()
-                    alignRecoveryAfterReset(candidate)
-                }
+                try persistGraph(candidate, durability: durability)
             } catch {
                 if let update {
                     cloudOutbox?.compensate(update)
@@ -75,6 +62,9 @@ extension PlayerSaveStore {
                 root.cloudStatePayload = previousPayload
                 root.apply(compensation, context: context)
                 throw error
+            }
+            if slices.contains(.inventory) {
+                hasWrittenInventory = true
             }
             cloudDeviceState = cloudState
             resetAffectsCloudProgress = cloudState.activeAccountID != nil
@@ -85,6 +75,28 @@ extension PlayerSaveStore {
         } catch {
             notePersistenceFailure(error, logging: "Failed to commit player save graph")
             throw PlayerSavePersistenceError.mapped(error)
+        }
+    }
+
+    private func persistGraph(_ candidate: PlayerSave, durability: SaveGraphDurability) throws {
+        #if DEBUG
+        if let failure = nextSaveFailure {
+            nextSaveFailure = nil
+            throw failure
+        }
+        if forcesNextSaveFailure {
+            forcesNextSaveFailure = false
+            throw PlayerSavePersistenceError.writeFailed
+        }
+        #endif
+        switch durability {
+        case .recoverable:
+            try saveGraphWithRecovery()
+            isPersistenceDegraded = usesMemoryFallback || pendingSaveRecovery?.hasPendingSave == true
+            lastPersistenceError = nil
+        case .primaryOnly:
+            try savePrimaryGraph()
+            alignRecoveryAfterReset(candidate)
         }
     }
 

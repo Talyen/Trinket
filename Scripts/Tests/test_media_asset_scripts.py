@@ -299,9 +299,11 @@ runpy.run_path(sys.argv[0], run_name='__main__')
             "    with open(__import__('os').environ['ART_TEST_LOG'], 'a') as log:\n"
             "        log.write(out.name + ':' + args[args.index('-Z') + 1] + '\\n')\n"
             "elif '-g' in args:\n"
-            "    portrait = 'portrait' in args[-1]\n"
-            "    print('pixelWidth:', 1536 if portrait else 1600)\n"
-            "    print('pixelHeight:', 2752 if portrait else 1194)\n",
+            "    for path in args[4:]:\n"
+            "        print(pathlib.Path(path).resolve())\n"
+            "        portrait = 'portrait' in path\n"
+            "        print('  pixelWidth:', 1536 if portrait else 1600)\n"
+            "        print('  pixelHeight:', 2752 if portrait else 1194)\n",
         )
         log = root / "conversions.log"
         log.write_text("", encoding="utf-8")

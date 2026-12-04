@@ -16,17 +16,25 @@ public enum ArtworkViewportPrewarm {
         prefetchRows: Int = defaultPrefetchRows,
         estimatedColumns: Int = collectionEstimatedColumns,
     ) async where Item.ID: Hashable {
+        await prewarm(visibleIDs: visibleIDs, currentVisibleIDs: currentVisibleIDs) { ids in
+            windowNames(
+                orderedItems: orderedItems, visibleIDs: ids, thumbnailName: thumbnailName,
+                prefetchRows: prefetchRows, estimatedColumns: estimatedColumns,
+            )
+        }
+    }
+
+    @MainActor
+    static func prewarm<ID: Hashable>(
+        visibleIDs: Set<ID>,
+        currentVisibleIDs: (() -> Set<ID>)?,
+        window: (Set<ID>) -> [String],
+    ) async {
         if !visibleIDs.isEmpty {
             try? await Task.sleep(for: viewportDebounceInterval)
         }
         guard !Task.isCancelled else { return }
-        let resolved = windowNames(
-            orderedItems: orderedItems,
-            visibleIDs: currentVisibleIDs?() ?? visibleIDs,
-            thumbnailName: thumbnailName,
-            prefetchRows: prefetchRows,
-            estimatedColumns: estimatedColumns,
-        )
+        let resolved = window(currentVisibleIDs?() ?? visibleIDs)
         guard !resolved.isEmpty else { return }
         await PreparedArtworkCache.shared.prepare(names: resolved)
     }
@@ -42,6 +50,19 @@ public enum ArtworkViewportPrewarm {
         let visibleIndices = visibleIDs.isEmpty ? [] : orderedItems.indices.filter {
             visibleIDs.contains(orderedItems[$0].id)
         }
+        return windowNames(
+            orderedItems: orderedItems, visibleIndices: visibleIndices, thumbnailName: thumbnailName,
+            prefetchRows: prefetchRows, estimatedColumns: estimatedColumns,
+        )
+    }
+
+    static func windowNames<Item>(
+        orderedItems: [Item],
+        visibleIndices: [Int],
+        thumbnailName: (Item) -> String?,
+        prefetchRows: Int,
+        estimatedColumns: Int,
+    ) -> [String] {
         guard !visibleIndices.isEmpty else {
             let initialCount = min(orderedItems.count, prefetchRows * estimatedColumns * 2)
             return dedupedNames(for: orderedItems.prefix(initialCount), thumbnailName: thumbnailName)

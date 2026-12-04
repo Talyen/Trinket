@@ -105,19 +105,29 @@ extension InventoryModel {
     /// by `PlayerSaveSanitizer` (`InventoryDuplicatePolicy.deduplicated`) and
     /// detected on load by `repairSlices`; reconcile must not drop rows with
     /// distinct IDs or a sanitize-then-write round trip would diverge.
-    func update(from inventory: PlayerInventoryState, powerPayloads: [String: Data], context: ModelContext?) {
-        items = reconcileModels(
-            existing: items ?? [],
+    func update(
+        from inventory: PlayerInventoryState, powerPayloads: [String: Data], unchangedItemIDs: Set<String> = [], context: ModelContext?,
+    ) {
+        let existing = items ?? []
+        let reconciled = reconcileModels(
+            existing: existing,
             values: inventory.items.indices.lazy.map { (offset: $0, element: inventory.items[$0]) },
             existingKey: \.id,
             valueKey: { $0.element.id },
             make: { InventoryItemModel() },
             update: { model, value in
-                model.update(from: value.element, powerPayload: powerPayloads[value.element.id], context: context)
-                model.sortIndex = value.offset
+                if !unchangedItemIDs.contains(value.element.id) {
+                    model.update(from: value.element, powerPayload: powerPayloads[value.element.id], context: context)
+                }
+                if model.sortIndex != value.offset {
+                    model.sortIndex = value.offset
+                }
             },
             link: { $0.inventory = self },
             context: context,
         )
+        if items == nil || !existing.elementsEqual(reconciled, by: { $0 === $1 }) {
+            items = reconciled
+        }
     }
 }

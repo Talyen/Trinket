@@ -58,7 +58,10 @@ extension PlayerSaveRoot {
                 model.root = self
             case .inventory:
                 let model = inventory ?? InventoryModel()
-                model.update(from: save.inventory, powerPayloads: write.itemPowerPayloads, context: context)
+                model.update(
+                    from: save.inventory, powerPayloads: write.itemPowerPayloads, unchangedItemIDs: write.unchangedItemIDs,
+                    context: context,
+                )
                 inventory = model
                 model.root = self
             case .homestead:

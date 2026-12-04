@@ -27,6 +27,8 @@ public final class PlayerSaveStore {
     let saveActionRetries = SaveActionRetryQueue()
     @ObservationIgnored var commitRevision: UInt64 = 0
     @ObservationIgnored var isCommittingGraph = false
+    /// A loaded legacy graph can project normalized values before its first full inventory write.
+    @ObservationIgnored var hasWrittenInventory = false
 
     public var isRetryingSaveAction: Bool {
         saveActionRetries.isRetrying

@@ -40,6 +40,7 @@ extension PlayerSaveStore {
             candidate,
             replacing: snapshot,
             slices: changedSlices,
+            previousInventory: snapshot.inventory,
             receipts: receipts,
             actions: actions.isEmpty ? nil : actions,
         )
@@ -90,12 +91,15 @@ extension PlayerSaveStore {
         _ candidate: PlayerSave,
         replacing snapshot: PlayerSave,
         slices: PlayerSaveSlice,
+        previousInventory: PlayerInventoryState? = nil,
         receipts: [SaveEconomicReceipt]? = nil,
         actions: [ResolvedSaveAction]? = nil,
     ) throws {
         guard !slices.isEmpty else { return }
         let state = try cloudStateRecordingMutation(from: snapshot, to: candidate, slices: slices, receipts: receipts, actions: actions)
-        try commitGraph(candidate, replacing: snapshot, slices: slices, cloudState: state)
+        try commitGraph(
+            candidate, replacing: snapshot, slices: slices, cloudState: state, previousInventory: previousInventory,
+        )
     }
 }
 
