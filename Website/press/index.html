@@ -182,8 +182,22 @@
         min-width: 0;
         height: auto;
       }
-      .launch-art.characters img { width: 25%; }
-      .launch-art.characters img + img { border-left: 2px solid #201e20; }
+      .launch-art.characters {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+        aspect-ratio: 2.05;
+      }
+      .launch-art.characters img {
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        object-position: center 34%;
+      }
+      .launch-art.forge {
+        align-items: center;
+        justify-content: center;
+      }
       .launch-body { padding: clamp(20px, 3vw, 30px); }
       .launch-body h3 { margin-bottom: 20px; }
       .launch-stats {
