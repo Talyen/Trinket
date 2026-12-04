@@ -15,7 +15,7 @@ wrappers are for diagnostics/tooling, subject to [execution limits](../Docs/Plat
 | `python3 Scripts/content-inspect.py --id <id>` | Inspect content; `--name`, `--trigger`, and `--references` support rule/caller investigation |
 | `node Scripts/agent-worktree.mjs create --task <slug>` | Create an isolated task checkout from committed local main |
 | `node Scripts/agent-worktree.mjs integrate` | Land under the shared lock and clean the finished checkout; `--keep-worktree` retains it for ongoing work. [Review and recovery](../Docs/Platform/Development.md#isolated-chat-workflow) own preconditions |
-| `node Scripts/agent-worktree.mjs cleanup` | Preserve deliverables and remove this clean integrated worktree, retaining its branch |
+| `node Scripts/agent-worktree.mjs cleanup` | Remove a previously retained integrated checkout or retry incomplete cleanup. [Evidence and cleanup](../Docs/Platform/Development.md#evidence-and-cleanup) explains what is preserved |
 | `node Scripts/agent-worktree.mjs evidence [path...]` | Preserve task-local evidence, or print its durable directory |
 | `node Scripts/agent-worktree.mjs remove --task <slug>` | Legacy removal from primary; refuses dirty/unmerged tasks and ignored files |
 | `./Scripts/new-plan.sh <PlanName>` | Scaffold an execution plan under [Plans](../Docs/Plans/README.md) |

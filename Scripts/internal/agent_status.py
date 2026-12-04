@@ -33,7 +33,7 @@ def changes(root: Path) -> list[Change]:
         status = field[:2].decode("ascii")
         original = None
         if "R" in status or "C" in status:
-            original = os.fsdecode(next(fields))
+            original = os.fsdecode(next(fields, b""))
             if not original:
                 raise ValueError("missing rename/copy source")
         entries.append(Change(status, os.fsdecode(field[3:]), original))
@@ -51,8 +51,7 @@ def display(path: str) -> str:
     return json.dumps(path, ensure_ascii=True) if any(c.isspace() or c in '\\"' or ord(c) < 32 for c in path) else path
 
 
-def briefing(root: Path, paths: list[str]) -> str:
-    entries = changes(root)
+def briefing(entries: list[Change], paths: list[str]) -> str:
     counts: Counter[str] = Counter()
     selected = []
     scope = set(paths)
@@ -76,7 +75,7 @@ def briefing(root: Path, paths: list[str]) -> str:
 
 if __name__ == "__main__":
     try:
-        print(briefing(Path(__file__).resolve().parents[2], sys.argv[1:]))
-    except (OSError, ValueError, StopIteration, subprocess.CalledProcessError) as error:
+        print(briefing(changes(Path(__file__).resolve().parents[2]), sys.argv[1:]))
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"Status failed: {error}", file=sys.stderr)
         raise SystemExit(2)

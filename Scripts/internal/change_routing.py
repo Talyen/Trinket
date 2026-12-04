@@ -8,7 +8,7 @@ import re
 import shlex
 import subprocess
 
-from internal.agent_status import changes
+from internal.agent_status import Change, changes
 from internal.cheap_slices import selected_slices
 from internal.cli import ROOT
 from internal.ui_registration import registrations
@@ -40,20 +40,22 @@ def task_ancestor(base: str, root: Path) -> str:
     return subprocess.check_output(['git', 'merge-base', revision, 'HEAD'], cwd=root, text=True).strip()
 
 
-def collect_paths(paths: list[str] | None, root: Path = ROOT, *, base: str | None = None) -> list[str]:
-    if base is not None:
-        if paths is not None:
-            raise ValueError('--base cannot combine with --paths')
-        # Include committed work and both dirty endpoints, even if a later edit
-        # undoes a committed change. Never silently fall back after a Git error.
-        ancestor = task_ancestor(base, root)
-        committed = subprocess.check_output(
-            ['git', 'diff', '--no-ext-diff', '--no-renames', '--name-only', '-z', ancestor, 'HEAD', '--'], cwd=root)
-        dirty = {path for entry in changes(root) for path in (entry.path, entry.original) if path}
-        return normalize_paths([*(os.fsdecode(path) for path in committed.split(b'\0') if path), *dirty], root)
+def collect_paths(paths: list[str] | None, root: Path = ROOT, *, base: str | None = None,
+                  entries: list[Change] | None = None) -> list[str]:
     if paths is not None:
+        if base is not None:
+            raise ValueError('--base cannot combine with --paths')
         return normalize_paths(paths, root)
-    return sorted({path for entry in changes(root) for path in (entry.path, entry.original) if path})
+    if entries is None:
+        entries = changes(root)
+    dirty = {path for entry in entries for path in (entry.path, entry.original) if path}
+    if base is None:
+        return sorted(dirty)
+    # Keep both endpoints even when a later edit undoes a committed change.
+    ancestor = task_ancestor(base, root)
+    committed = subprocess.check_output(
+        ['git', 'diff', '--no-ext-diff', '--no-renames', '--name-only', '-z', ancestor, 'HEAD', '--'], cwd=root)
+    return normalize_paths([*(os.fsdecode(path) for path in committed.split(b'\0') if path), *dirty], root)
 
 
 # Guidance follows stable owners. Behavior depth is read on demand; renaming a

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import os
 import shlex
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -25,6 +24,7 @@ class AgentContextTests(ScriptRegressionTestCase):
             def git(*args):
                 return subprocess.check_output(['git', *args], cwd=root)
             git('init', '-q', '-b', 'main')
+            git('config', 'core.fsmonitor', 'false')
             for name in ('old name.py', 'removed.py', 'dirty.py'):
                 (root / name).write_text('original\n')
             api = 'Packages/TrinketCore/Sources/TrinketCore/Probe.swift'
@@ -169,6 +169,15 @@ class AgentContextTests(ScriptRegressionTestCase):
                 for text in excluded:
                     self.assertNotIn(text, output)
 
+    def test_app_and_ui_test_briefs_name_only_the_selected_source_owners(self) -> None:
+        app = 'Trinket/App/TrinketApp.swift'
+        ui = 'TrinketUITests/README.md'
+        for paths, expected in (([app], ['Trinket']), ([ui], ['TrinketUITests']),
+                                ([app, ui], ['Trinket', 'TrinketUITests'])):
+            with self.subTest(paths=paths):
+                owners = self.route(*paths).split('Source owners', 1)[1].split('Iteration check', 1)[0]
+                self.assertEqual([line.strip() for line in owners.splitlines()[1:]], expected)
+
     def test_scope_normalization_preserves_package_verification(self) -> None:
         relative = "Packages/BattleEngine/Sources/BattleEngine/State/BattleState.swift"
         command = [str(ROOT / "Scripts/handoff.sh"), "--dry-run", "--paths"]
@@ -312,35 +321,26 @@ class AgentContextTests(ScriptRegressionTestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("individual files", result.stderr)
 
-    def test_agent_context_caps_accidental_working_tree_scope(self) -> None:
-        with tempfile.TemporaryDirectory(
-            dir=ROOT, prefix=".agent-context-cap-"
-        ) as probe_directory:
-            probe = Path(probe_directory) / "untracked-probe.txt"
-            probe.write_text("working-tree cap probe\n", encoding="utf-8")
-            result = run_captured([str(ROOT / "Scripts" / "agent-context.sh"), "--agent", "--working-tree"], cwd=ROOT, env={**os.environ, "TRINKET_MAX_WORKING_TREE_PATHS": "0"})
-        self.assertEqual(result.returncode, 3)
-        self.assertIn("use explicit --paths or --allow-broad-scope", result.stderr)
-
-    def test_clean_working_tree_briefing_with_status(self) -> None:
+    def test_working_tree_brief_reports_clean_scope_and_caps_dirty_scope(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            shutil.copytree(ROOT / "Scripts", root / "Scripts")
-            shutil.copy2(ROOT / ".gitignore", root / ".gitignore")
-            env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-            subprocess.run(["git", "init", "-q"], cwd=root, env=env, check=True)
-            subprocess.run(["git", "add", "Scripts", ".gitignore"], cwd=root, env=env, check=True)
-            subprocess.run(
-                ["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
-                 "-c", "core.hooksPath=/dev/null", "commit", "-qm", "baseline"],
-                cwd=root, env=env, check=True,
-            )
-            for flags in ([], ["--full", "--allow-broad-scope"]):
+            root = self.make_repo_fixture(directory, ('Scripts/agent-context.sh', '.gitignore'))
+            env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
+            run_captured(['git', 'init', '-q'], cwd=root, env=env, expected=0)
+            run_captured(['git', 'config', 'core.fsmonitor', 'false'], cwd=root, env=env, expected=0)
+            run_captured(['git', 'add', '.'], cwd=root, env=env, expected=0)
+            run_captured(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                          '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'baseline'], cwd=root, env=env, expected=0)
+            command = ['bash', 'Scripts/agent-context.sh', '--agent', '--status', '--working-tree']
+            for flags in ([], ['--full', '--allow-broad-scope']):
                 with self.subTest(flags=flags):
-                    result = run_captured(["/bin/bash", str(root / "Scripts/agent-context.sh"), "--agent", "--status", "--working-tree", *flags], cwd=root, env=env, expected=0)
-                    self.assertIn("Workspace status: 0 dirty entries", result.stdout)
-                    self.assertIn("Agent context (working tree, 0):", result.stdout)
-                    self.assertIn("./Scripts/handoff.sh --quiet --working-tree", result.stdout)
+                    result = run_captured([*command, *flags], cwd=root, env=env, expected=0)
+                    self.assertIn('Workspace status: 0 dirty entries', result.stdout)
+                    self.assertIn('Agent context (working tree, 0):', result.stdout)
+                    self.assertIn('./Scripts/handoff.sh --quiet --working-tree', result.stdout)
+
+            (root / 'untracked-probe.txt').write_text('working-tree cap probe\n')
+            result = run_captured(command, cwd=root, env={**env, 'TRINKET_MAX_WORKING_TREE_PATHS': '0'}, expected=3)
+            self.assertIn('use explicit --paths or --allow-broad-scope', result.stderr)
 
     def test_compact_and_full_share_required_guidance_and_safety(self) -> None:
         paths = [
@@ -436,6 +436,7 @@ class AgentContextTests(ScriptRegressionTestCase):
             def git(*args):
                 return subprocess.check_output(["git", *args], cwd=root, env=env)
             git("init", "-q")
+            git("config", "core.fsmonitor", "false")
             for name in ("Packages/A/Old.swift", "Scripts/mixed name.py", "Scripts/deleted.py"):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -454,18 +455,18 @@ class AgentContextTests(ScriptRegressionTestCase):
             entries = status.changes(root)
             self.assertEqual({entry.status for entry in entries}, {"R ", "MM", " D", "??"})
             for endpoint in ("Packages/A/Old.swift", "Packages/B/New.swift"):
-                brief = status.briefing(root, [endpoint])
+                brief = status.briefing(entries, [endpoint])
                 self.assertIn("Packages/A/Old.swift -> Packages/B/New.swift", brief)
                 self.assertIn("Packages/A: 1", brief)
                 self.assertIn("Packages/B: 1", brief)
                 self.assertIn("1 dirty entries; 3 outside supplied paths", brief)
                 self.assertNotIn('MM ', brief)
-            brief = status.briefing(root, ["Scripts/mixed name.py", "Scripts/deleted.py", "Scripts/new\nfile.py"])
+            brief = status.briefing(entries, ["Scripts/mixed name.py", "Scripts/deleted.py", "Scripts/new\nfile.py"])
             self.assertIn('MM "Scripts/mixed name.py"', brief)
             self.assertIn(' D Scripts/deleted.py', brief)
             self.assertIn('?? "Scripts/new\\nfile.py"', brief)
-            self.assertIn("(supplied paths are clean)", status.briefing(root, ["absent.py"]))
-            shutil.copytree(ROOT / "Scripts", root / "Scripts", dirs_exist_ok=True)
+            self.assertIn("(supplied paths are clean)", status.briefing(entries, ["absent.py"]))
+            self.make_repo_fixture(directory, ('Scripts/agent-context.sh',))
             command = [str(root / "Scripts/agent-context.sh"), "--paths", "Scripts/mixed name.py"]
             plain = subprocess.check_output(command, text=True)
             detailed = subprocess.check_output([command[0], "--status", *command[1:]], text=True)

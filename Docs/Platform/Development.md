@@ -24,10 +24,8 @@ touched paths at release time.
 
 ## Isolated chat workflow
 
-Follow [AGENTS.md](../../AGENTS.md#workspace-and-workflow) for the task workflow and
-[workspace safeguards](../../AGENTS.md#workspace-and-workflow) for authorization and
-isolation. Read-only investigations need no worktree. This section owns landing,
-recovery and cleanup; [command help](../../Scripts/Reference.md#development) owns options.
+Read-only investigations can use the primary checkout. For implementation, create
+a task worktree using the [development commands](../../Scripts/Reference.md#development).
 
 Use `--base <ref>` at creation only for a user-specified alternative. Reuse only
 this chat's suitable checkout; existing branches/directories are preserved.

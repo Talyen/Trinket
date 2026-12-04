@@ -122,8 +122,8 @@ def initial_reference(reference: str) -> str:
     return reference
 
 
-def guidance_command(root: Path, task: dict | None, guides: list[str], *, full: bool = False) -> str:
-    """Print a stateless batch read; only initial applicable guidance is expanded."""
+def guidance_command(root: Path, task: dict | None, guides: list[str], *, full: bool = False) -> list[str]:
+    """Build the argument vector for a batch read of applicable guidance."""
     command = ['python3', 'Scripts/agent-read.py', '--full']
     references = [reference if full else initial_reference(reference) for reference in guides]
     if not full and 'Docs/AgentContext/swiftui-features.md' in guides:
@@ -131,4 +131,4 @@ def guidance_command(root: Path, task: dict | None, guides: list[str], *, full: 
     for reference in dict.fromkeys([*references, *(task['contracts'] if task else [])]):
         validate_reference(root, reference)
         command.append(reference)
-    return shlex.join(command)
+    return command
