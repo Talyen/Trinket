@@ -37,68 +37,72 @@ def size(value):
     return 'unavailable' if value is None else f'{value / 1024**3:.2f} GiB'
 
 
-def checkout_state(root, path, branch, head, *, details=False, common=None):
+def checkout_state(root, path, branch, head, *, common=None):
     if not branch.startswith('refs/heads/codex/') or '..' in Path(branch).parts:
-        return 'completion intent unknown'
+        return 'completion intent unknown', None
     name = branch.removeprefix('refs/heads/')
     common = common or root / '.git'
     record = common / 'trinket-evidence' / name / 'checkout-state.json'
     try:
         if record.is_symlink() or any(p.is_symlink() for p in record.parents if p.is_relative_to(common)):
-            return 'completion intent unknown'
+            return 'completion intent unknown', None
         data = json.loads(record.read_text())
         if (data['schema'] != 1 or data['branch'] != name or data['head'] != head
                 or data['checkout'] != path or data['state'] not in ('retained', 'cleanup-pending')):
-            return 'completion intent unknown'
+            return 'completion intent unknown', None
         reason = data.get('reason')
         if not isinstance(reason, str) or not reason.strip() or len(reason) > 240:
-            return 'completion intent unknown'
+            return 'completion intent unknown', None
         state = 'intentionally retained' if data['state'] == 'retained' else 'final cleanup pending'
-        return f'{state} ({reason})' if details else state
+        return state, reason
     except (OSError, ValueError, KeyError, TypeError):
-        return 'completion intent unknown'
+        return 'completion intent unknown', None
 
 
-def worktree_inventory(root, common=None):
+def worktree_detail(root, fields, state, reason):
+    path, head = fields.get('worktree'), fields.get('HEAD')
+    if not path or not head:
+        return '  unknown worktree registration; preserve'
+    ancestor, _ = command(['git', '-C', str(root), 'merge-base', '--is-ancestor', head, 'main'], timeout=10)
+    # A storage report should neither refresh the index nor start a persistent monitor.
+    status, _ = command(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', '-C', path,
+                         'status', '--porcelain', '--untracked-files=normal'], timeout=10)
+    relation = 'ancestry unknown'
+    if ancestor is not None and ancestor.returncode in (0, 1):
+        relation = 'ancestor of main' if ancestor.returncode == 0 else 'not an ancestor'
+    working = 'status unknown'
+    if status is not None and status.returncode == 0:
+        working = 'dirty' if status.stdout else 'clean tracked and untracked files'
+    locked = ', locked' if 'locked' in fields else ''
+    intent = f'{state} ({reason})' if reason else state
+    return f'  {path}: {relation}, {working}{locked}; {intent}; activity and ignored files not assessed'
+
+
+def worktree_inventory(root, common=None, *, details=False):
     result, error = command(['git', '-C', str(root), 'worktree', 'list', '--porcelain', '-z'], timeout=10)
     if result is None or result.returncode:
         print(f'Worktree inventory unavailable: {error}')
         return
-    records = result.stdout.rstrip('\0').split('\0\0')
-    for record in records[1:]:
-        fields = record.split('\0')
-        path = next((item[9:] for item in fields if item.startswith('worktree ')), '')
-        head = next((item[5:] for item in fields if item.startswith('HEAD ')), '')
-        if not path or not head:
-            print('  unknown worktree registration; preserve')
-            continue
-        ancestor, _ = command(['git', '-C', str(root), 'merge-base', '--is-ancestor', head, 'main'], timeout=10)
-        # A read-only inventory should not start a persistent monitor in each checkout.
-        status, _ = command(['git', '-c', 'core.fsmonitor=false', '-C', path,
-                             'status', '--porcelain', '--untracked-files=normal'], timeout=10)
-        relation = 'ancestor of main' if ancestor is not None and ancestor.returncode == 0 else (
-            'not an ancestor' if ancestor is not None and ancestor.returncode == 1 else 'ancestry unknown')
-        state = 'status unknown' if status is None or status.returncode else ('dirty' if status.stdout else 'clean tracked and untracked files')
-        locked = ', locked' if any(item.startswith('locked') for item in fields) else ''
-        branch = next((item[7:] for item in fields if item.startswith('branch refs/heads/')), '')
-        intent = checkout_state(root, path, branch, head, details=True, common=common)
-        print(f'  {path}: {relation}, {state}{locked}; {intent}; activity and ignored files not assessed')
-
-
-def worktree_intents(root, common=None):
-    result, error = command(['git', '-C', str(root), 'worktree', 'list', '--porcelain', '-z'], timeout=10)
-    if result is None or result.returncode:
-        print(f'Worktree intent unavailable: {error}')
-        return
     counts = Counter()
+    rows = []
     for record in result.stdout.rstrip('\0').split('\0\0')[1:]:
-        fields = record.split('\0')
-        path = next((x[9:] for x in fields if x.startswith('worktree ')), '')
-        head = next((x[5:] for x in fields if x.startswith('HEAD ')), '')
-        branch = next((x[7:] for x in fields if x.startswith('branch refs/heads/')), '')
-        counts[checkout_state(root, path, branch, head, common=common)] += 1
+        fields = {}
+        for field in record.split('\0'):
+            key, _, value = field.partition(' ')
+            fields[key] = value
+        state, reason = checkout_state(root, fields.get('worktree', ''), fields.get('branch', ''),
+                                       fields.get('HEAD', ''), common=common)
+        counts[state] += 1
+        if details:
+            rows.append(worktree_detail(root, fields, state, reason))
+    if not counts:
+        print('No linked worktrees.')
+        return
     print('Worktree intent: ' + ', '.join(f'{n} {state}' for state, n in sorted(counts.items()))
           + '; activity is not assessed.')
+    if details:
+        print('\nWorktrees:')
+        print('\n'.join(rows))
 
 
 def main():
@@ -134,10 +138,7 @@ def main():
                         print(f'  {Path(path).name}: {size(int(amount) * 1024)}')
                     except ValueError:
                         print(f'  Unreadable size: {line}')
-    worktree_intents(root, common)
-    if args.details:
-        print('\nWorktrees:')
-        worktree_inventory(root, common)
+    worktree_inventory(root, common, details=args.details)
     print('\nGuarded cleanup inventory:')
     result, error = command([sys.executable, str(ROOT / 'Scripts/cleanup-outputs.py'),
                              '--dry-run', '--resources', '--primary'], timeout=180)

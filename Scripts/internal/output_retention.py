@@ -491,7 +491,8 @@ def prepare_cleanup_receipt(path: Path, root: Path) -> None:
     if path.exists():
         previous = json.loads(path.read_text())
         if not isinstance(previous, dict) or previous.get('schema') != 1 or previous.get('policy') not in {
-                'idle-compiler-intermediates-only', 'idle-compiler-and-products', 'one-verified-release-duplicate'}:
+                'idle-compiler-intermediates-only', 'idle-compiler-and-products',
+                'one-verified-release-duplicate', 'all-verified-release-duplicates'}:
             raise ValueError('Unknown cleanup receipt destination; existing data preserved')
     path.parent.mkdir(parents=True, exist_ok=True)
 

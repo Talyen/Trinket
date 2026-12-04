@@ -329,49 +329,32 @@ locks remain independent. Process queries inspect this invocation/direct owner,
 exact recorded lease PIDs and scoped open files. Cleanup is
 explicit or opportunistic through existing tools, with no background job.
 
-`python3 Scripts/cleanup-outputs.py --dry-run --primary --retired-releases-only`
-previews retirement of completed releases superseded by a newer ready build of
-the same app and explicitly abandoned deployments marked `discard_artifacts`;
-replace `--dry-run` with `--apply` to retire them.
-Known archives, IPA exports and compiler scratch from older attempts in that
-run also expire. The receipt and compact artifact manifest remain, but retired
-or abandoned builds cannot be resumed or locally diagnosed. In-progress and current builds are never candidates.
-A release invocation runs this pass before acquiring its deployment lock.
+Start with `python3 Scripts/cleanup-outputs.py --dry-run`. It lists candidates,
+protection reasons and allocated bytes. Use the same flags with `--apply` to
+perform the cleanup. Choose at most one of the following scopes.
 
-`python3 Scripts/cleanup-outputs.py --dry-run --primary --expired-evidence-only`
-previews recognized local visual captures, inactive saved snapshot captures and
-standard `device-*` profile payloads and recognized `.trace` bundles after 24 hours. Replace `--dry-run` with
-`--apply` to remove them. Each pass handles at most 32 items by default;
-`--evidence-limit N` changes the bound. Task creation attempts up to 64 per pass with a 20-second deadline; adjacent
-snapshot files share bounded open-file checks and one expiry journal flush.
-Active or ambiguous leases, open files, active snapshot branches, keep markers,
-unknown material and non-evidence deliverables are preserved. Custom profile
-locations remain caller-owned; the retention window is an eligibility threshold,
-not a wall-clock deletion guarantee.
+| Scope | What it covers | Options |
+|---|---|---|
+| Default | Disposable output and idle caches in this checkout | `--primary` selects the primary checkout. `--experiments` adds the named CPU optimization, BalanceSweep refactor and Labyrinth host-test builds. `--resources` adds release duplicate checks, which can hash large archives. |
+| `--intermediates-only` | Idle compiler scratch in this checkout | `--products` includes known agent app, package and host products. Use `--primary` for the primary checkout or `--worktrees` to scan registered, unlocked task checkouts. |
+| `--release-duplicates-only` | Verify up to one backed-up ready or exported release in this checkout | `--all-release-duplicates` verifies all candidates. `--primary` selects the primary checkout. |
+| `--retired-releases-only` | Superseded completed releases of the same app and explicitly abandoned deployments marked `discard_artifacts` in the primary checkout | Retires known archives, IPA exports and compiler scratch from older attempts in the run. Receipts and compact artifact manifests survive. |
+| `--expired-evidence-only` | Recognized local visual captures, inactive snapshot captures, standard `device-*` profile payloads and recognized `.trace` bundles in shared storage | `--evidence-limit N` sets the maximum items per pass (default 32). Custom profile locations remain caller-owned. |
 
-`python3 Scripts/cleanup-outputs.py --dry-run` lists known candidates, protection
-reasons and allocated bytes without writing a report; `--apply` applies that
-inventory's policy. From a task checkout, `--primary` selects the primary checkout.
-The balance CLI is rebuildable, so retiring its eligible SwiftPM cache can make
-the next run slower. Add `--experiments` only for the named CPU optimization,
-BalanceSweep refactor and Labyrinth host-test experiments; open-file/owner checks
-still apply rather than trusting directory timestamps.
+For a decision receipt, add `--receipt PATH` to single-checkout compiler cleanup
+or release-duplicate verification. For example, task creation runs compiler
+cleanup with `--primary --intermediates-only --products` and writes its receipt
+under `.DerivedData/Retention/`. It also attempts up to 64 evidence expirations
+within 20 seconds. Adjacent snapshot files share bounded open-file checks and
+one expiry journal flush. Worktree cache cleanup rechecks each registration
+before inspecting its caches. Retiring an eligible BalanceSweep SwiftPM cache
+can make the next balance run slower.
 
-For compiler scratch only, use `--dry-run --primary --intermediates-only
---receipt PATH`; the compact receipt records `.DerivedData/Retention/` decisions.
-Add `--products` to include known agent app, package and host products. Task
-creation performs that bounded maintenance automatically. For all registered, unlocked
-task checkouts, use `--dry-run --worktrees --intermediates-only --products`, then
-`--apply` with the same scope. Each checkout is rechecked and the same lease, age,
-keep and open-file guards apply; source and evidence are not candidates.
-`--release-duplicates-only` verifies at most one backed-up ready or exported run per
-call; add `--all-release-duplicates` for all candidates. Before a local
-TestFlight deployment takes its lock, it automatically runs that full verified
-duplicate pass against the primary checkout; a busy or ambiguous owner defers it.
-`--resources` includes the more expensive release duplicate inventory;
-review its dry run before applying. Normal opportunistic cleanup does not hash
-all release archives. [Release](../Docs/Platform/Release.md#options-and-recovery)
-owns exact validation and recovery mechanics.
+Before acquiring its deployment lock, local TestFlight deployment runs both
+release passes against the primary checkout, including all verified duplicates.
+A busy or ambiguous owner defers cleanup. Retired or abandoned builds can no
+longer be resumed or locally diagnosed. See [Release](../Docs/Platform/Release.md#options-and-recovery)
+for release validation and recovery.
 
 Managed TestResults producers seal only recognized artifacts written during that invocation.
 Routine task preservation seals generated `.xcresult` trees, plain logs and known

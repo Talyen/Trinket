@@ -5,16 +5,46 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
 
-from script_test_support import ScriptRegressionTestCase, run_captured, write_json
+from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_json
 from internal import output_retention as retention
 
 
 class OutputRetentionTests(ScriptRegressionTestCase):
+    def test_cli_rejects_conflicting_scopes_and_unsupported_receipts(self):
+        receipt = self.root / 'unused/receipt.json'
+        for flags in (
+            ['--dry-run', '--intermediates-only', '--release-duplicates-only'],
+            ['--dry-run', '--receipt', str(receipt)],
+            ['--dry-run', '--intermediates-only', '--primary', '--worktrees'],
+            ['--dry-run', '--worktrees', '--intermediates-only', '--receipt', str(receipt)],
+            ['--dry-run', '--retired-releases-only', '--experiments'],
+            ['--keep', str(self.root), '--release-duplicates-only'],
+            ['--dry-run', '--evidence-limit', '1'],
+        ):
+            with self.subTest(flags=flags):
+                result = run_captured([sys.executable, str(ROOT / 'Scripts/cleanup-outputs.py'), *flags])
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn('error:', result.stderr)
+                self.assertFalse(receipt.parent.exists())
+
+    def test_release_receipt_records_selected_scope_and_can_be_reused(self):
+        from script_test_support import load_script
+        cli = load_script('cleanup_outputs_test', 'cleanup-outputs.py')
+        receipt = self.root / 'receipt.json'
+        args = ['cleanup-outputs.py', '--dry-run', '--release-duplicates-only', '--receipt', str(receipt)]
+        for flags, expected in (([], 'one-verified-release-duplicate'),
+                                (['--all-release-duplicates'], 'all-verified-release-duplicates'),
+                                ([], 'one-verified-release-duplicate')):
+            with patch.object(sys, 'argv', args + flags), patch.object(cli, 'ROOT', self.root):
+                cli.main()
+            self.assertEqual(json.loads(receipt.read_text())['policy'], expected)
+
     def test_shared_build_cleanup_respects_producer_and_unmanaged_processes(self):
         primary = self.output('.DerivedData/Build/Intermediates.noindex/object', age=2 * 86400)
         primary_product = self.output('.DerivedData/Build/Products/app', age=2 * 86400)

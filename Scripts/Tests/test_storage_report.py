@@ -16,7 +16,10 @@ class StorageReportTests(ScriptRegressionTestCase):
         ancestor = subprocess.CompletedProcess([], 0, '', '')
         with mock.patch.object(report, 'command', side_effect=[(listing, ''), (ancestor, ''), (None, 'timeout')]) as command, \
              mock.patch('builtins.print') as output:
-            report.worktree_inventory(Path('/main'))
+            report.worktree_inventory(Path('/main'), details=True)
+        self.assertEqual(command.call_count, 3)
+        self.assertIn('1 completion intent unknown', str(output.call_args_list))
+        self.assertIn('--no-optional-locks', command.call_args_list[2].args[0])
         self.assertIn('core.fsmonitor=false', command.call_args_list[2].args[0])
         self.assertIn('status unknown', str(output.call_args_list))
         self.assertIn('activity and ignored files not assessed', str(output.call_args_list))
@@ -35,6 +38,6 @@ class StorageReportTests(ScriptRegressionTestCase):
             record.parent.mkdir(parents=True)
             record.write_text(json.dumps({'schema': 1, 'branch': 'codex/task', 'head': 'abc',
                                           'checkout': '/task', 'state': 'retained', 'reason': 'ongoing work'}))
-            self.assertEqual(report.checkout_state(root, '/task', 'refs/heads/codex/task', 'abc'), 'intentionally retained')
-            self.assertEqual(report.checkout_state(root, '/task', 'refs/heads/codex/task', 'new'), 'completion intent unknown')
-            self.assertEqual(report.checkout_state(root, '/other', 'refs/heads/codex/task', 'abc'), 'completion intent unknown')
+            self.assertEqual(report.checkout_state(root, '/task', 'refs/heads/codex/task', 'abc'), ('intentionally retained', 'ongoing work'))
+            self.assertEqual(report.checkout_state(root, '/task', 'refs/heads/codex/task', 'new'), ('completion intent unknown', None))
+            self.assertEqual(report.checkout_state(root, '/other', 'refs/heads/codex/task', 'abc'), ('completion intent unknown', None))
