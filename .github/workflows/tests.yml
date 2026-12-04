@@ -133,9 +133,8 @@ jobs:
       # Local composite actions cannot run before the repo exists, so the
       # checkout step inlines actions/checkout (same sparse set as
       # .github/actions/checkout-trinket, which documents the shared list).
-      - &checkout-for-build
-        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
-        with:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with: &build-checkout-inputs
           fetch-depth: 1
           sparse-checkout-cone-mode: true
           # Cone mode keeps root files (project.yml, *.xctestplan). AssetSources masters are omitted from sparse build jobs.
@@ -215,7 +214,8 @@ jobs:
       - name: Reserve diagnostic time
         shell: bash
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 30 * 60 - 180 ))" >> "$GITHUB_ENV"
-      - *checkout-for-build
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with: *build-checkout-inputs
       - *verify-build-inputs
       - uses: ./.github/actions/setup-trinket
         with:
@@ -307,24 +307,8 @@ jobs:
       - name: Reserve diagnostic time
         shell: bash
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + ${{ (matrix.name == 'State' || matrix.name == 'Persistence') && 35 || matrix.name == 'Battle' && 30 || 25 }} * 60 - 180 ))" >> "$GITHUB_ENV"
-      - &checkout-for-tests
-        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
-        with:
-          fetch-depth: 1
-          sparse-checkout-cone-mode: true
-          sparse-checkout: |
-            Scripts
-            Packages
-            Trinket
-            TrinketUITests
-            Trinket.xcodeproj
-            StoreKit
-            ContentManifest
-            Localization
-            ArtManifest
-            MusicManifest
-            SoundManifest
-            .github
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with: *build-checkout-inputs
       - *verify-build-inputs
       - uses: ./.github/actions/setup-trinket
         with:
@@ -443,7 +427,8 @@ jobs:
       - name: Reserve diagnostic time
         shell: bash
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 25 * 60 - 180 ))" >> "$GITHUB_ENV"
-      - *checkout-for-tests
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with: *build-checkout-inputs
       - *verify-build-inputs
       - uses: ./.github/actions/setup-trinket
         with:
@@ -551,7 +536,8 @@ jobs:
       - name: Reserve diagnostic time
         shell: bash
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 55 * 60 - 180 ))" >> "$GITHUB_ENV"
-      - *checkout-for-tests
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with: *build-checkout-inputs
       - *verify-build-inputs
       - uses: ./.github/actions/setup-trinket
         with:
