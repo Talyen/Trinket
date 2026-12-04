@@ -6,9 +6,7 @@ import TrinketCore
 extension BattleCardAssessmentTests {
     @Test(arguments: [0.0, 0.3, 1.0])
     func `chance effects do not promise a recipient or a fixed payment`(chance: Double) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxMana: 6, heroMana: 6, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxMana: 6, heroMana: 6)
         let ability = Ability(
             id: "chance-conversion", name: "Chance Conversion", tier: .skill,
             targetedEffects: [TargetedEffect(.convertManaToBlock, target: .actor, chance: chance)],
@@ -33,7 +31,7 @@ extension BattleCardAssessmentTests {
     }
 
     @Test func `Bounty Shot previews its hit without promising its chance Gold`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         let card = BattleCardCombatEngine.deal(.bountyShot, owner: .hero, context: &battle)
 
         #expect(battle.assessCard(card).targets == [

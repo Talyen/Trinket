@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from script_test_support import ROOT
+from script_test_support import ROOT, temporary_path
 
 from internal.cli import pinned_tool_path, read_env_arrays, validate_repo_paths, write_json_atomic
 
@@ -97,8 +97,7 @@ class InternalCliTests(unittest.TestCase):
                     read_env_arrays(env, ["WANT"])
 
     def test_validate_repo_paths(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "ok.txt").write_text("x")
             (root / "sub").mkdir()
             self.assertEqual(validate_repo_paths(["ok.txt"], root), ["ok.txt"])

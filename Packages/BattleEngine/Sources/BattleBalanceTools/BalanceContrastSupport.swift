@@ -315,7 +315,7 @@ extension BalanceContrastSupport {
         foci: [Focus],
         summarize: @escaping @Sendable (Focus) -> FocusSummary,
         primes: @escaping @Sendable (Focus) -> (tier: UInt64, pair: UInt64),
-        makePair: @escaping @Sendable (Focus, SimulationPowerTier, Int, UInt64) -> Pair?,
+        makePair: @escaping @Sendable (Focus, SimulationPowerTier, Int, UInt64, BalanceContrastContext) -> Pair?,
     ) -> [PairedContrastSummary] {
         let tiers = context.config.tiers
         guard !context.heroes.isEmpty, !context.companions.isEmpty, !context.enemies.isEmpty,
@@ -348,7 +348,7 @@ extension BalanceContrastSupport {
                 entityID: summaries[focusIndex].entityID,
                 primes: primes(focus),
             )
-            guard let pair = makePair(focus, tier, pairIndex, pairSeed) else { return nil }
+            guard let pair = makePair(focus, tier, pairIndex, pairSeed, context) else { return nil }
             return ContrastPairOutcome(
                 focusIndex: focusIndex,
                 tier: tier,

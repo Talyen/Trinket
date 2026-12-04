@@ -4,11 +4,10 @@ import contextlib
 import io
 import shlex
 import subprocess
-import tempfile
 import unittest
 from pathlib import Path
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 CALLERS = load_script('caller_navigation', 'internal/agent_callers.py')
 SEARCH = load_script('caller_search', 'agent-search.py')
@@ -16,8 +15,7 @@ SEARCH = load_script('caller_search', 'agent-search.py')
 
 class AgentCallerTests(unittest.TestCase):
     def test_python_calls_exclude_literals_comments_definitions_and_keep_enclosing_owner(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             path = root / 'Probe.py'
             path.write_text('def target(): pass\nclass Owner:\n    def act(self):\n        # target()\n        label = "target()"\n        target()\n        self.target()\n')
             rows = CALLERS.caller_rows(root, ['Probe.py'], 'target')
@@ -54,8 +52,7 @@ class AgentCallerTests(unittest.TestCase):
 }
 '''
         self.assertEqual(CALLERS.invocation_lines(Path('Probe.swift'), source, 'target'), [7, 8])
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / 'Probe.swift').write_text(source)
             self.assertTrue(all('Owner.act' in row for row in CALLERS.caller_rows(root, ['Probe.swift'], 'target')))
 

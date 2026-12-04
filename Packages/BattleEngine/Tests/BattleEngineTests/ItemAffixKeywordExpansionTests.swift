@@ -16,6 +16,7 @@ struct ItemAffixKeywordExpansionTests {
                 $0.cleanseSelfBlockFlat = 2
                 $0.onCleanseRestoreMana = 1
             },
+            appliesFightPacing: true,
         )
         let hero = battle.hero
 
@@ -44,7 +45,7 @@ struct ItemAffixKeywordExpansionTests {
                 $0.manaEmpowerPurgeCount = 1
                 $0.onPurgeGainBlock = 2
                 $0.purgeNextHolyAttackBonus = 2
-            }, appliesFightPacing: false,
+            },
         )
         let hero = battle.hero
         let enemy = battle.enemy
@@ -70,7 +71,7 @@ struct ItemAffixKeywordExpansionTests {
         #expect(DefensePoolEngine.blockPoints(in: battle.roster.activeEffects(for: hero)) == 2)
         #expect(battle.health(of: enemy) == 40)
         #expect(battle.roster.hero.talents.pending.nextPurgeHolyAttackBonus?.value == 2)
-        let outcome = battle.resolveTestDamage(2, keyword: .holy, options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1))
+        let outcome = battle.resolveTestDamage(2, keyword: .holy, options: .noncriticalHit)
         #expect(outcome.healthLost == 4)
         CombatExecutor.run { await CombatTriggerEngine.afterHeroTalentSpendMana(actor: hero, amount: 3, empowered: true, in: &battle) }
         #expect(battle.roster.hero.talents.pending.nextPurgeHolyAttackBonus == nil)
@@ -86,13 +87,10 @@ struct ItemAffixKeywordExpansionTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 40),
             enemyEffects: [ActiveEffect(id: 1, effect: .shield(.block, 5), remainingTurns: 2)],
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
 
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
-            1,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, guaranteedCritical: true),
-        ) }
+        let outcome = battle.recordTestDamage(1, options: .flatCriticalHit)
 
         #expect(outcome.value.isCritical)
         #expect(outcome.value.healthLost == 0)
@@ -112,11 +110,11 @@ struct ItemAffixKeywordExpansionTests {
                 $0.enterDeathsDoorBurnDamage = 3
                 $0.deathsDoorCriticalChanceBonus = 1
                 $0.affixDeathsDoorSurviveHealFlat = 3
-            }, appliesFightPacing: false,
+            },
         )
         let hero = battle.hero
 
-        _ = battle.resolveTestDamage(5, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(5, to: hero, options: .flatUnavoidableHit)
         #expect(battle.roster.isDeathsDoorActive(for: hero))
         #expect(battle.roster.activeEffects(for: battle.enemy).contains {
             $0.effect.kind == .burn
@@ -139,7 +137,7 @@ struct ItemAffixKeywordExpansionTests {
                 $0.retainedBlockThornsFlat = 1
                 $0.thornsDamageFlatWhileBlocked = 2
                 $0.firstThornsDamageHealPerTurn = 2
-            }, appliesFightPacing: false,
+            },
         )
         let hero = battle.hero
 

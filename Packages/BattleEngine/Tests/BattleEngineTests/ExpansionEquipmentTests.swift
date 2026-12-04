@@ -100,7 +100,7 @@ extension ExpansionEquipmentTests {
         battle.grantGoldEvent(3, to: battle.hero, abilityName: "Gold", isTheft: true)
         #expect(battle.roster.hero.currentMana == 1)
         #expect(battle.roster.hero.uniques.holyCriticalReady)
-        let holy = Ability(id: "test-holy", name: "Holy", tier: .basic, directDamage: 4, damageKeyword: .holy)
+        let holy = Ability.testAttack("Holy", id: "test-holy", hits: .init(4, keyword: .holy))
         fixtures.block(100, owner: .enemy, in: &battle)
         _ = try fixtures.play(holy, in: &battle)
         #expect(battle.roster.hero.uniques.holyCriticalReady)
@@ -152,14 +152,11 @@ extension ExpansionEquipmentTests {
             $0.bleedOnPaidCardHealth = 1
             $0.cardPoisonPotencyAgainstBleed = 1
         })
-        let pay = Ability(
-            id: "test-health-cost", name: "Payment", tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .physical, target: .actor)],
-        )
+        let pay = Ability.testAttack("Payment", id: "test-health-cost", hits: .init(2, keyword: .physical, target: .actor))
         _ = try fixtures.play(pay, in: &battle)
         #expect(battle.roster.enemy.activeEffects.filter { $0.effect.kind == .bleed }.compactMap(\.effect.potency) == [1])
         let before = battle.roster.enemy.currentHealth
-        let poison = Ability(id: "test-poison", name: "Poison", tier: .basic, directDamage: 4, damageKeyword: .poison)
+        let poison = Ability.testAttack("Poison", id: "test-poison", hits: .init(4, keyword: .poison))
         _ = try fixtures.play(poison, in: &battle)
         let lost = before - battle.roster.enemy.currentHealth
         #expect(lost > 0)
@@ -247,13 +244,7 @@ extension ExpansionEquipmentTests {
             )
             battle.insertEffect(.burn(32), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
             CombatExecutor.run { await EffectTurnEngine.advanceEffects(on: battle.enemy, context: &battle) }
-            let recorded = battle.recordingResult { state in
-                state.resolveTestDamage(
-                    20,
-                    keyword: .freeze,
-                    options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-                )
-            }
+            let recorded = battle.recordTestDamage(20, keyword: .freeze, options: .flatNoncriticalHit)
             let reactions: [CombatReaction] = recorded.events.compactMap { event in
                 if case let .reaction(reaction) = event.kind {
                     return reaction

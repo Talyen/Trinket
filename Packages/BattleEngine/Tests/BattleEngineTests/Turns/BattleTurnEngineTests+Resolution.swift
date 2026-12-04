@@ -15,7 +15,7 @@ extension BattleTurnEngineTests {
             enemy: build.combatant,
             enemyHealth: 1,
             heroModifiers: CombatModifierProfile.withTriggers { $0.blockBrokenSaintfallPower = 6 },
-            enemyModifiers: build.modifiers, appliesFightPacing: false,
+            enemyModifiers: build.modifiers,
         )
         context.turnCount = 2
         DefensePoolEngine.set(1, on: context.hero, in: &context)

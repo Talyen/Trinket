@@ -1,15 +1,15 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 dragonPatronage	Bool
 prismaticScales	Bool
 freezeEmpowermentBlockPerMana	Int	max
 lastManaEmpowermentRepeatsDamage	Bool
-spendManaBlockFlat	Int			15
+spendManaBlockFlat	Int			15		on_spend_mana_block:
 empoweredElementDrawOpposite	Bool
-spendManaRandomDoTFlat	Int
-gainManaBlockFlat	Int			30
-leechRestoreManaFlat	Int			29
-drawOnSpendMana	Int			42
-repeatManaEmpowerment	Bool				On/off rule with no rollable magnitude.
+spendManaRandomDoTFlat	Int					on_spend_mana_random_dot:
+gainManaBlockFlat	Int			30		on_gain_mana_block:
+leechRestoreManaFlat	Int			29		on_leech_restore_mana:
+drawOnSpendMana	Int			42		draw_on_spend_mana:
+repeatManaEmpowerment	Bool				On/off rule with no rollable magnitude.	repeat_mana_empowerment
 unspentManaConvertsToBlock	Bool
 spendManaRemovesAfflictions	Bool
 spendManaEmpowerNextCardThreshold	Int	max
@@ -35,12 +35,12 @@ onHeroSpendManaApplyRandomAffliction	Bool
 cardsPlayedManaThreshold	Int	max			Threshold gates the condition, not the reward.
 cardsPlayedManaFlat	Int			47
 onBurnDamageRestoreManaFlat	Int
-drawEveryOtherTurn	Int			38
+drawEveryOtherTurn	Int			38		draw_every_other_turn:
 healCompanionDrawsCompanionCard	Bool				On/off rule with no rollable magnitude.
 forbiddenKnowledge	Bool				On/off rule with no rollable magnitude.
-drawOnHealthLoss	Int			39
+drawOnHealthLoss	Int			39		draw_on_health_loss:
 companionCardsEveryOtherTurn	Int
-companionCardsPerTurn	Int			50
+companionCardsPerTurn	Int			50		companion_cards_per_turn:
 onFreezeEnemyGainManaEqualBlock	Bool
 closedCircuit	Bool
 eyeOfTheStorm	Bool

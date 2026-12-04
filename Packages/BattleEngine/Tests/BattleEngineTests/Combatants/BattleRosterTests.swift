@@ -44,7 +44,7 @@ struct BattleRosterTests {
         #expect(roster.companion.currentHealth == 20)
         #expect(roster.enemy.currentHealth == 20)
 
-        var battle = BattleStateTestFactory.makeMinimalBattle()
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         let nextID = battle.nextEffectID
         let inserted = battle.insertEffect(.marked(3, 2), to: foreign.combatant, remainingTurns: 2)
         #expect(!inserted)

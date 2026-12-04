@@ -11,7 +11,7 @@ struct DamageCadenceRegressionTests {
         let build = CombatBuildResolver.build(enemy: enemy)
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
-            enemy: build.combatant, enemyModifiers: build.modifiers, appliesFightPacing: false,
+            enemy: build.combatant, enemyModifiers: build.modifiers,
         )
         battle.insertEffect(.bleed(1), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 2)
         battle.insertEffect(.burn(1), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 0)
@@ -62,14 +62,10 @@ struct DamageCadenceRegressionTests {
         var profile = CombatantTalentCatalog.profile(for: ["bear_stun_t1_2"])
         profile.triggers.dazingSwipeChancePercent = 1
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: profile, appliesFightPacing: false,
-        )
-        let ability = Ability(
-            id: "double-swipe", name: "Double Swipe", tier: .basic,
-            damageComponents: [DamageComponent(1, keyword: .physical), DamageComponent(1, keyword: .physical)],
-            criticalChanceBonus: -1,
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
+        let ability = Ability.testAttack(
+            "Double Swipe", criticalChanceBonus: -1,
+            hits: .init(1, keyword: .physical), .init(1, keyword: .physical),
         )
         let events = battle.performTestAction(ability)
         #expect(battle.health(of: battle.enemy) == 98)

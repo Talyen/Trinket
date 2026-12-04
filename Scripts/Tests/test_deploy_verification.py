@@ -9,7 +9,7 @@ import unittest
 import sys
 from unittest.mock import patch
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 DEPLOY = load_script('deploy_verification_test', 'deploy-verification.py')
 
@@ -76,8 +76,7 @@ class DeployVerificationTests(unittest.TestCase):
                 self.assertIsNone(DEPLOY.PhaseCache(cache.root, altered).proof('ui:AudioTests/testMusic'))
 
     def test_shared_extensions_and_referenced_test_classes_invalidate_dependents(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             self.content_fixture(root)
             _, initial = self.commit_inputs(root, **{'TrinketUITests/Battle/AudioTests.swift':
                 'final class AudioTests: Base {\n    func testMusic() {}\n}\nextension Base { func shared() {} }\n'})
@@ -279,8 +278,7 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
 
     def test_adaptive_ui_defer_requires_real_infrastructure_evidence(self):
         for infrastructure in (True, False):
-            with self.subTest(infrastructure=infrastructure), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(infrastructure=infrastructure), temporary_path() as root:
                 results = root / 'results'
                 results.mkdir()
                 def execute(command, **options):
@@ -540,8 +538,7 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
 
     def test_ui_batch_cannot_checkpoint_passes_from_an_old_or_unknown_guest_build(self):
         for build in ('23C54', '23C52', None):
-            with self.subTest(build=build), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(build=build), temporary_path() as root:
                 self.content_fixture(root)
                 identity, _ = self.commit_inputs(root)
                 identity['profile']['build'] = '23C54'

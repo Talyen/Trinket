@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "Scripts"))
 import failure_diagnostics as REPORTER  # noqa: E402
 
 import shutil
-from script_test_support import run_python, run_captured, write_executable, write_json
+from script_test_support import run_python, run_captured, write_executable, write_json, temporary_path
 
 
 def fixture(name: str) -> dict:
@@ -141,8 +141,7 @@ class ReporterTests(unittest.TestCase):
         self.assertFalse(issue.generic)
 
     def test_attachment_manifest_cannot_reference_files_outside_its_export(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             export = root / "attachments"
             export.mkdir()
             external = root / "unrelated.txt"
@@ -206,15 +205,13 @@ class ReporterTests(unittest.TestCase):
                 self.assertEqual(run.call_count, 3 if name == "Trinket Agent 1" else 1)
                 if name == "Trinket Agent 1":
                     self.assertEqual((output / "simulator-recent.log").stat().st_size, 65536)
-        with tempfile.TemporaryDirectory() as temporary:
-            output = Path(temporary)
+        with temporary_path() as output:
             with patch.object(REPORTER.xcresult.subprocess, "run", side_effect=subprocess.TimeoutExpired("simctl", 10)):
                 files = REPORTER.xcresult.capture_simulator_context(output, udid, "Trinket Agent 1")
             self.assertIn("timed out", Path(files[0]).read_text())
 
     def test_ci_crash_capture_excludes_foreign_old_oversized_and_symlinked_reports(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            home = Path(temporary)
+        with temporary_path() as home:
             reports = home / "Library/Logs/DiagnosticReports"
             reports.mkdir(parents=True)
             output = home / "attachments"
@@ -235,8 +232,7 @@ class ReporterTests(unittest.TestCase):
             self.assertEqual(Path(files[0]).read_bytes(), content)
 
     def test_structured_sources_are_authoritative_and_deduplicated(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             bundle = root / "Fixture.xcresult"
             bundle.mkdir()
             log = root / "xcodebuild.log"
@@ -300,8 +296,7 @@ class ReporterTests(unittest.TestCase):
         )
 
     def test_reexported_attachments_cannot_include_previous_failure_evidence(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             output = root / "attachments"
             output.mkdir()
             (output / "old.png").write_text("previous invocation")
@@ -318,8 +313,7 @@ class ReporterTests(unittest.TestCase):
             self.assertEqual([record.exported_file_name for record in attachments], ["new.png"])
 
     def test_attachments_are_assigned_by_test_identifier(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             write_json(root / "manifest.json", fixture("attachments-multiple.json"))
             for name in ("first.png", "second.png", "runner.txt"):
                 (root / name).write_text(name, encoding="utf-8")
@@ -389,8 +383,7 @@ class ReporterTests(unittest.TestCase):
                     self.assertEqual(REPORTER._display_path("DiagnosticProbe.swift"), expected)
 
     def test_build_failure_classification_and_location_are_structured(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             bundle = root / "Build.xcresult"
             bundle.mkdir()
             log = root / "build.log"
@@ -421,8 +414,7 @@ class ReporterTests(unittest.TestCase):
             self.assertEqual((observations[0].file, observations[0].line), (source, 42))
 
     def test_log_fallback_classifies_simulator_without_exposing_raw_path(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             bundle = root / "missing.xcresult"
             log = root / "xcodebuild.log"
             log.write_text("xcodebuild: error: Unable to boot the Simulator device\n", encoding="utf-8")
@@ -434,8 +426,7 @@ class ReporterTests(unittest.TestCase):
             self.assertNotIn("raw_log_path", report.to_dict())
 
     def test_xctest_log_fallback_keeps_bounded_accessibility_context(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             log = root / "xcodebuild.log"
             snapshot = "\n".join(f"AX: Button[node-{index}]" for index in range(10))
             log.write_text(
@@ -482,8 +473,7 @@ class ReporterTests(unittest.TestCase):
         self.assertEqual(observations[0].details, "Any[map]; Button[back]")
 
     def test_log_fallback_scans_past_two_megabytes_and_classifies_late_linker_failure(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             log = root / "long-build.log"
             with log.open("w", encoding="utf-8") as stream:
                 stream.write("ordinary build output\n" * 140_000)
@@ -522,8 +512,7 @@ class ReporterTests(unittest.TestCase):
             ("Build reuse refused: Command '('xcrun', '--sdk', 'iphonesimulator', '--show-sdk-version')' timed out after 120 seconds", "tooling"),
             ("Build reuse refused: Command '('xcrun', '--sdk', 'iphonesimulator', '--show-sdk-build-version')' timed out after 120 seconds", "tooling"),
         )
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             for index, (message, expected) in enumerate(cases):
                 log = root / f"case-{index}.log"
                 log.write_text(message + "\n", encoding="utf-8")
@@ -532,8 +521,7 @@ class ReporterTests(unittest.TestCase):
                 self.assertEqual(report.issues[0].kind, expected, message)
 
     def test_compiler_warning_context_cannot_mask_the_real_build_error(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             log = root / "build.log"
             lines = []
             for index in range(20):
@@ -565,8 +553,7 @@ class ReporterTests(unittest.TestCase):
                 self.assertEqual(observations[0].kind, 'test-failure')
 
     def test_github_annotations_and_step_summary_are_emitted(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             bundle = root / "missing.xcresult"
             log = root / "build.log"
             log.write_text("Sources/App.swift:17: error: linker command failed\n", encoding="utf-8")
@@ -607,8 +594,7 @@ class ReporterTests(unittest.TestCase):
             self.assertIn("::error", (root / "diagnostics.annotations").read_text(encoding="utf-8"))
 
     def test_per_invocation_summary_is_opt_in(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             step_summary = root / "step-summary.md"
             prefix = root / "diagnostics"
             with patch.dict(
@@ -633,8 +619,7 @@ class ReporterTests(unittest.TestCase):
             self.assertFalse(step_summary.exists())
 
     def test_summary_write_failure_is_retained_in_the_diagnostic_artifact(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             report = REPORTER.DiagnosticReport(
                 label="summary-failure", result_bundle="", log="", exit_code=1,
                 classification="unknown", issues=[], sources=REPORTER.SourceStatus(), generated_at="fixture",
@@ -660,8 +645,7 @@ class ReporterTests(unittest.TestCase):
         self.assertLessEqual(len(payload["details"].splitlines()), 20)
 
     def test_default_aggregate_is_compact_and_full_mode_keeps_invocation_payload(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             diagnostics = root / "failure-diagnostics.json"
             write_json(
                 diagnostics,
@@ -696,8 +680,7 @@ class ReporterTests(unittest.TestCase):
             self.assertTrue(compact["issues"][0]["details_truncated"])
 
     def test_unknown_log_fallback_is_bounded_and_exposes_raw_path_only_for_unknown(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             log = root / "xcodebuild.log"
             log.write_text("opaque runner output\n", encoding="utf-8")
             report = REPORTER.build_report(namespace(root / "missing.xcresult", log, 1, root / "report"))
@@ -721,8 +704,7 @@ class ReporterTests(unittest.TestCase):
         self.assertIn("additional issues", "\n".join(markdown))
 
     def test_main_writes_complete_artifacts_and_reports_execution_errors(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             bundle = root / "missing.xcresult"
             log = root / "xcodebuild.log"
             log.write_text("opaque output\n", encoding="utf-8")
@@ -781,8 +763,7 @@ class ReporterTests(unittest.TestCase):
                 self.assertIn("reporter execution failed", error.getvalue())
 
     def test_report_json_remains_compatible_with_ci_aggregator(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             report = REPORTER.DiagnosticReport(
                 label="compatibility",
                 result_bundle=str(root / "missing.xcresult"),
@@ -804,8 +785,7 @@ class ReporterTests(unittest.TestCase):
             self.assertEqual(aggregate["issues"][0]["message"], "Expectation failed")
 
     def test_ci_aggregator_accepts_only_completed_builds_without_test_results(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             manifest_path = root / "build-invocation.json"
             output = root / "aggregate.json"
             env = {k: v for k, v in os.environ.items() if k not in {"TRINKET_DIAGNOSTICS_SESSION_ID", "GITHUB_STEP_SUMMARY"}}
@@ -830,8 +810,7 @@ class ReporterTests(unittest.TestCase):
                     self.assertEqual(aggregate["failed_invocations"], 0 if passed else 1)
 
     def test_ci_aggregator_distinguishes_watchdog_proof_from_partial_xcresult(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             bundle = root / "partial.xcresult"
             (bundle / "Data").mkdir(parents=True)
             manifest_path = root / "watchdog-invocation.json"

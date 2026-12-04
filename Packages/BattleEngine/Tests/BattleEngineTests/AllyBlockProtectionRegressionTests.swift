@@ -76,7 +76,7 @@ struct AllyBlockProtectionRegressionTests {
             hero: CombatantFixtures.passiveHero(id: "knight", maxHealth: 100, abilities: [basic]),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 1000),
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
     }
 

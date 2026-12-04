@@ -10,14 +10,14 @@ struct CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 5, companionHealth: survives ? 20 : 1,
             companionModifiers: .withTriggers {
                 $0.cleanseHolyDamage = 3
                 $0.cleanseSelfHeal = 2
                 $0.cleansePartyBlock = 3
                 $0.cleanseAffectsBothHeroAndCompanion = true
-            }, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 }, appliesFightPacing: false,
+            },
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         battle.insertEffect(.poison(2), to: battle.companion, sourceID: battle.enemy.id, remainingTurns: 0)
@@ -54,12 +54,12 @@ struct CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: 1,
-            companionModifiers: profile, enemyModifiers: .withTriggers {
+            companionModifiers: profile,
+            enemyModifiers: .withTriggers {
                 $0.onBlockHitDealHoly = 3
                 $0.sealedSarcophagus = true
-            }, appliesFightPacing: false,
+            },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         battle.companionDeck = CombatDeck(abilities: [.block])
@@ -97,9 +97,8 @@ struct CombatSurvivalTests {
         profile.triggers.holyCritEnemyNextAttackMissChance = 1
         var battle = BattleStateTestFactory.makeMinimalBattle(
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: 1,
-            companionModifiers: profile, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 }, appliesFightPacing: false,
+            companionModifiers: profile, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(20, on: battle.enemy, in: &battle)
@@ -121,11 +120,7 @@ struct CombatSurvivalTests {
         var profile = CombatModifierProfile.zero
         affix.basic.triggers.apply(to: &profile, abilityName: affix.title)
         profile.triggers.bleedDamageGoldStealChancePercent = 1
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroHealth: wearerDefeated ? 0 : 20,
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroHealth: wearerDefeated ? 0 : 20, heroModifiers: profile)
         battle.insertEffect(.bleed(4), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 2)
 
         CombatExecutor.run { await EffectTurnEngine.advanceEffects(on: battle.enemy, context: &battle) }
@@ -141,20 +136,11 @@ struct CombatSurvivalTests {
         let affix = try #require(GameContent.itemAffixDefinition(matching: "vanguards_crest"))
         var profile = CombatModifierProfile.zero
         affix.basic.triggers.apply(to: &profile, abilityName: affix.title)
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroHealth: 1,
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroHealth: 1, heroModifiers: profile)
         battle.roster.hero.hasConsumedDeathsDoor = finallyDefeated
         battle.insertEffect(.thorns(8), to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
 
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
-            1,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let outcome = battle.recordTestDamage(1, from: .enemy, to: .hero, options: .flatNoncriticalHit)
 
         #expect(battle.roster.enemy.currentHealth == 92)
         #expect(battle.roster.hero.currentHealth == (finallyDefeated ? 0 : 1))
@@ -169,7 +155,6 @@ struct CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30, maxMana: 10),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: 1, heroMana: 0,
             companionModifiers: .withTriggers {
                 $0.criticalChanceBonus = -1
@@ -192,7 +177,8 @@ struct CombatSurvivalTests {
                 $0.onDodgeApplyPoisonOrBleed = 2
                 $0.onDodgeAttackerStunBuildup = 2
                 $0.onDodgeDelayAttackerTurn = true
-            }, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 }, appliesFightPacing: false,
+            },
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         battle.heroDeck = CombatDeck(abilities: [.block])
@@ -222,12 +208,13 @@ struct CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 1),
-            companionHealth: 3, companionModifiers: .withTriggers {
+            companionHealth: 3,
+            companionModifiers: .withTriggers {
                 $0.onDodgeDrawAndPlayCardChainOnCrit = true
                 $0.dodgeHealFlat = 2
                 $0.criticalChanceBonus = -1
                 $0.firstDodgeDrawForAlly = true
-            }, appliesFightPacing: false,
+            },
         )
         battle.companionDeck = CombatDeck(abilities: [.stab])
         battle.heroDeck = CombatDeck(abilities: [.block])
@@ -247,7 +234,6 @@ struct CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 1, companionHealth: 5,
             heroModifiers: .withTriggers {
                 $0.criticalChanceBonus = -1
@@ -256,8 +242,9 @@ struct CombatSurvivalTests {
                 $0.goldGainHealChancePercent = checkpoint == "Golden Recovery" ? 0 : 1
                 $0.goldGainHealAmount = 2
                 $0.onGainGoldHealParty = 2
-            }, companionModifiers: .withTriggers { $0.blockPerGoldEarnedEvery = 1 },
-            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 4 }, appliesFightPacing: false,
+            },
+            companionModifiers: .withTriggers { $0.blockPerGoldEarnedEvery = 1 },
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 4 },
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(6, on: battle.enemy, in: &battle)
@@ -280,7 +267,6 @@ struct CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 5, companionHealth: 1,
             companionModifiers: .withTriggers {
                 $0.criticalChanceBonus = -1
@@ -288,7 +274,8 @@ struct CombatSurvivalTests {
                 $0.goldTheftHealAllyFlat = 2
                 $0.gainGoldBonusHealSelf = 2
                 $0.onGainGoldHealParty = 2
-            }, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 4 }, appliesFightPacing: false,
+            },
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 4 },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(6, on: battle.enemy, in: &battle)
@@ -307,14 +294,13 @@ struct CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 1, companionHealth: 5, enemyHealth: 1,
             heroModifiers: .withTriggers {
                 $0.criticalChanceBonus = -1
                 $0.gainGoldBonusHealSelf = 2
                 $0.onHealDealHoly = 1
                 $0.onGainGoldHealParty = 2
-            }, appliesFightPacing: false,
+            },
         )
 
         battle.grantGoldEvent(1, to: battle.hero, abilityName: "Gold")

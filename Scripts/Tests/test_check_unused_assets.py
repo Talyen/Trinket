@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import tempfile
 import unittest
 from unittest.mock import patch
-from pathlib import Path
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 
 class CheckUnusedAssetsTests(unittest.TestCase):
@@ -15,8 +13,7 @@ class CheckUnusedAssetsTests(unittest.TestCase):
         cls.checker = load_script("check_unused_assets", "check-unused-assets.py")
 
     def test_missing_thumbnails_and_media_and_orphans_are_reported(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             assets = root / "Assets.xcassets"
             assets.mkdir()
             manifest = root / "art.tsv"

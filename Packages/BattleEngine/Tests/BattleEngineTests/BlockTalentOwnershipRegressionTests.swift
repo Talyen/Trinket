@@ -8,9 +8,7 @@ struct BlockTalentOwnershipRegressionTests {
     @Test(arguments: [false, true])
     func `Glacial Reprieve deals bounded Freeze only once per turn from its owners Block`(heroBlocks: Bool) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: CombatantTalentCatalog.profile(for: ["wizard_freeze_t4_1"]), appliesFightPacing: false,
+            heroModifiers: CombatantTalentCatalog.profile(for: ["wizard_freeze_t4_1"]),
         )
         let defender = heroBlocks ? battle.hero : battle.companion
         DefensePoolEngine.set(5, on: defender, in: &battle)
@@ -20,7 +18,7 @@ struct BlockTalentOwnershipRegressionTests {
             to: defender,
             keyword: .physical,
             sourceActorID: battle.enemy.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .flatNoncriticalHit,
         )
 
         #expect(damage.healthLost == 0)
@@ -37,7 +35,7 @@ struct BlockTalentOwnershipRegressionTests {
             to: defender,
             keyword: .physical,
             sourceActorID: battle.enemy.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .flatNoncriticalHit,
         )
         #expect(battle.health(of: battle.enemy) == (heroBlocks ? 97 : 100))
         battle.turnCount += 1
@@ -47,26 +45,19 @@ struct BlockTalentOwnershipRegressionTests {
             to: defender,
             keyword: .physical,
             sourceActorID: battle.enemy.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .flatNoncriticalHit,
         )
         #expect(battle.health(of: battle.enemy) == (heroBlocks ? 94 : 100))
     }
 
     @Test func `Glacial Reprieve returns borrowed Hero Block without returning Companion Block`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: CombatantTalentCatalog.profile(for: ["wizard_freeze_t4_1", "knight_block_t2_1"]), appliesFightPacing: false,
+            heroModifiers: CombatantTalentCatalog.profile(for: ["wizard_freeze_t4_1", "knight_block_t2_1"]),
         )
         DefensePoolEngine.set(2, on: battle.hero, in: &battle)
         DefensePoolEngine.set(3, on: battle.companion, in: &battle)
 
-        let damage = battle.resolveTestDamage(
-            5,
-            from: .enemy,
-            to: .companion,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let damage = battle.resolveTestDamage(5, from: .enemy, to: .companion, options: .flatNoncriticalHit)
 
         #expect(damage.healthLost == 0)
         #expect(battle.health(of: battle.enemy) == 97)
@@ -79,14 +70,12 @@ struct BlockTalentOwnershipRegressionTests {
     }
 
     @Test(arguments: [
-        (DamageOperation.attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1), 2),
+        (DamageOperation.flatNoncriticalHit, 2),
         (.periodic, 4), (.reaction(), 4),
     ])
     func `Ironhide reduces only attack damage after Block breaks`(operation: DamageOperation, expectedHealthLoss: Int) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            companionModifiers: CombatantTalentCatalog.profile(for: ["bear_block_t3_1"]), appliesFightPacing: false,
+            companionModifiers: CombatantTalentCatalog.profile(for: ["bear_block_t3_1"]),
         )
         DefensePoolEngine.set(2, on: battle.companion, in: &battle)
 
@@ -98,19 +87,12 @@ struct BlockTalentOwnershipRegressionTests {
 
     @Test func `Ironhide does not reduce bypass damage while Block remains`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionModifiers: CombatantTalentCatalog.profile(for: ["bear_block_t3_1"]),
-            enemyModifiers: .withTriggers { $0.physicalBlockIgnorePercent = 0.5 }, appliesFightPacing: false,
+            enemyModifiers: .withTriggers { $0.physicalBlockIgnorePercent = 0.5 },
         )
         DefensePoolEngine.set(8, on: battle.companion, in: &battle)
 
-        let damage = battle.resolveTestDamage(
-            6,
-            from: .enemy,
-            to: .companion,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let damage = battle.resolveTestDamage(6, from: .enemy, to: .companion, options: .flatNoncriticalHit)
 
         #expect(damage.healthLost == 2)
         #expect(BattleTestFixtures.shieldPoints(for: battle.companion, in: battle) == 4)

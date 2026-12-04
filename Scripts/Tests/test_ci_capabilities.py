@@ -1,13 +1,11 @@
 """Available environments may reduce coverage; product failures may not disappear."""
 import json
 import os
-from pathlib import Path
 import sys
-import tempfile
 import unittest
 from unittest.mock import patch
 
-from script_test_support import ROOT, load_script
+from script_test_support import ROOT, load_script, temporary_path
 from internal.ci_capabilities import available_profiles, available_ui_selectors, unavailable_failure
 
 RUNNER = load_script('capability_test_runner', 'ci-test-capability.py')
@@ -27,8 +25,7 @@ class CICapabilityTests(unittest.TestCase):
                  ({}, message + '\nXCTAssertTrue failed - reward lost', [known], False),
                  ({}, message + '\nEngine.swift:4: error: invalid source', [known], False)]
         for changes, log_text, issues, expected in cases:
-            with self.subTest(changes=changes, log=log_text), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(changes=changes, log=log_text), temporary_path() as root:
                 log = root / 'raw.log'
                 log.write_text(log_text)
                 receipt = dict(status='failed', exit_code=1, action='prepare',
@@ -45,8 +42,7 @@ class CICapabilityTests(unittest.TestCase):
                                                        ('Test crashed with signal term.', False, False),
                                                        ('Test crashed with signal abrt.', True, False),
                                                        ('XCTAssertTrue failed - reward lost', True, False)]:
-            with self.subTest(message=message, missing=runtime_missing), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(message=message, missing=runtime_missing), temporary_path() as root:
                 log = root / 'raw.log'
                 log.write_text(message)
                 report = root / 'diagnostics.json'
@@ -62,8 +58,7 @@ class CICapabilityTests(unittest.TestCase):
         inventory = [json.dumps(dict(runtimes=[runtime])),
                      json.dumps(dict(devicetypes=[dict(identifier='phone', name='iPhone 18 Pro')])),
                      json.dumps(dict(devices={}))]
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             environment = dict(GITHUB_ACTIONS='true', GITHUB_ENV=str(root / 'environment'),
                                DERIVED_DATA_PATH=str(root), XCODE_VERSION='27.1')
             with patch.object(PROFILE, 'prepare_components'), \
@@ -79,8 +74,7 @@ class CICapabilityTests(unittest.TestCase):
             self.assertNotIn('23C54', exported)
 
     def test_nested_product_failure_vetoes_a_later_infrastructure_gap(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             nested = root / 'scenario/TestResults'
             nested.mkdir(parents=True)
             for destination, classification, session in [(root, 'simulator-infrastructure', 'outer'),
@@ -120,8 +114,7 @@ class CICapabilityTests(unittest.TestCase):
                  ('print("Flow.swift:10: error: XCTAssertTrue failed - reward missing"); raise SystemExit(7)', 7, 'failed'),
                  ('print("unknown failure"); raise SystemExit(7)', 7, 'failed')]
         for source, expected, outcome in cases:
-            with self.subTest(source=source), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(source=source), temporary_path() as root:
                 environment = {key: value for key, value in os.environ.items()
                                if key not in ('TRINKET_CI_DEADLINE_EPOCH', 'TRINKET_DIAGNOSTICS_SESSION_ID')}
                 environment.update(DERIVED_DATA_PATH=str(root), RESULTS_DIR=str(root / 'results'),

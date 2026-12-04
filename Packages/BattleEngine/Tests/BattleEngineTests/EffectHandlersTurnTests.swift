@@ -11,14 +11,12 @@ struct EffectHandlersTurnTests {
         let before = battle.health(of: battle.companion)
         let effect = Effect.avatar(holyDamage: 2, blockPerTurn: 2, turns: 2)
         if onTurn {
-            _ = EffectHandlersTestSupport.dispatchTick(
+            _ = battle.tickTestEffect(
                 ActiveEffect(id: 1, effect: effect, remainingTurns: 2, sourceActorID: battle.enemy.id),
-                target: battle.enemy, battle: &battle,
+                target: battle.enemy,
             )
         } else {
-            _ = EffectHandlersTestSupport.dispatch(
-                effect, source: battle.enemy, target: battle.enemy, battle: &battle,
-            )
+            _ = battle.applyTestEffect(effect, source: battle.enemy, target: battle.enemy)
         }
         #expect(battle.health(of: battle.companion) == before - 2)
         #expect(battle.health(of: battle.hero) == 0)
@@ -38,12 +36,10 @@ struct EffectHandlersTurnTests {
             CombatTriggerEngine.turnBlock(for: battle.hero, in: &battle)
             CombatTriggerEngine.turnBlock(for: battle.hero, in: &battle)
         } else {
-            _ = EffectHandlersTestSupport.dispatch(
-                effect, battle: &battle,
-            )
-            _ = EffectHandlersTestSupport.dispatchTick(
+            _ = battle.applyTestEffect(effect)
+            _ = battle.tickTestEffect(
                 ActiveEffect(id: 1, effect: effect, remainingTurns: 2, sourceActorID: battle.hero.id),
-                target: battle.hero, battle: &battle,
+                target: battle.hero,
             )
         }
         #expect(BattleTestFixtures.shieldPoints(for: battle.hero, in: battle) == 10)
@@ -57,23 +53,21 @@ struct EffectHandlersTurnTests {
             ],
             heroModifiers: CombatModifierProfile.withTriggers { $0.frozenEnemyCannotBlockOrHeal = true },
         )
-        _ = EffectHandlersTestSupport.dispatchTick(
+        _ = battle.tickTestEffect(
             ActiveEffect(
                 id: 2, effect: .avatar(holyDamage: 1, blockPerTurn: 2, turns: 2),
                 remainingTurns: 2, sourceActorID: battle.enemy.id,
             ),
-            target: battle.enemy, battle: &battle,
+            target: battle.enemy,
         )
         #expect(BattleTestFixtures.shieldPoints(for: battle.enemy, in: battle) == 0)
     }
 
     @Test(arguments: [Keyword.freeze, .stun])
     func `recurring control damage builds control on application and subsequent turns`(keyword: Keyword) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 200, dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 200)
         let effect = Effect.recurringDamage(keyword, 2, 2)
-        _ = EffectHandlersTestSupport.dispatch(
-            effect, target: battle.enemy, battle: &battle,
-        )
+        _ = battle.applyTestEffect(effect, target: battle.enemy)
         for expectedAmount in [2, 4, 6] {
             #expect(battle.health(of: battle.enemy) == 200 - expectedAmount)
             #expect(battle.activeEffects(of: battle.enemy).contains {
@@ -101,9 +95,9 @@ struct EffectHandlersTurnTests {
     func `damage over time advances potency duration and expiry`(
         effect: Effect, turns: Int, expected: Effect?, remainingTurns: Int, eventCount: Int,
     ) {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         let active = ActiveEffect(id: 1, effect: effect, remainingTurns: turns, sourceActorID: "hero")
-        let outcome = EffectHandlersTestSupport.dispatchTick(active, target: battle.enemy, battle: &battle)
+        let outcome = battle.tickTestEffect(active, target: battle.enemy)
         #expect(outcome.events.count == eventCount)
         var replacement = active
         replacement.effect = expected ?? effect
@@ -115,9 +109,10 @@ struct EffectHandlersTurnTests {
     func `burn decay uses its sources slowing modifier`(slow: Double, expected: Int) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             heroModifiers: .withTriggers { $0.burnDecaySlowPercent = slow },
+            appliesFightPacing: true,
         )
         let burn = ActiveEffect(id: 1, effect: .burn(10), remainingTurns: 0, sourceActorID: battle.hero.id)
-        let outcome = EffectHandlersTestSupport.dispatchTick(burn, target: battle.enemy, battle: &battle)
+        let outcome = battle.tickTestEffect(burn, target: battle.enemy)
         #expect(outcome.currentEffect?.effect.potency == expected)
     }
 }

@@ -101,6 +101,8 @@ expands these before validation and generation. Keep
 exceptions explicit, including multiplier defaults of `1` and `max` merge rules;
 changing a convention changes combat and flat save decoding for every omitted field.
 
+The optional `shorthand` column owns the manifest token for a trigger field. A trailing
+colon requires an argument. Bare tokens are flags and require a Boolean field.
 Every trigger used by an affix needs either a `roll_order` or a `fixed_reason`.
 The field type determines the roll kind (`Int` for whole amounts and `Double` for
 percentages). Roll orders are unique nonnegative integers. To keep seeded rolls stable,

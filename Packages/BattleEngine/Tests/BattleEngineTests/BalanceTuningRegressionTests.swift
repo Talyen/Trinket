@@ -6,16 +6,14 @@ import TrinketCore
 struct BalanceTuningRegressionTests {
     @Test(arguments: [false, true])
     func `hit scoped Leech stays on one hit through Mana empowerment`(empowered: Bool) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 }, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 })
         battle.roster.hero.currentHealth = 5
-        let ability = empowered ? Ability(
-            id: "empowered-leech", name: "Empowered Leech", tier: .skill,
-            damageComponents: [DamageComponent(2, keyword: .burn, hasLeech: true), DamageComponent(1, keyword: .poison)],
-        ).empoweredByMana(amount: 2) : Ability(
-            id: "split-leech", name: "Split Leech", tier: .ultimate,
-            damageComponents: [DamageComponent(2, keyword: .bleed, hasLeech: true), DamageComponent(1, keyword: .poison)],
+        let ability = empowered ? Ability.testAttack(
+            "Empowered Leech", tier: .skill,
+            hits: .init(2, keyword: .burn, hasLeech: true), .init(1, keyword: .poison),
+        ).empoweredByMana(amount: 2) : Ability.testAttack(
+            "Split Leech", tier: .ultimate,
+            hits: .init(2, keyword: .bleed, hasLeech: true), .init(1, keyword: .poison),
         )
         let events = battle.performTestAction(ability)
         #expect(events.count { $0.effectKind == .leechHeal } == 1)
@@ -24,9 +22,7 @@ struct BalanceTuningRegressionTests {
 
     @Test(arguments: [Keyword.bleed, .poison])
     func `Bloodthorn resolves one alternative hit and leeches from either outcome`(keyword: Keyword) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 }, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 })
         battle.roster.hero.currentHealth = 5
         battle.rng = try BattleTestFixtures.rngSelectingOutcome(.bloodthorn, in: battle) {
             $0.damageComponents.first?.keyword == keyword
@@ -43,14 +39,9 @@ struct BalanceTuningRegressionTests {
     func `emberdrinker checks health on the first Burn attack rather than a later hit`(health: Int) {
         var profile = CombatantTalentCatalog.profile(for: ["warlock_leech_t4_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxHealth: 20, heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         battle.roster.hero.currentHealth = health
-        let ability = Ability(
-            id: "two-burn-hits", name: "Two Burn Hits", tier: .basic,
-            damageComponents: [DamageComponent(4, keyword: .burn), DamageComponent(4, keyword: .burn)],
-        )
+        let ability = Ability.testAttack("Two Burn Hits", hits: .init(4, keyword: .burn), .init(4, keyword: .burn))
         let first = battle.performTestAction(ability)
         #expect(first.count { $0.effectKind == .leechHeal } == (health < 10 ? 2 : 0))
         battle.roster.hero.currentHealth = 1
@@ -65,7 +56,6 @@ struct BalanceTuningRegressionTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.slash, .pounce, .hemorrhage],
             heroModifiers: CombatantTalentCatalog.profile(for: ["wildcard_gold_t4_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.grantGoldEvent(0, to: battle.hero, abilityName: "No Gold")
         #expect(battle.hand.isEmpty)
@@ -81,7 +71,6 @@ struct BalanceTuningRegressionTests {
     @Test func `fox steals half Block on only the first actual theft each turn`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["fox_gold_t4_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         DefensePoolEngine.set(5, on: battle.enemy, in: &battle)
         battle.grantGoldEvent(2, to: battle.companion, abilityName: "Gold")

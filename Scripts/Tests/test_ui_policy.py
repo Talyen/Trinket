@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import patch
 import tempfile
-from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, run_python
+from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, run_python, temporary_path
 
 
 class UiPolicyTests(ScriptRegressionTestCase):
@@ -94,8 +94,7 @@ class UiPolicyTests(ScriptRegressionTestCase):
 
     def test_accessibility_ids_failure_fixture_rejects_duplicates_and_raw_literals(self) -> None:
         checker = load_script("check_accessibility_ids", "check-accessibility-ids.py")
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             ids = root / "AccessibilityID.swift"
             ids.write_text(
                 "public enum AccessibilityID {\n"

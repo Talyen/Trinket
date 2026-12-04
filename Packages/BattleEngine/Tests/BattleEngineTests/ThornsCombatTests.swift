@@ -13,21 +13,11 @@ struct ThornsCombatTests {
         var profile = CombatModifierProfile.zero
         affix.basic.triggers.apply(to: &profile, abilityName: affix.title)
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroHealth: 1,
-            companionHealth: 5,
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroHealth: 1, companionHealth: 5, heroModifiers: profile)
         battle.roster.hero.hasConsumedDeathsDoor = finallyDefeated
         battle.insertEffect(.thorns(8), to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
 
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
-            1,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let outcome = battle.recordTestDamage(1, from: .enemy, to: .hero, options: .flatNoncriticalHit)
 
         #expect(battle.roster.enemy.currentHealth == 92)
         #expect(battle.roster.hero.currentHealth == (finallyDefeated ? 0 : 3))
@@ -48,20 +38,14 @@ struct ThornsCombatTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: 5,
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         if hasStack {
             battle.insertEffect(.thorns(3), to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
         }
 
-        let hit = battle.recordingResult { context in context.resolveTestDamage(
-            10,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let hit = battle.recordTestDamage(10, from: .enemy, to: .hero, options: .flatNoncriticalHit)
 
         #expect(battle.health(of: battle.companion) == 7)
         #expect(hit.events.count(where: { $0.abilityName == "Spiteful" && $0.effectKind == .instantHeal }) == 1)
@@ -78,18 +62,12 @@ struct ThornsCombatTests {
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         battle.insertEffect(.poison(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         DefensePoolEngine.set(enemyBlock, on: battle.enemy, in: &battle)
 
-        _ = battle.resolveTestDamage(
-            10,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        _ = battle.resolveTestDamage(10, from: .enemy, to: .hero, options: .flatNoncriticalHit)
 
         #expect(battle.health(of: battle.enemy) == (enemyBlock == 0 ? 98 : 100))
         #expect(CombatTriggerEngine.totalPotency(of: .poison, on: battle.enemy, in: battle) == 1)
@@ -98,13 +76,12 @@ struct ThornsCombatTests {
     @Test(arguments: [false, true])
     func `capped Thorns preserves its stack without gain feedback and still retaliates`(talentGain: Bool) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroEffects: [ActiveEffect(id: 1, effect: .thorns(Int.max), remainingTurns: 0)],
             heroModifiers: .withTriggers {
                 $0.blockGainThornsPercent = 1
                 $0.thornsDamageFlat = 1
                 $0.thornsDamageDoubleWhileBlocked = true
-            }, appliesFightPacing: false,
+            },
         )
         battle.roster.enemy.hasConsumedDeathsDoor = true
         let original = battle.roster.hero.activeEffects
@@ -128,11 +105,9 @@ struct ThornsCombatTests {
     }
 
     @Test func `Interdict rejects triggered Thorns without false gain feedback`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemyModifiers: .withTriggers { $0.interdict = true }, appliesFightPacing: false,
-        )
-        _ = EffectHandlersTestSupport.dispatch(.thorns(3), battle: &battle)
-        _ = EffectHandlersTestSupport.dispatch(.purge(nil), source: battle.enemy, battle: &battle)
+        var battle = BattleStateTestFactory.makeMinimalBattle(enemyModifiers: .withTriggers { $0.interdict = true })
+        _ = battle.applyTestEffect(.thorns(3))
+        _ = battle.applyTestEffect(.purge(nil), source: battle.enemy)
         let nextID = battle.nextEffectID
 
         let gains = battle.recordingEvents { battle in
@@ -154,15 +129,10 @@ struct ThornsCombatTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 10),
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
 
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
-            10,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let outcome = battle.recordTestDamage(10, from: .enemy, to: .hero, options: .flatNoncriticalHit)
 
         #expect(outcome.value.healthLost == 10)
         #expect(battle.roster.enemy.currentHealth == 7)
@@ -195,27 +165,18 @@ struct ThornsCombatTests {
         }
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: 5,
             heroModifiers: profile,
-            enemyModifiers: .init(modifiers: [.damageTakenPercent(.thorns, 1)]), appliesFightPacing: false,
+            enemyModifiers: .init(modifiers: [.damageTakenPercent(.thorns, 1)]),
         )
 
-        let reflected = battle.recordingResult { context in context.resolveTestDamage(
-            20,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let reflected = battle.recordTestDamage(20, from: .enemy, to: .hero, options: .flatNoncriticalHit)
 
         #expect(battle.health(of: battle.enemy) == 100)
         #expect(battle.health(of: battle.companion) == 5)
         #expect(!battle.roster.hasAffliction(.poison, on: battle.enemy))
         #expect(!reflected.events.contains { $0.abilityName == "Spiteful" || $0.abilityName == "Spitebloom" })
-        let ordinary = battle.resolveTestDamage(
-            20,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let ordinary = battle.resolveTestDamage(20, options: .flatNoncriticalHit)
         #expect(ordinary.healthLost == 20)
     }
 
@@ -223,22 +184,16 @@ struct ThornsCombatTests {
     func `Briar Ward resists actual Thorns including converted retaliation`(keyword: Keyword) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroModifiers: .withTriggers { $0.thornsDealHoly = keyword == .holy },
-            enemyModifiers: .init(modifiers: [.damageTakenPercent(.thorns, 0.5)]), appliesFightPacing: false,
+            enemyModifiers: .init(modifiers: [.damageTakenPercent(.thorns, 0.5)]),
         )
         battle.insertEffect(.thorns(8), to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
 
-        let hit = battle.recordingResult { context in context.resolveTestDamage(
-            1,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
-        ) }
+        let hit = battle.recordTestDamage(1, from: .enemy, to: .hero, options: .flatUnavoidableHit)
 
         #expect(battle.health(of: battle.enemy) == 96)
         #expect(hit.events.contains { $0.effectKind == .thornsTriggered && $0.keyword == keyword && $0.amount == 4 })
-        let ordinary = battle.resolveTestDamage(8, options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1))
+        let ordinary = battle.resolveTestDamage(8, options: .flatNoncriticalHit)
         #expect(ordinary.healthLost == 8)
     }
 }

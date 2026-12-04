@@ -42,6 +42,7 @@ class TriggerField:
     default: str
     roll_order: str
     fixed_reason: str
+    shorthand: str
 
     @property
     def roll_kind(self) -> str | None:
@@ -59,6 +60,7 @@ def trigger_fields(index: Path = TRIGGER_FAMILY_SCHEMA) -> Mapping[str, TriggerF
         raise ValueError(f"{index}: list every trigger family TSV exactly once by basename")
     fields = {}
     orders = set()
+    shorthands = set()
     for filename in names:
         path = index.parent / filename
         for line, field in located_tsv_rows(path, TriggerField, min_columns=2):
@@ -83,100 +85,31 @@ def trigger_fields(index: Path = TRIGGER_FAMILY_SCHEMA) -> Mapping[str, TriggerF
                 if not re.fullmatch(r"0|[1-9][0-9]*", field.roll_order) or field.roll_order in orders:
                     raise ValueError(f"{location}: roll_order must be a unique nonnegative integer")
                 orders.add(field.roll_order)
+            if field.shorthand:
+                token = field.shorthand.removesuffix(":")
+                if not re.fullmatch(r"[a-z][a-z0-9_]*", token) or token in shorthands:
+                    raise ValueError(f"{location}: invalid or duplicate shorthand {token!r}")
+                if token == field.shorthand and field.type != "Bool":
+                    raise ValueError(f"{location}: bare shorthand requires a Bool field")
+                shorthands.add(token)
             fields[field.name] = field
     return MappingProxyType(fields)
 
 
-_TRIGGER_SIMPLE_MAP: dict[str, str] = {
-    "on_cleanse_draw": "cleanseBonusDraw",
-    "on_cleanse_self_heal": "cleanseSelfHeal",
-    "on_cleanse_heal": "cleanseBonusHeal",
-    "on_gain_gold_heal": "gainGoldBonusHealSelf",
-    "dodge_chance_bonus": "dodgeChanceBonus",
-    "passive_mitigation": "passiveMitigationFlat",
-    "thorns_percent": "thornsPercent",
-    "burn_decay_slow": "burnDecaySlowPercent",
-    "on_bleed_apply_poison": "onBleedApplyPoison",
-    "on_burn_apply_poison": "onBurnApplyPoison",
-    "on_bleed_deal_burn_damage": "onBleedDealBurnDamage",
-    "poison_decay_increase_chance": "poisonDecayIncreaseChance",
-    "freeze_damage_while_burning": "freezeDamageWhileBurningBonus",
-    "damage_while_target_frozen": "damageWhileTargetFrozenBonus",
-    "damage_after_dodge": "damageAfterDodgeBonus",
-    "on_block_broken_block": "blockBrokenBlockFlat",
-    "companion_leech_share_percent": "companionLeechSharePercent",
-    "block_on_deaths_door": "blockOnDeathsDoor",
-    "on_spend_mana_block": "spendManaBlockFlat",
-    "on_spend_mana_random_dot": "spendManaRandomDoTFlat",
-    "on_holy_damage_block": "holyDamageBlockFlat",
-    "on_stun_damage_block": "stunDamageBlockFlat",
-    "on_holy_damage_cleanse": "holyDamageCleanseCount",
-    "on_holy_damage_heal": "holyDamageHealFlat",
-    "on_dodge_gold": "dodgeGoldFlat",
-    "ignore_enemy_mitigation_percent": "ignoreEnemyMitigationPercent",
-    "on_stun_deal_physical": "stunDealPhysicalFlat",
-    "damage_while_target_stunned": "damageWhileTargetStunnedBonus",
-    "on_enemy_stunned_apply_marked": "enemyStunnedApplyMarked",
-    "on_dodge_block": "dodgeBlockFlat",
-    "on_dodge_apply_poison": "dodgeApplyPoison",
-    "on_holy_damage_purge": "holyDamagePurgeCount",
-    "once_death_revive_health": "onceDeathReviveHealth",
-    "once_death_revive_block": "onceDeathReviveBlock",
-    "on_enemy_stunned_purge": "enemyStunnedPurgeCount",
-    "on_critical_purge": "criticalPurgeCount",
-    "on_critical_gold": "criticalGoldFlat",
-    "on_critical_action_gold": "criticalActionGoldFlat",
-    "on_leech_restore_mana": "leechRestoreManaFlat",
-    "on_gain_mana_block": "gainManaBlockFlat",
-    "on_defeat_enemy_gold": "defeatEnemyGoldFlat",
-    "on_leech_gold": "leechGoldFlat",
-    "on_dodge_heal": "dodgeHealFlat",
-    "on_dodge_deal_stun": "dodgeDealStunFlat",
-    "block_per_turn": "blockPerTurn",
-    "leech_chance": "leechChancePercent",
-    "on_hit_attacker_burn": "onHitAttackerBurn",
-    "turn_freeze_all_enemies": "turnFreezeDamageAllEnemies",
-    "on_holy_damage_poison": "holyDamagePoisonFlat",
-    "draw_every_other_turn": "drawEveryOtherTurn",
-    "draw_on_health_loss": "drawOnHealthLoss",
-    "physical_stun_buildup_percent": "physicalStunBuildupPercent",
-    "block_gain_thorns_percent": "blockGainThornsPercent",
-    "draw_on_spend_mana": "drawOnSpendMana",
-    "physical_damage_block_percent": "physicalDamageBlockPercent",
-    "on_bleed_damage_gold": "bleedDamageGoldFlat",
-    "gold_per_turn": "goldPerTurn",
-    "health_restored_poison_percent": "healthRestoredPoisonPercent",
-    "sundering_block_multiplier": "sunderingBlockMultiplier",
-    "victory_gold_flat": "victoryGoldFlat",
-    "health_per_turn": "healthPerTurn",
-    "companion_cards_per_turn": "companionCardsPerTurn",
-    "freeze_extra_action_skips": "freezeExtraActionSkips",
-    "stunned_damage_multiplier": "stunnedDamageMultiplier",
-    "critical_chance_bonus": "criticalChanceBonus",
-}
-
-_FLAG_TRIGGERS: dict[str, str] = {
-    "on_enemy_stunned_purge_all": "enemyStunnedPurgeAll",
-    "on_critical_purge_all": "criticalPurgeAll",
-    "first_hit_double_damage": "firstHitDoubleDamage",
-    "repeat_mana_empowerment": "repeatManaEmpowerment",
-    "freeze_damage_leech": "freezeDamageLeech",
-    "poison_attack_leech": "poisonAttackLeech",
-    "victory_gold_coin": "victoryGoldCoin",
-}
+@functools.cache
+def _shorthands() -> dict[str, TriggerField]:
+    return {field.shorthand.removesuffix(":"): field for field in trigger_fields().values() if field.shorthand}
 
 
 def _apply_simple_trigger(token: str, values: dict[str, str]) -> bool:
     name, separator, value = token.partition(":")
-    if separator and name in _TRIGGER_SIMPLE_MAP:
-        values[_TRIGGER_SIMPLE_MAP[name]] = value
-        return True
-    if name in _FLAG_TRIGGERS:
-        remainder = value.strip()
-        # Bare/empty flags mean true; typed validation owns all other values.
-        values[_FLAG_TRIGGERS[name]] = "true" if not remainder or remainder.lower() in ("true", "1") else remainder
-        return True
-    return False
+    field = _shorthands().get(name)
+    if field is None or (not separator and field.shorthand.endswith(":")):
+        return False
+    if not field.shorthand.endswith(":") and value.strip().lower() in ("", "true", "1"):
+        value = "true"
+    values[field.name] = value
+    return True
 
 
 _BESPOKE_TRIGGER_SPECS = {

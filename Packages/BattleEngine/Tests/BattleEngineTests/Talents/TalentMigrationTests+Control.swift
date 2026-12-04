@@ -22,9 +22,7 @@ extension TalentMigrationTests {
             ActiveEffect(id: 1, effect: .controlMeter(Keyword.freeze, 100, 10), remainingTurns: 0),
             ActiveEffect(id: 2, effect: .bleed(4), remainingTurns: 1),
         ], for: combatant)
-        let outcome = EffectHandlersTestSupport.dispatchTick(
-            ActiveEffect(id: 2, effect: .bleed(4), remainingTurns: 1), target: combatant, battle: &battle,
-        )
+        let outcome = battle.tickTestEffect(ActiveEffect(id: 2, effect: .bleed(4), remainingTurns: 1), target: combatant)
         let preserved = equipped && target == .enemy
         #expect((outcome.currentEffect?.remainingTurns ?? 0) == (preserved ? 1 : 0))
         #expect((outcome.currentEffect != nil) == preserved)
@@ -41,10 +39,11 @@ extension TalentMigrationTests {
             [ActiveEffect(id: 1, effect: .shield(.block, 5), remainingTurns: 0)], for: battle.enemy,
         )
         let enemyHealthBefore = battle.health(of: battle.enemy)
-        _ = EffectHandlersTestSupport.dispatch(
+        _ = battle.applyTestEffect(
             .purge(nil),
             ability: Ability(id: "test-purge", name: "purge", tier: .basic, targetedEffects: [TargetedEffect(.purge(nil))]),
-            source: battle.roster[owner].combatant, target: battle.enemy, battle: &battle,
+            source: battle.roster[owner].combatant,
+            target: battle.enemy,
         )
         #expect(battle.health(of: battle.enemy) < enemyHealthBefore)
     }
@@ -56,11 +55,10 @@ extension TalentMigrationTests {
             for: battle.roster.hero.combatant,
         )
         let heroHealthBefore = battle.health(of: battle.hero)
-        _ = EffectHandlersTestSupport.dispatch(
+        _ = battle.applyTestEffect(
             .purge(nil),
             ability: Ability(id: "test-enemy-purge", name: "enemy-purge", tier: .basic, targetedEffects: [TargetedEffect(.purge(nil))]),
             source: battle.roster.enemy.combatant,
-            battle: &battle,
         )
         #expect(battle.health(of: battle.hero) == heroHealthBefore)
     }
@@ -91,7 +89,7 @@ extension TalentMigrationTests {
 
     @Test func `blizzard triggers at three cards without refreezing on later cards`() {
         var battle = makeBattle(heroTriggers: CombatTraitTriggers { $0.freezeCardsPlayedThisTurnFreezeAll = 3 })
-        let card = Ability(id: "freeze", name: "Freeze", tier: .basic, directDamage: 1, damageKeyword: .freeze)
+        let card = Ability.testAttack("Freeze", hits: .init(1, keyword: .freeze))
         for _ in 0 ..< 3 {
             _ = cardReactions(card, in: &battle)
         }

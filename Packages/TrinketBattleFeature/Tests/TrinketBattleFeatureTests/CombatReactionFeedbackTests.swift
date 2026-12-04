@@ -9,11 +9,9 @@ struct CombatReactionFeedbackTests {
     @Test func `reaction payoff stays paired with its name and separate from the original hit`() throws {
         let start = Date(timeIntervalSince1970: 10)
         let events = [
-            BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 8, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(id: 2, kind: .reaction(.frostfire), amount: 0, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 3, kind: .abilityDamage, amount: 2, keyword: .burn, actionID: 1, reactionPayoff: .frostfire,
-            ),
+            ActionEvent.fixture(1, .abilityDamage, amount: 8, keyword: .burn),
+            ActionEvent.fixture(2, .reaction(.frostfire), amount: 0, keyword: .burn, actionID: 1),
+            ActionEvent.fixture(3, .abilityDamage, amount: 2, keyword: .burn, actionID: 1, reactionPayoff: .frostfire),
         ]
         let items = CombatFeedbackPresenter.makeItems(from: events, at: start).map { $0.scheduled(at: start) }
         let announcement = try #require(items.first { $0.region == .announcement })
@@ -31,14 +29,10 @@ struct CombatReactionFeedbackTests {
 
     @Test func `distinct reactions keep their own typed payoffs`() {
         let events = [
-            BattleSessionTestSupport.makeActionEvent(id: 1, kind: .reaction(.frostfire), amount: 0, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(id: 2, kind: .reaction(.venomflash), amount: 0, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 3, kind: .abilityDamage, amount: 2, keyword: .burn, actionID: 1, reactionPayoff: .frostfire,
-            ),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 4, kind: .abilityDamage, amount: 3, keyword: .burn, actionID: 1, reactionPayoff: .venomflash,
-            ),
+            ActionEvent.fixture(1, .reaction(.frostfire), amount: 0, keyword: .burn),
+            ActionEvent.fixture(2, .reaction(.venomflash), amount: 0, keyword: .burn, actionID: 1),
+            ActionEvent.fixture(3, .abilityDamage, amount: 2, keyword: .burn, actionID: 1, reactionPayoff: .frostfire),
+            ActionEvent.fixture(4, .abilityDamage, amount: 3, keyword: .burn, actionID: 1, reactionPayoff: .venomflash),
         ]
         let items = CombatFeedbackPresenter.makeItems(from: events, at: .now)
         #expect(items.count == 2)

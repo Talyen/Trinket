@@ -58,8 +58,8 @@ enum BattleStateTestFactory {
         companionModifiers: CombatModifierProfile = .zero,
         rngSeed: UInt64 = CombatantFixtures.deterministicBattleSeed,
         tracksLog: Bool = false,
-        dealOpeningHand: Bool = true,
-        appliesFightPacing: Bool = true,
+        dealOpeningHand: Bool = false,
+        appliesFightPacing: Bool = false,
     ) -> BattleState {
         let hero = CombatantFixtures.combatant(
             id: "hero",
@@ -114,7 +114,7 @@ enum BattleStateTestFactory {
         companionModifiers: CombatModifierProfile = .zero,
         enemyModifiers: CombatModifierProfile = .zero,
         rngSeed: UInt64 = CombatantFixtures.deterministicBattleSeed,
-        appliesFightPacing: Bool = true,
+        appliesFightPacing: Bool = false,
     ) -> BattleState {
         BattleState(
             roster: BattleRoster(

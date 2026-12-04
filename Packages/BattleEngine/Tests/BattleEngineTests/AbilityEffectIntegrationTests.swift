@@ -7,9 +7,7 @@ import TrinketCore
 struct AbilityEffectIntegrationTests {
     @Test(arguments: [0, 2, 8])
     func `hemorrhage preserves Block and lethal protection events in feedback and history`(block: Int) throws {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroHealth: 3, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroHealth: 3)
         battle.insertEffect(.hemorrhage(4), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 0)
         DefensePoolEngine.set(block, on: battle.hero, in: &battle)
 
@@ -38,13 +36,8 @@ struct AbilityEffectIntegrationTests {
             enemyMaxHealth: 1,
             heroModifiers: owner == .hero ? CombatModifierProfile(triggers: triggers) : .zero,
             companionModifiers: owner == .companion ? CombatModifierProfile(triggers: triggers) : .zero,
-            dealOpeningHand: false, appliesFightPacing: false,
         )
-        let attack = Ability(
-            id: "finishing-double-hit", name: "Finishing Double Hit", tier: .basic,
-            damageComponents: [DamageComponent(1), DamageComponent(1)],
-            criticalChanceBonus: 1,
-        )
+        let attack = Ability.testAttack("Finishing Double Hit", criticalChanceBonus: 1, hits: .init(1), .init(1))
 
         let card = BattleCardCombatEngine.deal(attack, owner: owner, context: &battle)
         let events = try battle.playCard(cardID: card.id).events
@@ -60,9 +53,7 @@ struct AbilityEffectIntegrationTests {
         profile.triggers.dodgeGoldChancePercent = 1
         profile.triggers.dodgeGoldIsTheft = isTheft
         profile.triggers.goldStealFlatBonus = 3
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile, appliesFightPacing: true)
         CombatExecutor.run {
             await CombatTriggerEngine.afterDodge(by: battle.companion, attackerID: battle.enemy.id, in: &battle)
         }
@@ -75,9 +66,7 @@ struct AbilityEffectIntegrationTests {
         profile.triggers.goldStealFlatBonus = 2
         profile.goldGainedPercent = 0.5
         profile.blockGainedPercent = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile, appliesFightPacing: true)
         if ownerDefeated {
             battle.roster.companion.currentHealth = 0
         }
@@ -91,15 +80,10 @@ struct AbilityEffectIntegrationTests {
 
     @Test(arguments: [Keyword.burn, .poison, .bleed])
     func `dodging an enemy attack prevents its damage over time`(keyword: Keyword) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         battle.insertEffect(.evadeNextHit, to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
         let before = battle.roster.hero.currentHealth
-        let attack = Ability(
-            id: "dodged-dot",
-            name: "Afflicting Strike",
-            tier: .basic,
-            damageComponents: [DamageComponent(3, keyword: keyword)],
-        )
+        let attack = Ability.testAttack("Afflicting Strike", id: "dodged-dot", hits: .init(3, keyword: keyword))
         let events = battle.performTestAction(attack, from: .enemy, to: .hero)
         #expect(events.contains { $0.effectKind == .dodgeApplied })
         #expect(battle.roster.hero.currentHealth == before)
@@ -110,7 +94,7 @@ struct AbilityEffectIntegrationTests {
 
     @Test(arguments: [true, false])
     func `a defeated attacker stops before remaining damage and support effects`(hemorrhage: Bool) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         battle.roster.hero.currentHealth = 1
         battle.roster.hero.hasConsumedDeathsDoor = true
         battle.roster.hero.deathsDoorExpiredAtTurn = -1
@@ -159,7 +143,7 @@ struct AbilityEffectIntegrationTests {
 
     @Test(arguments: [Ability.heal, .block])
     func `hemorrhage waits for an attack after support card`(support: Ability) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         battle.roster.setActiveEffects(
             [ActiveEffect(id: 100, effect: .hemorrhage(4), remainingTurns: 0, sourceActorID: "enemy")],
             for: battle.hero,
@@ -173,7 +157,7 @@ struct AbilityEffectIntegrationTests {
     }
 
     @Test func `cleansing removes hemorrhage before it can trigger`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         battle.roster.setActiveEffects(
             [ActiveEffect(id: 100, effect: .hemorrhage(4), remainingTurns: 0, sourceActorID: "enemy")],
             for: battle.hero,
@@ -192,15 +176,11 @@ struct AbilityEffectIntegrationTests {
         var triggers = CombatTraitTriggers()
         triggers.burnDecaySlowPercent = slow
         triggers.burnTicksTwicePerTurn = doubleTicks
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: CombatModifierProfile(triggers: triggers), dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: CombatModifierProfile(triggers: triggers))
         battle.insertEffect(.burn(8), to: battle.enemy, sourceID: battle.companion.id, remainingTurns: 0)
         let before = battle.roster.enemy.currentHealth
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .detonateDoT(.burn, 1), source: battle.hero, target: battle.enemy, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.detonateDoT(.burn, 1), target: battle.enemy)
 
         #expect(before - battle.roster.enemy.currentHealth == expectedDamage)
         #expect(!battle.roster.enemy.activeEffects.contains { $0.effect.kind == .burn })

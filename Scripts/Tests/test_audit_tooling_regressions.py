@@ -1,17 +1,14 @@
 """Focused regressions for documentation, identifier, and hosted routing defects."""
-from pathlib import Path
-import tempfile
 import unittest
 from unittest.mock import patch
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 
 class AuditToolingRegressions(unittest.TestCase):
     def test_link_labels_accept_nested_and_escaped_brackets_but_not_escaped_openers(self):
         links = load_script('audit_link_labels', 'check-links.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source = root / 'source.md'
             source.write_text('[nested [label]](missing-one.md)\n'
                               '[escaped \\] label](missing-two.md)\n'
@@ -24,8 +21,7 @@ class AuditToolingRegressions(unittest.TestCase):
 
     def test_link_queries_do_not_change_the_file_or_heading_dependency(self):
         links = load_script('audit_link_queries', 'check-links.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             target = root / 'guide.md'
             target.write_text('# Guide\n')
             source = root / 'source.md'
@@ -37,8 +33,7 @@ class AuditToolingRegressions(unittest.TestCase):
 
     def test_root_links_and_network_urls_have_distinct_dependencies(self):
         links = load_script('audit_root_links', 'check-links.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             docs = root / 'Docs'
             docs.mkdir()
             target = docs / 'README.md'
@@ -62,8 +57,7 @@ class AuditToolingRegressions(unittest.TestCase):
 
     def test_heading_anchors_follow_rendered_markup_and_preserve_hyphens(self):
         links = load_script('audit_heading_anchors', 'check-links.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             target = root / 'guide.md'
             target.write_text('# [Read the guide](other.md)\n## _Quick_ start\n'
                               '## Two  spaces -- and-hyphens\n## <em>Rendered</em> &amp; ready\n'
@@ -77,8 +71,7 @@ class AuditToolingRegressions(unittest.TestCase):
 
     def test_documentation_code_spans_are_examples_not_link_dependencies(self):
         links = load_script('audit_links_code', 'check-links.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source = root / 'source.md'
             missing = root / 'missing.md'
             source.write_text('Use `[label](missing.md)` as syntax.\n'
@@ -99,8 +92,7 @@ class AuditToolingRegressions(unittest.TestCase):
 
     def test_parenthesized_link_destinations_keep_headings_and_inbound_coverage(self):
         links = load_script('audit_links_parentheses', 'check-links.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             target = root / 'guide(draft(v2)).md'
             target.write_text('# Guide\n')
             source = root / 'source.md'
@@ -131,8 +123,7 @@ app.descendants(matching: .any)[
 app.buttons[AccessibilityID.playButton].tap()
 '''
         self.assertEqual(list(checker.raw_queries(source)), [(7, 'actual'), (10, 'raw-actual')])
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             ids = root / 'AccessibilityID.swift'
             ids.write_text('''public enum AccessibilityID {
 public static let play = "play"

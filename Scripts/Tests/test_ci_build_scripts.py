@@ -9,14 +9,13 @@ import tempfile
 import time
 import unittest
 
-from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable, write_json
+from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable, write_json, temporary_path
 
 from pathlib import Path
 
 class CIBuildScriptTests(ScriptRegressionTestCase):
     def test_deploy_wrapper_handles_empty_optional_arrays_on_system_bash(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             (scripts / 'lib').mkdir(parents=True)
             (scripts / 'test-deploy.sh').write_text((ROOT / 'Scripts/test-deploy.sh').read_text())

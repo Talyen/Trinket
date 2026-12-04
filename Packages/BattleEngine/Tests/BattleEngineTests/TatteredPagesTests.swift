@@ -10,10 +10,7 @@ struct TatteredPagesTests {
         let affix = try #require(GameContent.itemAffixDefinition(matching: "tattered_pages"))
         var profile = CombatModifierProfile.zero
         affix.astral.triggers.apply(to: &profile)
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
         battle.heroDeck = CombatDeck(abilities: [.slash, .bash, .block])
         for _ in 0 ..< 2 {
             DefensePoolEngine.set(block, on: battle.enemy, in: &battle)
@@ -25,11 +22,10 @@ struct TatteredPagesTests {
 
     @Test func `direct Burn hits each draw without a turn gate`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroModifiers: .withTriggers {
                 $0.burnDamageDrawChancePercent = 1
                 $0.criticalChanceBonus = -1
-            }, appliesFightPacing: false,
+            },
         )
         battle.heroDeck = CombatDeck(abilities: [.slash, .bash])
         for _ in 0 ..< 2 {
@@ -39,10 +35,7 @@ struct TatteredPagesTests {
     }
 
     @Test func `natural Burn tick and each detonation pulse can draw`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: .withTriggers { $0.burnDamageDrawChancePercent = 1 }, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: .withTriggers { $0.burnDamageDrawChancePercent = 1 })
         battle.heroDeck = CombatDeck(abilities: [.slash, .bash, .block, .slash, .block])
         let burn = ActiveEffect(id: 1, effect: .burn(8), remainingTurns: 0, sourceActorID: battle.hero.id)
         CombatExecutor.run { await EffectHandlers.advanceTurn(burn, on: battle.enemy, in: &battle) }
@@ -56,11 +49,10 @@ struct TatteredPagesTests {
 
     @Test func `a mirrored Burn packet rolls once without recursive draw damage`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroModifiers: .withTriggers {
                 $0.burnDamageDrawChancePercent = 1
                 $0.bleedProcsBurnChancePercent = 1
-            }, appliesFightPacing: false,
+            },
         )
         battle.heroDeck = CombatDeck(abilities: [.slash, .bash])
         _ = battle.resolveTestDamage(5, keyword: .bleed, options: .resolvedPeriodic)
@@ -71,7 +63,7 @@ struct TatteredPagesTests {
         let affix = try #require(GameContent.itemAffixDefinition(matching: "tattered_pages"))
         var profile = CombatModifierProfile.zero
         affix.basic.triggers.apply(to: &profile)
-        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
         battle.heroDeck = CombatDeck(abilities: [.slash])
         let health = battle.health(of: battle.hero)
         let events = battle.recordingEvents { battle in await CombatTriggerEngine.atPlayerTurnStart(in: &battle) }
@@ -80,9 +72,7 @@ struct TatteredPagesTests {
     }
 
     @Test func `elemental reaction Burn does not trigger a damage rider`() throws {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroModifiers: .withTriggers { $0.burnDamageDrawChancePercent = 0.10 }, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: .withTriggers { $0.burnDamageDrawChancePercent = 0.10 })
         battle.heroDeck = CombatDeck(abilities: [.slash])
         battle.rng = try BattleTestFixtures.rngSelectingChance(0.10, succeeds: true)
         let originalRNG = battle.rng
@@ -92,9 +82,7 @@ struct TatteredPagesTests {
     }
 
     @Test func `zero and non Burn damage do not roll`() throws {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroModifiers: .withTriggers { $0.burnDamageDrawChancePercent = 0.10 }, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: .withTriggers { $0.burnDamageDrawChancePercent = 0.10 })
         battle.heroDeck = CombatDeck(abilities: [.slash])
         battle.rng = try BattleTestFixtures.rngSelectingChance(0.10, succeeds: true)
         let originalRNG = battle.rng

@@ -137,7 +137,7 @@ extension UniqueCollectionTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: 200, maxMana: 12),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 2000),
             heroModifiers: owner == .hero ? profile : .zero,
-            companionModifiers: owner == .companion ? profile : .zero, appliesFightPacing: false,
+            companionModifiers: owner == .companion ? profile : .zero,
         )
         if !heroDeck.isEmpty {
             context.heroDeck = CombatDeck(abilities: heroDeck)
@@ -149,7 +149,7 @@ extension UniqueCollectionTests {
     }
 
     private func galeAttack(id: String = "strike", keyword: Keyword = .physical) -> Ability {
-        Ability(id: id, name: id, tier: .basic, directDamage: 2, damageKeyword: keyword, criticalChanceBonus: -1)
+        Ability.testAttack(id, id: id, criticalChanceBonus: -1, hits: .init(2, keyword: keyword))
     }
 
     private func galeSupport(id: String) -> Ability {

@@ -4,18 +4,16 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import tempfile
 import unittest
 
-from script_test_support import fake_toolchain, run_captured, write_executable
+from script_test_support import fake_toolchain, run_captured, write_executable, temporary_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class BuildArtifactTests(unittest.TestCase):
     def test_product_archive_preserves_executables_and_excludes_build_state(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             products = root / "Build/Products"
             executable = products / "Debug-iphonesimulator/Trinket.app/Trinket"
             executable.parent.mkdir(parents=True)
@@ -55,8 +53,7 @@ class BuildArtifactTests(unittest.TestCase):
                 self.assertFalse((restored / path).exists(), path)
 
     def test_product_archive_fails_when_tar_or_compression_fails(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Build/Products").mkdir(parents=True)
             tools = root / "bin"
             tools.mkdir()
@@ -73,8 +70,7 @@ class BuildArtifactTests(unittest.TestCase):
                     executable.unlink()
 
     def test_ci_pruning_retains_incremental_state_and_rejects_foreign_directories(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / "Scripts"
             scripts.mkdir()
             shutil.copy2(ROOT / "Scripts/prune-derived-data-cache.sh", scripts)
@@ -125,8 +121,7 @@ class BuildArtifactTests(unittest.TestCase):
                         saved.rename(target)
 
     def test_storekit_change_invalidates_test_reuse(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Scripts").mkdir()
             for name in ("build-freshness.sh", "build-inputs.env", "build-metadata.py", "internal/cli.py",
                          "lib/generated-paths.sh", "config/generated-paths.tsv"):

@@ -10,7 +10,7 @@ struct DoTMechanicsTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 10),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 10),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 10),
-            heroHealth: 1, appliesFightPacing: false,
+            heroHealth: 1,
         )
         battle.roster.mutateRuntime(for: battle.hero) { $0.hasConsumedDeathsDoor = true }
 
@@ -135,7 +135,6 @@ struct DoTMechanicsTests {
     @Test(arguments: [0, 10, 20])
     func `poison leech requires restored health for followups`(health: Int) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 100,
             heroMaxMana: 5,
             heroMana: 0,
             heroModifiers: CombatModifierProfile.withTriggers {
@@ -143,11 +142,10 @@ struct DoTMechanicsTests {
                 $0.poisonDamageLeechChancePercent = 1
                 $0.leechRestoreManaFlat = 2
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         let hero = battle.roster.hero.combatant
         battle.roster.mutateRuntime(for: hero) { $0.currentHealth = health }
-        let events = battle.recordingResult { context in context.resolveTestDamage(4, keyword: .poison, options: .reaction()) }.events
+        let events = battle.recordTestDamage(4, keyword: .poison, options: .reaction()).events
 
         #expect(battle.roster.hero.currentMana == (health == 10 ? 2 : 0))
         #expect(battle.roster.hero.currentHealth == (health == 10 ? 12 : health))
@@ -189,7 +187,7 @@ struct DoTMechanicsTests {
                 $0.onBleedDamageNextBasicCritBonus = 0.35
                 $0.onBleedDamageHealSelf = 2
             },
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.roster.mutateRuntime(for: battle.hero) { $0.currentHealth = 10 }
         battle.roster.setActiveEffects(
@@ -207,10 +205,13 @@ struct DoTMechanicsTests {
 
     @Test(arguments: [(4, [1, 2, 3, 4, 4]), (0, [1, 2, 3, 4, 5])])
     func `damage ramp grows each round with optional cap and matching keyword`(cap: Int, amounts: [Int]) throws {
-        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: .withTriggers {
-            $0.burnDamageRampPerRound = 1
-            $0.burnDamageRampCap = cap
-        })
+        var battle = BattleStateTestFactory.makeMinimalBattle(
+            heroModifiers: .withTriggers {
+                $0.burnDamageRampPerRound = 1
+                $0.burnDamageRampCap = cap
+            },
+            appliesFightPacing: true,
+        )
         for (index, expected) in amounts.enumerated() {
             CombatExecutor.run { await CombatTriggerEngine.atPlayerTurnStart(in: &battle) }
             let runtime = try #require(battle.roster.runtime(for: battle.hero))
@@ -285,14 +286,13 @@ struct DoTMechanicsTests {
 
     @Test func `burn damage and ticks restore mana within threshold and per-turn cap`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 100, heroMaxMana: 5, heroMana: 0,
+            heroMaxMana: 5, heroMana: 0,
             heroModifiers: CombatModifierProfile.withTriggers {
                 $0.criticalChanceBonus = -1
                 $0.burnDamageManaRestoreThreshold = 4
                 $0.onBurnDamageRestoreManaPerTurnCap = 2
                 $0.onBurnDamageRestoreManaFlat = 1
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         // Below threshold (3 < 4) does not restore mana.
         #expect(battle.resolveTestDamage(3, keyword: .burn).healthLost == 3)

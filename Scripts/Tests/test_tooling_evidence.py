@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 from performance_test_support import report
 from internal.performance.performance_model import load_results_reports
 from internal.profile_exports import BoundedLog
@@ -33,8 +33,7 @@ class ToolingEvidenceTests(unittest.TestCase):
         return status, json.loads(output.read_text())
 
     def test_collection_failure_survives_into_comparison(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / 'capture.log').write_text(collect.MARKER + json.dumps(report()) + '\n' + collect.MARKER + '{broken}\n')
             status, payload = self.collect_reports(root)
             self.assertEqual(status, 1)
@@ -44,8 +43,7 @@ class ToolingEvidenceTests(unittest.TestCase):
             self.assertEqual(load_results_reports({'reports': [report()]}), [report()])
 
     def test_unreadable_log_does_not_erase_other_measurements(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / 'good.log').write_text(collect.MARKER + json.dumps(report()) + '\n')
             (root / 'broken.log').symlink_to(root / 'missing')
             status, payload = self.collect_reports(root)
@@ -63,8 +61,7 @@ class ToolingEvidenceTests(unittest.TestCase):
             command.assert_not_called()
 
     def test_untracked_build_configuration_and_scripts_have_content_hashes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             sources = [root / ('input' + suffix) for suffix in ('.yml', '.yaml', '.plist', '.xcconfig', '.mjs', '.rb')]
             for source in sources:
                 source.write_text('build input')
@@ -119,8 +116,7 @@ class ToolingEvidenceTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), b'important diagnostics')
 
     def test_unchanged_timestamp_restore_does_not_write_metadata(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source = root / 'source.swift'
             source.write_text('let x = 1')
             with patch.object(source_times, 'inputs', return_value=[('source.swift', source)]), patch('builtins.print'):

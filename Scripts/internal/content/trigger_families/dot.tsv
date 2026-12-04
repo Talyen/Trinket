@@ -1,19 +1,19 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 redline	Bool
 bleedHalvesAfterExpiration	Bool
 burnAndBleedShareDamageBonuses	Bool
-burnDecaySlowPercent	Double
+burnDecaySlowPercent	Double					burn_decay_slow:
 poisonDecaySlowPercent	Double
-poisonDecayIncreaseChance	Double			6
-onBleedApplyPoison	Int			3
-onBurnApplyPoison	Int			4
-onBleedDealBurnDamage	Int			5
+poisonDecayIncreaseChance	Double			6		poison_decay_increase_chance:
+onBleedApplyPoison	Int			3		on_bleed_apply_poison:
+onBurnApplyPoison	Int			4		on_burn_apply_poison:
+onBleedDealBurnDamage	Int			5		on_bleed_deal_burn_damage:
 onBleedDealPoisonChancePercent	Double			53
 onBurnDealPoisonChancePercent	Double			54
 onBleedDealBurnChancePercent	Double			55
 onBurnDamageDetonateBleedChancePercent	Double
 poisonStunChancePercent	Double
-freezeDamageWhileBurningBonus	Int			7
+freezeDamageWhileBurningBonus	Int			7		freeze_damage_while_burning:
 bleedConsumesPoison	Bool
 bleedApplicationTicksExisting	Bool
 onBleedAppliedToBleedingDealDamage	Int
@@ -31,9 +31,9 @@ criticalOnBleedingDetonateBleed	Bool
 criticalOnBleedingDetonateBleedChance	Double	max
 criticalDetonateBleedAndPoison	Bool
 onBurnDamageDetonateBleed	Bool
-freezeDamageLeech	Bool
-poisonAttackLeech	Bool				On/off rule with no rollable magnitude.
-bleedDamageGoldFlat	Int			44
+freezeDamageLeech	Bool					freeze_damage_leech
+poisonAttackLeech	Bool				On/off rule with no rollable magnitude.	poison_attack_leech
+bleedDamageGoldFlat	Int			44		on_bleed_damage_gold:
 burnDamageRampPerRound	Int
 burnDamageRampCap	Int	max
 bleedDamageRampPerRound	Int

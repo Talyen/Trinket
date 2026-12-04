@@ -12,7 +12,7 @@ struct EnemyActionCadenceRegressionTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 1000),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 1000),
             enemy: enemy.combatant,
-            heroModifiers: .withTriggers { $0.dodgeChanceBonus = -1 }, appliesFightPacing: false,
+            heroModifiers: .withTriggers { $0.dodgeChanceBonus = -1 },
         )
         let health = battle.health(of: battle.enemy)
         _ = battle.performTestAction(ability, from: .enemy, to: .hero)
@@ -20,13 +20,13 @@ struct EnemyActionCadenceRegressionTests {
         #expect(battle.health(of: battle.hero) < 1000)
     }
 
-    private let basic = Ability(id: "cadence-basic", name: "Basic", tier: .basic, directDamage: 1)
-    private let skill = Ability(id: "cadence-skill", name: "Skill", tier: .skill, directDamage: 1)
+    private let basic = Ability.testAttack("Basic", id: "cadence-basic", hits: .init(1))
+    private let skill = Ability.testAttack("Skill", id: "cadence-skill", tier: .skill, hits: .init(1))
 
     @Test func `dodged enemy attack advances the ability cadence`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyAbilities: [basic, skill], heroMaxHealth: 100, companionMaxHealth: 100,
-            companionModifiers: .withTriggers { $0.negateFirstEnemyAttack = true }, dealOpeningHand: false, appliesFightPacing: false,
+            companionModifiers: .withTriggers { $0.negateFirstEnemyAttack = true },
         )
 
         let dodged = battle.recordingEvents { context in await BattleCardCombatEngine.resolveEnemyTurn(context: &context) }

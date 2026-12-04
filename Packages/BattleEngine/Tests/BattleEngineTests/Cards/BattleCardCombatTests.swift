@@ -9,6 +9,7 @@ struct BattleCardCombatTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.slash, .heal, .avatarOfJustice],
             companionAbilities: [.bash, .serratedEdge, .bloodthorn],
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.hand = BattleHand()
         let card = BattleCardCombatEngine.deal(.slash, owner: .hero, context: &battle)
@@ -23,7 +24,9 @@ struct BattleCardCombatTests {
 
     @Test(arguments: [1, 2, 3])
     func `dark pact requires health even at deaths door`(health: Int) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [.darkPact, .slash, .heal])
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(
+            heroAbilities: [.darkPact, .slash, .heal], dealOpeningHand: true, appliesFightPacing: true,
+        )
         battle.roster.mutateRuntime(for: battle.hero) {
             $0.currentHealth = health
             $0.hasConsumedDeathsDoor = true
@@ -50,6 +53,7 @@ struct BattleCardCombatTests {
             heroAbilities: [.darkPact, .slash, .heal, .smite],
             companionAbilities: [.bash, .serratedEdge, .bloodthorn],
             enemyMaxHealth: 500,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.heroDeck.putOnBottom(.heal)
         battle.heroDeck.putOnBottom(.smite)
@@ -81,8 +85,8 @@ struct BattleCardCombatTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.slash, .heal, .avatarOfJustice],
             companionAbilities: [.bash, .serratedEdge, .bloodthorn],
-            enemyAbilities: [],
             enemyMaxHealth: 500,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         while battle.hand.count < BattleHand.maxSize {
             let owner: BattleParticipant = battle.hand.count.isMultiple(of: 2) ? .hero : .companion
@@ -104,6 +108,7 @@ struct BattleCardCombatTests {
             heroAbilities: [.slash, .heal, .avatarOfJustice],
             companionAbilities: [.bash, .serratedEdge, .bloodthorn],
             enemyMaxHealth: 500,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.hand = BattleHand()
         battle.nextCardID += 1
@@ -130,6 +135,7 @@ struct BattleCardCombatTests {
             heroAbilities: [.slash],
             companionAbilities: [.bash],
             enemyMaxHealth: 500,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         let visible = BattleCard(id: 1, ability: .slash, owner: .hero)
         let buffered = BattleCard(id: 2, ability: .smite, owner: .hero)
@@ -149,6 +155,7 @@ struct BattleCardCombatTests {
             heroAbilities: [.slash, .heal, .avatarOfJustice],
             companionAbilities: [.bash, .serratedEdge, .bloodthorn],
             enemyMaxHealth: 500,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.hand = BattleHand()
         _ = battle.endTurn()
@@ -163,6 +170,7 @@ struct BattleCardCombatTests {
             heroAbilities: [.slash, .heal, .avatarOfJustice],
             companionAbilities: [.bash, .serratedEdge, .bloodthorn],
             enemyMaxHealth: 500,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.roster.mutateRuntime(for: battle.companion) { $0.currentHealth = 0 }
         battle.hand = BattleHand()
@@ -174,11 +182,7 @@ struct BattleCardCombatTests {
     }
 
     @Test func `end of round advances effects once`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [],
-            companionAbilities: [],
-            enemyAbilities: [],
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: true, appliesFightPacing: true)
         battle.roster.setActiveEffects(
             [ActiveEffect(id: 1, effect: .burn(4), remainingTurns: 0)],
             for: battle.enemy,
@@ -192,7 +196,9 @@ struct BattleCardCombatTests {
     }
 
     @Test func `dead owner cards are unplayable`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [.slash], companionAbilities: [.bash])
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(
+            heroAbilities: [.slash], companionAbilities: [.bash], dealOpeningHand: true, appliesFightPacing: true,
+        )
         battle.roster.mutateRuntime(for: battle.hero) { $0.currentHealth = 0 }
         let heroCard = try #require(battle.hand.cards.first { $0.owner == .hero })
         try #expect(!battle.isCardPlayable(heroCard))
@@ -240,6 +246,7 @@ extension BattleCardCombatTests {
                 $0.everyNTurnsStunBuildupInterval = 1
                 $0.everyNTurnsStunBuildupAmount = 100
             },
+            appliesFightPacing: true,
         )
         battle.turnCount = opening ? 1 : 0
         battle.turnState = opening ? .opening([]) : .playerTurn
@@ -253,6 +260,7 @@ extension BattleCardCombatTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             heroEffects: [ActiveEffect(id: 1, effect: .controlMeter(.stun, 10, 10), remainingTurns: 0)],
             companionModifiers: .withTriggers { $0.autoCleanseTeamPerTurn = 1 },
+            appliesFightPacing: true,
         )
         battle.turnState = opening ? .opening([]) : .playerTurn
         _ = opening ? battle.drawOpeningHand() : battle.endTurn()
@@ -351,7 +359,7 @@ extension BattleCardCombatTests {
     }
 
     @Test func `pack tactics draws one manual card from survivor deck`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         battle.roster.companion.currentHealth = 0
         battle.heroDeck = CombatDeck(abilities: [.block, .block])
         battle.companionDeck = CombatDeck(abilities: [.slash])
@@ -371,6 +379,7 @@ extension BattleCardCombatTests {
                 heroAbilities: [.maul, .smite, .hemorrhage],
                 companionAbilities: [.bash, .serratedEdge, .bloodthorn],
                 rngSeed: seed,
+                dealOpeningHand: true, appliesFightPacing: true,
             )
             #expect(battle.hand.count == 3)
             #expect(battle.hand.buffer.isEmpty)
@@ -410,6 +419,7 @@ extension BattleCardCombatTests {
     @Test func `End Turn settles the round and Mana before returning playable cards`() throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.slash], enemyMaxHealth: 1000, heroMaxMana: 10, heroMana: 0,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         let card = try #require(battle.hand.cards.first)
         battle.endTurn()

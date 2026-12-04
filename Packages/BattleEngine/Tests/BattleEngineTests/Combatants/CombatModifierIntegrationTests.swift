@@ -10,7 +10,7 @@ struct CombatModifierIntegrationTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 200),
             heroModifiers: .withTriggers { $0.ignoreEnemyMitigationPercent = ignored },
-            enemyModifiers: .init(incomingDamageReductionPercent: 0.8), appliesFightPacing: false,
+            enemyModifiers: .init(incomingDamageReductionPercent: 0.8),
         )
         let outcome = battle.resolveTestDamage(100, options: .reaction())
         #expect(outcome.healthLost == CombatRounding.scaled(100, multiplier: 1 - 0.8 * (1 - ignored)))
@@ -24,7 +24,7 @@ struct CombatModifierIntegrationTests {
             var battle = BattleStateTestFactory.makeMinimalBattle(
                 enemy: CombatantFixtures.passiveEnemy(maxHealth: 200),
                 heroModifiers: .withTriggers { $0.ignoreEnemyMitigationPercent = ignored },
-                enemyModifiers: defender, appliesFightPacing: false,
+                enemyModifiers: defender,
             )
             let outcome = battle.resolveTestDamage(damage, options: .reaction())
             #expect(outcome.healthLost == expected)
@@ -46,7 +46,7 @@ struct CombatModifierIntegrationTests {
             hero: hero, companion: companion,
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 200),
             heroModifiers: owner == .hero ? build.modifiers : .zero,
-            companionModifiers: owner == .companion ? build.modifiers : .zero, appliesFightPacing: false,
+            companionModifiers: owner == .companion ? build.modifiers : .zero,
         )
         let outcome = battle.resolveTestDamage(
             10,
@@ -63,7 +63,7 @@ struct CombatModifierIntegrationTests {
             BattleStateTestFactory.makeMinimalBattle(
                 enemy: CombatantFixtures.passiveEnemy(maxHealth: 200),
                 heroModifiers: .withTriggers { $0.leechIgnoresMitigation = leechPierce },
-                enemyModifiers: .init(incomingDamageReductionPercent: 0.8), appliesFightPacing: false,
+                enemyModifiers: .init(incomingDamageReductionPercent: 0.8),
             )
         }
         func dealDamage(leechAbility: Bool, in battle: inout BattleState) -> Int {
@@ -80,9 +80,7 @@ struct CombatModifierIntegrationTests {
     }
 
     @Test func `outermost damage drains every out-of-turn queue`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 200), appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(enemy: CombatantFixtures.passiveEnemy(maxHealth: 200))
         battle.uniques.pendingCounterAttacks = [.init(actorID: battle.hero.id)]
         battle.uniques.pendingBlockAnswerOwners = [.hero]
         _ = battle.resolveTestDamage(10, options: .reaction())

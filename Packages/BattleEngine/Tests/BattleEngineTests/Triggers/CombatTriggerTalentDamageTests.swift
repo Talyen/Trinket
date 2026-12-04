@@ -8,9 +8,7 @@ struct CombatTriggerTalentDamageTests {
     @Test func `warning bark grants dodge only to allies with block while the retriever lives`() {
         let profile = CombatantTalentCatalog.profile(for: ["golden_retriever_block_t2_2"])
         #expect(!profile.triggers.negateFirstEnemyAttack)
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile, appliesFightPacing: true)
         func chance(_ target: Combatant) -> Double {
             DamagePipeline.dodgeChance(for: target, attackerID: battle.enemy.id, in: battle)
         }
@@ -31,9 +29,8 @@ struct CombatTriggerTalentDamageTests {
     @Test(arguments: [9, 10, 11])
     func `high altitude only adds dodge above half health`(health: Int) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionMaxHealth: 20,
             companionModifiers: .withTriggers { $0.dodgeChanceAboveHalfHealthBonus = 0.15 },
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.roster.mutateRuntime(for: battle.companion) { $0.currentHealth = health }
         let hit = DamageResolutionState(
@@ -172,10 +169,7 @@ struct CombatTriggerTalentDamageTests {
             heroModifiers: heroHasAura ? aura(named: "Damnation") : .zero,
             companionModifiers: aura(named: "Intense Heat"), dealOpeningHand: false,
         )
-        let hit = battle.recordingResult { context in context.resolveTestDamage(
-            20,
-            options: .effect(scaling: .items, accuracy: .unavoidable),
-        ) }
+        let hit = battle.recordTestDamage(20, options: .effect(scaling: .items, accuracy: .unavoidable))
         #expect(hit.value.healthLost == (heroHasAura ? 30 : 25))
         #expect(hit.events.contains { $0.abilityName == "Intense Heat" && $0.kind == .ability })
         if heroHasAura {
@@ -186,7 +180,7 @@ struct CombatTriggerTalentDamageTests {
     @Test func `prey on the weak uses hero talent on companion hits`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             heroModifiers: .withTriggers { $0.companionDamageVsPoisonedBonus = 2 },
             dealOpeningHand: false,
         )
@@ -198,7 +192,7 @@ struct CombatTriggerTalentDamageTests {
     @Test func `radiant health buffs hero hits while companion is full health`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             companionModifiers: .withTriggers { $0.partyDamageBonusWhileCompanionFullHealth = 2 },
             dealOpeningHand: false,
         )
@@ -212,7 +206,7 @@ extension CombatTriggerTalentDamageTests {
     func `enrage boosts only party attacks`(enemySource: Bool, attackHit: Bool, expectedDamage: Int) {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             companionModifiers: .withTriggers {
                 $0.partyAllStatsBonusBelowHealthThreshold = 0.5
                 $0.partyAllStatsBonusBelowHealthAmount = 3

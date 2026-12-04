@@ -1,4 +1,4 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 negateFirstEnemyAttack	Bool
 attackDelayEnemyTurnChancePercent	Double
 bleedingEnemyActionSkipChancePercent	Double

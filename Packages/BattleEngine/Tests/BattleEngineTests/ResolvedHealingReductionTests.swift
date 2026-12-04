@@ -30,7 +30,7 @@ struct ResolvedHealingReductionTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
             enemy: CombatantFixtures.passiveEnemy(abilities: [.serratedEdge]),
-            companionModifiers: profile, appliesFightPacing: false,
+            companionModifiers: profile,
         )
         _ = battle.performTestAction(.serratedEdge, from: .enemy, to: .hero)
         #expect(battle.activeEffects(of: battle.hero).contains { $0.effect == .healingReductionPercent(0.5, 3) })
@@ -61,7 +61,7 @@ struct ResolvedHealingReductionTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
             enemy: CombatantFixtures.passiveEnemy(abilities: [.serratedEdge]),
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         for target in heroSapped ? [battle.hero, battle.companion] : [battle.companion] {
             BattleTurnEngine.performAction(

@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-from script_test_support import ScriptRegressionTestCase
-from pathlib import Path
-import tempfile
+from script_test_support import ScriptRegressionTestCase, temporary_path
 from unittest.mock import patch
 from internal.content import stages
 
@@ -47,8 +45,7 @@ class CodegenStagesTests(ScriptRegressionTestCase):
                 stages.validate_stage_rows(rows, **catalog)
 
     def test_encounter_and_art_validation_observes_edits_without_cache_reset(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             mystery = root / "Mystery"
             mystery.mkdir()
             art = root / "art.tsv"

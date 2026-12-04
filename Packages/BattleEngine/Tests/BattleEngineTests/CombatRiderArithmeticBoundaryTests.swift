@@ -7,7 +7,7 @@ import TrinketCore
 struct CombatRiderArithmeticBoundaryTests {
     @Test func `converted Thorns combines typed flat defenses without overflowing`() {
         let profile = CombatModifierProfile(damageTakenFlat: [.physical: Int.max, .thorns: 1])
-        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
         var operation = DamageOperation.reaction()
         operation.isThornsDamage = true
 
@@ -23,7 +23,8 @@ struct CombatRiderArithmeticBoundaryTests {
             heroModifiers: .withTriggers {
                 $0.partyBasicAttackHolyBonus = Int.max
                 $0.criticalChanceBonus = -1
-            }, companionModifiers: .withTriggers { $0.partyBasicAttackHolyBonus = 1 }, appliesFightPacing: false,
+            },
+            companionModifiers: .withTriggers { $0.partyBasicAttackHolyBonus = 1 },
         )
 
         let outcome = battle.resolveTestDamage(1, options: .attack(tier: .basic, accuracy: .unavoidable))
@@ -39,7 +40,7 @@ struct CombatRiderArithmeticBoundaryTests {
                 $0.onAttackStealGold = Int.max
                 $0.stealGoldBonusVsPoisoned = 1
                 $0.criticalChanceBonus = -1
-            }, appliesFightPacing: false,
+            },
         )
 
         _ = battle.resolveTestDamage(1, options: .attack(accuracy: .unavoidable))
@@ -54,7 +55,8 @@ struct CombatRiderArithmeticBoundaryTests {
             heroModifiers: .withTriggers {
                 $0.bleedingEnemyAttackDealDamage = Int.max
                 $0.criticalChanceBonus = -1
-            }, companionModifiers: .withTriggers { $0.bleedingEnemyAttackDealDamage = 1 }, appliesFightPacing: false,
+            },
+            companionModifiers: .withTriggers { $0.bleedingEnemyAttackDealDamage = 1 },
         )
 
         CombatExecutor.run { await CombatTriggerEngine.beforeEnemyAttackBleedReactions(in: &battle) }
@@ -67,7 +69,7 @@ struct CombatRiderArithmeticBoundaryTests {
         profile.triggers.bleedingEnemyActionSkipChancePercent = 0.5
         var battle = BattleStateTestFactory.makeMinimalBattle(
             enemyEffects: [ActiveEffect(id: 1, effect: .bleed(1), remainingTurns: 2)],
-            heroModifiers: profile, companionModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile, companionModifiers: profile,
         )
 
         let outcome = battle.recordingResult { battle in
@@ -84,7 +86,7 @@ struct CombatRiderArithmeticBoundaryTests {
             heroModifiers: .withTriggers {
                 $0.cleanseDodgeChanceBonus = 0.25
                 $0.cleanseDodgeChanceBonusTurns = Int.max
-            }, appliesFightPacing: false,
+            },
         )
         battle.turnCount = 2
         let source = battle.hero

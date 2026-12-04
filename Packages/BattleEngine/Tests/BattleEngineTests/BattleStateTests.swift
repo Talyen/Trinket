@@ -24,7 +24,7 @@ struct BattleStateTests {
         try #expect(!(battle.isCompanionAlive))
 
         let heroID = battle.hero
-        _ = battle.resolveTestDamage(5, to: heroID, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(5, to: heroID, options: .flatUnavoidableHit)
         try #expect(battle.health(of: battle.hero) == 1)
         try #expect(battle.activeEffects(of: battle.hero).contains { $0.effect.kind == .deathsDoor })
         try #expect(!(battle.isPartyDefeated))
@@ -34,28 +34,28 @@ struct BattleStateTests {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 3),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 3),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
         )
         let heroID = battle.hero
         let companionID = battle.companion
 
-        _ = battle.resolveTestDamage(3, to: heroID, options: .attack(scaling: .flat, accuracy: .unavoidable))
-        _ = battle.resolveTestDamage(3, to: companionID, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(3, to: heroID, options: .flatUnavoidableHit)
+        _ = battle.resolveTestDamage(3, to: companionID, options: .flatUnavoidableHit)
         try #expect(!(battle.isPartyDefeated))
 
         for _ in 0 ..< BattleTiming.deathsDoorDurationTurns {
             _ = battle.endTurn()
         }
 
-        _ = battle.resolveTestDamage(3, to: heroID, options: .attack(scaling: .flat, accuracy: .unavoidable))
-        _ = battle.resolveTestDamage(3, to: companionID, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(3, to: heroID, options: .flatUnavoidableHit)
+        _ = battle.resolveTestDamage(3, to: companionID, options: .flatUnavoidableHit)
 
         try #expect(!(battle.isPartyDefeated))
 
         _ = battle.endTurn()
 
-        _ = battle.resolveTestDamage(3, to: heroID, options: .attack(scaling: .flat, accuracy: .unavoidable))
-        _ = battle.resolveTestDamage(3, to: companionID, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(3, to: heroID, options: .flatUnavoidableHit)
+        _ = battle.resolveTestDamage(3, to: companionID, options: .flatUnavoidableHit)
 
         try #expect(battle.isPartyDefeated)
     }
@@ -126,12 +126,7 @@ struct BattleStateTests {
         )
         let source = battle.hero
         let target = battle.enemy
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .shield(.block, 5),
-            source: source,
-            target: target,
-            battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.shield(.block, 5), source: source, target: target)
         try #expect(outcome.didApply)
         let ids = battle.activeEffects(of: battle.enemy).map(\.id)
         try #expect(Set(ids).count == ids.count)

@@ -8,11 +8,13 @@ struct CombatBoundaryRegressionTests {
     @Test func `Mana restoration cannot reward a defeated recipient`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: 3),
-            heroHealth: 0, heroMana: 0, heroModifiers: .withTriggers {
+            heroHealth: 0, heroMana: 0,
+            heroModifiers: .withTriggers {
                 $0.livingConduit = true
                 $0.excessManaRestorationBlock = true
                 $0.gainManaBlockFlat = 3
             },
+            appliesFightPacing: true,
         )
 
         let events = battle.recordingEvents { battle in await battle.restoreManaEmitting(5, to: battle.hero, abilityName: "Restore") }
@@ -26,9 +28,7 @@ struct CombatBoundaryRegressionTests {
 
     @Test(arguments: [false, true])
     func `phoenix feather revival retains card feedback identity`(automatic: Bool) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         battle.roster.companion.currentHealth = 0
         let events: [ActionEvent]
         if automatic {
@@ -56,12 +56,11 @@ struct CombatBoundaryRegressionTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: 3),
             companion: CombatantFixtures.passiveCompanion(maxMana: 3),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 10, enemyHealth: 1, heroMana: 0, companionMana: 0,
             heroModifiers: .withTriggers {
                 $0.onGainManaHealFlat = 1
                 $0.onHealDealHoly = 1
-            }, appliesFightPacing: false,
+            },
         )
         battle.roster.enemy.hasConsumedDeathsDoor = true
 

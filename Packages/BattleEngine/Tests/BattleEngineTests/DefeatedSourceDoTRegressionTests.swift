@@ -9,21 +9,20 @@ struct DefeatedSourceDoTRegressionTests {
     func `lingering Burn rewards only its living source while preserving ally reactions`(survives: Bool, detonates: Bool) {
         let burn = ActiveEffect(id: 100, effect: .burn(8), remainingTurns: 0, sourceActorID: "hero")
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20, maxMana: 3),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            hero: CombatantFixtures.passiveHero(maxMana: 3),
             enemyEffects: [burn], heroHealth: survives ? 20 : 0, companionHealth: 5,
-            heroMana: 0, heroModifiers: .withTriggers {
+            heroMana: 0,
+            heroModifiers: .withTriggers {
                 $0.criticalChanceBonus = -1
                 $0.onBurnDamageHealLowestAllyFlat = 2
                 $0.onBurnDamageGainBlock = 3
                 $0.onBurnDamageRestoreManaFlat = 1
-            }, companionModifiers: .withTriggers { $0.onAllyBurnDamageGainBlock = 1 }, appliesFightPacing: false,
+            },
+            companionModifiers: .withTriggers { $0.onAllyBurnDamageGainBlock = 1 },
         )
 
         if detonates {
-            _ = EffectHandlersTestSupport.dispatch(
-                .detonateDoT(.burn, 1), source: battle.hero, target: battle.enemy, battle: &battle,
-            )
+            _ = battle.applyTestEffect(.detonateDoT(.burn, 1), target: battle.enemy)
         } else {
             CombatExecutor.run { await EffectHandlers.advanceTurn(burn, on: battle.enemy, in: &battle) }
         }
@@ -41,20 +40,17 @@ struct DefeatedSourceDoTRegressionTests {
         let burn = ActiveEffect(id: 100, effect: .burn(8), remainingTurns: 0, sourceActorID: "hero")
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: 10),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             enemyEffects: [burn], heroMana: 0,
             heroModifiers: .withTriggers {
                 $0.onBurnDamageRestoreManaFlat = 1
                 $0.onBurnTickHolyDamage = 5
                 $0.onBurnDamageDetonateBleed = true
-            }, appliesFightPacing: false,
+            },
         )
         battle.insertEffect(.bleed(4), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 1)
 
         if detonates {
-            _ = EffectHandlersTestSupport.dispatch(
-                .detonateDoT(.burn, 1), source: battle.hero, target: battle.enemy, battle: &battle,
-            )
+            _ = battle.applyTestEffect(.detonateDoT(.burn, 1), target: battle.enemy)
             #expect(battle.health(of: battle.enemy) == 93)
             #expect(battle.mana(of: battle.hero) == 3)
         } else {
@@ -75,7 +71,7 @@ struct DefeatedSourceDoTRegressionTests {
             enemyEffects: [bleed],
             heroHealth: survives ? 10 : 0,
             heroModifiers: CombatantTalentCatalog
-                .profile(for: ["rogue_bleed_t2_2"]), appliesFightPacing: false,
+                .profile(for: ["rogue_bleed_t2_2"]),
         )
 
         let events = battle.recordingEvents { battle in await EffectHandlers.advanceTurn(
@@ -100,12 +96,7 @@ struct DefeatedSourceDoTRegressionTests {
             profile.triggers.bleedDamageVsBurningFlat = 2
         }
         let bleed = ActiveEffect(id: 100, effect: .bleed(4), remainingTurns: 1, sourceActorID: "hero")
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            enemyEffects: [bleed],
-            heroHealth: 0,
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(enemyEffects: [bleed], heroHealth: 0, heroModifiers: profile)
 
         battle.insertEffect(infected ? .poison(1) : .burn(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
 
@@ -125,8 +116,6 @@ struct DefeatedSourceDoTRegressionTests {
     func `enemy Burn damage heals the enemy rather than player party`() {
         let burn = ActiveEffect(id: 100, effect: .burn(6), remainingTurns: 0, sourceActorID: "enemy")
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroEffects: [burn],
             heroHealth: 15,
             companionHealth: 10,
@@ -135,7 +124,6 @@ struct DefeatedSourceDoTRegressionTests {
                 $0.criticalChanceBonus = -1
                 $0.onBurnDamageHealLowestAllyFlat = 4
             },
-            appliesFightPacing: false,
         )
 
         CombatExecutor.run { await EffectHandlers.advanceTurn(burn, on: battle.hero, in: &battle) }

@@ -113,7 +113,7 @@ extension UniqueCollectionTests {
         battle.resolution.beginAction(BattleActionContext(actor: battle.companion, in: battle), origin: .ability)
         battle.resolution.prepareActionTalents(TalentActionFacts(actorID: battle.companion.id, empoweredByMana: true))
         defer { battle.resolution.endAction() }
-        let options = DamageOperation.attack(scaling: .flat, accuracy: .unavoidable)
+        let options = DamageOperation.flatUnavoidableHit
         battle.resolveTestDamage(10, from: .companion, keyword: .bleed, options: options)
         #expect(battle.health(of: battle.enemy) == (shared ? 1980 : 1990))
     }

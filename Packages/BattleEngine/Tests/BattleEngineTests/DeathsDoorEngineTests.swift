@@ -20,6 +20,7 @@ struct DeathsDoorEngineTests {
             heroEffects: [ActiveEffect(id: 1, effect: .healingReductionPercent(1, 2), remainingTurns: 2)],
             heroHealth: 0,
             companionModifiers: CombatantTalentCatalog.profile(for: ["phoenix_health_t3_1"]),
+            appliesFightPacing: true,
         )
         let events = battle.recordingEvents { battle in await DeathsDoorEngine.resolveAfterDamage(to: battle.hero, in: &battle) }
         #expect(battle.health(of: battle.hero) == 1)
@@ -53,11 +54,7 @@ struct DeathsDoorEngineTests {
     @Test func `trigger on first lethal hit`() throws {
         var context = makeContext(heroHP: 5)
         let hero = context.roster.hero.combatant
-        let outcome = context.recordingResult { context in context.resolveTestDamage(
-            40,
-            to: hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
-        ) }
+        let outcome = context.recordingResult { context in context.resolveTestDamage(40, to: hero, options: .flatUnavoidableHit) }
 
         try #expect(outcome.value.healthLost == 5)
         try #expect(context.roster.health(for: hero) == 1)
@@ -72,11 +69,7 @@ struct DeathsDoorEngineTests {
     @Test func `enemy never triggers`() throws {
         var context = makeContext(enemyHP: 5)
         let enemy = context.roster.enemy.combatant
-        _ = context.resolveTestDamage(
-            5,
-            to: enemy,
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
-        )
+        _ = context.resolveTestDamage(5, to: enemy, options: .flatUnavoidableHit)
 
         try #expect(context.roster.health(for: enemy) == 0)
         try #expect(!(context.roster.isDeathsDoorActive(for: enemy)))
@@ -85,8 +78,8 @@ struct DeathsDoorEngineTests {
     @Test func `protection clamps to one while active`() throws {
         var context = makeContext(heroHP: 5)
         let hero = context.roster.hero.combatant
-        _ = context.resolveTestDamage(5, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
-        _ = context.resolveTestDamage(20, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = context.resolveTestDamage(5, to: hero, options: .flatUnavoidableHit)
+        _ = context.resolveTestDamage(20, to: hero, options: .flatUnavoidableHit)
 
         try #expect(context.roster.health(for: hero) == 1)
         try #expect(context.roster.isDeathsDoorActive(for: hero))
@@ -95,7 +88,7 @@ struct DeathsDoorEngineTests {
     @Test func `expiry round do T does not kill until the following round`() {
         var context = makeContext(heroHP: 5)
         let hero = context.roster.hero.combatant
-        _ = context.resolveTestDamage(5, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = context.resolveTestDamage(5, to: hero, options: .flatUnavoidableHit)
         var effects = context.roster.activeEffects(for: hero)
         let burnID = (effects.map(\.id).max() ?? 0) + 1
         effects.append(ActiveEffect(id: burnID, effect: .burn(8), remainingTurns: 0, sourceActorID: context.enemy.id))
@@ -127,7 +120,7 @@ struct DeathsDoorEngineTests {
         let events = context.recordingResult { observation in observation.resolveTestDamage(
             5,
             to: hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
+            options: .flatUnavoidableHit,
         ) }.events
 
         try #expect(context.roster.health(for: hero) == 1)
@@ -145,13 +138,11 @@ struct DeathsDoorEngineTests {
         battle.roster.hero.hasConsumedDeathsDoor = true
         let hero = battle.hero
 
-        _ = battle.resolveTestDamage(5, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(5, to: hero, options: .flatUnavoidableHit)
         #expect(battle.health(of: hero) == 5)
         #expect(!battle.roster.hero.hasTriggeredSecondWind)
 
-        let events = battle.recordingResult { state in state.resolveTestDamage(
-            1, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable),
-        ) }.events
+        let events = battle.recordingResult { state in state.resolveTestDamage(1, to: hero, options: .flatUnavoidableHit) }.events
         #expect(battle.health(of: hero) > 4)
         #expect(battle.roster.hero.hasTriggeredSecondWind)
         #expect(events.contains { $0.abilityName == "Second Wind" })
@@ -162,8 +153,8 @@ struct DeathsDoorEngineTests {
         let hero = context.roster.hero.combatant
         let companion = context.roster.companion.combatant
 
-        _ = context.resolveTestDamage(3, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
-        _ = context.resolveTestDamage(3, to: companion, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = context.resolveTestDamage(3, to: hero, options: .flatUnavoidableHit)
+        _ = context.resolveTestDamage(3, to: companion, options: .flatUnavoidableHit)
 
         try #expect(context.roster.hasConsumedDeathsDoor(for: hero))
         try #expect(context.roster.hasConsumedDeathsDoor(for: companion))
@@ -177,7 +168,7 @@ struct DeathsDoorEngineTests {
             heroModifiers: CombatModifierProfile.withTriggers { $0.onceDeathReviveBlock = 10 },
         )
         let hero = context.roster.hero.combatant
-        _ = context.resolveTestDamage(10, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = context.resolveTestDamage(10, to: hero, options: .flatUnavoidableHit)
 
         try #expect(context.roster.health(for: hero) == 1)
         try #expect(context.roster.hasConsumedDeathsDoor(for: hero))
@@ -193,7 +184,7 @@ struct DeathsDoorEngineTests {
             for: hero,
         )
 
-        _ = context.resolveTestDamage(5, to: hero, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = context.resolveTestDamage(5, to: hero, options: .flatUnavoidableHit)
 
         let effects = context.roster.activeEffects(for: hero)
         try #expect(effects.count == 2)
@@ -233,7 +224,7 @@ struct DeathsDoorEngineTests {
         let companion = battle.roster.companion.combatant
 
         let entryEvents = battle.recordingResult { context in context.resolveTestDamage(
-            1, to: companion, options: .attack(scaling: .flat, accuracy: .unavoidable),
+            1, to: companion, options: .flatUnavoidableHit,
         ) }.events
 
         #expect(battle.roster.hero.currentHealth == 1)
@@ -261,6 +252,7 @@ struct DeathsDoorEngineTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
             heroHealth: initialHealth,
             heroModifiers: CombatModifierProfile.withTriggers { $0.deathsDoorExpiredHealFlat = 10 },
+            appliesFightPacing: true,
         )
         let hero = context.roster.hero.combatant
         let events = context.recordingEvents { context in await DeathsDoorEngine.afterDeathsDoorExpired(on: hero, in: &context) }
@@ -282,7 +274,7 @@ struct DeathsDoorEngineTests {
         battle.roster.mutateRuntime(for: target) { $0.currentHealth = 1 }
         battle.insertEffect(.poison(8), to: target, sourceID: battle.roster.enemy.id, remainingTurns: 0)
 
-        _ = battle.resolveTestDamage(1, to: target, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(1, to: target, options: .flatUnavoidableHit)
 
         #expect(battle.roster.health(for: target) == min(9, battle.roster.maxHealth(for: target)))
         #expect(battle.roster.activeEffects(for: target).contains { $0.effect.isRemovableDebuff })
@@ -299,7 +291,7 @@ struct DeathsDoorEngineTests {
         let events = context.recordingResult { observation in observation.resolveTestDamage(
             40,
             to: hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
+            options: .flatUnavoidableHit,
         ) }.events
 
         #expect(events.contains { $0.effectKind == .deathsDoorTriggered })
@@ -325,7 +317,7 @@ struct DeathsDoorEngineTests {
             enemy: enemy,
             heroHealth: initialHealth,
             heroMana: 0,
-            heroModifiers: CombatantTalentCatalog.profile(for: ["warlock_mana_t1_2"]), appliesFightPacing: false,
+            heroModifiers: CombatantTalentCatalog.profile(for: ["warlock_mana_t1_2"]),
         )
 
         _ = battle.resolveTestDamage(1, to: hero, keyword: .physical, sourceActorID: enemy.id, options: .attack(accuracy: .unavoidable))
@@ -339,7 +331,7 @@ struct DeathsDoorEngineTests {
     func `Blood Omen draws after a Health loss protected by Deaths Door`(initialHealth: Int) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.slash], heroModifiers: .withTriggers { $0.drawOnHealthLoss = 1 },
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         let hero = battle.hero
         battle.roster.mutateRuntime(for: hero) { $0.currentHealth = initialHealth }

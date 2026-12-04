@@ -14,9 +14,7 @@ struct BattleClaimedVictoryTests {
         session.partyCelebrateDelayOverride = .zero
         let (configuration, presentation) = BattleRunConfigurationTestSupport.make(
             rngSeed: CombatantFixtures.deterministicBattleSeed,
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
             stageRewardsAlreadyClaimed: true,
         )
         var claimedVictories: [(configurationID: UUID, earnedGold: Int)] = []
@@ -42,9 +40,7 @@ struct BattleClaimedVictoryTests {
         session.partyCelebrateDelayOverride = .zero
         let first = BattleRunConfigurationTestSupport.make(
             rngSeed: CombatantFixtures.deterministicBattleSeed,
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
             stageRewardsAlreadyClaimed: true,
         )
         var deliveredConfigurationIDs: [UUID] = []
@@ -59,9 +55,7 @@ struct BattleClaimedVictoryTests {
 
         let second = BattleRunConfigurationTestSupport.make(
             rngSeed: CombatantFixtures.deterministicBattleSeed,
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
             stageRewardsAlreadyClaimed: true,
         )
         _ = session.restart(second.configuration, presentation: second.presentation)

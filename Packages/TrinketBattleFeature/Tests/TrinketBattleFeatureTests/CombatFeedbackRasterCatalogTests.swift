@@ -118,15 +118,11 @@ struct CombatFeedbackRasterCatalogTests {
         var events: [ActionEvent] = []
         for outcome in ActionEvent.EffectOutcome.allCases {
             for keyword in Keyword.allCases {
-                events.append(BattleSessionTestSupport.makeActionEvent(
-                    id: events.count + 1, kind: .effect(outcome), amount: 1, keyword: keyword,
-                ))
+                events.append(ActionEvent.fixture(events.count + 1, .effect(outcome), amount: 1, keyword: keyword))
             }
         }
         for reaction in CombatReaction.allCases {
-            events.append(BattleSessionTestSupport.makeActionEvent(
-                id: events.count + 1, kind: .reaction(reaction), amount: 0, keyword: reaction.damageKeyword,
-            ))
+            events.append(ActionEvent.fixture(events.count + 1, .reaction(reaction), amount: 0, keyword: reaction.damageKeyword))
         }
         var seen: Set<CombatFeedbackAppearance> = []
         return events.flatMap { CombatFeedbackPresenter.makeItems(from: [$0], at: date) }.filter {

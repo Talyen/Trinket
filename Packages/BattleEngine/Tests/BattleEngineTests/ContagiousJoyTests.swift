@@ -10,10 +10,7 @@ struct ContagiousJoyTests {
         let profile = CombatantTalentCatalog.profile(for: [
             "golden_retriever_health_t1_1", "golden_retriever_health_t4_1",
         ])
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionAbilities: [.stab], companionModifiers: profile,
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionAbilities: [.stab], companionModifiers: profile)
         battle.roster.hero.currentHealth = 10
         var request = HealRequest(
             amount: 4, target: battle.companion,
@@ -38,7 +35,6 @@ struct ContagiousJoyTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             heroHealth: 10,
             heroModifiers: CombatantTalentCatalog.profile(for: ["alchemist_health_t3_1"]),
-            appliesFightPacing: false,
         )
         var request = HealRequest(amount: 4, target: battle.companion)
         request.amountBasis = .resolved

@@ -14,10 +14,7 @@ extension DoTMechanicsTests {
             $0.manaRestorationDoubleChancePercent = 1
         }
         profile.manaRestoredBonus = bonus
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxMana: 20, heroMana: 0, heroModifiers: profile,
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxMana: 20, heroMana: 0, heroModifiers: profile)
         let events = battle.recordingEvents { state in
             for _ in 0 ..< 2 {
                 await CombatTriggerEngine.restoreManaFromBurnDamage(

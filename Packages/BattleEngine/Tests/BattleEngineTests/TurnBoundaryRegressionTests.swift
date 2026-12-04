@@ -7,9 +7,7 @@ import TrinketCore
 struct TurnBoundaryRegressionTests {
     @Test func `a card keeps its play credit when its owner falls during a completion echo`() throws {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20, maxMana: 3),
-            companion: CombatantFixtures.passiveCompanion(maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            hero: CombatantFixtures.passiveHero(maxMana: 3),
             heroHealth: 2, companionHealth: 5, heroMana: 3,
             heroModifiers: .withTriggers {
                 $0.empoweredSkillEchoes = true
@@ -25,7 +23,6 @@ struct TurnBoundaryRegressionTests {
                 $0.onHitAttackerHoly = 1
                 $0.criticalChanceBonus = -1
             },
-            appliesFightPacing: false,
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         let card = BattleCardCombatEngine.deal(.fireball, owner: .hero, context: &battle)
@@ -38,15 +35,13 @@ struct TurnBoundaryRegressionTests {
     }
 
     private func makeManaShieldBattle(attackDamage: Int, heroMana: Int) -> BattleState {
-        let attack = Ability(
-            id: "enemy-attack", name: "Enemy Attack", tier: .basic,
-            damageComponents: [DamageComponent(attackDamage, keyword: .physical, target: .hero)],
-        )
+        let attack = Ability.testAttack("Enemy Attack", hits: .init(attackDamage, keyword: .physical, target: .hero))
         var profile = CombatantTalentCatalog.profile(for: ["wizard_mana_t1_2"])
         profile.triggers.dodgeChanceBonus = -1
         return BattleStateTestFactory.makeBattleWithAbilities(
             enemyAbilities: [attack], heroMaxMana: heroMana, heroMana: heroMana,
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
+            dealOpeningHand: true,
         )
     }
 
@@ -82,7 +77,6 @@ struct TurnBoundaryRegressionTests {
                 $0.criticalChanceBonus = -1
             },
             companionModifiers: .withTriggers { $0.unspentManaConvertsToBlock = true },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.companion.currentHealth = battle.roster.companion.maxHealth - 1
 
@@ -97,7 +91,7 @@ struct TurnBoundaryRegressionTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionAbilities: [.slash],
             heroModifiers: .withTriggers { $0.companionCardsEveryOtherTurn = 1 },
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         for turn in 0 ... 3 {
             battle.turnCount = turn
@@ -176,9 +170,8 @@ struct TurnBoundaryRegressionTests {
         return BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100, maxMana: 4),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 10, companionHealth: 20, enemyHealth: 1, heroMana: 0,
-            heroModifiers: hero, companionModifiers: companionModifiers, appliesFightPacing: false,
+            heroModifiers: hero, companionModifiers: companionModifiers,
         )
     }
 }

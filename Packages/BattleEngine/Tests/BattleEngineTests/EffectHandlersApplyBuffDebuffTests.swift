@@ -11,13 +11,14 @@ struct EffectHandlersApplyBuffDebuffTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.combatant(id: "hero", role: .hero, maxMana: 8),
             enemyModifiers: .withTriggers { $0.interdict = true },
+            appliesFightPacing: true,
         )
-        _ = EffectHandlersTestSupport.dispatch(effect, battle: &battle)
-        let purge = EffectHandlersTestSupport.dispatch(.purge(nil), source: battle.enemy, battle: &battle)
+        _ = battle.applyTestEffect(effect)
+        let purge = battle.applyTestEffect(.purge(nil), source: battle.enemy)
         #expect(purge.didApply)
         battle.roster.hero.currentMana = 0
 
-        let rejected = EffectHandlersTestSupport.dispatch(effect, battle: &battle)
+        let rejected = battle.applyTestEffect(effect)
 
         #expect(!rejected.didApply)
         #expect(rejected.events.isEmpty)
@@ -27,12 +28,12 @@ struct EffectHandlersApplyBuffDebuffTests {
     }
 
     @Test func `a capped Block grant preserves its preparation without success feedback`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle()
         DefensePoolEngine.set(Int.max, on: battle.hero, in: &battle)
         battle.roster.hero.talents.pending.nextBlockGainMultiplier = PreparedTalentBonus(value: 2)
         let before = battle.roster.hero.activeEffects
 
-        let outcome = EffectHandlersTestSupport.dispatch(.shield(.block, 1), battle: &battle)
+        let outcome = battle.applyTestEffect(.shield(.block, 1))
 
         #expect(!outcome.didApply)
         #expect(outcome.events.isEmpty)
@@ -41,12 +42,10 @@ struct EffectHandlersApplyBuffDebuffTests {
     }
 
     @Test func `next attack conversion preserves its keyword and is consumed once`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 500, dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 500, appliesFightPacing: true)
         let conversion = Effect.nextStrikeDamageKeywordOverride(.burn)
         for _ in 0 ..< 2 {
-            let outcome = EffectHandlersTestSupport.dispatch(
-                conversion, battle: &battle,
-            )
+            let outcome = battle.applyTestEffect(conversion)
             #expect(outcome.didApply)
             #expect(outcome.events.contains { $0.effectKind == .damageKeywordOverrideApplied && $0.keyword == .burn })
         }
@@ -111,18 +110,11 @@ struct EffectHandlersApplyBuffDebuffTests {
 
     @Test(arguments: [Effect.purge(nil), .purgeRandom])
     func `purging maximum mana clamps remaining mana`(_ purge: Effect) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxMana: 8)
-        _ = EffectHandlersTestSupport.dispatch(
-            .maximumManaBonus(1),
-            battle: &battle,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxMana: 8, dealOpeningHand: true, appliesFightPacing: true)
+        _ = battle.applyTestEffect(.maximumManaBonus(1))
         #expect(battle.mana(of: battle.hero) == 9)
 
-        let outcome = EffectHandlersTestSupport.dispatch(
-            purge,
-            source: battle.enemy,
-            battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(purge, source: battle.enemy)
 
         #expect(outcome.didApply)
         #expect(battle.maxMana(of: battle.hero) == 8)
@@ -136,10 +128,8 @@ struct EffectHandlersApplyBuffDebuffTests {
     func `buff application retains magnitude duration and feedback`(
         effect: Effect, eventKind: ActionEvent.EffectOutcome, amount: Int, keyword: Keyword, turns: Int,
     ) {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
-        let outcome = EffectHandlersTestSupport.dispatch(
-            effect, battle: &battle,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
+        let outcome = battle.applyTestEffect(effect)
         #expect(outcome.didApply)
         #expect(battle.activeEffects(of: battle.hero).contains { $0.effect == effect && $0.remainingTurns == turns })
         #expect(outcome.events.contains { $0.effectKind == eventKind && $0.amount == amount && $0.keyword == keyword })
@@ -156,10 +146,10 @@ struct EffectHandlersApplyBuffDebuffTests {
         initial: Effect, replacement: Effect, recipient: BattleParticipant,
         event: ActionEvent.EffectOutcome, initialAmount: Int, replacementAmount: Int,
     ) {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         let target = battle.roster[recipient].combatant
         for (effect, amount) in [(initial, initialAmount), (replacement, replacementAmount)] {
-            let outcome = EffectHandlersTestSupport.dispatch(effect, target: target, battle: &battle)
+            let outcome = battle.applyTestEffect(effect, target: target)
             #expect(outcome.didApply)
             let stacks = battle.activeEffects(of: target).filter { $0.effect.kind == initial.kind }
             #expect(stacks.map(\.effect) == [effect])
@@ -169,15 +159,11 @@ struct EffectHandlersApplyBuffDebuffTests {
     }
 
     @Test func `restore mana on hit recast stacks on top of existing shield`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
-        let first = EffectHandlersTestSupport.dispatch(
-            .restoreManaOnHit(3, 6), battle: &battle,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
+        let first = battle.applyTestEffect(.restoreManaOnHit(3, 6))
         #expect(first.didApply)
         #expect(first.events.contains { $0.effectKind == .manaShieldApplied && $0.amount == 3 && $0.keyword == .mana })
-        let second = EffectHandlersTestSupport.dispatch(
-            .restoreManaOnHit(5, 4), battle: &battle,
-        )
+        let second = battle.applyTestEffect(.restoreManaOnHit(5, 4))
         #expect(second.didApply)
         let shields = battle.activeEffects(of: battle.hero).filter { $0.effect.kind == .restoreManaOnHit }
         #expect(shields.map(\.effect) == [.restoreManaOnHit(3, 6), .restoreManaOnHit(5, 4)])
@@ -193,9 +179,9 @@ struct EffectHandlersApplyBuffDebuffTests {
     func `amount buffs stack once and saturate their state event and summary`(
         effect: Effect, expected: Effect, event: ActionEvent.EffectOutcome, keyword: Keyword, total: Int,
     ) {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
-        let first = EffectHandlersTestSupport.dispatch(effect, battle: &battle)
-        let second = EffectHandlersTestSupport.dispatch(effect, battle: &battle)
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
+        let first = battle.applyTestEffect(effect)
+        let second = battle.applyTestEffect(effect)
         #expect(first.didApply && second.didApply)
         #expect(battle.activeEffects(of: battle.hero).filter { $0.effect.kind == effect.kind }.map(\.effect) == [expected])
         #expect(second.events.last { $0.effectKind == event && $0.keyword == keyword }?.amount == total)

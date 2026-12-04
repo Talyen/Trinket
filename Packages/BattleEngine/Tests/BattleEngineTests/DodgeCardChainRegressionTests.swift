@@ -39,10 +39,9 @@ struct DodgeCardChainRegressionTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: criticalLeech ? 10 : nil,
             heroModifiers: profile,
-            rngSeed: criticalLeech ? 17 : CombatantFixtures.deterministicBattleSeed, appliesFightPacing: false,
+            rngSeed: criticalLeech ? 17 : CombatantFixtures.deterministicBattleSeed,
         )
         battle.heroDeck = CombatDeck(abilities: [criticalLeech ? .fangs : .stab, .block])
         let events = battle.recordingEvents { battle in await CombatTriggerEngine.afterDodge(
@@ -64,11 +63,7 @@ struct DodgeCardChainRegressionTests {
         var profile = CombatantTalentCatalog.profile(for: ["frost_whelp_dodge_t1_2"])
         profile.triggers.onDodgeDrawAndPlayCardChainOnCrit = !phantomCounter
         profile.triggers.phantomCounter = phantomCounter
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            companionHealth: 1,
-            companionModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(companionHealth: 1, companionModifiers: profile)
         battle.roster.companion.hasConsumedDeathsDoor = true
         battle.companionDeck = CombatDeck(abilities: [.stab])
         battle.heroDeck = CombatDeck(abilities: [.block])
@@ -87,7 +82,6 @@ struct DodgeCardChainRegressionTests {
     @Test func `Dance of Blades draws its wearers card even with Pack Tactics equipped`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.packTactics], heroModifiers: .withTriggers { $0.onDodgeDrawAndPlayCardChainOnCrit = true },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.heroDeck = CombatDeck(abilities: [.slash])
         battle.companionDeck = CombatDeck(abilities: [.block])

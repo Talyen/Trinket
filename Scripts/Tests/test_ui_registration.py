@@ -4,12 +4,11 @@ from __future__ import annotations
 import copy
 import json
 import subprocess
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from script_test_support import ROOT, load_script, write_json
+from script_test_support import ROOT, load_script, write_json, temporary_path
 from internal.change_routing import classify
 
 REGISTRY = load_script('ui_registration', 'check-testplan-sync.py')
@@ -17,8 +16,7 @@ REGISTRY = load_script('ui_registration', 'check-testplan-sync.py')
 
 class UIRegistrationTests(unittest.TestCase):
     def test_discovery_handles_generic_qualified_and_escaped_classes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             support = root / 'TrinketUITests' / 'Support'
             support.mkdir(parents=True)
             (support / 'Bases.swift').write_text('''
@@ -41,8 +39,7 @@ class UIRegistrationTests(unittest.TestCase):
                     self.assertTrue(any(row['name'] in failure for failure in failures))
 
     def test_discovery_ignores_extended_regex_literals(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source = root / 'TrinketUITests' / 'Cases.swift'
             source.parent.mkdir()
             source.write_text('''
@@ -56,8 +53,7 @@ class UIRegistrationTests(unittest.TestCase):
                 REGISTRY.registration_failures(root, [])
 
     def test_discovery_rejects_ambiguous_bare_regex_but_accepts_division(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source = root / 'TrinketUITests' / 'Cases.swift'
             source.parent.mkdir()
             for expression in (r'let pattern = /\}\}\{\{/', r'let pattern = /*comment*/ /\}\}\{\{/',
@@ -69,8 +65,7 @@ class UIRegistrationTests(unittest.TestCase):
             self.assertEqual(REGISTRY.registration_failures(root, [{'suite': 'FullUI', 'name': 'RealTests'}]), [])
 
     def test_discovery_handles_swift_declarations_and_ignores_non_classes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             tests = root / 'TrinketUITests'
             (tests / 'Support').mkdir(parents=True)
             (tests / 'Flows').mkdir()
@@ -101,8 +96,7 @@ class UIRegistrationTests(unittest.TestCase):
                     self.assertTrue(any(f"missing=['{row['name']}']" in failure for failure in failures))
 
     def test_discovery_rejects_unterminated_swift_comments_and_strings(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source = root / 'TrinketUITests' / 'Fixture.swift'
             source.parent.mkdir()
             for text in ('/* unfinished', 'let sample = #"unfinished'):
@@ -132,8 +126,7 @@ class UIRegistrationTests(unittest.TestCase):
         self.assertEqual(REGISTRY.testplan_failures(), [])
 
     def test_generation_preserves_settings_and_rejects_missing_or_duplicate_classes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             registry = root / REGISTRY.REGISTRY
             registry.parent.mkdir(parents=True)
             original = 'Smoke|SHELL|SmokeFixture\nFullUI||FullFixture\n'

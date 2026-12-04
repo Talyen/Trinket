@@ -9,11 +9,10 @@ from pathlib import Path
 
 import os
 import shutil
-import tempfile
 import subprocess
 import sys
 
-from script_test_support import ROOT, load_script, run_captured, write_executable, write_json
+from script_test_support import ROOT, load_script, run_captured, write_executable, write_json, temporary_path
 
 module = load_script('performance_scenarios', 'performance-scenarios.py')
 
@@ -31,8 +30,7 @@ class PerformanceScenarioTests(unittest.TestCase):
 
     def test_provenance_hashes_exact_diff_and_unusual_untracked_source_names(self) -> None:
         environment = load_script('performance_environment', 'performance_environment.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             def git(*args):
                 return subprocess.run(['git', '-c', 'commit.gpgsign=false', *args], cwd=root,
                                       check=True, capture_output=True).stdout
@@ -99,8 +97,7 @@ class PerformanceScenarioTests(unittest.TestCase):
             module.select(broken, [])
 
     def test_inventory_requires_measurement_in_its_registered_method(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             tests = root / 'TrinketUITests/Performance'
             tests.mkdir(parents=True)
             write_json(root / 'BattlePerformance.xctestplan', {'testTargets': [{'selectedTests': ['FixtureUITests']}]})
@@ -139,8 +136,7 @@ class PerformanceScenarioTests(unittest.TestCase):
 
     def test_performance_runner_retains_success_and_partial_failure_evidence(self) -> None:
         for test_status in (0, 1):
-            with self.subTest(test_status=test_status), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(test_status=test_status), temporary_path() as root:
                 scripts = root / "Scripts"
                 (scripts / "lib").mkdir(parents=True)
                 for name in ("performance.sh", "performance-scenarios.py", "collect-performance-results.py", "compare-performance.py", "internal/cli.py", "internal/performance/performance_model.py", "lib/lock.sh", "lib/verification-policy.sh", "cleanup-outputs.py", "internal/output_retention.py", "lib/output-retention.sh"):

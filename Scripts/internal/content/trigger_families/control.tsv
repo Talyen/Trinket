@@ -1,10 +1,10 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 stunDamageAddsEnemyBlock	Bool
 stunRetainedBuildupPercent	Double	max
-freezeExtraActionSkips	Int			51
+freezeExtraActionSkips	Int			51		freeze_extra_action_skips:
 freezeExtendChancePercent	Double			57
 stunExtendChancePercent	Double			56
-physicalStunBuildupPercent	Double			40
+physicalStunBuildupPercent	Double			40		physical_stun_buildup_percent:
 holyStunBuildupPercent	Double
 holyTriggeredStunGoldFlat	Int
 frozenEnemyCannotBlockOrHeal	Bool
@@ -21,14 +21,14 @@ everyNTurnsFreezeAllEnemiesAmount	Int
 everyNTurnsStunBuildupInterval	Int	max
 everyNTurnsStunBuildupAmount	Int
 everyNTurnsTeamBlockAmount	Int
-enemyStunnedApplyMarked	Bool				On/off rule with no rollable magnitude.
-enemyStunnedPurgeCount	Int			26
-enemyStunnedPurgeAll	Bool				On/off rule with no rollable magnitude.
-stunDealPhysicalFlat	Int			22
-dodgeDealStunFlat	Int			35
+enemyStunnedApplyMarked	Bool				On/off rule with no rollable magnitude.	on_enemy_stunned_apply_marked:
+enemyStunnedPurgeCount	Int			26		on_enemy_stunned_purge:
+enemyStunnedPurgeAll	Bool				On/off rule with no rollable magnitude.	on_enemy_stunned_purge_all
+stunDealPhysicalFlat	Int			22		on_stun_deal_physical:
+dodgeDealStunFlat	Int			35		on_dodge_deal_stun:
 onDodgeAttackerStunBuildup	Int
 onceBelowHealthPercentThreshold	Double	max			Threshold gates the condition, not the reward.
-turnFreezeDamageAllEnemies	Int
+turnFreezeDamageAllEnemies	Int					turn_freeze_all_enemies:
 turnFreezeDamageAllEnemiesInterval	Int	max	2
 stunPurgeDealHolyPerEffect	Int
 lightningRod	Bool

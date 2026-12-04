@@ -1,7 +1,7 @@
-name	type	merge	default	roll_order	fixed_reason
-passiveMitigationFlat	Int
+name	type	merge	default	roll_order	fixed_reason	shorthand
+passiveMitigationFlat	Int					passive_mitigation:
 passivePhysicalMitigationFlat	Int
-thornsPercent	Double			2
+thornsPercent	Double			2		thorns_percent:
 bleedResistance	Double
 frozenEnemyDamageReductionFlat	Int
 bleedingEnemyDamageReductionFlat	Int

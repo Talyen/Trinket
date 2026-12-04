@@ -40,9 +40,6 @@ enum BattleSessionTestSupport {
             companion: companion,
             enemy: enemy ?? CombatantFixtures.passiveEnemy(),
         )
-        let resolvedHero = party.hero
-        let resolvedCompanion = party.companion
-        let resolvedEnemy = party.enemy
         let session = BattleSession(
             autoEndTurnDelay: autoEndTurnDelay,
 
@@ -53,9 +50,7 @@ enum BattleSessionTestSupport {
         session.autoBattleRetryDelay = .zero
         let (configuration, presentation) = BattleRunConfigurationTestSupport.make(
             rngSeed: rngSeed,
-            hero: resolvedHero,
-            companion: resolvedCompanion,
-            enemy: resolvedEnemy,
+            party: party,
             stageRewardsAlreadyClaimed: stageRewardsAlreadyClaimed,
         )
         if let progression {
@@ -258,12 +253,14 @@ enum BattleSessionTestSupport {
         let milestoneIDs = Set((session.engineState?.events ?? []).filter { $0.milestone != nil }.map(\.id))
         #expect(recordedIDs.isDisjoint(with: milestoneIDs), sourceLocation: sourceLocation)
     }
+}
 
-    nonisolated static func makeActionEvent(
-        id: Int,
-        kind: ActionEvent.Kind,
+extension ActionEvent {
+    nonisolated static func fixture(
+        _ id: Int,
+        _ kind: Kind,
         amount: Int,
-        keyword: Keyword,
+        keyword: Keyword = .physical,
         targetID: String = "enemy",
         isCritical: Bool = false,
         isFullyBlocked: Bool = false,

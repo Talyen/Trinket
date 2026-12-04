@@ -12,8 +12,9 @@ struct BattleSessionSettlementFallbackTests {
     func `victory uses captured plan only when settlement lookup is unavailable`(authoritative: Bool) throws {
         let party = BattlePartyFixtures.quickWinParty()
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
-            hero: party.hero, companion: party.companion, enemy: party.enemy,
-            heroExperienceAward: 24, companionExperienceAward: 12,
+            party: party,
+            heroExperienceAward: 24,
+            companionExperienceAward: 12,
         )
         let session = BattleSession(outcomePresentationDelayOverride: .zero)
         let alternative = Self.alternativePlan
@@ -44,10 +45,9 @@ struct BattleSessionSettlementFallbackTests {
     @Test(arguments: [false, true], [false, true])
     func `normal defeat and retreat use the same settlement fallback`(retreat: Bool, authoritative: Bool) throws {
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
-            hero: CombatantFixtures.passiveHero(),
-            companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroExperienceAward: 100, companionExperienceAward: 60,
+            party: (CombatantFixtures.passiveHero(), CombatantFixtures.passiveCompanion(), CombatantFixtures.passiveEnemy()),
+            heroExperienceAward: 100,
+            companionExperienceAward: 60,
         )
         let session = BattleSession(outcomePresentationDelayOverride: .zero)
         let alternative = Self.alternativePlan
@@ -88,9 +88,9 @@ struct BattleSessionSettlementFallbackTests {
 
     @Test func `a late defeat retry cannot replace a newer reveal`() throws {
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroExperienceAward: 100, companionExperienceAward: 60,
+            party: (CombatantFixtures.passiveHero(), CombatantFixtures.passiveCompanion(), CombatantFixtures.passiveEnemy()),
+            heroExperienceAward: 100,
+            companionExperienceAward: 60,
         )
         let session = BattleSession(outcomePresentationDelayOverride: .zero)
         let progression = BattleProgressionProbe(session: session, presentation: context)

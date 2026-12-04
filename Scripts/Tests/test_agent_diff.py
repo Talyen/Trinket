@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 DIFF = load_script("agent_diff", "agent-diff.py")
 
@@ -50,8 +50,7 @@ class AgentDiffTests(unittest.TestCase):
                 self.assertIn('Changed', summary)
                 self.assertNotIn('Summary unavailable', summary)
                 self.assertNotIn('fake', summary)
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             def git(*args):
                 return subprocess.check_output(['git', *args], cwd=root)
             git('init', '-q')
@@ -98,8 +97,7 @@ class AgentDiffTests(unittest.TestCase):
                 self.assertNotIn('Trigger(value: 5)', output.getvalue())
 
     def test_pages_preserve_hunks_and_reject_changed_continuations(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             subprocess.run(["git", "init", "-q", str(root)], check=True)
             registry = root / "Scripts/config/generated-paths.tsv"
             registry.parent.mkdir(parents=True)

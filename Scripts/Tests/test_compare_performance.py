@@ -4,11 +4,9 @@ from __future__ import annotations
 
 import math
 import sys
-import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
-from script_test_support import ROOT, load_script, write_json
+from script_test_support import ROOT, load_script, write_json, temporary_path
 from performance_test_support import report
 
 
@@ -24,8 +22,7 @@ class ComparePerformanceTests(unittest.TestCase):
         mode: str | None = "enforce",
         goals: dict[str, object] | None = None,
     ) -> tuple[int, str]:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             baseline = root / "baseline.json"
             results = root / "results.json"
             summary = root / "summary.md"

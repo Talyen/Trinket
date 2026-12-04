@@ -14,7 +14,7 @@ struct BattleConditionEvaluatorTests {
     func `half Health conditions preserve odd and saturated boundaries`(
         maximum: Int, health: Int, below: Bool, above: Bool,
     ) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxHealth: maximum, dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxHealth: maximum, appliesFightPacing: true)
         battle.roster.mutateRuntime(for: battle.hero) { $0.currentHealth = health }
         #expect(BattleConditionEvaluator.isMet(.allyBelowHalfHealth, actor: battle.hero, in: battle) == below)
         #expect(HealthThreshold.isAboveHalf(health, maximum: maximum) == above)
@@ -22,7 +22,7 @@ struct BattleConditionEvaluatorTests {
 
     @Test(arguments: [Effect.nextBurnBonus(1), .onHitDamage(.burn, 3)])
     func `burn buffs do not satisfy burning conditions`(buff: Effect) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         battle.seedActiveEffects([
             ActiveEffect(id: 1, effect: buff, remainingTurns: 0),
         ], for: battle.enemy)
@@ -48,10 +48,7 @@ struct BattleConditionEvaluatorTests {
             ActiveEffect(id: 3, effect: .poison(2), remainingTurns: 0),
         ], for: survivor)
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .panacea(baseHeal: 3, healPerDebuff: 2),
-            source: survivor, target: survivor, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.panacea(baseHeal: 3, healPerDebuff: 2), source: survivor, target: survivor)
 
         try #expect(!battle.activeEffects(of: survivor).contains(where: \.effect.isRemovableDebuff))
         #expect(battle.activeEffects(of: fallen).count == 2)
@@ -66,6 +63,7 @@ struct BattleConditionEvaluatorTests {
             companion: companion,
             enemy: enemy,
             rngSeed: 0,
+            appliesFightPacing: true,
         )
         context.roster.mutateRuntime(for: hero) { $0.currentHealth = 0 }
         context.roster.mutateRuntime(for: companion) { $0.currentHealth = 8 }
@@ -86,6 +84,7 @@ struct BattleConditionEvaluatorTests {
             enemy: enemy,
             enemyEffects: [expiredBleed],
             rngSeed: 0,
+            appliesFightPacing: true,
         )
 
         #expect(!BattleConditionEvaluator.isMet(

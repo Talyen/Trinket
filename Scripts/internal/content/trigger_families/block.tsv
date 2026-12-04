@@ -1,14 +1,14 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 sealedSarcophagus	Bool
 retainAllBlockBetweenTurns	Bool
 blockedAttackBasicOncePerTurn	Bool
-blockBrokenBlockFlat	Int			11
+blockBrokenBlockFlat	Int			11		on_block_broken_block:
 blockBrokenSaintfallPower	Int	max
-holyDamageBlockFlat	Int			16
-stunDamageBlockFlat	Int
-blockPerTurn	Int
-blockGainThornsPercent	Double			41
-sunderingBlockMultiplier	Double				Word-described magnitude has no patchable number in the card text.
+holyDamageBlockFlat	Int			16		on_holy_damage_block:
+stunDamageBlockFlat	Int					on_stun_damage_block:
+blockPerTurn	Int					block_per_turn:
+blockGainThornsPercent	Double			41		block_gain_thorns_percent:
+sunderingBlockMultiplier	Double				Word-described magnitude has no patchable number in the card text.	sundering_block_multiplier:
 blockRetainsThreeQuarters	Bool
 blockAbsorbsCompanionDamage	Bool
 companionBlockAbsorbsHeroDamage	Bool
@@ -45,7 +45,7 @@ blockPerGoldCollectedEvery	Int	max
 onBurnDamageGainBlock	Int
 onAllyBurnDamageGainBlock	Int
 onHolyDamagePartyBlock	Int
-physicalDamageBlockPercent	Double			43
+physicalDamageBlockPercent	Double			43		physical_damage_block_percent:
 freezeDamageGrantsBlock	Bool
 seismicReversal	Bool
 unbrokenVow	Bool

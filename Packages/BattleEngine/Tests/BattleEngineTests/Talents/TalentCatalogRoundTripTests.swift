@@ -39,7 +39,6 @@ struct TalentCatalogRoundTripTests {
                 $0.blockBrokenBlockFlat = 2
                 $0.blockAbsorbsCompanionDamage = true
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         _ = battle.applyBlockGain(3, to: battle.hero, source: battle.hero, abilityName: "Block")
         for amount in [1, 3] {
@@ -57,6 +56,7 @@ struct TalentCatalogRoundTripTests {
             companion: CombatantFixtures.combatant(id: "companion", role: .companion),
             enemy: CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 40),
             heroModifiers: build.modifiers,
+            appliesFightPacing: true,
         )
         let target = battle.roster[recipient].combatant
         battle.seedActiveEffects(
@@ -84,6 +84,7 @@ struct TalentCatalogRoundTripTests {
             companion: build.combatant,
             enemy: CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 40),
             companionModifiers: build.modifiers,
+            appliesFightPacing: true,
         )
         battle.roster.mutateRuntime(for: hero) { $0.currentHealth = 5 }
         _ = battle.resolveTestDamage(
@@ -123,7 +124,6 @@ struct TalentCatalogRoundTripTests {
     @Test func `sacrificial guard spends companion block before hero health`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["golden_retriever_block_t3_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.hero.currentHealth = 10
         DefensePoolEngine.set(6, on: battle.companion, in: &battle)

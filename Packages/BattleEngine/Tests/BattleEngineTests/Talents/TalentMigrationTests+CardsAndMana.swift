@@ -11,10 +11,10 @@ extension TalentMigrationTests {
         profile.triggers.temperCycle = keyword == .freeze
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 1000, heroModifiers: profile, companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
+            enemyMaxHealth: 1000, heroModifiers: profile, companionModifiers: profile,
         )
-        let burn = Ability(id: "burn", name: "Burn", tier: .basic, directDamage: 1, damageKeyword: .burn)
-        let followup = Ability(id: "followup", name: "Followup", tier: .basic, directDamage: 2, damageKeyword: keyword)
+        let burn = Ability.testAttack("Burn", hits: .init(1, keyword: .burn))
+        let followup = Ability.testAttack("Followup", hits: .init(2, keyword: keyword))
 
         let prime = BattleCardCombatEngine.deal(burn, owner: .hero, context: &battle)
         _ = try battle.playCard(cardID: prime.id)
@@ -101,7 +101,7 @@ extension TalentMigrationTests {
             heroAbilities: [.slash],
         )
         _ = cardReactions(
-            Ability(id: "burn-x", name: "Burn X", tier: .basic, directDamage: 1, damageKeyword: Keyword.burn),
+            Ability.testAttack("Burn X", hits: .init(1, keyword: Keyword.burn)),
             in: &battle,
         )
         #expect(battle.roster.hero.talents.turn.primedRepeatKeywords.contains(Keyword.physical))
@@ -112,18 +112,14 @@ extension TalentMigrationTests {
     @Test func `pyromancer restores mana on burn empowerment`() {
         var battle = makeBattle(heroTriggers: CombatTraitTriggers { $0.onEmpowerBurnRestoreMana = 1 })
         var ability = Ability.meteor
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability, actor: battle.roster.hero.combatant, context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(battle.roster.runtime(for: battle.roster.hero.combatant)?.currentMana == 3)
     }
 
     @Test func `frost guard adds freeze damage to empowerment`() {
         var battle = makeBattle(heroTriggers: CombatTraitTriggers { $0.empowerFreezeDamageBonus = 1 })
         var ability = Ability.frostbolt
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability, actor: battle.roster.hero.combatant, context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(ability.damageComponents.first(where: { $0.keyword == .freeze })?.amount == 6)
     }
 
@@ -149,9 +145,7 @@ extension TalentMigrationTests {
         triggers.furnaceRhythm = keyword == .physical
         triggers.temperCycle = keyword == .freeze
         var battle = makeBattle(heroTriggers: triggers)
-        let card = Ability(id: "mixed", name: "Mixed", tier: .basic, damageComponents: [
-            DamageComponent(1, keyword: .burn), DamageComponent(1, keyword: keyword),
-        ])
+        let card = Ability.testAttack("Mixed", hits: .init(1, keyword: .burn), .init(1, keyword: keyword))
         let before = battle.health(of: battle.enemy)
         _ = cardReactions(card, in: &battle)
         #expect(battle.health(of: battle.enemy) == before)
@@ -164,10 +158,7 @@ extension TalentMigrationTests {
     @Test func `Ray of Frost gives each damaging hit a Rimewind draw chance`() throws {
         var profile = CombatantTalentCatalog.profile(for: ["frost_whelp_freeze_t1_1"])
         profile.triggers.freezeAttackDrawChancePercent = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionAbilities: [.rayOfFrost], enemyMaxHealth: 100,
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionAbilities: [.rayOfFrost], companionModifiers: profile)
         battle.companionDeck = CombatDeck(abilities: [.iceShot, .stargaze])
         battle.nextCardID += 1
         let card = BattleCard(id: battle.nextCardID, ability: .rayOfFrost, owner: .companion)

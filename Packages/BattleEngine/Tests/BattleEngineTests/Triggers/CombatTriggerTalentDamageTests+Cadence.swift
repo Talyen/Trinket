@@ -8,19 +8,11 @@ extension CombatTriggerTalentDamageTests {
     func `chilling scales rolls on damage taken after block`(block: Int) {
         var profile = CombatantTalentCatalog.profile(for: ["frost_whelp_freeze_t1_2"])
         profile.triggers.onDamageFreezeRetaliationChancePercent = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile,
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         DefensePoolEngine.set(block, on: battle.companion, in: &battle)
         let enemyHealth = battle.health(of: battle.enemy)
 
-        let hit = battle.recordingResult { context in context.resolveTestDamage(
-            4,
-            from: .enemy,
-            to: .companion,
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
-        ) }
+        let hit = battle.recordTestDamage(4, from: .enemy, to: .companion, options: .flatUnavoidableHit)
 
         #expect(hit.value.healthLost == (block == 0 ? 4 : 0))
         #expect(battle.health(of: battle.enemy) == enemyHealth - (block == 0 ? 4 : 0))
@@ -37,7 +29,6 @@ extension CombatTriggerTalentDamageTests {
                 $0.toughnessOnHit = 1
                 $0.toughnessOnHitCap = 4
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         for options in [DamageOperation.periodic, .healthCost, .reaction()] {
             let outcome = battle.resolveTestDamage(
@@ -51,12 +42,7 @@ extension CombatTriggerTalentDamageTests {
             #expect(battle.roster.runtime(for: battle.companion)?.talents.battle.flatDamageReductionBonus == 0)
         }
         for hit in 0 ..< 6 {
-            let outcome = battle.resolveTestDamage(
-                6,
-                from: .enemy,
-                to: .companion,
-                options: .attack(scaling: .flat, accuracy: .unavoidable),
-            )
+            let outcome = battle.resolveTestDamage(6, from: .enemy, to: .companion, options: .flatUnavoidableHit)
             #expect(outcome.healthLost == 6 - min(hit, 4))
             #expect(battle.roster.runtime(for: battle.companion)?.talents.battle.flatDamageReductionBonus == min(hit + 1, 4))
         }
@@ -69,15 +55,9 @@ extension CombatTriggerTalentDamageTests {
                 $0.toughnessOnHit = 3
                 $0.toughnessOnHitCap = 4
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         for _ in 0 ..< 2 {
-            _ = battle.resolveTestDamage(
-                6,
-                from: .enemy,
-                to: .companion,
-                options: .attack(scaling: .flat, accuracy: .unavoidable),
-            )
+            _ = battle.resolveTestDamage(6, from: .enemy, to: .companion, options: .flatUnavoidableHit)
         }
         #expect(battle.roster.runtime(for: battle.companion)?.talents.battle.flatDamageReductionBonus == 4)
     }
@@ -86,7 +66,6 @@ extension CombatTriggerTalentDamageTests {
     func `soul sharing heals only from living companion enemy damage`(options: DamageOperation, defeated: Bool) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: .withTriggers { $0.companionDamageLeechesToHeroPercent = 0.5 },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.mutateRuntime(for: battle.hero) { $0.currentHealth = 5 }
         if defeated {
@@ -106,7 +85,7 @@ extension CombatTriggerTalentDamageTests {
     @Test func `bloodrush draws only physical cards on bleed ticks`() throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: .withTriggers { $0.bleedTickDrawChancePercent = 1.0 },
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.companionDeck = CombatDeck(abilities: [.kindling, .slash])
         battle.insertEffect(.bleed(4), to: battle.enemy, sourceID: battle.companion.id, remainingTurns: 2)
@@ -121,10 +100,7 @@ extension CombatTriggerTalentDamageTests {
     }
 
     @Test func `bone armor grants block on every health loss except absorbed damage`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: .withTriggers { $0.onSelfHealthLossGainBlock = 1 },
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: .withTriggers { $0.onSelfHealthLossGainBlock = 1 })
         battle.roster.setActiveEffects(
             [ActiveEffect(id: 100, effect: .shield(.block, 5), remainingTurns: 0)], for: battle.hero,
         )
@@ -133,12 +109,7 @@ extension CombatTriggerTalentDamageTests {
         for turn in 0 ... 1 {
             battle.turnCount = turn
             for expectedBlock in [1, 1] {
-                let outcome = battle.recordingResult { context in context.resolveTestDamage(
-                    1,
-                    to: .hero,
-                    keyword: .bleed,
-                    options: .healthCost,
-                ) }
+                let outcome = battle.recordTestDamage(1, to: .hero, keyword: .bleed, options: .healthCost)
                 #expect(outcome.value.healthLost == 1)
                 let block = outcome.events.filter { $0.effectKind == .shieldApplied }.reduce(0) { $0 + $1.amount }
                 #expect(block == expectedBlock)
@@ -152,10 +123,7 @@ extension CombatTriggerTalentDamageTests {
             var rng = SeededRandomNumberGenerator(seed: seed)
             return BattleChance.succeeds(probability: 0.20, using: &rng) == shouldProc
         })
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: .withTriggers { $0.crossContamination = true },
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: .withTriggers { $0.crossContamination = true })
         battle.rng = SeededRandomNumberGenerator(seed: seed)
         var hit = DamageResolutionState(
             amount: amount, combatant: battle.enemy, sourceActorID: battle.hero.id,
@@ -170,24 +138,18 @@ extension CombatTriggerTalentDamageTests {
 }
 
 extension CombatTriggerTalentDamageTests {
-    @Test(arguments: [DamageOperation.attack(scaling: .flat, accuracy: .unavoidable), .reaction(), .resolvedPeriodic])
+    @Test(arguments: [DamageOperation.flatUnavoidableHit, .reaction(), .resolvedPeriodic])
     func `concussive force builds stun from every physical damage origin`(operation: DamageOperation) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: .withTriggers { $0.physicalStunBuildupPercent = 1 },
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: .withTriggers { $0.physicalStunBuildupPercent = 1 })
         let hit = battle.resolveTestDamage(4, options: operation)
         #expect(hit.healthLost == 4)
         #expect(battle.activeEffects(of: battle.enemy).contains { $0.effect == .controlMeter(.stun, 4, 20) })
     }
 
-    @Test(arguments: [DamageOperation.attack(scaling: .flat, accuracy: .unavoidable), .reaction(), .resolvedPeriodic])
+    @Test(arguments: [DamageOperation.flatUnavoidableHit, .reaction(), .resolvedPeriodic])
     func `martial guard grants block from physical reaction and periodic damage`(operation: DamageOperation) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: .withTriggers { $0.physicalDamageBlockPercent = 0.5 },
-            dealOpeningHand: false,
-            appliesFightPacing: false,
         )
         let hit = battle.resolveTestDamage(4, options: operation)
         #expect(hit.healthLost == 4)
@@ -198,13 +160,13 @@ extension CombatTriggerTalentDamageTests {
     func `Bloodfire strengthens every Burn attack hit without creating Bleed or strengthening ongoing Burn`(bleeding: Bool) throws {
         var profile = CombatantTalentCatalog.profile(for: ["warlock_burn_t1_1"])
         profile.triggers.criticalChanceBonus = -1
-        let ability = Ability(
-            id: "bloodfire-check", name: "Bloodfire Check", tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .burn), DamageComponent(2, keyword: .burn)],
-            criticalChanceBonus: -1,
+        let ability = Ability.testAttack(
+            "Bloodfire Check", criticalChanceBonus: -1,
+            hits: .init(2, keyword: .burn), .init(2, keyword: .burn),
         )
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [ability], enemyMaxHealth: 100, heroModifiers: profile, appliesFightPacing: false,
+            heroAbilities: [ability], heroModifiers: profile,
+            dealOpeningHand: true,
         )
         if bleeding {
             battle.insertEffect(.bleed(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 1)
@@ -223,13 +185,9 @@ extension CombatTriggerTalentDamageTests {
     @Test func `martial guard converts actual damage without overkill or a second block bonus`() {
         var profile = CombatModifierProfile(blockGainedBonus: 10)
         profile.triggers.physicalDamageBlockPercent = 0.5
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile,
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         battle.roster.enemy.currentHealth = 4
-        let hit = battle.resolveTestDamage(20, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        let hit = battle.resolveTestDamage(20, options: .flatUnavoidableHit)
         #expect(hit.healthLost == 4)
         #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: battle.hero)) == 2)
     }
@@ -241,9 +199,7 @@ extension CombatTriggerTalentDamageTests {
         power.triggers.apply(to: &profile)
         profile.triggers.sunwallChancePercent = 1
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [.smite], heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [.smite], heroModifiers: profile)
         battle.insertEffect(.nextStrikeDouble, to: battle.enemy, sourceID: battle.enemy.id, remainingTurns: 0)
         let card = BattleCardCombatEngine.deal(.smite, owner: .hero, context: &battle)
 

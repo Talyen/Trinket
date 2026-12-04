@@ -8,16 +8,14 @@ extension TalentCatalogRoundTripTests {
     func `theft prepares one attack bonus while Bounty Blade remains Physical only`(talentID: String, keyword: Keyword) {
         var profile = CombatantTalentCatalog.profile(for: [talentID])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 200, heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 200, heroModifiers: profile)
         for _ in 0 ..< 2 {
             _ = battle.performTestAction(.steal)
         }
         _ = battle.resolveDamage(.doTTick(amount: 1, target: battle.enemy, keyword: .burn, sourceActorID: battle.hero.id))
-        let attack = Ability(
-            id: "two-hit-theft-payoff", name: "Two Hit", tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: keyword), DamageComponent(2, keyword: keyword)],
+        let attack = Ability.testAttack(
+            "Two Hit", id: "two-hit-theft-payoff",
+            hits: .init(2, keyword: keyword), .init(2, keyword: keyword),
         )
         let before = battle.health(of: battle.enemy)
         _ = battle.performTestAction(attack)
@@ -76,14 +74,10 @@ extension TalentCatalogRoundTripTests {
     }
 
     @Test func `unstable culture rewards natural enemy poison expiry without accumulating multipliers`() throws {
-        let poisonAttack = Ability(id: "test-poison", name: "Poison", tier: .basic, directDamage: 1, damageKeyword: .poison)
+        let poisonAttack = Ability.testAttack("Poison", id: "test-poison", hits: .init(1, keyword: .poison))
         var profile = CombatantTalentCatalog.profile(for: ["alchemist_poison_t3_2"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile,
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         for _ in 0 ..< 2 {
             seedHeroTalentEffect(.poison(1), on: .enemy, in: &battle)
             CombatExecutor.run { await EffectTurnEngine.advanceAll(context: &battle) }

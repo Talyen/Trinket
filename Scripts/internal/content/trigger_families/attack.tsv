@@ -1,4 +1,4 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 firstCriticalHitRepeatsPerTurn	Bool
 heldCardNextAttackDamage	Int	max
 partnerFirstAttackDamage	Int	max
@@ -41,8 +41,8 @@ attackApplyBleed	Int
 onHeroAttackPoisonedEnemyApplyPoison	Int
 onPhysicalDamageGainBlock	Int
 critStealEnemyBlock	Bool
-criticalPurgeCount	Int			27
-criticalPurgeAll	Bool				On/off rule with no rollable magnitude.
+criticalPurgeCount	Int			27		on_critical_purge:
+criticalPurgeAll	Bool				On/off rule with no rollable magnitude.	on_critical_purge_all
 cleanCut	Bool
 crackedGuard	Bool
 blockedAttackNextPhysicalDouble	Bool

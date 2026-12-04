@@ -37,14 +37,7 @@ struct TypedCriticalAttackRewardRegressionTests {
         switch talent {
         case "rogue_poison_t2_1":
             #expect(battle.roster.runtime(for: actor)?.talents.pending.guaranteedBleedCritical?.value == true)
-            let bleed = Ability(
-                id: "bleed-followup",
-                name: "Bleed Followup",
-                tier: .basic,
-                directDamage: 1,
-                damageKeyword: .bleed,
-                criticalChanceBonus: -1,
-            )
+            let bleed = Ability.testAttack("Bleed Followup", criticalChanceBonus: -1, hits: .init(1, keyword: .bleed))
             let followup = try fixtures.play(bleed, owner: owner, in: &battle)
             #expect(followup.contains { $0.kind == .abilityDamage && $0.keyword == .bleed && $0.isCritical })
             #expect(battle.roster.runtime(for: actor)?.talents.pending.guaranteedBleedCritical == nil)

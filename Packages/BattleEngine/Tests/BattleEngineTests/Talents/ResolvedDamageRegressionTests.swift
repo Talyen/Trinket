@@ -9,7 +9,7 @@ struct ResolvedDamageRegressionTests {
         let profile = CombatantTalentCatalog.profile(for: [owner == .hero ? "wizard_freeze_t2_1" : "mana_moth_burn_t4_2"])
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyMaxHealth: 1000, heroModifiers: owner == .hero ? profile : .zero,
-            companionModifiers: owner == .companion ? profile : .zero, dealOpeningHand: false, appliesFightPacing: false,
+            companionModifiers: owner == .companion ? profile : .zero,
         )
         battle.insertEffect(.controlMeter(.freeze, 100, 100), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         let result = battle.resolveTestDamage(
@@ -24,8 +24,7 @@ struct ResolvedDamageRegressionTests {
 
     @Test func `Frozen enemy does not amplify stored Burn a second time`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 1000, companionModifiers: CombatantTalentCatalog.profile(for: ["mana_moth_burn_t4_2"]), dealOpeningHand: false,
-            appliesFightPacing: false,
+            enemyMaxHealth: 1000, companionModifiers: CombatantTalentCatalog.profile(for: ["mana_moth_burn_t4_2"]),
         )
         battle.insertEffect(.controlMeter(.freeze, 100, 100), to: battle.enemy, sourceID: battle.companion.id, remainingTurns: 0)
         let result = CombatExecutor.run { await DoTDamage.resolveDamage(
@@ -40,7 +39,6 @@ struct ResolvedDamageRegressionTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyMaxHealth: 1000,
             companionModifiers: CombatantTalentCatalog.profile(for: ["shield_scarab_stun_t4_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.insertEffect(.thorns(1), to: battle.companion, sourceID: battle.companion.id, remainingTurns: 0)
         var options = operation
@@ -52,7 +50,6 @@ struct ResolvedDamageRegressionTests {
     @Test func `Toxic Backlash doubles the next stored Poison tick once`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyMaxHealth: 1000, heroModifiers: CombatantTalentCatalog.profile(for: ["ranger_poison_t2_2"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.insertEffect(.poison(20), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         _ = battle.resolveTestDamage(

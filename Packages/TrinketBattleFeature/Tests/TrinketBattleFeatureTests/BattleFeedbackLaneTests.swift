@@ -13,7 +13,7 @@ struct BattleFeedbackLaneTests {
     @MainActor func `direct damage keywords always react`(keyword: Keyword) {
         let lane = BattleFeedbackLane()
         defer { lane.release() }
-        lane.record([makeEvent(id: 1, kind: .abilityDamage, amount: 5, keyword: keyword)])
+        lane.record([ActionEvent.fixture(1, .abilityDamage, amount: 5, keyword: keyword)])
         #expect(lane.hitReactionsByTargetID["enemy"]?.kind == .damage)
     }
 
@@ -29,11 +29,11 @@ struct BattleFeedbackLaneTests {
         #expect(lane.hitReactionsByTargetID["enemy"]?.kind == .block)
         lane.clear()
         lane.record([
-            makeEvent(id: 2, kind: .effect(.instantHeal), amount: 3, keyword: .health),
-            makeEvent(id: 3, kind: .effect(.dodgeApplied), amount: 0, keyword: .dodge),
-            makeEvent(id: 4, kind: .abilityDamage, amount: 3, keyword: .burn),
-            makeEvent(id: 5, kind: .abilityDamage, amount: 9, keyword: .holy, isCritical: true),
-            makeEvent(id: 6, kind: .effect(.thornsTriggered), amount: 2, keyword: .thorns, targetID: "hero"),
+            ActionEvent.fixture(2, .effect(.instantHeal), amount: 3, keyword: .health, actionID: 1),
+            ActionEvent.fixture(3, .effect(.dodgeApplied), amount: 0, keyword: .dodge, actionID: 1),
+            ActionEvent.fixture(4, .abilityDamage, amount: 3, keyword: .burn, actionID: 1),
+            ActionEvent.fixture(5, .abilityDamage, amount: 9, keyword: .holy, isCritical: true, actionID: 1),
+            ActionEvent.fixture(6, .effect(.thornsTriggered), amount: 2, keyword: .thorns, targetID: "hero", actionID: 1),
         ])
         #expect(lane.hitReactionsByTargetID["enemy"]?.kind == .critical)
         #expect(lane.hitReactionsByTargetID["hero"]?.kind == .damage)
@@ -42,12 +42,12 @@ struct BattleFeedbackLaneTests {
     @Test @MainActor func `periodic results stay quiet without suppressing matching direct damage`() {
         let lane = BattleFeedbackLane()
         defer { lane.release() }
-        lane.record([makeEvent(id: 1, kind: .status, amount: 2, keyword: .burn)])
+        lane.record([ActionEvent.fixture(1, .status, amount: 2, keyword: .burn)])
         #expect(lane.hitReactionsByTargetID.isEmpty)
         lane.clear()
         lane.record([
-            makeEvent(id: 2, kind: .status, amount: 2, keyword: .burn),
-            makeEvent(id: 3, kind: .abilityDamage, amount: 3, keyword: .burn),
+            ActionEvent.fixture(2, .status, amount: 2, keyword: .burn, actionID: 1),
+            ActionEvent.fixture(3, .abilityDamage, amount: 3, keyword: .burn, actionID: 1),
         ])
         #expect(lane.hitReactionsByTargetID["enemy"]?.kind == .damage)
         #expect(lane.activeItems.count == 2)
@@ -59,8 +59,8 @@ struct BattleFeedbackLaneTests {
         let lane = BattleFeedbackLane()
         defer { lane.release() }
         lane.record([
-            makeEvent(id: 1, kind: .status, amount: 5, keyword: .burn, isCritical: true),
-            makeEvent(id: 2, kind: .abilityDamage, amount: 3, keyword: .burn),
+            ActionEvent.fixture(1, .status, amount: 5, keyword: .burn, isCritical: true),
+            ActionEvent.fixture(2, .abilityDamage, amount: 3, keyword: .burn, actionID: 1),
         ], damage: [BattleResolvedDamage(
             targetID: "enemy", keyword: .burn, impact: .landed(blocked: 0, healthLost: 3), isCritical: false,
         )])
@@ -69,40 +69,12 @@ struct BattleFeedbackLaneTests {
         #expect(lane.activeItems.contains { $0.sourceEventIDs == [2] && !$0.isCritical })
     }
 
-    /// Test-domain default: events share action 1 (one feedback group)
-    /// unless a call site passes an explicit actionID. This intentionally
-    /// differs from `BattleSessionTestSupport.makeActionEvent`, which
-    /// defaults actionID to the event id.
-    private func makeEvent(
-        id: Int,
-        kind: ActionEvent.Kind,
-        amount: Int,
-        keyword: Keyword,
-        targetID: String = "enemy",
-        isCritical: Bool = false,
-        actionID: Int? = nil,
-        abilityID: String = "slash",
-        abilityName: String = "Slash",
-    ) -> ActionEvent {
-        BattleSessionTestSupport.makeActionEvent(
-            id: id,
-            kind: kind,
-            amount: amount,
-            keyword: keyword,
-            targetID: targetID,
-            isCritical: isCritical,
-            actionID: actionID ?? 1,
-            abilityID: abilityID,
-            abilityName: abilityName,
-        )
-    }
-
     @Test @MainActor func `successive feedback bursts expire automatically`() async throws {
         let lane = BattleFeedbackLane()
         defer { lane.release() }
         for id in 1 ... 2 {
             lane.record(
-                [makeEvent(id: id, kind: .abilityDamage, amount: 1, keyword: .physical)],
+                [ActionEvent.fixture(id, .abilityDamage, amount: 1, actionID: 1)],
                 at: Date.now.addingTimeInterval(-CombatFeedbackMotionSampler.lifetime + 0.05),
             )
             #expect(try await BattleSessionTestSupport.waitUntil {
@@ -112,7 +84,7 @@ struct BattleFeedbackLaneTests {
             #expect(lane.hitReactionsByTargetID.isEmpty)
         }
         lane.record(
-            [makeEvent(id: 3, kind: .abilityDamage, amount: 1, keyword: .physical)],
+            [ActionEvent.fixture(3, .abilityDamage, amount: 1, actionID: 1)],
             at: Date.now.addingTimeInterval(-CombatFeedbackMotionSampler.lifetime + 0.05),
         )
         let cancelledDeadline = try #require(lane.nextPruneAt)
@@ -132,7 +104,7 @@ struct BattleFeedbackLaneTests {
         let environment = BattlePresentationDependencies(
             playSFX: { _ in sounds += 1 }, warmSFX: { _, _ in }, hapticsEnabled: { false },
         )
-        let event = makeEvent(id: 1, kind: .abilityDamage, amount: 4, keyword: .physical)
+        let event = ActionEvent.fixture(1, .abilityDamage, amount: 4)
         lane.record([event], at: start, environment: environment)
         lane.record([event], at: start.addingTimeInterval(0.1), environment: environment)
         #expect(sounds == 1)
@@ -157,7 +129,7 @@ struct BattleFeedbackLaneTests {
         let environment = BattlePresentationDependencies(
             playSFX: { sounds.append($0) }, warmSFX: { _, _ in }, hapticsEnabled: { false },
         )
-        let absorbed = makeEvent(id: 1, kind: .effect(.shieldAbsorbed), amount: 5, keyword: .block)
+        let absorbed = ActionEvent.fixture(1, .effect(.shieldAbsorbed), amount: 5, keyword: .block)
         lane.record([absorbed], environment: environment, actionGroupID: 1, damage: [
             .init(targetID: "enemy", keyword: .burn, impact: .landed(blocked: 5, healthLost: 2), isCritical: false),
         ])
@@ -166,11 +138,11 @@ struct BattleFeedbackLaneTests {
             .init(targetID: "enemy", keyword: .burn, impact: .landed(blocked: 5, healthLost: 2), isCritical: false),
         ])
         lane.record([
-            makeEvent(id: 2, kind: .abilityDamage, amount: 3, keyword: .poison),
-            makeEvent(id: 3, kind: .effect(.cardsDrawn), amount: 1, keyword: .mana),
+            ActionEvent.fixture(2, .abilityDamage, amount: 3, keyword: .poison, actionID: 1),
+            ActionEvent.fixture(3, .effect(.cardsDrawn), amount: 1, keyword: .mana, actionID: 1),
         ], environment: environment, actionGroupID: 2)
         lane.record([
-            makeEvent(id: 4, kind: .effect(.cardsDrawn), amount: 2, keyword: .mana),
+            ActionEvent.fixture(4, .effect(.cardsDrawn), amount: 2, keyword: .mana, actionID: 1),
         ], environment: environment, actionGroupID: 3)
         #expect(sounds == [[SFXID.blockAbsorb], [SFXID.hitPiercing]])
     }

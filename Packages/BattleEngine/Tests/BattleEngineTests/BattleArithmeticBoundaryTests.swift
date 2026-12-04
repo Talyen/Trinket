@@ -112,7 +112,7 @@ struct BattleArithmeticBoundaryTests {
         BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: heroMaxHealth, maxMana: 4),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: enemyMaxHealth),
-            heroMana: 0, heroModifiers: profile, appliesFightPacing: false,
+            heroMana: 0, heroModifiers: profile,
         )
     }
 

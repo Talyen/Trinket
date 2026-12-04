@@ -4,17 +4,16 @@ from pathlib import Path
 import tempfile
 from unittest.mock import patch
 
-from script_test_support import ScriptRegressionTestCase, write_json
+from script_test_support import ScriptRegressionTestCase, write_json, temporary_path
 from internal.content import content_codegen_modifiers
 from internal.content import content_codegen_triggers
 
 
 class CodegenTriggersTests(ScriptRegressionTestCase):
-    family_header = "name\ttype\tmerge\tdefault\troll_order\tfixed_reason\n"
+    family_header = "name\ttype\tmerge\tdefault\troll_order\tfixed_reason\tshorthand\n"
 
     def test_omitted_trigger_rules_preserve_neutral_values_and_explicit_exceptions(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            folder = Path(directory)
+        with temporary_path() as folder:
             index = folder / "index.json"
             write_json(index, {"families": ["sample.tsv"]})
             (folder / "sample.tsv").write_text(self.family_header +
@@ -28,8 +27,7 @@ class CodegenTriggersTests(ScriptRegressionTestCase):
             ])
 
     def test_schema_requires_each_family_once_and_unique_fields_across_families(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            folder = Path(directory)
+        with temporary_path() as folder:
             index = folder / "index.json"
             for filename in ("sample.tsv", "other.tsv"):
                 (folder / filename).write_text(self.family_header + "bonus\tInt\n")
@@ -40,8 +38,7 @@ class CodegenTriggersTests(ScriptRegressionTestCase):
                     content_codegen_triggers.trigger_fields(index)
 
     def test_invalid_trigger_rows_report_the_source_location(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            folder = Path(directory)
+        with temporary_path() as folder:
             index = folder / "index.json"
             write_json(index, {"families": ["sample.tsv"]})
             for row in (
@@ -49,7 +46,8 @@ class CodegenTriggersTests(ScriptRegressionTestCase):
                 "bonus\tInt\t\tmany", "bonus\tBool\tor\tTRUE", "bonus\tInt\nbonus\tInt",
                 "bonus\tInt\t\t\t-1", "bonus\tBool\t\t\t0", "bonus\tInt\t\t\t0\tfixed",
                 "bonus\tInt\t\t\t\t   ", "bonus\tInt\t\t\t0\nother\tDouble\t\t\t0",
-                "bonus\tInt\t\t\t\tfixed\textra",
+                "bonus\tInt\t\t\t\tfixed\t\textra", "bonus\tInt\t\t\t\t\tbare",
+                "a\tBool\t\t\t\t\tflag\nb\tBool\t\t\t\t\tflag",
             ):
                 (folder / "sample.tsv").write_text(self.family_header + row + "\n")
                 with self.subTest(row=row), self.assertRaisesRegex(ValueError, r"sample\.tsv:[23]"):

@@ -167,7 +167,7 @@ def content_sources(root: Path, *, bootstrap_keys: dict | None = None) -> dict:
             identity = hashlib.sha256((path.name + match[1] + text).encode()).hexdigest()[:16]
             entries[authored_key(path, match[1], match.start(), f'authored.{identity}')] = {'text': text, 'context': f'{path.relative_to(root)}: {match[1]}'}
     for path in sorted((directory / 'Encounters/Mystery').glob('*.swift')):
-        for match in re.finditer(r'\("[a-z0-9_-]+",\s*("(?:[^"\\]|\\.)*"),\s*\[', path.read_text()):
+        for match in re.finditer(r'\(\s*"[a-z0-9_-]+",\s*("(?:[^"\\]|\\.)*"),\s*(?:\[|base:)', path.read_text()):
             text = json.loads(match[1])
             import hashlib
             identity = hashlib.sha256((path.name + 'choice' + text).encode()).hexdigest()[:16]

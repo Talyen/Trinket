@@ -5,13 +5,12 @@ import os
 import shutil
 import json
 import tempfile
-from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable
+from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable, temporary_path
 
 
 class PolicyScriptsTests(ScriptRegressionTestCase):
     def test_ci_watch_dispatch_requires_readable_job_evidence_for_the_requested_branch(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             write_executable(root / 'gh', '''#!/usr/bin/env python3
 import json, os, sys
 args = sys.argv[1:]
@@ -123,8 +122,7 @@ elif args[:2] in (['workflow', 'run'], ['run', 'rerun']):
                             self.assertIn('no CI mutation attempted', result.stderr)
 
     def test_ci_infrastructure_retry_requires_evidence_for_every_failed_job(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             write_executable(root / "gh", '''#!/usr/bin/env python3
 import json, os, subprocess, sys
 args = sys.argv[1:]
@@ -340,8 +338,7 @@ let package = Package(name: "TrinketFeatureSupport", targets: [
     def test_style_gate_runs_all_checks_and_preserves_an_earlier_failure(self) -> None:
         checks = ('format.sh', 'lint.sh', 'check-ui-style.py', 'check-api-bans.sh',
                   'check-exclusivity-footguns.sh', 'check-agent-invariants.sh', 'check-accessibility-ids.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             (scripts / 'lib').mkdir(parents=True)
             shutil.copy2(ROOT / 'Scripts/lib/test-style.sh', scripts / 'lib/test-style.sh')

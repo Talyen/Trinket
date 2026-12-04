@@ -1,16 +1,16 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 carrionClaim	Bool
 lightFingered	Bool
 goldGainedNextHolyDamage	Bool
-gainGoldBonusHealSelf	Int			1
+gainGoldBonusHealSelf	Int			1		on_gain_gold_heal:
 defeatBleedingEnemyGold	Int
-defeatEnemyGoldFlat	Int			31
-leechGoldFlat	Int			32
-goldPerTurn	Int			45
-victoryGoldFlat	Int			48
-victoryGoldCoin	Bool				On/off rule with no rollable magnitude.
-criticalGoldFlat	Int
-criticalActionGoldFlat	Int			28
+defeatEnemyGoldFlat	Int			31		on_defeat_enemy_gold:
+leechGoldFlat	Int			32		on_leech_gold:
+goldPerTurn	Int			45		gold_per_turn:
+victoryGoldFlat	Int			48		victory_gold_flat:
+victoryGoldCoin	Bool				On/off rule with no rollable magnitude.	victory_gold_coin
+criticalGoldFlat	Int					on_critical_gold:
+criticalActionGoldFlat	Int			28		on_critical_action_gold:
 startBattleBonusGold	Int
 onGainGoldHealParty	Int
 goldEveryNTurnsInterval	Int	max

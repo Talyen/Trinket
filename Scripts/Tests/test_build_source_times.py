@@ -1,12 +1,10 @@
 """Warm build inputs must retain timestamps only when their bytes still match."""
 import json
 import os
-from pathlib import Path
 import subprocess
-import tempfile
 import unittest
 
-from script_test_support import ROOT, load_script
+from script_test_support import ROOT, load_script, temporary_path
 
 TIMES = load_script('build_source_times_test', 'build-source-times.py')
 
@@ -25,8 +23,7 @@ class BuildSourceTimesTests(unittest.TestCase):
         return source, changed
 
     def test_unchanged_checkout_reuses_times_while_equal_size_changes_and_new_files_stay_fresh(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source, changed = self.fixture(root)
             TIMES.process(root, 'record')
             changed.write_text('let value = 2\n')
@@ -44,8 +41,7 @@ class BuildSourceTimesTests(unittest.TestCase):
             self.assertEqual(added.stat().st_mtime_ns, added_time)
 
     def test_resources_and_schemes_restore_only_identical_inputs(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             self.fixture(root)
             paths = [root / name for name in (
                 'Localization/Generated/Regions/en.lproj/InfoPlist.strings',
@@ -68,8 +64,7 @@ class BuildSourceTimesTests(unittest.TestCase):
             self.assertEqual(paths[1].read_text(), 'modified')
 
     def test_missing_corrupt_foreign_and_escape_metadata_never_changes_other_inputs(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source, changed = self.fixture(root)
             self.assertEqual(TIMES.process(root, 'restore'), 0)
             TIMES.process(root, 'record')

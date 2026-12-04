@@ -3,17 +3,15 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import tempfile
 import unittest
-from script_test_support import write_executable
+from script_test_support import write_executable, temporary_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class BalanceReportRetentionTests(unittest.TestCase):
     def test_help_and_success_preserve_existing_reports(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Scripts").mkdir()
             wrapper = root / "Scripts" / "balance-sweep.sh"
             shutil.copy2(ROOT / "Scripts" / "balance-sweep.sh", wrapper)

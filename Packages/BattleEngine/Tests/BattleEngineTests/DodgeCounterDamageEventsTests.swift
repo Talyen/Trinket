@@ -20,9 +20,7 @@ struct DodgeCounterDamageEventsTests {
             affix.basic.triggers.apply(to: &profile, abilityName: affix.title)
         }
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100), heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
         let serial = card ? battle.resolution.beginCard(actorID: battle.hero.id) : nil
         _ = battle.resolution.beginAction(BattleActionContext(actor: battle.hero, in: battle), origin: card ? .card : .counterattack)
         for _ in 0 ..< 2 {
@@ -33,7 +31,7 @@ struct DodgeCounterDamageEventsTests {
         }
         #expect(battle.health(of: battle.enemy) == 100)
         #expect(battle.activeEffects(of: battle.enemy).isEmpty)
-        let attack = DamageOperation.attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+        let attack = DamageOperation.flatNoncriticalHit
         #expect(battle.resolveTestDamage(1, keyword: keyword, options: attack).healthLost == 1)
         battle.resolution.endAction()
         if let serial {
@@ -45,10 +43,9 @@ struct DodgeCounterDamageEventsTests {
         #expect(battle.resolveTestDamage(1, keyword: keyword, options: .resolvedPeriodic).healthLost == 1)
         #expect(battle.resolveTestDamage(1, keyword: .physical, options: attack).healthLost == 1)
         #expect(battle.resolveTestDamage(1, from: .companion, keyword: keyword, options: attack).healthLost == 1)
-        let events = battle.performTestAction(Ability(
-            id: "prepared-pair", name: "Prepared Pair", tier: .basic,
-            damageComponents: [DamageComponent(1, keyword: keyword), DamageComponent(1, keyword: keyword)],
-            criticalChanceBonus: -1,
+        let events = battle.performTestAction(Ability.testAttack(
+            "Prepared Pair", criticalChanceBonus: -1,
+            hits: .init(1, keyword: keyword), .init(1, keyword: keyword),
         ))
         #expect(events.filter { $0.kind == .abilityDamage }.map(\.amount) == [1 + bonus, 1])
     }
@@ -58,10 +55,7 @@ struct DodgeCounterDamageEventsTests {
         keyword: Keyword,
         alreadyPrepared: Bool,
     ) {
-        let basic = Ability(
-            id: "typed-counter", name: "Typed Counter", tier: .basic,
-            directDamage: 1, damageKeyword: keyword, criticalChanceBonus: -1,
-        )
+        let basic = Ability.testAttack("Typed Counter", criticalChanceBonus: -1, hits: .init(1, keyword: keyword))
         let profile = CombatModifierProfile.withTriggers {
             $0.dodgeNextStunAttackBonus = keyword == .stun ? 3 : 0
             $0.dodgeNextFreezeAttackBonus = keyword == .freeze ? 3 : 0
@@ -71,7 +65,7 @@ struct DodgeCounterDamageEventsTests {
         }
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(abilities: [basic]),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100), heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         if alreadyPrepared {
             CombatExecutor.run { await CombatTriggerEngine.afterDodge(
@@ -79,10 +73,7 @@ struct DodgeCounterDamageEventsTests {
             ) }
         }
         battle.insertEffect(.evadeNextHit, to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
-        let enemyAttack = Ability(
-            id: "incoming-attack", name: "Incoming Attack", tier: .basic,
-            directDamage: 1, damageKeyword: .physical, criticalChanceBonus: -1,
-        )
+        let enemyAttack = Ability.testAttack("Incoming Attack", criticalChanceBonus: -1, hits: .init(1))
         let counterEvents = battle.performTestAction(enemyAttack, from: .enemy, to: .hero)
         #expect(counterEvents.contains { $0.effectKind == .dodgeApplied })
         #expect(counterEvents.filter { $0.kind == .abilityDamage && $0.actorID == battle.hero.id }.map(\.amount)

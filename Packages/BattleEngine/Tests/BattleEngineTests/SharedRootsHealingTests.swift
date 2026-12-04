@@ -12,7 +12,7 @@ struct SharedRootsHealingTests {
         profile.triggers.criticalChanceBonus = 1
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxHealth: 100, companionMaxHealth: 100,
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         battle.roster.hero.currentHealth = 10
         battle.roster.companion.currentHealth = companionHealth

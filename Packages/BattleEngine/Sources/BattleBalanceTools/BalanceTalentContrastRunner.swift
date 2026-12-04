@@ -105,9 +105,7 @@ enum BalanceTalentContrastRunner {
             foci: foci,
             summarize: summarize,
             primes: primes,
-            makePair: { focus, tier, pairIndex, seed in
-                makePair(focus: focus, tier: tier, pairIndex: pairIndex, seed: seed, context: context)
-            },
+            makePair: makePair,
         )
 
         return (
@@ -184,8 +182,8 @@ enum BalanceTalentContrastRunner {
         baselineTalents: Set<String>,
         tier: SimulationPowerTier,
         pairIndex: Int,
-        context: BalanceContrastContext,
         pairSeed: UInt64,
+        context: BalanceContrastContext,
         fillsRemainingTalents: Bool = true,
     ) -> BalanceContrastSupport.Pair {
         let base = BalanceContrastSupport.base(

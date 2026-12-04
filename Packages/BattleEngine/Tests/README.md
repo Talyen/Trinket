@@ -60,11 +60,12 @@ remain ordinary engine coverage despite their diagnostic/balance names.
 - Use `BattleStateTestFactory.makeMinimalBattle(...)` for pipeline tests that must skip deck bootstrap.
   It shares production runtime initialization, including percentage stat bonuses,
   starting-resource clamps, active Mana capacity, and defeat progress.
-- Pass `appliesFightPacing: false` to battle factories for unpaced probes; full
-  factories apply it before bootstrap so opening effects use the same rules.
+- Minimal and ability-based rule fixtures start unpaced. Ability-based fixtures also start with an empty hand.
+  Set `appliesFightPacing: true` or `dealOpeningHand: true` to exercise those mechanics.
+  The full `makeBattle` fixture keeps production-style pacing and opening draws.
 - Use `performTestAction` and `chargeTestControl` for synchronous rule probes;
   these retain the engine entry points and ordered executor boundary.
-- Dispatch applications through `EffectHandlersTestSupport`; advance stored effects with `EffectHandlers.advanceTurn`.
+- Dispatch applications through `BattleState.applyTestEffect`; advance stored effects with `EffectHandlers.advanceTurn`.
 - Public facade: reads + `playCard` / `endTurn` / log lifecycle. Engine mutations are `package`.
 - Mutate package-visible battle state directly in tests. Use `syncLog()` when
   assertions inspect logs after internal rule calls.

@@ -8,9 +8,8 @@ struct HomesteadCombatTests {
     @Test(arguments: [false, true])
     func `crystal bonus changes only the existing critical hit`(critical: Bool) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 200),
-            heroModifiers: .init(modifiers: [.criticalDamage(4)]), appliesFightPacing: false,
+            heroModifiers: .init(modifiers: [.criticalDamage(4)]),
         )
         let outcome = battle.resolveTestDamage(
             10,
@@ -21,8 +20,8 @@ struct HomesteadCombatTests {
 
     @Test func `leyline strengthens positive restoration without creating a zero grant`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(), heroModifiers: .init(modifiers: [.manaRestored(4)]),
+            heroModifiers: .init(modifiers: [.manaRestored(4)]),
+            appliesFightPacing: true,
         )
         _ = battle.payMana(1000, for: battle.hero)
         #expect(battle.restoreMana(0, to: battle.hero) == 0)
@@ -45,7 +44,6 @@ struct HomesteadCombatTests {
             var battle = BattleStateTestFactory.makeMinimalBattle(
                 hero: hero, companion: companion, enemy: CombatantFixtures.passiveEnemy(maxHealth: 200),
                 heroModifiers: ranged ? build.modifiers : .zero, companionModifiers: ranged ? .zero : build.modifiers,
-                appliesFightPacing: false,
             )
             let outcome = battle.resolveTestDamage(
                 20,
@@ -77,9 +75,8 @@ struct HomesteadCombatTests {
 
     @Test func `percentage Critical bonus also scales existing flat Critical equipment`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 200),
-            heroModifiers: .init(modifiers: [.criticalDamage(4), .criticalDamagePercent(0.4)]), appliesFightPacing: false,
+            heroModifiers: .init(modifiers: [.criticalDamage(4), .criticalDamagePercent(0.4)]),
         )
         let outcome = battle.resolveTestDamage(10, options: .effect(scaling: .items, guaranteedCritical: true))
         #expect(outcome.healthLost == 34)
@@ -88,9 +85,9 @@ struct HomesteadCombatTests {
     @Test func `restoration and Block percentages apply once and do not create zero gains`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100, maxMana: 20),
-            companion: CombatantFixtures.passiveCompanion(), enemy: CombatantFixtures.passiveEnemy(), heroHealth: 10,
+            heroHealth: 10,
             heroModifiers: .init(modifiers: [.healthRestoredPercent(0.4), .leechHealingPercent(0.2),
-                                             .manaRestoredPercent(0.4), .blockGainedPercent(0.4)]), appliesFightPacing: false,
+                                             .manaRestoredPercent(0.4), .blockGainedPercent(0.4)]),
         )
         _ = battle.resolveHeal(HealRequest(amount: 10, target: battle.hero, sourceActorID: battle.hero.id))
         #expect(battle.roster.hero.currentHealth == 24)
@@ -112,8 +109,8 @@ struct HomesteadCombatTests {
         modifiers.triggers.leechBonusHealVsLowHealthEnemies = 5
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100), heroHealth: 10,
-            heroModifiers: modifiers, appliesFightPacing: false,
+            heroHealth: 10,
+            heroModifiers: modifiers,
         )
         battle.roster.enemy.currentHealth = 40
         _ = CombatExecutor.run { await HealingEngine.leechFromDamage(

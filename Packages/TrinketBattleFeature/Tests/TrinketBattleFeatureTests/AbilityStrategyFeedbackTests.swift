@@ -8,9 +8,7 @@ struct AbilityStrategyFeedbackTests {
     @Test func `floating vocabulary uses only icons and numbers`() {
         for outcome in ActionEvent.EffectOutcome.allCases {
             for keyword in Keyword.allCases {
-                let event = BattleSessionTestSupport.makeActionEvent(
-                    id: 1, kind: .effect(outcome), amount: 3, keyword: keyword,
-                )
+                let event = ActionEvent.fixture(1, .effect(outcome), amount: 3, keyword: keyword)
                 for item in CombatFeedbackPresenter.makeItems(from: [event], at: .now) {
                     #expect(item.chipPresentation.text?.allSatisfy(\.isNumber) ?? true)
                 }
@@ -19,9 +17,7 @@ struct AbilityStrategyFeedbackTests {
     }
 
     @Test func `sniff out shows preparation and amount on recipient`() throws {
-        let event = BattleSessionTestSupport.makeActionEvent(
-            id: 1, kind: .effect(.partyDamagePreparationApplied), amount: 3, keyword: .physical,
-        )
+        let event = ActionEvent.fixture(1, .effect(.partyDamagePreparationApplied), amount: 3)
         let item = try #require(CombatFeedbackPresenter.makeItems(from: [event], at: .now).first)
         #expect(item.targetID == event.targetID)
         #expect(item.chipPresentation.leadingStyle == .beneficialStatus)
@@ -38,9 +34,7 @@ struct AbilityStrategyFeedbackTests {
         )
         let silent = CombatFeedbackPresenter.makeItems(from: [summary], at: .now)
         #expect(silent.isEmpty)
-        let gain = BattleSessionTestSupport.makeActionEvent(
-            id: 1, kind: .effect(.resourceGain), amount: 3, keyword: .mana, actionID: 1,
-        )
+        let gain = ActionEvent.fixture(1, .effect(.resourceGain), amount: 3, keyword: .mana)
         let visible = CombatFeedbackPresenter.makeItems(from: [gain, summary], at: .now)
         #expect(visible.count == 1)
         #expect(visible.first?.label == .amount(3))

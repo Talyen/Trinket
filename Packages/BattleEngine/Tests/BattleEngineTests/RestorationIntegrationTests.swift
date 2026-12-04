@@ -10,7 +10,7 @@ struct RestorationIntegrationTests {
         companionProfile.triggerAbilityNames[.onDodgePartyMana] = "Skyward Gift"
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: 5), heroMana: 0,
-            companionModifiers: companionProfile, appliesFightPacing: false,
+            companionModifiers: companionProfile,
         )
 
         let events = battle.recordingEvents { context in
@@ -30,9 +30,7 @@ struct RestorationIntegrationTests {
 
     @Test(arguments: [0, 3, 10])
     func `healing reports overflow without inflating restoration`(missingHealth: Int) {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         battle.roster.hero.currentHealth = battle.hero.maxHealth - missingHealth
         var request = HealRequest(
             amount: 10, target: battle.hero,
@@ -51,9 +49,7 @@ struct RestorationIntegrationTests {
 
     @Test(arguments: [0, 3])
     func `leech logs only actual restoration while reporting overflow separately`(missingHealth: Int) {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(), appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle()
         battle.roster.hero.currentHealth = battle.hero.maxHealth - missingHealth
         let result = battle.recordingResult { context in await HealingEngine.leechFromDamage(
             20, sourceActorID: context.hero.id, abilityHasLeech: true, in: &context,
@@ -70,7 +66,7 @@ struct RestorationIntegrationTests {
     func `played healing and Leech cards restore actual missing Health`(ability: Ability, expectedHealth: Int) throws {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 10), heroHealth: 8,
-            heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 }, appliesFightPacing: false,
+            heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 },
         )
         let card = BattleCardCombatEngine.deal(ability, owner: .hero, context: &battle)
         let events = try battle.playCard(cardID: card.id).events
@@ -123,7 +119,6 @@ struct RestorationIntegrationTests {
                 $0.overhealConvertsToBlock = true
                 $0.leechOverhealTransfersToCompanion = true
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.companion.currentHealth = companionHealth
         battle.roster.hero.currentMana = 0
@@ -154,12 +149,10 @@ struct RestorationIntegrationTests {
 
     @Test func `aether shield waits for overflow remaining after blood link`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionMaxHealth: 20,
             heroModifiers: .withTriggers {
                 $0.leechOverhealTransfersToCompanion = true
                 $0.overhealFirstBlockPerTurn = 3
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.companion.currentHealth = 10
         var request = HealRequest(amount: 10, target: battle.hero, sourceActorID: battle.hero.id, origin: .leech, logAs: .silent)
@@ -178,7 +171,7 @@ extension RestorationIntegrationTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
             heroHealth: 10, companionHealth: 10,
-            companionModifiers: CombatantTalentCatalog.profile(for: ["pixie_health_t1_1"]), appliesFightPacing: false,
+            companionModifiers: CombatantTalentCatalog.profile(for: ["pixie_health_t1_1"]),
         )
         var transfer = HealRequest(amount: 3, target: battle.hero, sourceActorID: battle.companion.id)
         transfer.amountBasis = .resolved
@@ -198,7 +191,7 @@ extension RestorationIntegrationTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         var request = HealRequest(amount: 4, target: battle.hero, sourceActorID: battle.hero.id)
         request.amountBasis = .resolved

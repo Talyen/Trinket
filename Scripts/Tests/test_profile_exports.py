@@ -4,6 +4,7 @@ import unittest
 from unittest import mock
 
 from internal import profile_exports as exports
+from script_test_support import temporary_path
 
 
 class ProfileExportRetentionTests(unittest.TestCase):
@@ -26,8 +27,7 @@ class ProfileExportRetentionTests(unittest.TestCase):
                 self.assertEqual(summary.read_text(), "{}")
 
     def test_explicit_pin_preserves_investigation_exports(self):
-        with tempfile.TemporaryDirectory() as name:
-            output = Path(name)
+        with temporary_path() as output:
             with exports.measurement_exports(output, True, 32) as workspace:
                 sample = workspace / "samples.xml"; sample.write_text("evidence")
             self.assertEqual(sample.read_text(), "evidence")
@@ -57,16 +57,14 @@ class ProfileExportRetentionTests(unittest.TestCase):
             self.assertTrue(outside.is_dir())
 
     def test_active_temporary_group_blocks_another_group_without_process_inventory(self):
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
+        with temporary_path() as root:
             with exports.measurement_exports(root, False, 32, scratch=root):
                 with self.assertRaisesRegex(ValueError, "active"):
                     with exports.measurement_exports(root, False, 32, scratch=root):
                         self.fail("concurrent group must not begin")
 
     def test_pinned_analysis_failure_keeps_the_derived_evidence(self):
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
+        with temporary_path() as root:
             with self.assertRaisesRegex(RuntimeError, "analysis failed"):
                 with exports.measurement_exports(root, True, 32) as workspace:
                     sample = workspace / "samples.xml"; sample.write_text("evidence")

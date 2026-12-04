@@ -17,7 +17,7 @@ import unittest
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-from script_test_support import ROOT, ROUTING_MODULES, run_captured, write_executable
+from script_test_support import ROOT, ROUTING_MODULES, run_captured, temporary_path, write_executable
 from script_test_selection import INTENTIONALLY_UNMAPPED, regression_routes, select_tests
 
 
@@ -270,8 +270,7 @@ class ScriptSelectionTests(unittest.TestCase):
             self.assertIn("Script checks passed", result.stdout)
 
     def test_python_worker_rejects_empty_skipped_and_unimportable_suites(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             (scripts / 'Tests').mkdir(parents=True)
             shutil.copy2(ROOT / 'Scripts/script_test_execution.py', scripts)
@@ -300,8 +299,7 @@ class ScriptSelectionTests(unittest.TestCase):
                     self.assertIn(message, result.stdout + result.stderr)
 
     def test_registry_is_data_and_globs_union_consumers(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             tests = root / "Scripts/Tests"
             tests.mkdir(parents=True)
             registry = root / "Scripts/config/script-regressions.tsv"

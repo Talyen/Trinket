@@ -20,9 +20,7 @@ struct DoTAmplificationProtectionTests {
         battle.roster.setActiveEffects(before, for: target)
         battle.roster.mutateRuntime(for: target) { $0.talents.turn.negativeStatusImmune = protected }
 
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .multiplyDoT(keyword, 2), source: battle.enemy, target: target, battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.multiplyDoT(keyword, 2), source: battle.enemy, target: target)
 
         let after = battle.activeEffects(of: target)
         #expect(outcome.didApply == !protected)

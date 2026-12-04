@@ -9,7 +9,6 @@ extension AbilityEffectIntegrationTests {
         var context = BattleStateTestFactory.makeBattleWithAbilities(
             enemyMaxHealth: 500,
             heroModifiers: CombatModifierProfile(damageDealtBonus: [.holy: 2]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         for _ in 0 ..< 2 {
             context.performTestAction(.avatarOfJustice)
@@ -21,15 +20,9 @@ extension AbilityEffectIntegrationTests {
             $0.effect == .nextStrikeDamageKeywordOverride(.holy)
         })
 
-        let attack = Ability(
-            id: "two-hit-attack",
-            name: "Two Hit Attack",
-            tier: .basic,
-            damageComponents: [
-                DamageComponent(2, keyword: .physical),
-                DamageComponent(3, keyword: .burn),
-            ],
-            criticalChanceBonus: -1,
+        let attack = Ability.testAttack(
+            "Two Hit Attack", criticalChanceBonus: -1,
+            hits: .init(2, keyword: .physical), .init(3, keyword: .burn),
         )
         let events = context.performTestAction(attack)
         let damage = events.filter { $0.kind == .abilityDamage }
@@ -41,7 +34,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `avatar conversion belongs to the attack before its nested automatic play`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 500, dealOpeningHand: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 500, appliesFightPacing: true)
         context.roster.companion.currentHealth = 0
         context.heroDeck = CombatDeck(abilities: [.slash])
         context.performTestAction(.avatarOfJustice)
@@ -51,7 +44,7 @@ extension AbilityEffectIntegrationTests {
 
     @Test func `blizzard and earthquake deal six damage twice`() {
         for ability in [Ability.blizzard, Ability.earthquake] {
-            var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+            var context = BattleStateTestFactory.makeBattleWithAbilities()
             let initialHealth = context.health(of: context.enemy)
             context.performTestAction(ability)
             #expect(context.health(of: context.enemy) == initialHealth - 6)
@@ -63,7 +56,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `hemorrhage applies and detonates bleed`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities()
         context.insertEffect(.bleed(4), to: context.enemy, sourceID: context.hero.id, remainingTurns: 0)
         let before = context.health(of: context.enemy)
         let events = context.performTestAction(.hemorrhage)
@@ -73,7 +66,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `molten bulwark grants block and thorns without a ward`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities()
         context.performTestAction(.moltenBulwark)
         #expect(BattleTestFixtures.shieldPoints(for: context.hero, in: context) == 4)
         #expect(context.activeEffects(of: context.hero).contains { $0.effect == .thorns(4) })
@@ -81,7 +74,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `thorn mail uses block gained by the same ability`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities()
         DefensePoolEngine.set(4, on: context.hero, in: &context)
         context.performTestAction(.thornMail)
         #expect(BattleTestFixtures.shieldPoints(for: context.hero, in: context) == 10)
@@ -89,7 +82,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `bash deals three stun and no physical follow-up`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         let events = context.performTestAction(.bash)
         let damage = events.filter { $0.kind == .abilityDamage }
         #expect(damage.count == 1)
@@ -99,7 +92,7 @@ extension AbilityEffectIntegrationTests {
 
     @Test(arguments: [false, true])
     func `fire arrow always deals three burn`(enemyAlreadyBurning: Bool) {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         if enemyAlreadyBurning {
             context.insertEffect(.burn(3), to: context.enemy, sourceID: context.hero.id, remainingTurns: 0)
         }
@@ -150,7 +143,7 @@ extension AbilityEffectIntegrationTests {
 
     @Test(arguments: [3, 10])
     func `control multiplication doubles buildup after damage and triggers at threshold`(initialAmount: Int) {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities()
         context.seedActiveEffects(
             [ActiveEffect(id: 1, effect: .controlMeter(.freeze, initialAmount, 20), remainingTurns: 0)],
             for: context.enemy,
@@ -171,7 +164,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `poison dagger resolves one poison hit`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities()
         let before = context.health(of: context.enemy)
 
         let events = context.performTestAction(.poisonDagger)
@@ -183,7 +176,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `spiked shield deals damage and grants one random defense effect`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities()
 
         let events = context.performTestAction(.spikedShield)
 
@@ -196,7 +189,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `ray of frost hits twice immediately`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var context = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         let before = context.health(of: context.enemy)
         let events = context.performTestAction(.rayOfFrost)
         let damage = events.filter { $0.kind == .abilityDamage }

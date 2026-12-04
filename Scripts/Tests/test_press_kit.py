@@ -10,7 +10,7 @@ import unittest
 from urllib.error import URLError
 import zipfile
 
-from script_test_support import ROOT
+from script_test_support import ROOT, temporary_path
 
 sys.path.insert(0, str(ROOT / "Scripts/PressKit"))
 from package_site import package
@@ -169,8 +169,7 @@ class LaunchSwitchTests(unittest.TestCase):
                 self.assertEqual(choose_phase(after_launch, True, self.revision, restored), "released")
 
     def test_site_revision_tracks_only_pages_inputs(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+        with temporary_path() as root:
 
             def git(*args):
                 subprocess.run(
@@ -196,8 +195,7 @@ class LaunchSwitchTests(unittest.TestCase):
 
     def test_both_deployments_package_the_correct_assets(self):
         for phase in ("preorder", "released"):
-            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as temp:
-                site = Path(temp)
+            with self.subTest(phase=phase), temporary_path() as site:
                 source = ROOT / "Website"
                 for name in ("index.html", "press/index.html", "press/Trinket-fact-sheet.txt"):
                     dest = site / name

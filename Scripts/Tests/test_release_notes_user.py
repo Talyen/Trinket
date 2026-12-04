@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from script_test_support import load_script, run_captured
+from script_test_support import load_script, run_captured, temporary_path
 
 notes = load_script("release_notes_user", "release-notes-user.py")
 
@@ -27,8 +27,7 @@ def commit(
 class ReleaseNotesUserTests(unittest.TestCase):
 
     def test_automatic_baseline_ignores_unmerged_future_release_tags(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             def git(*args):
                 return run_captured(["git", "-c", "commit.gpgsign=false", *args], cwd=root, check=True)
             git("init", "-b", "main")
@@ -49,8 +48,7 @@ class ReleaseNotesUserTests(unittest.TestCase):
 
 
     def test_git_log_preserves_marker_text_and_unusual_product_filenames(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             def git(*args):
                 return run_captured(["git", "-c", "commit.gpgsign=false", *args], cwd=root, check=True)
             git("init")

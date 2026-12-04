@@ -24,11 +24,10 @@ struct HealthRestorationTargetingTests {
         companionHealth: Int = 1,
     ) -> BattleState {
         BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: heroHealth,
             companionHealth: companionHealth,
             heroModifiers: heroModifiers,
-            companionModifiers: companionModifiers, appliesFightPacing: false,
+            companionModifiers: companionModifiers,
         )
     }
 

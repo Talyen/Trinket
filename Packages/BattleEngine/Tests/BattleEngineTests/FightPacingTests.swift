@@ -11,6 +11,7 @@ struct FightPacingTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: Int.max),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: Int.max),
             heroHealth: Int.max / 4, companionHealth: Int.max / 4, enemyHealth: Int.max / 2,
+            appliesFightPacing: true,
         )
         let metrics = FightPacing.poolMetrics(in: context)
         #expect(abs(metrics.partyFraction - 0.25) < 0.000_001)
@@ -33,6 +34,7 @@ struct FightPacingTests {
             companionHealth: companionHP,
             enemyHealth: enemyHP,
             rngSeed: 0,
+            appliesFightPacing: true,
         )
         context.turnCount = turnCount
         return context
@@ -54,7 +56,8 @@ struct FightPacingTests {
         }
         let battle = withAbilities
             ? BattleStateTestFactory.makeBattleWithAbilities(
-                heroMaxHealth: 2, companionMaxHealth: 1, heroModifiers: profile, appliesFightPacing: false,
+                heroMaxHealth: 2, companionMaxHealth: 1, heroModifiers: profile,
+                dealOpeningHand: true,
             )
             : BattleStateTestFactory.makeBattle(
                 hero: CombatantFixtures.passiveHero(maxHealth: 2),
@@ -108,6 +111,7 @@ struct FightPacingTests {
             heroHealth: 10,
             companionHealth: 10,
             enemyHealth: 100,
+            appliesFightPacing: true,
         )
         context.turnCount = 8
 
@@ -125,7 +129,7 @@ struct FightPacingTests {
             to: context.roster.enemy.combatant,
             keyword: .stun,
             sourceActorID: "source",
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
+            options: .flatUnavoidableHit,
         )
 
         let amount = context.roster.enemy.activeEffects

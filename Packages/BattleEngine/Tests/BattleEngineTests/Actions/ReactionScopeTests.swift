@@ -25,10 +25,7 @@ struct ReactionScopeTests {
 
     @Test func `buildup damage invariant holds for blocked hit`() {
         let hero = CombatantFixtures.passiveHero(maxHealth: 100)
-        var state = BattleStateTestFactory.makeMinimalBattle(
-            hero: hero,
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-        )
+        var state = BattleStateTestFactory.makeMinimalBattle(hero: hero, appliesFightPacing: true)
         let target = state.roster.hero.combatant
         state.seedActiveEffects([ActiveEffect(id: 1, effect: .shield(.block, 999), remainingTurns: 2)], for: target)
         let request = DamageRequest(
@@ -46,17 +43,17 @@ struct ReactionScopeTests {
     @Test func `ward retaliation emits thorns decorator`() {
         var state = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroEffects: [ActiveEffect(id: 1, effect: .thorns(4), remainingTurns: 2)],
+            appliesFightPacing: true,
         )
-        let outcome = state.recordingResult { context in context.resolveTestDamage(
+        let outcome = state.recordTestDamage(
             10,
             from: .enemy,
             to: .hero,
             options: DamageOperation.attack(
                 tier: .basic, scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
             ),
-        ) }
+        )
         #expect(outcome.value.healthLost == 10)
         #expect(state.roster.health(for: state.roster.enemy.combatant) == 96)
         #expect(outcome.events.contains {
@@ -68,12 +65,15 @@ struct ReactionScopeTests {
     @Test func `talent strike nested damage emits no thorns decorator`() {
         var state = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroModifiers: .withTriggers { $0.basicAttackFreezeBuildup = 3 },
+            appliesFightPacing: true,
         )
-        let outcome = state.recordingResult { context in context.resolveTestDamage(10, options: DamageOperation.attack(
-            tier: .basic, scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
-        )) }
+        let outcome = state.recordTestDamage(
+            10,
+            options: DamageOperation.attack(
+                tier: .basic, scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
+            ),
+        )
         #expect(outcome.value.healthLost == 10)
         #expect(state.roster.health(for: state.roster.enemy.combatant) == 87)
         #expect(!outcome.events.contains { $0.effectKind == .thornsTriggered })
@@ -88,6 +88,7 @@ struct ReactionScopeTests {
                 $0.attackBurstChancePercent = 1
                 $0.attackBurstBlock = 5
             },
+            appliesFightPacing: true,
         )
         let hero = state.roster.hero.combatant
         let enemy = state.roster.enemy.combatant

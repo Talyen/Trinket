@@ -1,6 +1,6 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 resonantShell	Bool
-onHitAttackerBurn	Int
+onHitAttackerBurn	Int					on_hit_attacker_burn:
 onHitAttackerFreezeBuildup	Int
 onHitAttackerPoison	Int
 onHitAttackerBleedPotency	Int

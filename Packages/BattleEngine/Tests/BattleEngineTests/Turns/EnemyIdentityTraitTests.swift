@@ -45,11 +45,9 @@ struct EnemyIdentityTraitTests {
     @Test func `siphon restores per hit and ignores ongoing damage and support`() throws {
         var context = try makeBattle("necromancer")
         context.roster.mutateRuntime(for: context.enemy) { $0.currentHealth = 5 }
-        let attack = Ability(
-            id: "double_hit",
-            name: "Double Hit",
-            tier: .basic,
-            damageComponents: [DamageComponent(1, keyword: .physical), DamageComponent(1, keyword: .physical)],
+        let attack = Ability.testAttack(
+            "Double Hit", id: "double_hit",
+            hits: .init(1, keyword: .physical), .init(1, keyword: .physical),
         )
         context.performTestAction(attack, from: .enemy, to: .hero)
         #expect(context.roster.enemy.currentHealth == 7)
@@ -79,12 +77,7 @@ struct EnemyIdentityTraitTests {
         var context = try makeBattle("pyromancer")
         DefensePoolEngine.set(10, on: context.hero, in: &context)
         let health = context.roster.hero.currentHealth
-        let attack = Ability(
-            id: "double_burn",
-            name: "Double Burn",
-            tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .burn), DamageComponent(2, keyword: .burn)],
-        )
+        let attack = Ability.testAttack("Double Burn", id: "double_burn", hits: .init(2, keyword: .burn), .init(2, keyword: .burn))
         let events = context.performTestAction(attack, from: .enemy, to: .hero)
         #expect(context.roster.hero.currentHealth == health)
         #expect(events.filter { $0.effectKind == .shieldAbsorbed }.reduce(0) { $0 + $1.amount } == 6)
@@ -94,11 +87,9 @@ struct EnemyIdentityTraitTests {
     func `condemn adds Holy damage to every hit strictly below half Health`(health: Int) throws {
         var context = try makeBattle("inquisitor")
         context.roster.mutateRuntime(for: context.hero) { $0.currentHealth = health }
-        let attack = Ability(
-            id: "double_hit",
-            name: "Double Hit",
-            tier: .basic,
-            damageComponents: [DamageComponent(1, keyword: .physical), DamageComponent(1, keyword: .physical)],
+        let attack = Ability.testAttack(
+            "Double Hit", id: "double_hit",
+            hits: .init(1, keyword: .physical), .init(1, keyword: .physical),
         )
         // At half Health the first hit crosses the threshold; only the later hit qualifies.
         let events = context.performTestAction(attack, from: .enemy, to: .hero)
@@ -150,11 +141,9 @@ struct EnemyIdentityTraitTests {
         var context = try makeBattle("bandit", enemyModifiers: profile)
         context.roster.mutateRuntime(for: context.enemy) { $0.currentHealth = 5 }
         let health = context.roster.hero.currentHealth
-        let attack = Ability(
-            id: "double_hit",
-            name: "Double Hit",
-            tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .physical), DamageComponent(2, keyword: .physical)],
+        let attack = Ability.testAttack(
+            "Double Hit", id: "double_hit",
+            hits: .init(2, keyword: .physical), .init(2, keyword: .physical),
         )
         context.performTestAction(attack, from: .enemy, to: .hero)
         #expect(context.roster.hero.currentHealth == health - (health == 24 ? 4 : 3))
@@ -223,9 +212,9 @@ struct EnemyIdentityTraitTests {
         context.roster.mutateRuntime(for: context.enemy) { $0.currentHealth = 5 }
         DefensePoolEngine.set(20, on: context.hero, in: &context)
         let health = context.roster.hero.currentHealth
-        let attack = Ability(
-            id: "double_holy", name: "Double Holy", tier: .skill,
-            damageComponents: [DamageComponent(2, keyword: .holy), DamageComponent(2, keyword: .holy)],
+        let attack = Ability.testAttack(
+            "Double Holy", id: "double_holy", tier: .skill,
+            hits: .init(2, keyword: .holy), .init(2, keyword: .holy),
         )
         context.performTestAction(attack, from: .enemy, to: .hero)
         #expect(context.roster.enemy.currentHealth == 7)
@@ -235,9 +224,9 @@ struct EnemyIdentityTraitTests {
     @Test func `paladin receives each matching hit reward through Block`() throws {
         var context = try makeBattle("paladin")
         DefensePoolEngine.set(20, on: context.hero, in: &context)
-        let attack = Ability(
-            id: "mixed_holy_stun", name: "Mixed Holy Stun", tier: .skill,
-            damageComponents: [DamageComponent(2, keyword: .holy), DamageComponent(2, keyword: .stun)],
+        let attack = Ability.testAttack(
+            "Mixed Holy Stun", id: "mixed_holy_stun", tier: .skill,
+            hits: .init(2, keyword: .holy), .init(2, keyword: .stun),
         )
         context.performTestAction(attack, from: .enemy, to: .hero)
         #expect(DefensePoolEngine.blockPoints(in: context.roster.enemy.activeEffects) == 2)
@@ -246,9 +235,9 @@ struct EnemyIdentityTraitTests {
     @Test func `pilfer steals on each attempted hit without stealing extra for trait damage`() throws {
         var context = try makeBattle("goblin")
         DefensePoolEngine.set(20, on: context.hero, in: &context)
-        let attack = Ability(
-            id: "double_pilfer", name: "Double Pilfer", tier: .skill,
-            damageComponents: [DamageComponent(1, keyword: .physical), DamageComponent(1, keyword: .physical)],
+        let attack = Ability.testAttack(
+            "Double Pilfer", id: "double_pilfer", tier: .skill,
+            hits: .init(1, keyword: .physical), .init(1, keyword: .physical),
         )
         context.performTestAction(attack, from: .enemy, to: .hero)
         #expect(DefensePoolEngine.blockPoints(in: context.roster.enemy.activeEffects) == 2)
@@ -268,9 +257,9 @@ struct EnemyIdentityTraitTests {
         context.performTestAction(.block, from: .hero, to: .enemy)
         #expect(context.roster.hero.talents.pending.concussionMultiplier == 0.75)
         let health = context.roster.enemy.currentHealth
-        let attack = Ability(
-            id: "concussed_double", name: "Concussed Double", tier: .skill,
-            damageComponents: [DamageComponent(4, keyword: .physical), DamageComponent(4, keyword: .physical)],
+        let attack = Ability.testAttack(
+            "Concussed Double", id: "concussed_double", tier: .skill,
+            hits: .init(4, keyword: .physical), .init(4, keyword: .physical),
         )
         context.performTestAction(attack, from: .hero, to: .enemy)
         #expect(context.roster.hero.talents.pending.concussionMultiplier == 1)
@@ -282,7 +271,7 @@ struct EnemyIdentityTraitTests {
         let target = context.hero
         DefensePoolEngine.set(1, on: target, in: &context)
         DefensePoolEngine.set(4, on: context.companion, in: &context)
-        let attack = Ability(id: "pilfer_attack", name: "Pilfer Attack", tier: .basic, directDamage: 1, damageKeyword: .physical)
+        let attack = Ability.testAttack("Pilfer Attack", id: "pilfer_attack", hits: .init(1))
 
         let events = context.performTestAction(attack, from: .enemy, to: .hero)
 
@@ -352,8 +341,8 @@ struct EnemyIdentityTraitTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 50),
             enemy: build.combatant, heroHealth: 40, companionHealth: 30,
-            heroModifiers: heroModifiers, companionModifiers: companionModifiers, enemyModifiers: enemyModifiers ?? build.modifiers,
-            appliesFightPacing: false,
+            heroModifiers: heroModifiers, companionModifiers: companionModifiers,
+            enemyModifiers: enemyModifiers ?? build.modifiers,
         )
     }
 }

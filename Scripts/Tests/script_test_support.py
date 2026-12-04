@@ -9,8 +9,10 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +31,12 @@ ROUTING_MODULES = (
     'Scripts/internal/source_ownership.py',
     'Scripts/internal/ui_registration.py',
 )
+
+
+@contextmanager
+def temporary_path() -> Iterator[Path]:
+    with tempfile.TemporaryDirectory() as directory:
+        yield Path(directory)
 
 
 def run_captured(command, *, expected: int | None = None, **options) -> subprocess.CompletedProcess[str]:

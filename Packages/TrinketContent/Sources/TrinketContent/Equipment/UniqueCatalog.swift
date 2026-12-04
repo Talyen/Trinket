@@ -4,97 +4,64 @@ import TrinketCore
 enum UniqueCatalog {
     static let definitions: [UniqueItemDefinition] = [
         unique(
-            id: "wardbreaker",
-            name: "Wardbreaker",
-            base: "flail",
-            keywords: [.stun, .holy],
+            id: "wardbreaker", name: "Wardbreaker", base: "flail",
+            keywords: [.stun, .holy], supports: ["dazed", "concussive", "sentinel"],
             description: "Purge all buffs when you Stun an enemy\nDeal 2 Holy damage per buff removed",
-            triggers: CombatTraitTriggers { $0.stunPurgeDealHolyPerEffect = 2 },
-            supports: ["dazed", "concussive", "sentinel"],
-        ),
+        ) { $0.stunPurgeDealHolyPerEffect = 2 },
         unique(
-            id: "dance_of_blades",
-            name: "Dance of Blades",
-            base: "leather_armor",
-            keywords: [.dodge],
+            id: "dance_of_blades", name: "Dance of Blades", base: "leather_armor",
+            keywords: [.dodge], supports: ["riposte", "untouchable", "sidestep"],
             description: "When you Dodge, immediately draw and play a card\nIf it's a Critical Hit, repeat this effect",
-            triggers: CombatTraitTriggers { $0.onDodgeDrawAndPlayCardChainOnCrit = true },
-            supports: ["riposte", "untouchable", "sidestep"],
-        ),
+        ) { $0.onDodgeDrawAndPlayCardChainOnCrit = true },
         bloodfireSignet,
         rimeheartLocket,
         unique(
-            id: "blackfletch",
-            name: "Blackfletch",
-            base: "crossbow",
-            keywords: [.physical, .bleed, .poison],
+            id: "blackfletch", name: "Blackfletch", base: "crossbow",
+            keywords: [.physical, .bleed, .poison], supports: ["infected", "lingering", "contagion"],
             description: "Critical Hits detonate and consume all remaining Bleed and Poison damage",
-            triggers: CombatTraitTriggers { $0.criticalDetonateBleedAndPoison = true },
-            supports: ["infected", "lingering", "contagion"],
-        ),
+        ) { $0.criticalDetonateBleedAndPoison = true },
         unique(
-            id: "twin_casting",
-            name: "Twin Casting",
-            base: "staff",
-            keywords: [.burn, .freeze, .mana],
+            id: "twin_casting", name: "Twin Casting", base: "staff",
+            keywords: [.burn, .freeze, .mana], supports: ["smoldering", "glacial", "channeled"],
             description: "After you spend Mana to empower a Burn card, draw a Freeze card, and vice versa",
-            triggers: CombatTraitTriggers { $0.empoweredElementDrawOpposite = true },
-            supports: ["smoldering", "glacial", "channeled"],
-        ),
+        ) { $0.empoweredElementDrawOpposite = true },
         saintfallPlate,
         unique(
-            id: "golden_verdict",
-            name: "Golden Verdict",
-            base: "topaz_ring",
-            keywords: [.holy, .gold, .stun],
+            id: "golden_verdict", name: "Golden Verdict", base: "topaz_ring",
+            keywords: [.holy, .gold, .stun], supports: ["stunning", "lucky", "absolving"],
             description: "Holy damage causes Stun build-up and steals 1 Gold when it Stuns an enemy",
-            triggers: CombatTraitTriggers {
-                $0.holyStunBuildupPercent = 1
-                $0.holyTriggeredStunGoldFlat = 1
-            },
-            supports: ["stunning", "lucky", "absolving"],
-        ),
+        ) {
+            $0.holyStunBuildupPercent = 1
+            $0.holyTriggeredStunGoldFlat = 1
+        },
     ] + meleeDefinitions + rangedDefinitions + offhandDefinitions + accessoryDefinitions + expansionDefinitions
 
     private static let bloodfireSignet = unique(
-        id: "bloodfire_signet",
+        id: "bloodfire_signet", name: "Bloodfire Signet", base: "ruby_ring",
         signatureID: "bloodfire",
-        name: "Bloodfire Signet",
-        base: "ruby_ring",
-        keywords: [.burn, .bleed],
+        keywords: [.burn, .bleed], supports: ["biting", "vampiric", "bloodstone"],
         description: "Dealing Burn damage has a 20% chance to deal 1 Bleed damage, and vice versa\nBurn and Bleed damage gain Leech",
-        triggers: CombatTraitTriggers {
-            $0.burnProcsBleedChancePercent = 0.20
-            $0.bleedProcsBurnChancePercent = 0.20
-            $0.burnDamageLeech = true
-            $0.bleedDamageLeech = true
-        },
-        supports: ["biting", "vampiric", "bloodstone"],
-    )
+    ) {
+        $0.burnProcsBleedChancePercent = 0.20
+        $0.bleedProcsBurnChancePercent = 0.20
+        $0.burnDamageLeech = true
+        $0.bleedDamageLeech = true
+    }
 
     private static let rimeheartLocket = unique(
-        id: "rimeheart_locket",
+        id: "rimeheart_locket", name: "Rimeheart Locket", base: "sapphire_amulet",
         signatureID: "rimeheart",
-        name: "Rimeheart Locket",
-        base: "sapphire_amulet",
-        keywords: [.freeze, .block, .mana],
+        keywords: [.freeze, .block, .mana], supports: ["rime", "aetherward", .pinned("manabound")],
         description: "Dealing Freeze damage grants that amount of Block\nGain Mana equal to your Block when you Freeze an enemy",
-        triggers: CombatTraitTriggers {
-            $0.freezeDamageGrantsBlock = true
-            $0.onFreezeEnemyGainManaEqualBlock = true
-        },
-        supports: ["rime", "aetherward", "manabound"],
-        pinned: ["manabound"],
-    )
+    ) {
+        $0.freezeDamageGrantsBlock = true
+        $0.onFreezeEnemyGainManaEqualBlock = true
+    }
 
     private static let saintfallPlate = unique(
-        id: "saintfall_plate",
+        id: "saintfall_plate", name: "Saintfall Plate", base: "plate_armor",
         signatureID: "saintfall",
-        name: "Saintfall Plate",
-        base: "plate_armor",
-        keywords: [.block, .health, .holy, .stun],
+        keywords: [.block, .health, .holy, .stun], supports: ["bulwark", "sanctum", "vital"],
         description: "The first time each round your Block is broken, deal 6 Holy and 6 Stun damage to the attacker, then restore 6 Health",
-        triggers: CombatTraitTriggers { $0.blockBrokenSaintfallPower = 6 },
-        supports: ["bulwark", "sanctum", "vital"],
-    )
+    ) { $0.blockBrokenSaintfallPower = 6 }
 }

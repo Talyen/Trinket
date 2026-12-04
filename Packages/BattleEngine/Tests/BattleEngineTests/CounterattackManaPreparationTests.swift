@@ -25,13 +25,10 @@ struct CounterattackManaPreparationTests {
     func `counterattack Mana preparations empower a later attack`(
         talentID: String, expectedPercent: Double, laterDamage: Int,
     ) {
-        let ability = Ability(
-            id: "mana-counterattack", name: "Mana Counterattack", tier: .basic,
-            damageComponents: [DamageComponent(4, keyword: .burn)], criticalChanceBonus: -1,
-        )
+        let ability = Ability.testAttack("Mana Counterattack", criticalChanceBonus: -1, hits: .init(4, keyword: .burn))
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: 3, heroMana: 3,
-            heroModifiers: CombatantTalentCatalog.profile(for: [talentID]), dealOpeningHand: false, appliesFightPacing: false,
+            heroModifiers: CombatantTalentCatalog.profile(for: [talentID]),
         )
         let beforePreparation = battle.health(of: battle.enemy)
 

@@ -12,9 +12,7 @@ struct BattleVictorySummaryTests {
     @Test func `launch preview presents victory from an activated configuration`() throws {
         let party = BattlePartyFixtures.quickWinParty()
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
             stageReward: StageReward(gold: 12, itemTemplateIDs: []),
             heroExperienceAward: 17,
             companionExperienceAward: 9,
@@ -34,9 +32,7 @@ struct BattleVictorySummaryTests {
     @Test func `restart without presentation clears prior rewards`() throws {
         let party = BattlePartyFixtures.quickWinParty()
         let first = BattleRunConfigurationTestSupport.make(
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
             stageReward: StageReward(gold: 12, itemTemplateIDs: []),
             heroExperienceAward: 17,
             companionExperienceAward: 9,
@@ -51,9 +47,7 @@ struct BattleVictorySummaryTests {
 
         let second = BattleRunConfigurationTestSupport.make(
             rngSeed: CombatantFixtures.deterministicBattleSeedVariant(1),
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
         )
         #expect(session.restart(second.configuration))
         session.presentLaunchVictory()
@@ -100,9 +94,7 @@ struct BattleVictorySummaryTests {
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
             runKey: BattleRunKey("journey|chapter-1-stage-1"),
             rngSeed: 0,
-            hero: hero,
-            companion: companion,
-            enemy: enemy,
+            party: (hero, companion, enemy),
             enemyEncounterLevel: 2,
             heroProgression: CombatantProgression(level: 2, currentXP: 1, requiredXP: 15),
             companionProgression: CombatantProgression(level: 1, currentXP: 0, requiredXP: 10),
@@ -141,9 +133,7 @@ struct BattleVictorySummaryTests {
         let (hero, companion, enemy) = try knightWolfEnemy()
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
             rngSeed: 0,
-            hero: hero,
-            companion: companion,
-            enemy: enemy,
+            party: (hero, companion, enemy),
             enemyEncounterLevel: 1,
             heroProgression: CombatantProgression(level: 15, currentXP: 0, requiredXP: CombatantProgression.requiredXP(forLevel: 15)),
             companionProgression: CombatantProgression(level: 1, currentXP: 0, requiredXP: 10),
@@ -173,9 +163,7 @@ struct BattleVictorySummaryTests {
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
             runKey: BattleRunKey("labyrinth|audit-node"),
             rngSeed: 0,
-            hero: hero,
-            companion: companion,
-            enemy: enemy,
+            party: (hero, companion, enemy),
             enemyEncounterLevel: 2,
             heroProgression: CombatantProgression(level: 2, currentXP: 0, requiredXP: 15),
             companionProgression: CombatantProgression(level: 2, currentXP: 0, requiredXP: 15),
@@ -218,9 +206,7 @@ struct BattleVictorySummaryTests {
         )
         let (configuration, context) = BattleRunConfigurationTestSupport.make(
             rngSeed: 0,
-            hero: hero,
-            companion: companion,
-            enemy: enemy,
+            party: (hero, companion, enemy),
             stageReward: StageReward(gold: 100, itemTemplateIDs: []),
             goldFindPercent: 10,
         )

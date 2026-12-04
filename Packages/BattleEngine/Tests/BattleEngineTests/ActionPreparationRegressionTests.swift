@@ -16,11 +16,7 @@ struct ActionPreparationRegressionTests {
         )
         var profile = CombatantTalentCatalog.profile(for: ["alchemist_cleanse_t2_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile,
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         battle.insertEffect(.burn(2), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 0)
 
         if card {
@@ -53,11 +49,7 @@ struct ActionPreparationRegressionTests {
         )
         var profile = CombatantTalentCatalog.profile(for: ["library_owl_cleanse_t3_2"])
         profile.triggers.criticalChanceBonus = -0.1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile,
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         battle.insertEffect(.burn(2), to: battle.companion, sourceID: battle.enemy.id, remainingTurns: 0)
         let before = battle.rng
 
@@ -85,11 +77,7 @@ struct ActionPreparationRegressionTests {
         )
         var profile = CombatantTalentCatalog.profile(for: ["bear_block_t4_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile,
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         let threshold = ControlMeterEngine.threshold(for: battle.enemy, in: battle)
         battle.insertEffect(
             .controlMeter(.stun, threshold - 1, threshold), to: battle.enemy,

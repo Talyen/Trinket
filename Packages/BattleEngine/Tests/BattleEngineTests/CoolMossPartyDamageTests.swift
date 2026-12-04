@@ -13,7 +13,7 @@ struct CoolMossPartyDamageTests {
         let whelp = try BattleTestFixtures.catalogBuild(combatantID: "frost_whelp")
         var battle = BattleStateTestFactory.makeBattle(
             hero: druid.combatant, companion: whelp.combatant,
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             heroModifiers: druid.modifiers, companionModifiers: whelp.modifiers,
             dealOpeningHand: false, appliesFightPacing: false,
         )
@@ -24,12 +24,7 @@ struct CoolMossPartyDamageTests {
             battle.roster.mutateRuntime(for: battle.hero) { $0.currentHealth = 0 }
         }
 
-        let result = battle.resolveTestDamage(
-            10,
-            from: .companion,
-            keyword: .freeze,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let result = battle.resolveTestDamage(10, from: .companion, keyword: .freeze, options: .flatNoncriticalHit)
 
         #expect(result.healthLost == expectedDamage)
     }

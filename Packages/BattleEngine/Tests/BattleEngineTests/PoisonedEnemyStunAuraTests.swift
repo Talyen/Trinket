@@ -17,11 +17,10 @@ struct PoisonedEnemyStunAuraTests {
         var companionProfile = CombatModifierProfile(damageDealtBonus: [.stun: 1])
         companionProfile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: fox,
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            companion: fox,
             heroHealth: scenario == .defeatedHero ? 0 : 20,
             heroModifiers: CombatantTalentCatalog.profile(for: [talentID]),
-            companionModifiers: companionProfile, appliesFightPacing: false,
+            companionModifiers: companionProfile,
         )
         if scenario != .unpoisoned {
             battle.insertEffect(.poison(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)

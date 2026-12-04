@@ -36,7 +36,7 @@ struct ManaArithmeticBoundaryTests {
         profile.triggers = try JSONDecoder().decode(CombatTraitTriggers.self, from: Data(saved.utf8))
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: 3),
-            heroMana: 2, heroModifiers: profile, appliesFightPacing: false,
+            heroMana: 2, heroModifiers: profile,
         )
 
         CombatExecutor.run { await battle.restoreManaEmitting(amount, to: battle.hero, abilityName: "Restore") }
@@ -134,7 +134,7 @@ struct ManaArithmeticBoundaryTests {
     ) -> BattleState {
         BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: 4),
-            heroMana: 0, heroModifiers: heroModifiers, companionModifiers: companionModifiers, appliesFightPacing: false,
+            heroMana: 0, heroModifiers: heroModifiers, companionModifiers: companionModifiers,
         )
     }
 }

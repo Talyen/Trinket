@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, run_python, write_executable, write_json
+from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, run_python, write_executable, write_json, temporary_path
 from unittest.mock import patch
 
 import plistlib
@@ -45,8 +45,7 @@ trinket_run_env_self_clean_hygiene
                                                 ('true', 'self-hosted', '1', ['tracked', 'cleaned', 'previews', 'warm', 'outputs']),
                                                 ('false', 'github-hosted', '1', ['tracked', 'cleaned', 'previews', 'warm', 'outputs']),
                                                 ('true', 'github-hosted', '0', ['tracked', 'cleaned', 'previews', 'warm', 'outputs'])]:
-            with self.subTest(hosted=hosted, runner=runner, enabled=enabled), tempfile.TemporaryDirectory() as temporary:
-                root = Path(temporary)
+            with self.subTest(hosted=hosted, runner=runner, enabled=enabled), temporary_path() as root:
                 calls = root / 'calls'
                 calls.touch()
                 environment = {key: value for key, value in os.environ.items() if not key.startswith('TRINKET_')}
@@ -57,8 +56,7 @@ trinket_run_env_self_clean_hygiene
                 self.assertEqual(calls.read_text().splitlines(), expected)
 
     def test_shutdown_requires_evidence_and_bounds_stalled_commands(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             write_executable(root / 'xcrun', """#!/usr/bin/env python3
 import json, os, sys, time
 mode = os.environ['SHUTDOWN_CASE']
@@ -142,8 +140,7 @@ esac
 if [[ "$CHANGE" == force ]]; then ensure_test_simulator force; else ensure_test_simulator; fi
 '''
         for change in ('none', 'runtime', 'device', 'name', 'lease', 'toolchain', 'local', 'unleased', 'force'):
-            with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
-                root = Path(temporary)
+            with self.subTest(change=change), temporary_path() as root:
                 environment = {key: value for key, value in os.environ.items()
                                if not key.startswith(('TRINKET_', 'SIMULATOR_'))}
                 result = run_captured(['bash', '-c', script, '_', str(ROOT)], expected=0,
@@ -172,8 +169,7 @@ ensure_test_simulator
 [[ "$SIMULATOR_UDID" == owned && "$SIMULATOR_DESTINATION" == "platform=iOS Simulator,id=owned" ]]
 ' _ "$1"
 '''
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             environment = {key: value for key, value in os.environ.items()
                            if not key.startswith(('TRINKET_', 'SIMULATOR_'))}
             run_captured(['bash', '-c', script, '_', str(ROOT)], expected=0,
@@ -277,8 +273,7 @@ trinket_preview_sims_reclaim
         self.assertNotIn('unexpected-delete', result.stdout)
 
     def test_default_simulator_uses_newest_runtime_supporting_preferred_phone(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             binaries = root / 'bin'
             binaries.mkdir()
             runtime = 'com.apple.CoreSimulator.SimRuntime.iOS-27-10'
@@ -434,8 +429,7 @@ case "$2" in shared) trinket_shared_sim_lease_acquire ;; ui) trinket_ui_slot_acq
                     owner.unlink()
 
     def test_gate_artifact_keeps_failure_logs_with_size_bounds(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             results = root / 'TestResults'
             logs = results / 'script-tests.fixture'
             logs.mkdir(parents=True)
@@ -506,8 +500,7 @@ case "$2" in shared) trinket_shared_sim_lease_acquire ;; ui) trinket_ui_slot_acq
             self.assertTrue((failed_stage / "raw" / "pass.log").exists())
 
     def test_ci_diagnostics_rejects_overlapping_artifact_destinations(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             results = root / "run" / "TestResults"
             results.mkdir(parents=True)
             evidence = results / "raw" / "failure.log"
@@ -602,8 +595,7 @@ case "$2" in shared) trinket_shared_sim_lease_acquire ;; ui) trinket_ui_slot_acq
 
     def test_unreadable_category_keeps_forensics_and_reset_unlinks_attachment_aliases(self) -> None:
         maintenance = load_script('diagnostic_retention', 'diagnostic_maintenance.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             results = root / 'TestResults'
             (results / 'raw').mkdir(parents=True)
             (results / 'raw/failure.log').write_text('failure evidence')
@@ -792,8 +784,7 @@ case "$2" in shared) trinket_shared_sim_lease_acquire ;; ui) trinket_ui_slot_acq
 
     def check_simulator_launcher_modes(self, modes) -> None:
         for mode in modes:
-            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(mode=mode), temporary_path() as root:
                 scripts = root / "Scripts"
                 shutil.copytree(ROOT / "Scripts", scripts)
                 (scripts / "lib/tools.sh").write_text('trinket_prepend_pinned_tools() { :; }\n')
@@ -1006,8 +997,7 @@ pathlib.Path('open.json').write_text(json.dumps(sys.argv[1:]))
 
 
     def test_chained_locks_preserve_quoted_cleanup_paths(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             first = root / "owner's resources.lock"
             second = root / "second.lock"
             script = '''
@@ -1090,8 +1080,7 @@ source Scripts/lib/simctl.sh
 
 
     def test_failed_guest_process_query_never_publishes_an_empty_baseline(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             binaries = root / 'bin'
             binaries.mkdir()
             write_executable(binaries / 'ps', '#!/bin/sh\nexit 7\n')
@@ -1225,8 +1214,7 @@ echo continued > "$2/continued"
                     future.result()
 
     def test_mirror_uses_its_build_and_only_the_human_simulator(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / "Scripts"
             shutil.copytree(ROOT / "Scripts", scripts)
             calls = root / "calls"

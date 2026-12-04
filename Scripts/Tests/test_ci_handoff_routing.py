@@ -11,7 +11,7 @@ import contextlib
 import io
 import json
 
-from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable
+from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable, temporary_path
 
 import os
 import tempfile
@@ -163,8 +163,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
         checks = [Check('docs', 'documentation', ('unused',)),
                   Check('package', 'package tests', ('unused',), deferred=True),
                   Check('later', 'later check', ('unused',))]
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / 'README.md').write_text('source at verification time')
             with contextlib.redirect_stdout(io.StringIO()):
                 report = verify.save_report(root, 'static', ['README.md'], checks, {'docs': 'failed'}, 1)
@@ -258,8 +257,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
                     self.assertIn(smoke, result.stdout)
 
     def test_missing_check_retains_failure_evidence_and_stops_before_later_checks(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             shutil.copytree(ROOT / 'Scripts', scripts, ignore=shutil.ignore_patterns('__pycache__'))
             (scripts / 'test-scripts.sh').unlink()
@@ -277,8 +275,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
 
     def test_style_preview_and_execution_preserve_literal_file_arguments(self) -> None:
         import json
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             shutil.copytree(ROOT / 'Scripts', scripts, ignore=shutil.ignore_patterns('__pycache__'))
             path = 'Packages/TrinketFeatureSupport/Sources/TrinketFeatureSupport/Shared/Probe $cash; literal.swift'
@@ -330,8 +327,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
     def test_handoff_reports_unavailable_compilation_after_available_checks(self) -> None:
         from script_test_support import load_script
         verify = load_script('fixture_verifier', 'verify.py')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             shutil.copytree(ROOT / 'Scripts', scripts, ignore=shutil.ignore_patterns('__pycache__'))
             source = root / 'Trinket/App/ContentView.swift'

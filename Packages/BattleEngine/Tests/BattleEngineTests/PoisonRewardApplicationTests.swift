@@ -18,14 +18,7 @@ struct PoisonRewardApplicationTests {
         let reaction = battle.resolveTestDamage(4, keyword: .holy, options: .reaction())
         #expect(reaction.healthLost == 4)
         DefensePoolEngine.set(block, on: battle.enemy, in: &battle)
-        let attack = Ability(
-            id: "incense-test",
-            name: "Holy Attack",
-            tier: .basic,
-            directDamage: 4,
-            damageKeyword: .holy,
-            criticalChanceBonus: -1,
-        )
+        let attack = Ability.testAttack("Holy Attack", id: "incense-test", criticalChanceBonus: -1, hits: .init(4, keyword: .holy))
         let events = battle.performTestAction(attack)
         #expect(battle.health(of: battle.enemy) == 92 + block - (poisoned ? 1 : 0))
         #expect(events.filter { $0.kind == .abilityDamage }.map(\.keyword) == [.holy])
@@ -50,7 +43,7 @@ struct PoisonRewardApplicationTests {
         #expect(battle.roster.hero.talents.pending.nextToxicRemedyDamageBonus?.value == 2)
         _ = battle.resolveHeal(HealRequest(amount: 20, target: battle.hero, sourceActorID: battle.hero.id))
         #expect(battle.roster.hero.talents.pending.nextToxicRemedyDamageBonus?.value == 2)
-        let attack = DamageOperation.attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+        let attack = DamageOperation.flatNoncriticalHit
         let creatingHit = battle.resolveTestDamage(1, keyword: .poison, options: attack)
         #expect(creatingHit.healthLost == 1)
         battle.resolution.endAction()
@@ -80,8 +73,7 @@ struct PoisonRewardApplicationTests {
         BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
     }
 }

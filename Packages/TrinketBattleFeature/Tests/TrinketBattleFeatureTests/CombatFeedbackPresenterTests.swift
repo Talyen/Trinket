@@ -10,12 +10,8 @@ import TrinketFeatureSupport
 
 struct CombatFeedbackPresenterTests {
     @Test func `damage reduction stays silent while the reduced hit retains feedback`() throws {
-        let reduction = BattleSessionTestSupport.makeActionEvent(
-            id: 1, kind: .effect(.damageReduced), amount: 1, keyword: .physical, actionID: 1,
-        )
-        let hit = BattleSessionTestSupport.makeActionEvent(
-            id: 2, kind: .abilityDamage, amount: 3, keyword: .physical, actionID: 1,
-        )
+        let reduction = ActionEvent.fixture(1, .effect(.damageReduced), amount: 1)
+        let hit = ActionEvent.fixture(2, .abilityDamage, amount: 3, actionID: 1)
         #expect(CombatFeedbackPresenter.makeItems(from: [reduction], at: .now).isEmpty)
         #expect(CombatSFXMapper.clipID(for: [reduction]) == nil)
         let items = CombatFeedbackPresenter.makeItems(from: [reduction, hit], at: .now)
@@ -33,8 +29,8 @@ struct CombatFeedbackPresenterTests {
         let keyword: Keyword = healing ? .health : .physical
         let items = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: kind, amount: Int.max, keyword: keyword, actionID: 1),
-                BattleSessionTestSupport.makeActionEvent(id: 2, kind: kind, amount: 1, keyword: keyword, isCritical: true, actionID: 1),
+                ActionEvent.fixture(1, kind, amount: Int.max, keyword: keyword),
+                ActionEvent.fixture(2, kind, amount: 1, keyword: keyword, isCritical: true, actionID: 1),
             ],
             at: .now,
         )
@@ -64,13 +60,8 @@ struct CombatFeedbackPresenterTests {
     @Test(arguments: [0, 3, 10])
     func `healing feedback includes overflow in one health number`(restored: Int) throws {
         let events = [
-            BattleSessionTestSupport.makeActionEvent(
-                id: 1, kind: .effect(.instantHeal), amount: restored, keyword: .health, actionID: 1,
-            ),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 2, kind: .effect(.overheal), amount: 10 - restored, keyword: .health,
-                isCritical: true, actionID: 1,
-            ),
+            ActionEvent.fixture(1, .effect(.instantHeal), amount: restored, keyword: .health),
+            ActionEvent.fixture(2, .effect(.overheal), amount: 10 - restored, keyword: .health, isCritical: true, actionID: 1),
         ]
         let items = CombatFeedbackPresenter.makeItems(from: events, at: .now)
         let item = try #require(items.first)
@@ -84,9 +75,9 @@ struct CombatFeedbackPresenterTests {
     @Test func `filters merges and sums damage chips`() {
         let filtered = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .ability, amount: 5, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 5, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(id: 3, kind: .abilityDamage, amount: 0, keyword: .physical),
+                ActionEvent.fixture(1, .ability, amount: 5),
+                ActionEvent.fixture(2, .abilityDamage, amount: 5),
+                ActionEvent.fixture(3, .abilityDamage, amount: 0),
             ],
             at: Date(timeIntervalSince1970: 100),
         )
@@ -96,13 +87,7 @@ struct CombatFeedbackPresenterTests {
 
         let critical = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 10,
-                    kind: .abilityDamage,
-                    amount: 12,
-                    keyword: .physical,
-                    isCritical: true,
-                ),
+                ActionEvent.fixture(10, .abilityDamage, amount: 12, isCritical: true),
             ],
             at: Date(timeIntervalSince1970: 100),
         )
@@ -114,8 +99,8 @@ struct CombatFeedbackPresenterTests {
 
         let abilityItems = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 2, keyword: .physical, actionID: 1),
-                BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 4, keyword: .physical, actionID: 1),
+                ActionEvent.fixture(1, .abilityDamage, amount: 2),
+                ActionEvent.fixture(2, .abilityDamage, amount: 4, actionID: 1),
             ],
             at: .now,
         )
@@ -125,8 +110,8 @@ struct CombatFeedbackPresenterTests {
 
         let sameKind = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 20, kind: .status, amount: 2, keyword: .bleed, actionID: 20),
-                BattleSessionTestSupport.makeActionEvent(id: 21, kind: .status, amount: 3, keyword: .bleed, actionID: 20),
+                ActionEvent.fixture(20, .status, amount: 2, keyword: .bleed),
+                ActionEvent.fixture(21, .status, amount: 3, keyword: .bleed, actionID: 20),
             ],
             at: .now,
         )
@@ -136,8 +121,8 @@ struct CombatFeedbackPresenterTests {
 
         let distinctKinds = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 30, kind: .abilityDamage, amount: 8, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(id: 31, kind: .status, amount: 3, keyword: .burn),
+                ActionEvent.fixture(30, .abilityDamage, amount: 8),
+                ActionEvent.fixture(31, .status, amount: 3, keyword: .burn),
             ],
             at: .now,
         )
@@ -148,14 +133,8 @@ struct CombatFeedbackPresenterTests {
     @Test func `afflicted aura name events do not produce chips`() {
         let items = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 8, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 2,
-                    kind: .ability,
-                    amount: 0,
-                    keyword: .physical,
-                    abilityName: "Intense Heat",
-                ),
+                ActionEvent.fixture(1, .abilityDamage, amount: 8),
+                ActionEvent.fixture(2, .ability, amount: 0, abilityName: "Intense Heat"),
             ],
             at: Date(timeIntervalSince1970: 100),
         )
@@ -167,20 +146,8 @@ struct CombatFeedbackPresenterTests {
     @Test func `consolidates matching shield effects`() {
         let shields = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 7,
-                    kind: .effect(.shieldApplied),
-                    amount: 2,
-                    keyword: .block,
-                    actionID: 7,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 8,
-                    kind: .effect(.shieldApplied),
-                    amount: 3,
-                    keyword: .block,
-                    actionID: 7,
-                ),
+                ActionEvent.fixture(7, .effect(.shieldApplied), amount: 2, keyword: .block),
+                ActionEvent.fixture(8, .effect(.shieldApplied), amount: 3, keyword: .block, actionID: 7),
             ],
             at: .now,
         )
@@ -227,18 +194,8 @@ struct CombatFeedbackPresenterTests {
 
     @Test func `classifies heal and dodge`() {
         let events = [
-            BattleSessionTestSupport.makeActionEvent(
-                id: 4,
-                kind: .effect(.instantHeal),
-                amount: 8,
-                keyword: .health,
-            ),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 5,
-                kind: .effect(.dodgeApplied),
-                amount: 0,
-                keyword: .dodge,
-            ),
+            ActionEvent.fixture(4, .effect(.instantHeal), amount: 8, keyword: .health),
+            ActionEvent.fixture(5, .effect(.dodgeApplied), amount: 0, keyword: .dodge),
         ]
         let items = CombatFeedbackPresenter.makeItems(from: events, at: Date(timeIntervalSince1970: 1))
         #expect(items.map(\.feedbackClass) == [.heal, .dodge])
@@ -252,8 +209,8 @@ struct CombatFeedbackPresenterTests {
         let now = Date(timeIntervalSince1970: 1000)
         let sharedGroup = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 3, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(id: 2, kind: .status, amount: 4, keyword: .bleed, actionID: 1),
+                ActionEvent.fixture(1, .abilityDamage, amount: 3),
+                ActionEvent.fixture(2, .status, amount: 4, keyword: .bleed, actionID: 1),
             ],
             at: now,
         )
@@ -263,14 +220,8 @@ struct CombatFeedbackPresenterTests {
 
         let acrossTargets = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 3, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 2,
-                    kind: .abilityDamage,
-                    amount: 4,
-                    keyword: .physical,
-                    targetID: "hero",
-                ),
+                ActionEvent.fixture(1, .abilityDamage, amount: 3),
+                ActionEvent.fixture(2, .abilityDamage, amount: 4, targetID: "hero"),
             ],
             at: now,
         )
@@ -281,14 +232,8 @@ struct CombatFeedbackPresenterTests {
     @Test func `keeps distinct feedback separate across targets kinds and damage classes`() {
         let acrossTargets = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .status, amount: 1, keyword: .bleed),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 2,
-                    kind: .status,
-                    amount: 2,
-                    keyword: .bleed,
-                    targetID: "hero",
-                ),
+                ActionEvent.fixture(1, .status, amount: 1, keyword: .bleed),
+                ActionEvent.fixture(2, .status, amount: 2, keyword: .bleed, targetID: "hero"),
             ],
             at: .now,
         )
@@ -297,18 +242,8 @@ struct CombatFeedbackPresenterTests {
 
         let acrossKinds = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 1,
-                    kind: .effect(.instantHeal),
-                    amount: 2,
-                    keyword: .health,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 2,
-                    kind: .effect(.leechHeal),
-                    amount: 3,
-                    keyword: .health,
-                ),
+                ActionEvent.fixture(1, .effect(.instantHeal), amount: 2, keyword: .health),
+                ActionEvent.fixture(2, .effect(.leechHeal), amount: 3, keyword: .health),
             ],
             at: .now,
         )
@@ -317,8 +252,8 @@ struct CombatFeedbackPresenterTests {
 
         let directAndStatus = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 2, keyword: .bleed),
-                BattleSessionTestSupport.makeActionEvent(id: 2, kind: .status, amount: 1, keyword: .bleed),
+                ActionEvent.fixture(1, .abilityDamage, amount: 2, keyword: .bleed),
+                ActionEvent.fixture(2, .status, amount: 1, keyword: .bleed),
             ],
             at: .now,
         )
@@ -328,26 +263,14 @@ struct CombatFeedbackPresenterTests {
     @Test func `orders simultaneous results deterministically`() {
         let items = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .status, amount: 1, keyword: .bleed, actionID: 1),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 2, kind: .effect(.resourceGain), amount: 1, keyword: .gold, actionID: 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 3, kind: .effect(.instantHeal), amount: 2, keyword: .health, actionID: 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 4, kind: .effect(.controlApplied), amount: 1, keyword: .stun, actionID: 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(id: 5, kind: .abilityDamage, amount: 8, keyword: .physical, actionID: 1),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 6, kind: .effect(.shieldApplied), amount: 3, keyword: .block, actionID: 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 7, kind: .effect(.dodgeApplied), amount: 0, keyword: .dodge, actionID: 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 8, kind: .effect(.resourceGain), amount: 2, keyword: .mana, actionID: 1,
-                ),
+                ActionEvent.fixture(1, .status, amount: 1, keyword: .bleed),
+                ActionEvent.fixture(2, .effect(.resourceGain), amount: 1, keyword: .gold, actionID: 1),
+                ActionEvent.fixture(3, .effect(.instantHeal), amount: 2, keyword: .health, actionID: 1),
+                ActionEvent.fixture(4, .effect(.controlApplied), amount: 1, keyword: .stun, actionID: 1),
+                ActionEvent.fixture(5, .abilityDamage, amount: 8, actionID: 1),
+                ActionEvent.fixture(6, .effect(.shieldApplied), amount: 3, keyword: .block, actionID: 1),
+                ActionEvent.fixture(7, .effect(.dodgeApplied), amount: 0, keyword: .dodge, actionID: 1),
+                ActionEvent.fixture(8, .effect(.resourceGain), amount: 2, keyword: .mana, actionID: 1),
             ],
             at: .now,
         )
@@ -394,8 +317,8 @@ extension CombatFeedbackPresenterTests {
     @Test func `keeps same kind results separate across action I ds`() {
         let items = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 4, keyword: .burn, actionID: 10),
-                BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 3, keyword: .burn, actionID: 11),
+                ActionEvent.fixture(1, .abilityDamage, amount: 4, keyword: .burn, actionID: 10),
+                ActionEvent.fixture(2, .abilityDamage, amount: 3, keyword: .burn, actionID: 11),
             ],
             at: .now,
         )
@@ -406,11 +329,11 @@ extension CombatFeedbackPresenterTests {
 
     @Test func `overlay keeps all groups and emits one canvas chip per distinct kind`() {
         let first = CombatFeedbackPresenter.makeItems(
-            from: [BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 3, keyword: .physical)],
+            from: [ActionEvent.fixture(1, .abilityDamage, amount: 3)],
             at: Date(timeIntervalSince1970: 10),
         )
         let second = CombatFeedbackPresenter.makeItems(
-            from: [BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 4, keyword: .burn)],
+            from: [ActionEvent.fixture(2, .abilityDamage, amount: 4, keyword: .burn)],
             at: Date(timeIntervalSince1970: 10.65),
         )
 
@@ -420,13 +343,8 @@ extension CombatFeedbackPresenterTests {
 
         let mixed = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 7, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 2,
-                    kind: .effect(.shieldApplied),
-                    amount: 4,
-                    keyword: .block,
-                ),
+                ActionEvent.fixture(1, .abilityDamage, amount: 7),
+                ActionEvent.fixture(2, .effect(.shieldApplied), amount: 4, keyword: .block),
             ],
             at: Date(timeIntervalSince1970: 10),
         )
@@ -444,16 +362,11 @@ extension CombatFeedbackPresenterTests {
     @Test func `suppresses cards control buildup and numeric zeroes but shows preparations`() {
         let items = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(id: 1, kind: .effect(.cardsDrawn), amount: 2, keyword: .physical),
-                BattleSessionTestSupport.makeActionEvent(id: 2, kind: .effect(.controlApplied), amount: 4, keyword: .stun),
-                BattleSessionTestSupport.makeActionEvent(id: 3, kind: .effect(.shieldApplied), amount: 0, keyword: .block),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 4,
-                    kind: .effect(.nextHolyStrikeApplied),
-                    amount: 0,
-                    keyword: .holy,
-                ),
-                BattleSessionTestSupport.makeActionEvent(id: 5, kind: .effect(.leechApplied), amount: 10, keyword: .physical),
+                ActionEvent.fixture(1, .effect(.cardsDrawn), amount: 2),
+                ActionEvent.fixture(2, .effect(.controlApplied), amount: 4, keyword: .stun),
+                ActionEvent.fixture(3, .effect(.shieldApplied), amount: 0, keyword: .block),
+                ActionEvent.fixture(4, .effect(.nextHolyStrikeApplied), amount: 0, keyword: .holy),
+                ActionEvent.fixture(5, .effect(.leechApplied), amount: 10),
             ],
             at: .now,
         )
@@ -467,18 +380,13 @@ extension CombatFeedbackPresenterTests {
     @Test @MainActor func `routes resource and named status visuals`() throws {
         let now = Date.now
         let items = [
-            BattleSessionTestSupport.makeActionEvent(id: 1, kind: .effect(.resourceGain), amount: 3, keyword: .gold),
-            BattleSessionTestSupport.makeActionEvent(id: 2, kind: .effect(.resourceGain), amount: 2, keyword: .mana),
-            BattleSessionTestSupport.makeActionEvent(id: 3, kind: .effect(.manaShieldTriggered), amount: 1, keyword: .mana),
-            BattleSessionTestSupport.makeActionEvent(id: 4, kind: .effect(.thornsApplied), amount: 2, keyword: .thorns),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 6,
-                kind: .effect(.criticalChanceApplied),
-                amount: 15,
-                keyword: .physical,
-            ),
-            BattleSessionTestSupport.makeActionEvent(id: 7, kind: .effect(.markedApplied), amount: 3, keyword: .physical),
-            BattleSessionTestSupport.makeActionEvent(id: 8, kind: .effect(.shieldHalved), amount: 0, keyword: .block),
+            ActionEvent.fixture(1, .effect(.resourceGain), amount: 3, keyword: .gold),
+            ActionEvent.fixture(2, .effect(.resourceGain), amount: 2, keyword: .mana),
+            ActionEvent.fixture(3, .effect(.manaShieldTriggered), amount: 1, keyword: .mana),
+            ActionEvent.fixture(4, .effect(.thornsApplied), amount: 2, keyword: .thorns),
+            ActionEvent.fixture(6, .effect(.criticalChanceApplied), amount: 15),
+            ActionEvent.fixture(7, .effect(.markedApplied), amount: 3),
+            ActionEvent.fixture(8, .effect(.shieldHalved), amount: 0, keyword: .block),
         ].flatMap { CombatFeedbackPresenter.makeItems(from: [$0], at: now) }
 
         let byID = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
@@ -538,27 +446,9 @@ extension CombatFeedbackPresenterTests {
     @Test func `merges gold gains and suppresses gold loss chips`() throws {
         let items = CombatFeedbackPresenter.makeItems(
             from: [
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 1,
-                    kind: .effect(.resourceGain),
-                    amount: 4,
-                    keyword: .gold,
-                    actionID: 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 2,
-                    kind: .effect(.resourceGain),
-                    amount: 3,
-                    keyword: .gold,
-                    actionID: 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: 3,
-                    kind: .effect(.resourceGain),
-                    amount: -3,
-                    keyword: .gold,
-                    actionID: 1,
-                ),
+                ActionEvent.fixture(1, .effect(.resourceGain), amount: 4, keyword: .gold),
+                ActionEvent.fixture(2, .effect(.resourceGain), amount: 3, keyword: .gold, actionID: 1),
+                ActionEvent.fixture(3, .effect(.resourceGain), amount: -3, keyword: .gold, actionID: 1),
             ],
             at: .now,
         )

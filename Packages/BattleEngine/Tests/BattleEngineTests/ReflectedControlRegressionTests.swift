@@ -10,9 +10,7 @@ struct ReflectedControlRegressionTests {
         for amount in [3, 4] {
             var battle = Self.makeBattle(keyword: keyword, amount: amount)
 
-            let outcome = EffectHandlersTestSupport.dispatch(
-                .cleanse(keyword), source: battle.companion, target: battle.hero, battle: &battle,
-            )
+            let outcome = battle.applyTestEffect(.cleanse(keyword), source: battle.companion)
 
             #expect(!battle.roster.hasAffliction(keyword, on: battle.hero))
             #expect(battle.roster.hasPendingActionSkip(for: battle.enemy, keyword: keyword) == (amount == 4))
@@ -30,9 +28,7 @@ struct ReflectedControlRegressionTests {
         let enemy = battle.enemy
         battle.roster.mutateRuntime(for: enemy) { $0.talents.turn.negativeStatusImmune = immune }
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(keyword), source: battle.companion, target: battle.hero, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(keyword), source: battle.companion)
 
         #expect(!battle.roster.hasAffliction(keyword, on: battle.hero))
         #expect(!battle.roster.hasControlStatus(for: enemy, keyword: keyword))
@@ -42,7 +38,7 @@ struct ReflectedControlRegressionTests {
     private static func makeBattle(keyword: Keyword, amount: Int, preventsControl: Bool = false) -> BattleState {
         BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.combatant(id: "hero", role: .hero, maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             activeEnemyEffects: [ActiveEffect(id: 1, effect: .shield(.block, 10), remainingTurns: 0)],
             activeHeroEffects: [
                 ActiveEffect(id: 2, effect: .controlMeter(keyword, amount, 4), remainingTurns: 0, sourceActorID: "enemy"),

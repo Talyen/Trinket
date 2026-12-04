@@ -11,9 +11,7 @@ enum BattleRunConfigurationTestSupport {
     static func make(
         runKey: BattleRunKey? = nil,
         rngSeed: UInt64 = CombatantFixtures.deterministicBattleSeed,
-        hero: Combatant,
-        companion: Combatant,
-        enemy: Combatant? = nil,
+        party: BattlePartyFixtures.BattleParty,
         enemyEncounterLevel: Int? = nil,
         heroProgression: CombatantProgression = .initial,
         companionProgression: CombatantProgression = .initial,
@@ -37,18 +35,18 @@ enum BattleRunConfigurationTestSupport {
             runKey: runKey,
             rngSeed: rngSeed,
             hero: BattleRunConfiguration.PartyMember(
-                combatant: hero,
+                combatant: party.hero,
                 progression: heroProgression,
                 equipmentLoadout: heroEquipmentLoadout,
                 modifiers: heroModifiers,
             ),
             companion: BattleRunConfiguration.PartyMember(
-                combatant: companion,
+                combatant: party.companion,
                 progression: companionProgression,
                 equipmentLoadout: companionEquipmentLoadout,
                 modifiers: companionModifiers,
             ),
-            enemy: enemy ?? Enemy.fallbackCombatant,
+            enemy: party.enemy,
             enemyEncounterLevel: enemyEncounterLevel,
             enemyModifiers: enemyModifiers,
         )

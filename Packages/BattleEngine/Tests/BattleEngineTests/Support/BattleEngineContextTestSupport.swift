@@ -3,6 +3,19 @@ import TrinketCore
 @testable import BattleEngine
 
 extension BattleState {
+    mutating func empowerTestCard(_ ability: inout Ability, by owner: BattleParticipant = .hero) {
+        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
+            for: &ability, actor: roster[owner].combatant, context: &self,
+        ) }
+    }
+
+    mutating func recordTestDamage(
+        _ amount: Int, from source: BattleParticipant = .hero, to target: BattleParticipant = .enemy,
+        keyword: Keyword = .physical, options: DamageOperation = .attack(),
+    ) -> (events: [ActionEvent], value: CombatOutcome) {
+        recordingResult { $0.resolveTestDamage(amount, from: source, to: target, keyword: keyword, options: options) }
+    }
+
     @discardableResult
     mutating func chargeTestControl(
         _ amount: Int,
@@ -40,7 +53,7 @@ extension BattleState {
         from source: BattleParticipant = .hero,
         to target: BattleParticipant = .enemy,
         keyword: Keyword = .physical,
-        options: DamageOperation = .attack(tier: .skill, scaling: .statsAndItems, accuracy: .normal),
+        options: DamageOperation = .attack(),
     ) -> CombatOutcome {
         resolveDamage(DamageRequest(
             amount: amount, target: roster[target].combatant, keyword: keyword,
@@ -78,4 +91,11 @@ extension BattleState {
     mutating func recordingEvents(_ operation: (inout BattleState) async throws -> Void) throws -> [ActionEvent] {
         try CombatExecutor.run { try await collectingEvents(operation) }
     }
+}
+
+extension DamageOperation {
+    static let flatNoncriticalHit = Self.attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+    static let flatUnavoidableHit = Self.attack(scaling: .flat, accuracy: .unavoidable)
+    static let noncriticalHit = Self.attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+    static let flatCriticalHit = Self.attack(scaling: .flat, accuracy: .unavoidable, guaranteedCritical: true)
 }

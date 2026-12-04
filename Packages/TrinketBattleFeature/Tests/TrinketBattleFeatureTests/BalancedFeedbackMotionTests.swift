@@ -14,20 +14,9 @@ struct BalancedFeedbackMotionTests {
             let date = start.addingTimeInterval(Double(index) * 0.14)
             let before = lane.activeItems
             lane.record([
-                BattleSessionTestSupport.makeActionEvent(
-                    id: index * 3 + 1,
-                    kind: .abilityDamage,
-                    amount: 7,
-                    keyword: index.isMultiple(of: 2) ? .physical : .burn,
-                ),
-                BattleSessionTestSupport.makeActionEvent(id: index * 3 + 2, kind: .effect(.instantHeal), amount: 4, keyword: .health),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: index * 3 + 3,
-                    kind: .effect(.shieldAbsorbed),
-                    amount: 3,
-                    keyword: .block,
-                    isFullyBlocked: true,
-                ),
+                ActionEvent.fixture(index * 3 + 1, .abilityDamage, amount: 7, keyword: index.isMultiple(of: 2) ? .physical : .burn),
+                ActionEvent.fixture(index * 3 + 2, .effect(.instantHeal), amount: 4, keyword: .health),
+                ActionEvent.fixture(index * 3 + 3, .effect(.shieldAbsorbed), amount: 3, keyword: .block, isFullyBlocked: true),
             ], at: date)
             for old in before where old.availableAt <= date {
                 let retained = try #require(lane.activeItems.first { $0.id == old.id })
@@ -50,7 +39,7 @@ struct BalancedFeedbackMotionTests {
         let start = Date.now.addingTimeInterval(10)
         for id in 1 ... 40 {
             lane.record(
-                [BattleSessionTestSupport.makeActionEvent(id: id, kind: .reaction(.frostfire), amount: 0, keyword: .burn)],
+                [ActionEvent.fixture(id, .reaction(.frostfire), amount: 0, keyword: .burn)],
                 at: start,
             )
         }
@@ -65,15 +54,13 @@ struct BalancedFeedbackMotionTests {
         let start = Date.now.addingTimeInterval(10)
         for id in 1 ... 4 {
             lane.record(
-                [BattleSessionTestSupport.makeActionEvent(id: id, kind: .reaction(.frostfire), amount: 0, keyword: .burn)],
+                [ActionEvent.fixture(id, .reaction(.frostfire), amount: 0, keyword: .burn)],
                 at: start,
             )
         }
         let first = try #require(lane.activeItems.first)
         lane.record([
-            BattleSessionTestSupport.makeActionEvent(
-                id: 5, kind: .reaction(.venomflash), amount: 0, keyword: .burn, targetID: "hero",
-            ),
+            ActionEvent.fixture(5, .reaction(.venomflash), amount: 0, keyword: .burn, targetID: "hero"),
         ], at: start.addingTimeInterval(0.14))
         let enemy = lane.activeItems.filter { $0.targetID == first.targetID }
         #expect(enemy.map(\.id) == [1, 2, 3, 4])
@@ -89,11 +76,11 @@ struct BalancedFeedbackMotionTests {
         defer { lane.release() }
         let start = Date.now.addingTimeInterval(10)
         let keywords: [Keyword] = [.physical, .burn, .freeze, .poison]
-        lane.record([BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 7, keyword: .physical)], at: start)
+        lane.record([ActionEvent.fixture(1, .abilityDamage, amount: 7)], at: start)
         let first = try #require(lane.activeItems.first)
         for index in 1 ..< 4 {
             lane.record(
-                [BattleSessionTestSupport.makeActionEvent(id: index + 1, kind: .abilityDamage, amount: 8, keyword: keywords[index])],
+                [ActionEvent.fixture(index + 1, .abilityDamage, amount: 8, keyword: keywords[index])],
                 at: start.addingTimeInterval(Double(index) * 0.04),
             )
         }
@@ -106,9 +93,9 @@ struct BalancedFeedbackMotionTests {
         defer { lane.release() }
         let start = Date.now.addingTimeInterval(10)
         lane.record([
-            BattleSessionTestSupport.makeActionEvent(id: 1, kind: .reaction(.frostfire), amount: 0, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 12, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(id: 3, kind: .abilityDamage, amount: 8, keyword: .freeze, actionID: 1),
+            ActionEvent.fixture(1, .reaction(.frostfire), amount: 0, keyword: .burn),
+            ActionEvent.fixture(2, .abilityDamage, amount: 12, keyword: .burn, actionID: 1),
+            ActionEvent.fixture(3, .abilityDamage, amount: 8, keyword: .freeze, actionID: 1),
         ], at: start)
         let numbers = lane.activeItems.filter { $0.region == .impact }
         #expect(numbers.count == 2)
@@ -123,12 +110,8 @@ struct BalancedFeedbackMotionTests {
         for index in 0 ..< 2 {
             let date = start.addingTimeInterval(Double(index) * 0.14)
             lane.record([
-                BattleSessionTestSupport.makeActionEvent(
-                    id: index * 2 + 1, kind: .reaction(.frostfire), amount: 0, keyword: .burn, actionID: index + 1,
-                ),
-                BattleSessionTestSupport.makeActionEvent(
-                    id: index * 2 + 2, kind: .abilityDamage, amount: 12, keyword: .burn, actionID: index + 1,
-                ),
+                ActionEvent.fixture(index * 2 + 1, .reaction(.frostfire), amount: 0, keyword: .burn, actionID: index + 1),
+                ActionEvent.fixture(index * 2 + 2, .abilityDamage, amount: 12, keyword: .burn, actionID: index + 1),
             ], at: date)
         }
         let impacts = lane.activeItems.filter { $0.region == .impact }
@@ -145,14 +128,10 @@ struct BalancedFeedbackMotionTests {
         defer { lane.release() }
         let start = Date.now.addingTimeInterval(10)
         lane.record([
-            BattleSessionTestSupport.makeActionEvent(id: 1, kind: .reaction(.frostfire), amount: 0, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 2, kind: .abilityDamage, amount: 2, keyword: .burn, actionID: 1, reactionPayoff: .frostfire,
-            ),
-            BattleSessionTestSupport.makeActionEvent(id: 3, kind: .reaction(.venomflash), amount: 0, keyword: .burn, actionID: 1),
-            BattleSessionTestSupport.makeActionEvent(
-                id: 4, kind: .abilityDamage, amount: 3, keyword: .burn, actionID: 1, reactionPayoff: .venomflash,
-            ),
+            ActionEvent.fixture(1, .reaction(.frostfire), amount: 0, keyword: .burn),
+            ActionEvent.fixture(2, .abilityDamage, amount: 2, keyword: .burn, actionID: 1, reactionPayoff: .frostfire),
+            ActionEvent.fixture(3, .reaction(.venomflash), amount: 0, keyword: .burn, actionID: 1),
+            ActionEvent.fixture(4, .abilityDamage, amount: 3, keyword: .burn, actionID: 1, reactionPayoff: .venomflash),
         ], at: start)
         let payoffs = lane.activeItems.filter {
             if case .reactionPayoff = $0.label {
@@ -165,11 +144,9 @@ struct BalancedFeedbackMotionTests {
         #expect(payoffs[0].availableAt == start)
         #expect(abs(payoffs[1].availableAt.timeIntervalSince(start) - 0.32) < 0.000001)
 
-        let first = BattleSessionTestSupport.makeActionEvent(
-            id: 5, kind: .abilityDamage, amount: 4, keyword: .health, targetID: "hero", authoredCardOperation: 0,
-        )
-        let second = BattleSessionTestSupport.makeActionEvent(
-            id: 6, kind: .abilityDamage, amount: 1000, keyword: .health, targetID: "hero", authoredCardOperation: 0,
+        let first = ActionEvent.fixture(5, .abilityDamage, amount: 4, keyword: .health, targetID: "hero", authoredCardOperation: 0)
+        let second = ActionEvent.fixture(
+            6, .abilityDamage, amount: 1000, keyword: .health, targetID: "hero", authoredCardOperation: 0,
         )
         lane.record([first], at: start)
         lane.record([second], at: start)
@@ -185,9 +162,10 @@ struct BalancedFeedbackMotionTests {
         let kinds: [ActionEvent.EffectOutcome] = [.shieldApplied, .thornsApplied, .leechApplied]
         let keywords: [Keyword] = [.block, .thorns, .leech]
         for index in 0 ..< 6 {
-            lane.record([BattleSessionTestSupport.makeActionEvent(
-                id: index + 1, kind: .effect(kinds[index % 3]), amount: 3, keyword: keywords[index % 3],
-            )], at: start.addingTimeInterval(Double(index) * 0.14))
+            lane.record(
+                [ActionEvent.fixture(index + 1, .effect(kinds[index % 3]), amount: 3, keyword: keywords[index % 3])],
+                at: start.addingTimeInterval(Double(index) * 0.14),
+            )
         }
         #expect(lane.activeItems.count == 6)
         #expect(Set(lane.activeItems.map(\.feedbackSpread)).count == 6)

@@ -13,7 +13,7 @@ struct FaeWardTests {
     ) -> BattleState {
         BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             heroModifiers: heroModifiers,
             enemyModifiers: enemyModifiers,
             dealOpeningHand: false,

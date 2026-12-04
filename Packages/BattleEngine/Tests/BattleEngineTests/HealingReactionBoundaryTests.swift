@@ -7,9 +7,6 @@ import TrinketCore
 struct HealingReactionBoundaryTests {
     @Test func `maximum Health overflow cannot revive a healer defeated by Blood Link retaliation`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20),
-            companion: CombatantFixtures.passiveCompanion(maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: 19,
             heroModifiers: .withTriggers {
                 $0.leechOverhealTransfersToCompanion = true
@@ -17,7 +14,7 @@ struct HealingReactionBoundaryTests {
                 $0.onHealDealHoly = 1
                 $0.criticalChanceBonus = -1
             },
-            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 21 }, appliesFightPacing: false,
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 21 },
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(10, on: battle.enemy, in: &battle)
@@ -36,9 +33,7 @@ struct HealingReactionBoundaryTests {
 
     @Test func `Cooling Salve stops when Mana restoration retaliation defeats its healer`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20),
-            companion: CombatantFixtures.passiveCompanion(maxHealth: 20, maxMana: 5),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            companion: CombatantFixtures.passiveCompanion(maxMana: 5),
             heroHealth: 10, companionHealth: 4, companionMana: 0,
             companionModifiers: .withTriggers {
                 $0.healthRestoreManaChancePercent = 1
@@ -47,7 +42,7 @@ struct HealingReactionBoundaryTests {
                 $0.coolingSalve = true
                 $0.criticalChanceBonus = -1
             },
-            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 }, appliesFightPacing: false,
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(10, on: battle.enemy, in: &battle)
@@ -63,9 +58,7 @@ struct HealingReactionBoundaryTests {
 
     @Test func `recipient Aether Shield has one allowance regardless of who heals it`() {
         let profile = CombatModifierProfile.withTriggers { $0.overhealFirstBlockPerTurn = 3 }
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroModifiers: profile, companionModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile, companionModifiers: profile)
         for (source, target) in [(battle.hero, battle.hero), (battle.companion, battle.hero), (battle.hero, battle.companion)] {
             var request = HealRequest(amount: 1, target: target, sourceActorID: source.id)
             request.amountBasis = .resolved

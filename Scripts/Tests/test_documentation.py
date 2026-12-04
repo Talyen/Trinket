@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured
+from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, temporary_path
 
 
 class DocumentationTests(ScriptRegressionTestCase):
@@ -20,8 +20,7 @@ class DocumentationTests(ScriptRegressionTestCase):
         cls.check_docs = load_script("check_docs", "check-docs.py")
 
     def test_new_plan_scaffold_creates_lifecycle_metadata(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Scripts").mkdir()
             (root / "Docs/Plans").mkdir(parents=True)
             script = root / "Scripts/new-plan.sh"
@@ -35,8 +34,7 @@ class DocumentationTests(ScriptRegressionTestCase):
             self.assertIn("delete this plan", text)
 
     def test_plan_metadata_requires_lifecycle_fields_and_blocked_reason(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             valid = root / "valid.md"
             valid.write_text(
                 "---\n"
@@ -61,8 +59,7 @@ class DocumentationTests(ScriptRegressionTestCase):
             self.assertIn("duplicate status", errors)
 
     def test_local_document_checks_scope_dependencies_and_full_gate_retains_global_validation(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            parent = Path(directory)
+        with temporary_path() as parent:
             subprocess.run(["git", "init", "-q", str(parent)], check=True)
             (parent / ".gitignore").write_text("export/\n")
             root = parent / "export"
@@ -226,8 +223,7 @@ class DocumentationTests(ScriptRegressionTestCase):
         self.assertEqual(self.check_docs.audit_inventory_failures(), [])
 
     def test_audit_inventory_catches_drift(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             audits = root / "Docs/Audits"
             audits.mkdir(parents=True)
             (audits / "README.md").write_text(
@@ -253,8 +249,7 @@ class DocumentationTests(ScriptRegressionTestCase):
 
     def test_plan_marker_detection_reads_front_matter_only(self) -> None:
         check_plans = self.check_docs._check_plans
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             plan = root / "plan.md"
             plan.write_text("---\ntype: execution-plan\nstatus: active\n---\n\n# Plan\n")
             self.assertTrue(check_plans.declares_execution_plan(plan))
@@ -269,8 +264,7 @@ class DocumentationTests(ScriptRegressionTestCase):
 
     def test_links_preserve_encoded_filenames_and_check_heading_destinations(self) -> None:
         links = load_script("review_links", "check-links.py")
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             target = root / "target #1.md"
             target.write_text("# Target\n")
             source = root / "source.md"
@@ -289,8 +283,7 @@ class DocumentationTests(ScriptRegressionTestCase):
 
     def test_markdown_inventory_preserves_git_filenames_and_excludes_ignored_reports(self) -> None:
         links = load_script("documentation_inventory", "check-links.py")
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             subprocess.run(["git", "init", "-q", str(root)], check=True)
             (root / ".gitignore").write_text("ignored/\n")
             tracked = root / "règles.md"
@@ -384,8 +377,7 @@ class DocumentationTests(ScriptRegressionTestCase):
                                  [] if hosted else ['python3 ./Scripts/check-docs.py --paths Scripts/build.sh'])
 
     def test_final_handoff_preview_matches_execution_scope_without_running_docs(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / "Scripts"
             shutil.copytree(ROOT / "Scripts", scripts)
             captured = root / "docs-args.json"

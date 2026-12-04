@@ -8,9 +8,7 @@ struct TypedNextAttackPreparationTests {
     @Test func `Bounty Blade boosts every Physical attack without boosting periodic damage`() {
         var profile = CombatantTalentCatalog.profile(for: ["rogue_gold_t4_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 200, heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 200, heroModifiers: profile)
         let before = battle.health(of: battle.enemy)
         _ = battle.resolveDamage(.doTTick(amount: 1, target: battle.enemy, keyword: .physical, sourceActorID: battle.hero.id))
         #expect(before - battle.health(of: battle.enemy) == 1)
@@ -93,9 +91,9 @@ struct TypedNextAttackPreparationTests {
         readyRepeat(in: &battle)
         // Only the first Poison hit crits, so a later critical cannot recreate a consumed preparation.
         battle.rng = SeededRandomNumberGenerator(seed: CombatantFixtures.deterministicBattleSeedVariant(15))
-        let ability = Ability(
-            id: "split-leech", name: "Split Leech", tier: .ultimate,
-            damageComponents: [DamageComponent(2, keyword: .bleed, hasLeech: true), DamageComponent(1, keyword: .poison)],
+        let ability = Ability.testAttack(
+            "Split Leech", tier: .ultimate,
+            hits: .init(2, keyword: .bleed, hasLeech: true), .init(1, keyword: .poison),
         )
 
         let events = try fixtures.play(ability, in: &battle)

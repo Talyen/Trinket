@@ -15,6 +15,7 @@ private func cohesionBattleWithHand(
         enemyMaxHealth: enemyMaxHealth,
         heroModifiers: heroModifiers,
         companionModifiers: companionModifiers,
+        dealOpeningHand: true, appliesFightPacing: true,
     )
     battle.nextCardID += 1
     battle.hand = BattleHand(cards: [BattleCard(id: battle.nextCardID, ability: ability, owner: .hero)])
@@ -44,21 +45,18 @@ private func makeCohesionBattle(
         enemyHealth: enemyHealth,
         heroModifiers: heroModifiers,
         companionModifiers: companionModifiers,
-        enemyModifiers: enemyModifiers, appliesFightPacing: false,
+        enemyModifiers: enemyModifiers,
     )
 }
 
 struct KeywordCohesionMechanicsTests {
     @Test func `sniff out refreshes one bonus for the partners next attack`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         for _ in 0 ..< 2 {
             let card = BattleCardCombatEngine.deal(.sniffOut, owner: .hero, context: &battle)
             _ = try battle.playCard(cardID: card.id)
         }
-        let attack = Ability(
-            id: "partner-freeze", name: "Partner Freeze", tier: .basic,
-            directDamage: 2, damageKeyword: .freeze, criticalChanceBonus: -1,
-        )
+        let attack = Ability.testAttack("Partner Freeze", criticalChanceBonus: -1, hits: .init(2, keyword: .freeze))
         for expected in [3, 2] {
             let card = BattleCardCombatEngine.deal(attack, owner: .companion, context: &battle)
             let before = battle.health(of: battle.enemy)
@@ -148,9 +146,7 @@ extension KeywordCohesionMechanicsTests {
         )
         // Ongoing damage must not spend Guardian before the first attack.
         _ = battle.resolveTestDamage(1, from: .enemy, to: .hero, options: .periodic)
-        let multi = Ability(id: "multi", name: "Multi", tier: .basic, damageComponents: [
-            DamageComponent(3, keyword: .physical), DamageComponent(3, keyword: .physical),
-        ])
+        let multi = Ability.testAttack("Multi", hits: .init(3, keyword: .physical), .init(3, keyword: .physical))
         for expectedLoss in [1, 6] {
             let before = battle.health(of: battle.hero)
             let events = battle.performTestAction(multi, from: .enemy, to: .hero)
@@ -206,12 +202,7 @@ extension KeywordCohesionMechanicsTests {
         )
         DefensePoolEngine.set(10, on: battle.companion, in: &battle)
 
-        let damage = battle.resolveTestDamage(
-            8,
-            from: .enemy,
-            to: .companion,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let damage = battle.resolveTestDamage(8, from: .enemy, to: .companion, options: .flatNoncriticalHit)
 
         #expect(damage.healthLost == 0)
         #expect(BattleTestFixtures.shieldPoints(for: battle.companion, in: battle) == 2)
@@ -238,7 +229,6 @@ extension KeywordCohesionMechanicsTests {
     @Test func `loyal companion draws on real heal once per turn`() throws {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             heroModifiers: .withTriggers { $0.healCompanionDrawsCompanionCard = true },
-            appliesFightPacing: false,
         )
         battle.companionDeck = CombatDeck(abilities: [.slash, .block])
         for expectedDraws in [1, 0] {
@@ -253,11 +243,7 @@ extension KeywordCohesionMechanicsTests {
 
     @Test func `forbidden knowledge pays health before drawing on cadence`() {
         let profile = CombatModifierProfile.withTriggers { $0.forbiddenKnowledge = true }
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [.slash, .bash, .block],
-            heroModifiers: profile,
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [.slash, .bash, .block], heroModifiers: profile)
         let heroBefore = battle.roster.health(for: battle.hero)
         let first = battle.recordingEvents { battle in await CombatTriggerEngine.atPlayerTurnStart(in: &battle) }
         #expect(battle.roster.health(for: battle.hero) == heroBefore - 1)
@@ -300,7 +286,8 @@ extension KeywordCohesionMechanicsTests {
         let profile = CombatModifierProfile.withTriggers { $0.forbiddenKnowledge = true }
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.slash], companionAbilities: [.bash, .block],
-            heroModifiers: profile, dealOpeningHand: false,
+            heroModifiers: profile,
+            appliesFightPacing: true,
         )
         battle.roster.mutateRuntime(for: battle.hero) {
             $0.currentHealth = 1
@@ -383,10 +370,7 @@ extension KeywordCohesionMechanicsTests {
     @Test func `mimic deals one opening bleed bonus`() {
         let profile = CombatModifierProfile.withTriggers { $0.firstAttackBleedBonus = 2 }
         var battle = makeCohesionBattle(heroMaxHealth: 50, enemyModifiers: profile)
-        let attack = Ability(
-            id: "hit", name: "Hit", tier: .basic, directDamage: 4,
-            damageKeyword: .physical, criticalChanceBonus: -1,
-        )
+        let attack = Ability.testAttack("Hit", criticalChanceBonus: -1, hits: .init(4))
         let before = battle.roster.health(for: battle.hero)
         battle.performTestAction(attack, from: .enemy, to: .hero)
         #expect(before - battle.roster.health(for: battle.hero) == 6)

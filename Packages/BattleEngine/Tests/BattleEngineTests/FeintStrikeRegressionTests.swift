@@ -9,7 +9,6 @@ struct FeintStrikeRegressionTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: CombatantTalentCatalog.profile(for: hasSharedCurrent ? ["druid_mana_t3_1"] : []),
             companionModifiers: CombatantTalentCatalog.profile(for: ["fox_dodge_t1_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         if hasSharedCurrent {
             CombatExecutor.run { await CombatTriggerEngine.afterHeroTalentSpendMana(

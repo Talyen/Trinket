@@ -1,14 +1,14 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 wintersWake	Bool
 killingGrace	Bool
 dodgeNextHitPoisonAndBleedPercent	Double	max
 dodgeSpendsHalfBlockAsPhysical	Bool
 dodgeDrawPoisonAndReadyCritical	Bool
-dodgeChanceBonus	Double			36
-dodgeBlockFlat	Int			24
-dodgeApplyPoison	Int
-dodgeGoldFlat	Int			19
-dodgeHealFlat	Int			33
+dodgeChanceBonus	Double			36		dodge_chance_bonus:
+dodgeBlockFlat	Int			24		on_dodge_block:
+dodgeApplyPoison	Int					on_dodge_apply_poison:
+dodgeGoldFlat	Int			19		on_dodge_gold:
+dodgeHealFlat	Int			33		on_dodge_heal:
 dodgeChanceAboveHalfHealthBonus	Double
 dodgeChanceBelowHealthPercentThreshold	Double	max			Threshold gates the condition, not the reward.
 dodgeChanceBelowHealthPercentBonus	Double			34

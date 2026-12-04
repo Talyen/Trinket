@@ -5,13 +5,12 @@ import os
 import shutil
 import subprocess
 import tempfile
-from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable
+from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable, temporary_path
 
 
 class GitSafetyTests(ScriptRegressionTestCase):
     def test_force_push_refspecs_require_a_clean_readable_tree(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             fake_git = root / "git"
             capture = root / "pushed"
             write_executable(
@@ -37,8 +36,7 @@ class GitSafetyTests(ScriptRegressionTestCase):
                     self.assertEqual(capture.exists(), allowed)
 
     def test_git_setup_preserves_foreign_wrappers_and_updates_owned_wrappers(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / "Scripts"
             scripts.mkdir()
             shutil.copy2(ROOT / "Scripts/setup-git-safety.mjs", scripts)
@@ -85,8 +83,7 @@ class GitSafetyTests(ScriptRegressionTestCase):
 
 
     def test_git_guard_refuses_without_changing_target_repository(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
             env.update(REAL_GIT="/usr/bin/git", GIT_OPTIONAL_LOCKS="0")
             def git(*args):
@@ -110,8 +107,7 @@ class GitSafetyTests(ScriptRegressionTestCase):
                 self.assertEqual(git("stash", "list"), b"")
 
     def test_checkout_paths_without_separator_preserve_dirty_files(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
             env.update(REAL_GIT="/usr/bin/git", GIT_OPTIONAL_LOCKS="0")
             def git(*args):

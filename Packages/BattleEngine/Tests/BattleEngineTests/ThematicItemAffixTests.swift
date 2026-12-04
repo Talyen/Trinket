@@ -6,13 +6,11 @@ import TrinketCore
 
 struct ThematicItemAffixTests {
     @Test func `Blood Groove strengthens the opener and Red Temper caps the whole attack`() throws {
-        var battle = try BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile(["blood_groove", "red_temper"]), dealOpeningHand: false, appliesFightPacing: false,
+        var battle = try BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile(["blood_groove", "red_temper"]))
+        let ability = Ability.testAttack(
+            "Bleed Leech", id: "test_bleed_leech", tier: .skill, criticalChanceBonus: -1,
+            hits: .init(8, keyword: .bleed, hasLeech: true), .init(8, keyword: .bleed, hasLeech: true),
         )
-        let ability = Ability(id: "test_bleed_leech", name: "Bleed Leech", tier: .skill, damageComponents: [
-            DamageComponent(8, keyword: .bleed, hasLeech: true),
-            DamageComponent(8, keyword: .bleed, hasLeech: true),
-        ], criticalChanceBonus: -1)
         let first = battle.performTestAction(ability)
         #expect(first.filter { $0.kind == .abilityDamage }.map(\.amount) == [9, 8])
         #expect(block(battle, owner: .hero) == 2)
@@ -22,9 +20,7 @@ struct ThematicItemAffixTests {
     }
 
     @Test func `Bell-Metal needs a fully Blocked hit and adds only buildup on the next Stun`() throws {
-        var battle = try BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile(["bell_metal"]), dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = try BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile(["bell_metal"]))
         DefensePoolEngine.set(1, on: battle.hero, in: &battle)
         _ = battle.resolveTestDamage(2, from: .enemy, to: .hero, options: hit)
         let first = battle.resolveTestDamage(2, keyword: .stun, options: hit)
@@ -41,9 +37,7 @@ struct ThematicItemAffixTests {
     }
 
     @Test func `Tolltaker bypasses Block while first theft alone grants ally Block`() throws {
-        var battle = try BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile(["tolltaker", "smugglers_lining"]), dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = try BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile(["tolltaker", "smugglers_lining"]))
         _ = battle.recordingEvents { context in
             _ = await context.grantGold(1, to: context.hero, abilityName: "Gain Gold")
         }
@@ -64,9 +58,7 @@ struct ThematicItemAffixTests {
     }
 
     @Test func `Verdigris strips remaining Block once per turn on the wearer's ally hit`() throws {
-        var battle = try BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile(["verdigris"]), dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = try BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile(["verdigris"]))
         battle.insertEffect(.poison(3), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         DefensePoolEngine.set(8, on: battle.enemy, in: &battle)
         _ = battle.resolveTestDamage(1, options: hit)
@@ -79,9 +71,7 @@ struct ThematicItemAffixTests {
 
     @Test func `Banked Ember preserves the first Burn tick and Red Thread pays on natural expiry`() throws {
         let modifiers = try profile(["banked_ember", "red_thread"])
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: modifiers, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: modifiers)
         battle.roster.companion.currentHealth = 3
         _ = battle.recordingEvents { context in
             await context.applyDecayingDoT(
@@ -100,8 +90,7 @@ struct ThematicItemAffixTests {
         let modifiers = try profile(["banked_ember", "quench_tongs"])
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40, maxMana: 10),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: modifiers, appliesFightPacing: false,
+            heroModifiers: modifiers,
         )
         _ = battle.recordingEvents { context in
             await context.applyDecayingDoT(
@@ -120,7 +109,7 @@ struct ThematicItemAffixTests {
 
     @Test func `Ally support refreshes Dodge and real card healing grants Thorns and prepares Holy damage`() throws {
         var battle = try BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile(["side_laced", "thornstitch", "votive"]), dealOpeningHand: false, appliesFightPacing: false,
+            heroModifiers: profile(["side_laced", "thornstitch", "votive"]),
         )
         battle.roster.companion.currentHealth = 5
         let heal = Ability(id: "test_ally_heal", name: "Ally Heal", tier: .basic, targetedEffects: [
@@ -142,15 +131,14 @@ struct ThematicItemAffixTests {
     @Test func `Rimeglass discounts one Freeze purchase and Deepwell requires full Mana`() throws {
         var battle = try BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40, maxMana: 10),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroMana: 10, heroModifiers: profile(["rimeglass", "deepwell"]), appliesFightPacing: false,
+            heroMana: 10, heroModifiers: profile(["rimeglass", "deepwell"]),
         )
         DefensePoolEngine.set(10, on: battle.hero, in: &battle)
         DefensePoolEngine.decayBlock(on: battle.hero, in: &battle)
         #expect(block(battle, owner: .hero) == 6)
 
         battle.turnCadence.freezeCardsPlayed[.companion] = 1
-        let freeze = Ability(id: "test_freeze", name: "Freeze", tier: .basic, directDamage: 1, damageKeyword: .freeze)
+        let freeze = Ability.testAttack("Freeze", id: "test_freeze", hits: .init(1, keyword: .freeze))
         battle.performTestAction(freeze)
         #expect(battle.roster.hero.currentMana == 8)
         battle.performTestAction(freeze)
@@ -161,8 +149,8 @@ struct ThematicItemAffixTests {
 
     @Test func `Vigil Bell credits the Stun completer and draws only when the action is skipped`() throws {
         var battle = try BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [Ability(id: "test_strike", name: "Strike", tier: .basic, directDamage: 1)],
-            companionModifiers: profile(["vigil_bell"]), dealOpeningHand: false, appliesFightPacing: false,
+            heroAbilities: [Ability.testAttack("Strike", id: "test_strike", hits: .init(1))],
+            companionModifiers: profile(["vigil_bell"]),
         )
         _ = battle.chargeTestControl(1, keyword: .stun, to: battle.enemy, sourceActorID: battle.hero.id)
         let completed = battle.chargeTestControl(80, keyword: .stun, to: battle.enemy, sourceActorID: battle.companion.id)

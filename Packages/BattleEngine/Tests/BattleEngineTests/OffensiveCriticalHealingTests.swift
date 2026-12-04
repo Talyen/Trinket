@@ -52,7 +52,7 @@ struct OffensiveCriticalHealingTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
             heroHealth: 10,
             heroModifiers: CombatantTalentCatalog.profile(for: talents),
-            rngSeed: 9, appliesFightPacing: false,
+            rngSeed: 9,
         )
     }
 
@@ -61,8 +61,8 @@ struct OffensiveCriticalHealingTests {
         var ordinary = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
-            heroHealth: 1, companionHealth: 10, heroModifiers: .withTriggers { $0.deathsDoorCriticalChanceBonus = 0.20 }, rngSeed: rngSeed,
-            appliesFightPacing: false,
+            heroHealth: 1, companionHealth: 10, heroModifiers: .withTriggers { $0.deathsDoorCriticalChanceBonus = 0.20 },
+            rngSeed: rngSeed,
         )
         var lastlight = ordinary
         lastlight.insertEffect(.deathsDoor, to: lastlight.hero, sourceID: lastlight.hero.id, remainingTurns: 2)

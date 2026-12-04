@@ -9,7 +9,6 @@ struct ManaEmpowermentTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionMaxMana: mana, companionMana: mana,
             companionModifiers: CombatantTalentCatalog.profile(for: ["pixie_health_t4_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         let companion = battle.companion
         _ = CombatExecutor.run { await HealingEngine.resolveHealing(HealRequest(
@@ -44,14 +43,13 @@ struct ManaEmpowermentTests {
 
     @Test func `persistent free empowerment remains limited to one Meteor purchase`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [], heroMaxMana: 9, heroMana: 9,
+            heroMaxMana: 9, heroMana: 9,
             heroModifiers: .withTriggers { $0.empowermentCostReduction = 3 },
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         #expect(ManaEmpowermentBudget(ability: .meteor, actor: battle.hero, in: battle).purchaseLimit == 1)
         var ability = Ability.meteor
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability, actor: battle.hero, context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(battle.mana(of: battle.hero) == 9)
         #expect(ability.directDamage == Ability.meteor.directDamage + 1)
     }
@@ -59,21 +57,18 @@ struct ManaEmpowermentTests {
     @Test func `shared payment keeps the patrons last mana fact through an automatic refill`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: 1, heroMana: 1, companionMaxMana: 2, companionMana: 2,
-            heroModifiers: .withTriggers { $0.spendManaThresholdAutoPlayCard = 1 }, companionModifiers: .withTriggers {
+            heroModifiers: .withTriggers { $0.spendManaThresholdAutoPlayCard = 1 },
+            companionModifiers: .withTriggers {
                 $0.dragonPatronage = true
                 $0.spendLastManaStunDamage = 3
-            }, dealOpeningHand: false, appliesFightPacing: false,
+            },
         )
         battle.heroDeck = CombatDeck(abilities: [Ability(
             id: "refill-patron", name: "Refill Patron", tier: .basic,
             targetedEffects: [TargetedEffect(.resourceGain(.mana, 2), target: .companion)],
         )])
         var ability = Ability.frostbolt
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability,
-            actor: battle.hero,
-            context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(battle.mana(of: battle.hero) == 0)
         #expect(battle.mana(of: battle.companion) == 2)
         #expect(battle.roster.enemy.currentHealth == 97)
@@ -85,15 +80,14 @@ struct ManaEmpowermentTests {
         let power = try #require(meteorite.resolvedPower(at: 0))
         power.triggers.apply(to: &profile)
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [], heroMaxMana: 9, heroMana: 9,
+            heroMaxMana: 9, heroMana: 9,
             heroModifiers: profile,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.insertEffect(.thorns(5), to: battle.enemy, sourceID: battle.enemy.id, remainingTurns: 0)
         var ability = BattleAbilityRules.resolveOutcome(.cinderbloom, actor: battle.hero, in: &battle)
         #expect(ability.damageComponents.first?.keyword == .burn)
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability, actor: battle.hero, context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(battle.mana(of: battle.hero) == 0)
         #expect(battle.activeEffects(of: battle.enemy).contains { $0.effect == .thorns(5) })
         #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: battle.hero)) == 6)
@@ -101,8 +95,9 @@ struct ManaEmpowermentTests {
 
     @Test func `recurring freeze empowerment draws the opposite element`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [], heroMaxMana: 3, heroMana: 3,
+            heroMaxMana: 3, heroMana: 3,
             heroModifiers: .withTriggers { $0.empoweredElementDrawOpposite = true },
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.heroDeck = CombatDeck(abilities: [.kindling])
         var ability = Ability.rayOfFrost
@@ -116,21 +111,18 @@ struct ManaEmpowermentTests {
 
     @Test func `dragon spark waits for affordable empowerment then discounts only once`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [], heroMaxMana: 4, heroMana: 0,
+            heroMaxMana: 4, heroMana: 0,
             heroModifiers: .withTriggers { $0.firstEmpowermentCostReduction = 2 },
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         var unpayable = Ability.frostbolt
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &unpayable, actor: battle.hero, context: &battle,
-        ) }
+        battle.empowerTestCard(&unpayable)
         #expect(unpayable.directDamage == Ability.frostbolt.directDamage)
 
         battle.roster.hero.currentMana = 4
         for expectedMana in [3, 0] {
             var ability = Ability.frostbolt
-            CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-                for: &ability, actor: battle.hero, context: &battle,
-            ) }
+            battle.empowerTestCard(&ability)
             #expect(battle.mana(of: battle.hero) == expectedMana)
             #expect(ability.directDamage == Ability.frostbolt.directDamage + 1)
         }
@@ -139,16 +131,15 @@ struct ManaEmpowermentTests {
     @Test(arguments: [0, 1])
     func `arcane breath adds flat damage even with discounted empowerment`(discount: Int) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [], heroMaxMana: 3, heroMana: 3,
+            heroMaxMana: 3, heroMana: 3,
             heroModifiers: .withTriggers {
                 $0.empowermentDamageBonus = 3
                 $0.empowermentCostReduction = discount
             },
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         var ability = Ability.frostbolt
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability, actor: battle.hero, context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(battle.mana(of: battle.hero) == discount)
         #expect(ability.directDamage == Ability.frostbolt.directDamage + 4)
     }
@@ -166,6 +157,7 @@ struct ManaEmpowermentTests {
     ) throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [ability], heroMaxMana: maxMana, heroMana: mana,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         let card = try #require(battle.hand.cards.first { $0.ability.id == ability.id })
         let events = try battle.playCard(cardID: card.id).events
@@ -182,6 +174,7 @@ struct ManaEmpowermentTests {
             heroAbilities: [.blizzard],
             heroMaxMana: 3,
             heroMana: 3,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         let card = try #require(battle.hand.cards.first { $0.ability.id == Ability.blizzard.id })
         _ = try battle.playCard(cardID: card.id)
@@ -200,7 +193,9 @@ struct ManaEmpowermentTests {
             damageComponents: [DamageComponent(2, keyword: keyword)],
             targetedEffects: [TargetedEffect(effect)],
         )
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [ability], heroMaxMana: 3, heroMana: 3)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(
+            heroAbilities: [ability], heroMaxMana: 3, heroMana: 3, dealOpeningHand: true, appliesFightPacing: true,
+        )
         let card = try #require(battle.hand.cards.first { $0.ability.id == ability.id })
         _ = try battle.playCard(cardID: card.id)
         #expect(battle.mana(of: battle.hero) == expectedMana)
@@ -209,9 +204,10 @@ struct ManaEmpowermentTests {
     @Test(arguments: [true, false])
     func `mana regenerates at start of player turn only for mana users`(hasManaPool: Bool) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [.slash], companionAbilities: [.bash], enemyAbilities: [],
+            heroAbilities: [.slash], companionAbilities: [.bash],
             heroMaxMana: hasManaPool ? 5 : 0, heroMana: hasManaPool ? 2 : 0,
             companionMaxMana: hasManaPool ? 4 : 0, companionMana: hasManaPool ? 1 : 0,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         let events = battle.endTurn().events
         #expect(battle.mana(of: battle.hero) == (hasManaPool ? 3 : 0))
@@ -225,6 +221,7 @@ struct ManaEmpowermentTests {
             heroMaxMana: 3,
             heroMana: 3,
             heroModifiers: CombatModifierProfile.withTriggers { $0.spendManaBlockFlat = 2 },
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         let card = try #require(battle.hand.cards.first { $0.ability.id == Ability.frostbolt.id })
         let events = try battle.playCard(cardID: card.id).events
@@ -239,6 +236,7 @@ struct ManaEmpowermentTests {
             companionAbilities: [.bash],
             heroMaxMana: 5,
             heroMana: 5,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.nextCardID += 1
         battle.hand.append(BattleCard(id: battle.nextCardID, ability: .manaShield, owner: .hero))
@@ -263,7 +261,8 @@ struct ManaEmpowermentTests {
     func `mana shield rounds down and does not spend mana`(mana: Int) throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.manaShield], heroMaxMana: 5, heroMana: mana,
-            heroModifiers: .withTriggers { $0.spendManaBlockFlat = 2 }, appliesFightPacing: false,
+            heroModifiers: .withTriggers { $0.spendManaBlockFlat = 2 },
+            dealOpeningHand: true,
         )
         let card = try #require(battle.hand.cards.first { $0.ability.id == Ability.manaShield.id })
         #expect(!battle.assessCard(card).resources.contains { $0.keyword == .mana })
@@ -281,7 +280,8 @@ extension ManaEmpowermentTests {
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.darkPact], heroMaxHealth: 2,
-            heroMaxMana: 6, heroMana: 6, heroModifiers: profile, appliesFightPacing: false,
+            heroMaxMana: 6, heroMana: 6, heroModifiers: profile,
+            dealOpeningHand: true,
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         let card = try #require(battle.hand.cards.first { $0.ability.id == Ability.darkPact.id })
@@ -298,10 +298,7 @@ extension ManaEmpowermentTests {
     func `Arcane Breath strengthens Astral Arrow Freeze without adding Freeze to Burn`(keyword: Keyword) throws {
         var profile = CombatantTalentCatalog.profile(for: ["frost_whelp_mana_t1_2"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionMaxMana: 3, companionMana: 3,
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionMaxMana: 3, companionMana: 3, companionModifiers: profile)
         let branches = try #require(Ability.astralArrow.outcomeBranches)
         let branch = try #require(branches.first { $0.damageComponents.first?.keyword == keyword })
         let ability = Ability.astralArrow.resolving(branch: branch, using: &battle.rng)
@@ -322,7 +319,8 @@ extension ManaEmpowermentTests {
         let battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: Int.max, heroMana: 1,
             companionMaxMana: Int.max, companionMana: 2,
-            companionModifiers: .withTriggers { $0.dragonPatronage = true }, dealOpeningHand: false,
+            companionModifiers: .withTriggers { $0.dragonPatronage = true },
+            appliesFightPacing: true,
         )
         var shared = ManaEmpowermentBudget(ability: .frostbolt, actor: battle.hero, in: battle)
         let sharedPayment = shared.nextPayment()
@@ -332,7 +330,8 @@ extension ManaEmpowermentTests {
 
         var discountedBattle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: Int.max, heroMana: 1,
-            heroModifiers: .withTriggers { $0.empowermentCostReduction = 2 }, dealOpeningHand: false,
+            heroModifiers: .withTriggers { $0.empowermentCostReduction = 2 },
+            appliesFightPacing: true,
         )
         discountedBattle.roster.hero.talents.pending.nextManaEmpowerDiscount = 1
         var repeated = ManaEmpowermentBudget(ability: .meteor, actor: discountedBattle.hero, in: discountedBattle)

@@ -11,7 +11,7 @@ extension BattleCardCombatTests {
         )
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [ability], heroModifiers: CombatModifierProfile.withTriggers { $0.blockGainThornsPercent = 0.5 },
-            appliesFightPacing: false,
+            dealOpeningHand: true,
         )
         let card = try #require(battle.hand.cards.first)
         let events = try battle.playCard(cardID: card.id).events
@@ -32,7 +32,7 @@ extension BattleCardCombatTests {
 
     @Test func `automatic card retains its authored Block operation`() throws {
         let ability = Ability(id: "guard", name: "Guard", tier: .basic, effects: [.shield(.block, 4)])
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [ability], appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [ability], dealOpeningHand: true)
         let card = try #require(battle.hand.cards.first)
         let events = try battle.withAutomaticPlay { context in try context.playCard(cardID: card.id).events }
         let block = try #require(events.first { $0.effectKind == .shieldApplied })
@@ -42,20 +42,15 @@ extension BattleCardCombatTests {
 
     @Test(arguments: [2, 8])
     func `absorption events distinguish full and partial block`(block: Int) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         DefensePoolEngine.set(block, on: battle.hero, in: &battle)
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
-            5,
-            from: .enemy,
-            to: .hero,
-            options: .attack(scaling: .flat, accuracy: .unavoidable),
-        ) }
+        let outcome = battle.recordTestDamage(5, from: .enemy, to: .hero, options: .flatUnavoidableHit)
         let event = try #require(outcome.events.first { $0.effectKind == .shieldAbsorbed })
         #expect(event.isFullyBlocked == (block >= 5))
     }
 
     @Test func `periodic feedback shares its checkpoint and detail includes active preparations`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         battle.insertEffect(.bleed(2), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 3)
         battle.insertEffect(.poison(3), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         let events = battle.recordingEvents { battle in await EffectTurnEngine.advanceAll(context: &battle) }

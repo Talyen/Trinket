@@ -77,9 +77,7 @@ struct ShadowstepRepeatTests {
         let partnerEvents = try battle.playCard(cardID: partner.id).events
         #expect(partnerEvents.count(where: { $0.kind == .ability && $0.abilityID == attack().id }) == 1)
         battle.heroDeck = CombatDeck(abilities: [attack()])
-        let automatic = EffectHandlersTestSupport.dispatch(
-            .drawAndPlayCards(1), source: battle.hero, target: battle.hero, battle: &battle,
-        )
+        let automatic = battle.applyTestEffect(.drawAndPlayCards(1))
         #expect(automatic.events.count(where: { $0.kind == .ability && $0.abilityID == attack().id }) == 1)
         let echo = battle.recordingEvents { battle in await BattleTurnEngine.performAction(
             ability: attack(), actor: battle.hero, abilityTarget: battle.enemy, origin: .cardRepeat, context: &battle,
@@ -100,9 +98,7 @@ struct ShadowstepRepeatTests {
         var battle = makeBattle()
         let refresher = repeatAbility()
         for _ in 0 ..< 2 {
-            _ = EffectHandlersTestSupport.dispatch(
-                .playNextCardTwice, ability: refresher, source: battle.hero, target: battle.hero, battle: &battle,
-            )
+            _ = battle.applyTestEffect(.playNextCardTwice, ability: refresher)
         }
         let cardToPlay = BattleCardCombatEngine.deal(refresher, owner: .hero, context: &battle)
         let preparation = try battle.playCard(cardID: cardToPlay.id).events
@@ -142,10 +138,9 @@ struct ShadowstepRepeatTests {
             battle.roster.hero.currentHealth = 3
         }
         readyRepeat(on: battle.hero, in: &battle)
-        let ability = Ability(
-            id: "repeat-boundary", name: "Repeat Boundary", tier: .skill,
-            damageComponents: [DamageComponent(2, target: .actor), DamageComponent(2)],
-            criticalChanceBonus: -1,
+        let ability = Ability.testAttack(
+            "Repeat Boundary", tier: .skill, criticalChanceBonus: -1,
+            hits: .init(2, target: .actor), .init(2),
         )
         let card = BattleCardCombatEngine.deal(ability, owner: .hero, context: &battle)
 
@@ -206,7 +201,8 @@ struct ShadowstepRepeatTests {
         var profile = CombatModifierProfile.zero
         profile.triggers.negateFirstEnemyAttack = true
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyAbilities: [attack()], companionModifiers: profile, dealOpeningHand: false,
+            enemyAbilities: [attack()], companionModifiers: profile,
+            appliesFightPacing: true,
         )
         readyRepeat(on: battle.enemy, in: &battle)
         if let control {
@@ -220,13 +216,11 @@ struct ShadowstepRepeatTests {
     }
 
     private func makeBattle(profile: CombatModifierProfile = .zero) -> BattleState {
-        BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxMana: 6, heroMana: 6, heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        BattleStateTestFactory.makeBattleWithAbilities(heroMaxMana: 6, heroMana: 6, heroModifiers: profile)
     }
 
     private func attack() -> Ability {
-        Ability(id: "repeat-attack", name: "Repeat Attack", tier: .basic, directDamage: 2, criticalChanceBonus: -1)
+        Ability.testAttack("Repeat Attack", criticalChanceBonus: -1, hits: .init(2))
     }
 
     private func repeatAbility() -> Ability {

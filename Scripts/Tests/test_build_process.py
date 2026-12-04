@@ -8,15 +8,14 @@ import subprocess
 import tempfile
 import unittest
 
-from script_test_support import fake_toolchain, run_captured, write_executable
+from script_test_support import fake_toolchain, run_captured, write_executable, temporary_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class BuildProcessTests(unittest.TestCase):
     def test_lock_recovery_requires_confirmed_process_absence(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "sitecustomize.py").write_text(
                 'import os\n'
                 'def probe(pid, signal):\n'
@@ -60,8 +59,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
                         self.assertIn("CODE_SIGN_IDENTITY=-", args)
 
     def test_app_and_package_test_builds_share_local_architecture_policy(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = self.fixture(root)
             (scripts / "build-freshness.sh").write_text(
                 (ROOT / "Scripts/build-freshness.sh").read_text()
@@ -116,8 +114,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
         return scripts
 
     def test_ci_build_publishes_the_xcode_timing_summary(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = self.fixture(root)
             (scripts / "build-freshness.sh").write_text(
                 (ROOT / "Scripts/build-freshness.sh").read_text()
@@ -131,8 +128,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
             self.assertNotIn("compile output", result.stdout)
 
     def test_compile_actions_do_not_stamp_test_products(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = self.fixture(root)
             for flags, sdk, destination in (
                 ([], "iphonesimulator", "generic/platform=iOS Simulator"),
@@ -155,8 +151,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
             self.assertEqual(result.returncode, 65)
 
     def test_failed_app_test_rebuild_invalidates_previous_success(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = self.fixture(root)
             (scripts / "build-freshness.sh").write_text(
                 (ROOT / "Scripts/build-freshness.sh").read_text()
@@ -172,8 +167,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
             self.assertFalse(list((root / "results").glob("*.stamp.json")))
 
     def test_ui_reuse_and_device_install_share_the_build_product_roots(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = self.fixture(root)
             with (scripts / "run-env.sh").open("a") as stream:
                 stream.write('trinket_run_env_install_self_clean() { :; }\ntrinket_ui_slot_acquire() { :; }\n')
@@ -243,8 +237,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
                 self.assertFalse((root / "installed").exists())
 
     def test_analyzer_requires_coverage_and_propagates_build_failure(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = self.fixture(root)
             (scripts / "lib/tools.sh").write_text(
                 'trinket_prepend_pinned_tools() { :; }\ntrinket_require_pinned_version() { :; }\n'
@@ -272,8 +265,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
                         self.assertIn(str((root / "Probe.swift").resolve()), (root / "analyze-arguments").read_text().splitlines())
 
     def test_generation_checks_live_lock_before_writing_and_recovers_dead_owner(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = self.fixture(root)
             # Exercise the real generate entry point and lock implementation;
             # SDK discovery and content generation are external fixture boundaries.
@@ -307,8 +299,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
             self.assertFalse(lock.exists())
 
     def test_failed_generation_does_not_mark_new_inputs_fresh(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Scripts").mkdir()
             for name in ("build-freshness.sh", "build-inputs.env", "lib/generated-paths.sh", "config/generated-paths.tsv"):
                 (root / "Scripts" / name).parent.mkdir(parents=True, exist_ok=True)
@@ -336,8 +327,7 @@ prepare_generated_inputs results
 
 
     def test_simulator_tenants_share_generation_without_releasing_parent_resources(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Scripts/lib").mkdir(parents=True)
             for name in ("build-freshness.sh", "build-inputs.env", "lib/lock.sh", "lib/generated-paths.sh", "config/generated-paths.tsv"):
                 (root / "Scripts" / name).parent.mkdir(parents=True, exist_ok=True)
@@ -371,8 +361,7 @@ prepare_generated_inputs agent
             self.assertEqual((root / "parent-resources").read_text(), "released\n")
 
     def test_preparation_timeout_preserves_another_subshells_lock(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Scripts/lib").mkdir(parents=True)
             for name in ("build-freshness.sh", "build-inputs.env", "lib/lock.sh", "lib/generated-paths.sh", "config/generated-paths.tsv"):
                 (root / "Scripts" / name).parent.mkdir(parents=True, exist_ok=True)
@@ -400,8 +389,7 @@ wait "$holder"
             run_captured(["bash", "-eu", "-c", command], cwd=root, timeout=10, expected=0)
 
     def test_shared_generation_reuses_a_matching_existing_tenant_stamp(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "Scripts/lib").mkdir(parents=True)
             for name in ("build-freshness.sh", "build-inputs.env", "lib/lock.sh", "lib/generated-paths.sh", "config/generated-paths.tsv"):
                 (root / "Scripts" / name).parent.mkdir(parents=True, exist_ok=True)
@@ -423,8 +411,7 @@ prepare_generated_inputs agent
             run_captured(["bash", "-eu", "-c", command], cwd=root, expected=0)
 
     def test_tool_updates_leave_pins_untouched_after_download_or_hash_failure(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / "Scripts"
             scripts.mkdir()
             for name in ("update-tools.sh", "tool-versions.env"):

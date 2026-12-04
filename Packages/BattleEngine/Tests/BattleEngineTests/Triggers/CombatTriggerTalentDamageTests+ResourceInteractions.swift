@@ -8,14 +8,9 @@ extension CombatTriggerTalentDamageTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: 3, heroMana: 3,
             heroModifiers: CombatantTalentCatalog.profile(for: ["wizard_mana_t1_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         var ability = Ability.frostbolt
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability,
-            actor: battle.hero,
-            context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(ability.directDamage == Ability.frostbolt.directDamage + 2)
     }
 
@@ -58,7 +53,7 @@ extension CombatTriggerTalentDamageTests {
     func `arcane burst keeps excess after every crossed threshold`(amount: Int) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: 12, heroMana: amount, heroModifiers: .withTriggers { $0.spendManaThresholdAutoPlayCard = 5 },
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.heroDeck = CombatDeck(abilities: Array(repeating: .block, count: amount / 5))
         let payment = battle.payMana(amount, for: battle.hero)
@@ -69,7 +64,8 @@ extension CombatTriggerTalentDamageTests {
 
     @Test func `automatic payment ancestry suppresses recursive arcane burst and then restores`() throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxMana: 6, heroMana: 6, heroModifiers: .withTriggers { $0.spendManaThresholdAutoPlayCard = 3 }, dealOpeningHand: false,
+            heroMaxMana: 6, heroMana: 6, heroModifiers: .withTriggers { $0.spendManaThresholdAutoPlayCard = 3 },
+            appliesFightPacing: true,
         )
         battle.heroDeck = CombatDeck(abilities: [.kindling])
         let card = BattleCardCombatEngine.deal(.kindling, owner: .hero, context: &battle)
@@ -87,10 +83,12 @@ extension CombatTriggerTalentDamageTests {
 
     @Test func `mana reactions stop when automatic play defeats the payer`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionMaxMana: 3, companionMana: 3, companionModifiers: .withTriggers {
+            companionMaxMana: 3, companionMana: 3,
+            companionModifiers: .withTriggers {
                 $0.spendManaThresholdAutoPlayCard = 3
                 $0.spendManaRandomDoTFlat = 5
-            }, dealOpeningHand: false,
+            },
+            appliesFightPacing: true,
         )
         battle.roster.companion.currentHealth = 1
         battle.roster.companion.hasConsumedDeathsDoor = true
@@ -109,7 +107,6 @@ extension CombatTriggerTalentDamageTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionMaxMana: 6, companionMana: 6,
             companionModifiers: CombatantTalentCatalog.profile(for: ["mana_moth_mana_t3_2"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.companion.talents.battle.manaSpentTowardAutoPlay = 3
         battle.companionDeck = CombatDeck(abilities: [.kindling, .block])

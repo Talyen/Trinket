@@ -15,6 +15,7 @@ struct RogueRevisionTests {
             heroAbilities: [ability],
             enemyMaxHealth: enemyMaxHealth,
             heroModifiers: heroModifiers,
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         battle.nextCardID += 1
         battle.hand = BattleHand(cards: [BattleCard(id: battle.nextCardID, ability: ability, owner: .hero)])
@@ -70,9 +71,7 @@ struct RogueRevisionTests {
         )
         #expect(build.modifiers.triggers.blockPerGoldEarnedEvery == 3)
         #expect(build.modifiers.triggers.goldGainBlockPercent == 0.5)
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: build.combatant, heroModifiers: build.modifiers, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(hero: build.combatant, heroModifiers: build.modifiers)
         for (owner, gold, block) in [
             (BattleParticipant.hero, 3, 3),
             (.companion, 2, 3),
@@ -104,7 +103,7 @@ struct RogueRevisionTests {
         let hit = battle.resolveTestDamage(2, options: .effect(scaling: .flat, guaranteedCritical: true))
         #expect(hit.isCritical)
         #expect(battle.gold == 2)
-        _ = battle.resolveTestDamage(2, options: .attack(scaling: .flat, accuracy: .unavoidable, guaranteedCritical: true))
+        _ = battle.resolveTestDamage(2, options: .flatCriticalHit)
         #expect(battle.gold == 5)
     }
 
@@ -112,18 +111,14 @@ struct RogueRevisionTests {
     func `Light Fingers rewards a Critical Hit only after its Rogue survives Thorns`(finallyDefeated: Bool) {
         let thorns = ActiveEffect(id: 100, effect: .thorns(8), remainingTurns: 0, sourceActorID: "enemy")
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             enemyEffects: [thorns],
             heroHealth: 1,
             heroModifiers: CombatantTalentCatalog
-                .profile(for: ["rogue_gold_t1_1"]), appliesFightPacing: false,
+                .profile(for: ["rogue_gold_t1_1"]),
         )
         battle.roster.hero.hasConsumedDeathsDoor = finallyDefeated
 
-        let hit = battle.recordingResult { context in context.resolveTestDamage(
-            4,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, guaranteedCritical: true),
-        ) }
+        let hit = battle.recordTestDamage(4, options: .flatCriticalHit)
 
         #expect(hit.value.healthLost == 8)
         #expect(battle.health(of: battle.enemy) == 92)

@@ -5,9 +5,9 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 from unittest.mock import patch
+from script_test_support import temporary_path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
@@ -48,8 +48,7 @@ class LaunchTrailerTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")
     def test_static_vfr_holds_fill_the_edit_even_with_no_source_frame_inside_the_cut(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+        with temporary_path() as root:
             source = root / "held.mp4"
             subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=96x160:r=30:d=6",
                             "-vf", "select='eq(n,0)+eq(n,60)+eq(n,135)+eq(n,179)'", "-fps_mode", "vfr",
@@ -92,8 +91,7 @@ class LaunchTrailerTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")
     def test_caption_boundaries_and_end_card_cover_only_their_own_frames(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+        with temporary_path() as root:
             source = root / "game.mp4"
             white = root / "white.png"
             subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=black:s=64x96:r=30:d=3",
@@ -151,8 +149,7 @@ class LaunchTrailerTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")
     def test_dissolve_advances_the_incoming_shot_during_the_overlap(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+        with temporary_path() as root:
             source = root / "game.mkv"
             subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=black:s=64x96:r=30:d=3.2",
                             "-vf", "geq=lum='if(lt(N,30),40,if(lt(N,60),220,130+N-60))':cb=128:cr=128",
@@ -177,8 +174,7 @@ class LaunchTrailerTests(unittest.TestCase):
             self.assertGreater(luma[-1], luma[30] + 14)
 
     def test_overlapping_ordinary_shots_fail_before_encoding(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+        with temporary_path() as root:
             timeline = root / "timeline.json"
             timeline.write_text(json.dumps({"shots": [
                 {"id": "one", "start": 1, "end": 3}, {"id": "two", "start": 2, "end": 4}]}))

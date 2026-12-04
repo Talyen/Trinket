@@ -6,14 +6,10 @@ import TrinketCore
 struct CardDamageBoundaryTests {
     @Test(arguments: [Int.max, Int.max / 2])
     func `large Kindled preparation resolves a doubled Burn card and its costs and rewards`(bonus: Int) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         let hero = battle.hero
-        _ = EffectHandlersTestSupport.dispatch(
-            .nextBurnBonus(1), source: hero, target: hero, battle: &battle,
-        )
-        _ = EffectHandlersTestSupport.dispatch(
-            .nextBurnBonus(bonus), source: hero, target: hero, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.nextBurnBonus(1), source: hero, target: hero)
+        _ = battle.applyTestEffect(.nextBurnBonus(bonus), source: hero, target: hero)
         battle.insertEffect(.nextStrikeDouble, to: hero, sourceID: hero.id, remainingTurns: 0)
         DefensePoolEngine.set(4, on: hero, in: &battle)
         let ability = Ability(
@@ -39,13 +35,10 @@ struct CardDamageBoundaryTests {
     @Test func `legacy Steam Explosion saturates consumed Burn added to a Freeze card`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: .init(triggers: .init { $0.steamExplosion = true }),
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.insertEffect(.burn(Int.max), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
-        let ability = Ability(
-            id: "steam-preparation-boundary", name: "Freeze", tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .freeze)],
-        )
+        let ability = Ability.testAttack("Freeze", id: "steam-preparation-boundary", hits: .init(2, keyword: .freeze))
 
         let prepared = prepareTalentCard(ability, in: &battle)
 
@@ -57,7 +50,7 @@ struct CardDamageBoundaryTests {
     func `Poison card amplification saturates damage and attached effects`(sealedVial: Bool) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: .init(triggers: .init { $0.sealedVial = sealedVial }),
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         if !sealedVial {
             battle.roster.mutateRuntime(for: battle.hero) { $0.talents.history.preparations.insert(.doublePoison) }

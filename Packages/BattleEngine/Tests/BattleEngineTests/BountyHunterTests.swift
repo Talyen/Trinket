@@ -40,9 +40,6 @@ struct BountyHunterTests {
     private func makeBattle() -> BattleState {
         var profile = CombatantTalentCatalog.profile(for: ["rogue_gold_t3_1"])
         profile.triggers.criticalChanceBonus = -1
-        return BattleStateTestFactory.makeMinimalBattle(
-            enemyHealth: 5,
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        return BattleStateTestFactory.makeMinimalBattle(enemyHealth: 5, heroModifiers: profile)
     }
 }

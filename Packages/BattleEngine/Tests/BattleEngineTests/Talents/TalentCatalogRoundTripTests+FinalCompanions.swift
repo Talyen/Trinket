@@ -70,9 +70,7 @@ extension TalentCatalogRoundTripTests {
     @Test func `pixie holy attacks bypass half block and unbroken vow bypasses all`() {
         var battle = capstoneBattle(companion: ["pixie_holy_t1_2", "pixie_holy_t4_1"])
         DefensePoolEngine.set(10, on: battle.enemy, in: &battle)
-        let attack = DamageOperation.attack(
-            scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
-        )
+        let attack = DamageOperation.flatNoncriticalHit
         let first = battle.resolveTestDamage(6, from: .companion, keyword: .holy, options: attack)
         #expect(first.healthLost == 1)
         #expect(talentPoints(.shield, on: .enemy, in: battle) == 5)
@@ -87,13 +85,8 @@ extension TalentCatalogRoundTripTests {
     @Test func `decoy swap dodges a whole enemy ability once`() {
         var profile = CombatantTalentCatalog.profile(for: ["fox_dodge_t3_1"])
         profile.triggers.swapAndDodgeForHeroChance = 1
-        let attack = Ability(
-            id: "double-strike", name: "Double Strike", tier: .basic,
-            damageComponents: [DamageComponent(3, keyword: .physical), DamageComponent(4, keyword: .physical)],
-        )
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyAbilities: [attack], companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        let attack = Ability.testAttack("Double Strike", hits: .init(3, keyword: .physical), .init(4, keyword: .physical))
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyAbilities: [attack], companionModifiers: profile)
         let heroHealth = battle.health(of: battle.hero)
         let companionHealth = battle.health(of: battle.companion)
         let result = battle.recordingResult { battle in await BattleTurnEngine.performEnemyAction(
@@ -109,12 +102,10 @@ extension TalentCatalogRoundTripTests {
     @Test func `radiant shell reflects damage actually blocked as holy`() {
         var profile = CombatantTalentCatalog.profile(for: ["shield_scarab_holy_t1_2"])
         profile.triggers.blockHolyReflectChancePercent = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         DefensePoolEngine.set(10, on: battle.companion, in: &battle)
         let enemyHealth = battle.health(of: battle.enemy)
-        let result = battle.resolveTestDamage(4, from: .enemy, to: .companion, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        let result = battle.resolveTestDamage(4, from: .enemy, to: .companion, options: .flatUnavoidableHit)
         #expect(result.healthLost == 0)
         #expect(talentPoints(.shield, on: .companion, in: battle) == 6)
         #expect(battle.health(of: battle.enemy) == enemyHealth - 4)
@@ -138,9 +129,7 @@ extension TalentCatalogRoundTripTests {
     @Test func `lingering blessing repeats actual restoration once without chaining`() {
         var profile = CombatantTalentCatalog.profile(for: ["pixie_health_t2_1"])
         profile.triggers.healthRestorationRepeatNextTurnChancePercent = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         battle.roster.hero.currentHealth = 1
         let first = battle.resolveHeal(HealRequest(
             amount: 3, target: battle.hero, sourceActorID: battle.companion.id,
@@ -157,13 +146,13 @@ extension TalentCatalogRoundTripTests {
 
     @Test func `weaken soul reduces one enemy hit even when leech overheals`() {
         var battle = capstoneBattle(companion: ["risen_skeleton_leech_t1_1"])
-        var leech = DamageOperation.attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+        var leech = DamageOperation.flatNoncriticalHit
         leech.abilityHasLeech = true
         _ = battle.resolveTestDamage(4, from: .companion, options: leech)
         let enemyHit = DamageRequest(
             amount: 8, target: battle.companion, keyword: .physical,
             sourceActorID: battle.enemy.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .flatNoncriticalHit,
         )
         #expect(battle.resolveDamage(enemyHit).healthLost == 6)
         #expect(battle.resolveDamage(enemyHit).healthLost == 8)
@@ -206,8 +195,7 @@ extension TalentCatalogRoundTripTests {
 
     @Test func `legacy block theft chance applies only on a gold theft proc`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: .withTriggers { $0.goldTheftStealEnemyBlockChancePercent = 1 }, dealOpeningHand: false,
-            appliesFightPacing: false,
+            companionModifiers: .withTriggers { $0.goldTheftStealEnemyBlockChancePercent = 1 },
         )
         DefensePoolEngine.set(5, on: battle.enemy, in: &battle)
         battle.grantGoldEvent(2, to: battle.companion, abilityName: "Gold")
@@ -222,7 +210,7 @@ extension TalentCatalogRoundTripTests {
         profile.triggers.manaRestorationDoubleChancePercent = 1
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionMaxMana: 10, companionMana: 0,
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
+            companionModifiers: profile,
         )
         battle.restoreManaEmitting(2, to: battle.companion, abilityName: "Restore")
         #expect(battle.mana(of: battle.companion) == 4)
@@ -234,8 +222,8 @@ extension TalentCatalogRoundTripTests {
             profile.triggers.criticalChanceBonus = -1
             profile.triggers.manaEmpowerDamageChancePercent = talents.contains("mana_moth_mana_t3_2") ? 1 : 0
             var battle = BattleStateTestFactory.makeBattleWithAbilities(
-                enemyMaxHealth: 100, companionMaxMana: 3, companionMana: 3,
-                companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
+                companionMaxMana: 3, companionMana: 3,
+                companionModifiers: profile,
             )
             let events = try playHeroTalentCard(.frostbolt, owner: .companion, in: &battle)
             let hits = events.filter { $0.kind == .abilityDamage && $0.keyword == .freeze }
@@ -254,9 +242,7 @@ extension TalentCatalogRoundTripTests {
     @Test func `stolen thunder prepares one critical attack when stun lands`() {
         var profile = CombatantTalentCatalog.profile(for: ["fox_stun_t4_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         let threshold = ControlMeterEngine.threshold(for: battle.enemy, in: battle)
         _ = battle.chargeTestControl(
             threshold,
@@ -268,7 +254,7 @@ extension TalentCatalogRoundTripTests {
         let attack = DamageRequest(
             amount: 2, target: battle.enemy, keyword: .physical,
             sourceActorID: battle.companion.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .flatNoncriticalHit,
         )
         #expect(battle.resolveDamage(attack).isCritical)
         #expect(!battle.resolveDamage(attack).isCritical)

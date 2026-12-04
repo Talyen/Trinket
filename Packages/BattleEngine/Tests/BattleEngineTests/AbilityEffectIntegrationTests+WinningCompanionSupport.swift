@@ -8,7 +8,6 @@ extension AbilityEffectIntegrationTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyMaxHealth: 1, companionMaxMana: 10, companionMana: 0,
             companionModifiers: CombatantTalentCatalog.profile(for: ["phoenix_burn_t4_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         let attack = Ability(
             id: "winning-burn", name: "Winning Burn", tier: .basic,
@@ -32,9 +31,7 @@ extension AbilityEffectIntegrationTests {
         var profile = CombatantTalentCatalog.profile(for: [talentID])
         profile.triggers.holyAttackDrawChancePercent = keyword == .holy ? 1 : 0
         profile.triggers.bleedCriticalDrawChancePercent = keyword == .bleed ? 1 : 0
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 1, companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 1, companionModifiers: profile)
         battle.companionDeck = CombatDeck(abilities: [.stargaze])
         let attack = Ability(
             id: "winning-draw", name: "Winning Draw", tier: .basic,
@@ -61,9 +58,7 @@ extension AbilityEffectIntegrationTests {
         profile.triggers.physicalCriticalBleedDamage = 3
         profile.triggers.holyCriticalStunDamage = 3
         profile.triggers.holyCritEnemyNextAttackMissChance = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 1, companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 1, companionModifiers: profile)
         let attack = Ability(
             id: "winning-block", name: "Winning Block", tier: .basic,
             damageComponents: [DamageComponent(1, keyword: keyword)],

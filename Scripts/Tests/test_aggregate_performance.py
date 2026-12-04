@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import json
 import sys
-import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 
 from performance_test_support import report
-from script_test_support import ROOT, load_script, run_captured, write_json
+from script_test_support import ROOT, load_script, run_captured, write_json, temporary_path
 
 
 SCRIPT = ROOT / "Scripts/aggregate-performance-results.py"
@@ -19,8 +17,7 @@ aggregate_performance = load_script("aggregate_performance", "aggregate-performa
 
 class AggregatePerformanceTests(unittest.TestCase):
     def test_collection_preserves_duplicate_reports_for_coverage_validation(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             logs = root / "TestResults"
             logs.mkdir()
             line = "TRINKET_PERFORMANCE_REPORT " + json.dumps(report()) + "\n"
@@ -35,8 +32,7 @@ class AggregatePerformanceTests(unittest.TestCase):
 
     def test_collection_retains_invalid_iterations_for_validation(self) -> None:
         for iteration in (None, "broken"):
-            with self.subTest(iteration=iteration), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(iteration=iteration), temporary_path() as root:
                 logs = root / "TestResults"
                 logs.mkdir()
                 invalid = {"scenario": "navigation", "schemaVersion": 5, "iteration": iteration}
@@ -50,8 +46,7 @@ class AggregatePerformanceTests(unittest.TestCase):
                 self.assertIn("iteration must be a positive integer", summary)
 
     def test_collection_retains_measurements_when_environment_is_damaged(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             logs = root / "TestResults"
             logs.mkdir()
             measurement = report()
@@ -73,8 +68,7 @@ class AggregatePerformanceTests(unittest.TestCase):
         mode: str = "enforce",
         repetitions: int = 1,
     ) -> tuple[int, str]:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             results = root / "results.json"
             baseline = root / "baseline.json"
             output = root / "evidence" / "aggregate.json"

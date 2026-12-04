@@ -32,14 +32,14 @@ struct ImportedAffixBattleTests {
             modifiers: .withTriggers { $0.thornsDamageFlat = 1 },
         )
 
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
+        let outcome = battle.recordTestDamage(
             2,
             from: .enemy,
             to: .hero,
             options: DamageOperation.attack(
                 tier: .basic, scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
             ),
-        ) }
+        )
         #expect(outcome.events.contains { $0.effectKind == .thornsTriggered && $0.amount == 4 })
         #expect(battle.health(of: battle.enemy) == 36)
         #expect(BattleTestFixtures.thorns(on: battle.hero, in: battle) == 0)
@@ -66,16 +66,15 @@ struct ImportedAffixBattleTests {
         }
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: finallyDefeated ? 1 : 20,
             companionHealth: 5,
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         battle.insertEffect(.poison(1), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 0)
         battle.insertEffect(.thorns(8), to: battle.enemy, sourceID: battle.enemy.id, remainingTurns: 0)
 
-        _ = battle.resolveTestDamage(4, keyword: .holy, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        _ = battle.resolveTestDamage(4, keyword: .holy, options: .flatUnavoidableHit)
 
         #expect(battle.health(of: battle.enemy) == 96)
         #expect(battle.health(of: battle.hero) == (finallyDefeated ? 0 : 12))

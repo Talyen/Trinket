@@ -15,7 +15,6 @@ struct TalentMigrationTests {
         BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: heroAbilities,
             companionAbilities: [.bash],
-            enemyMaxHealth: 100,
             heroMaxMana: 12,
             heroMana: 5,
             companionMaxMana: 12,
@@ -24,7 +23,7 @@ struct TalentMigrationTests {
             companionModifiers: CombatModifierProfile(triggers: companionTriggers),
             rngSeed: seed,
             tracksLog: false,
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
     }
 

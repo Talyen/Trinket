@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from script_test_support import ScriptRegressionTestCase, load_script, run_captured, write_json
+from script_test_support import ScriptRegressionTestCase, load_script, run_captured, write_json, temporary_path
 import script_diagnostics
 
 REPORT = load_script("package_diagnostics", "package-diagnostics.py")
@@ -43,8 +43,7 @@ class PackageDiagnosticsTests(ScriptRegressionTestCase):
             self.assertIn("omitted (including log prefix)", output[-1])
 
     def test_aggregate_deduplicates_failures_bounds_detail_and_retains_every_report(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             for package in ("A", "B", "C"):
                 (root / f"{package}.status").write_text("0" if package == "C" else "65")
                 (root / f"{package}.stdout").write_text("FULL WORKER OUTPUT\n" * 5000)
@@ -76,8 +75,7 @@ class PackageDiagnosticsTests(ScriptRegressionTestCase):
             self.assertIn("full markdown report", verbose.getvalue())
 
     def test_missing_or_invalid_report_uses_bounded_worker_log_and_keeps_status(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / "A.status").write_text("7")
             (root / "A.stdout").write_text("error: preflight failure\n" * 3000)
             (root / "A.report").write_text(str(root / "bad"))

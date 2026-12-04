@@ -27,6 +27,7 @@ struct CombatantMaxValuesTests {
                 maximumHealthPercentBonus: 0.5, maximumHealthBonus: 2,
                 maximumManaBonus: 3, maximumManaPercentBonus: 0.5,
             ),
+            appliesFightPacing: true,
         )
         let runtime = battle.roster.enemy
         let defeated = requested < 0

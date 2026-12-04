@@ -5,10 +5,7 @@ import TrinketCore
 
 struct CombatAdmissionRegressionTests {
     @Test func `cards admitted after midturn Freeze cannot bypass pending control`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxHealth: 20, heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 }, dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 })
         battle.insertEffect(.controlMeter(.freeze, 3, 4), to: battle.hero, remainingTurns: 0)
         DefensePoolEngine.set(10, on: battle.enemy, in: &battle)
         battle.insertEffect(.onHitDamage(.freeze, 2), to: battle.enemy, remainingTurns: 0)
@@ -27,9 +24,7 @@ struct CombatAdmissionRegressionTests {
     @Test func `damage to a defeated owner cannot detonate Corpse Explosion again`() {
         var profile = CombatantTalentCatalog.profile(for: ["risen_skeleton_deathsdoor_t2_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroHealth: 0, heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroHealth: 0, heroModifiers: profile)
         battle.roster.hero.hasConsumedDeathsDoor = true
         let enemyHealth = battle.health(of: battle.enemy)
 
@@ -48,9 +43,7 @@ struct CombatAdmissionRegressionTests {
         profile.triggers.criticalChanceBonus = -1
         profile.triggers.firstHealthRestorationBonusPerTurn = 2
         profile.triggers.onHealDealHoly = 1
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroHealth: 5, heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroHealth: 5, heroModifiers: profile)
         let enemyHealth = battle.health(of: battle.enemy)
 
         let result = battle.resolveHeal(HealRequest(amount: amount, target: battle.hero, sourceActorID: battle.hero.id))
@@ -63,7 +56,7 @@ struct CombatAdmissionRegressionTests {
     }
 
     @Test func `playability rejects a retired card and a different card reusing its ID`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         let card = BattleCardCombatEngine.deal(.block, owner: .hero, context: &battle)
         let impostor = BattleCard(id: card.id, ability: .slash, owner: .companion)
         #expect(battle.isCardPlayable(card))
@@ -77,7 +70,7 @@ struct CombatAdmissionRegressionTests {
 
     @Test func `Saintfall stops its remaining damage and restoration after its wearer falls`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroHealth: 1, companionHealth: 5, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 }, appliesFightPacing: false,
+            heroHealth: 1, companionHealth: 5, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 },
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(20, on: battle.enemy, in: &battle)

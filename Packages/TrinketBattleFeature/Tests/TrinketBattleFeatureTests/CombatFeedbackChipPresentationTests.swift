@@ -1,3 +1,4 @@
+import BattleEngine
 import CoreGraphics
 import Foundation
 import Testing
@@ -301,7 +302,7 @@ struct CombatFeedbackBridgeSerializedTests {
         let session = BattleSession()
         let bridge = session.feedback.chipBridge
         session.feedback.record(
-            [BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 3, keyword: .physical)],
+            [ActionEvent.fixture(1, .abilityDamage, amount: 3)],
             at: .now,
         )
         let view = CombatFeedbackRasterUIView()

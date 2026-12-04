@@ -10,8 +10,7 @@ struct ItemAffixAdditionsTests {
         profile.triggers.startBattleBlock = 4
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40, maxMana: 10),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroMana: 0, heroModifiers: profile, appliesFightPacing: false,
+            heroMana: 0, heroModifiers: profile,
         )
         CombatExecutor.run { await CombatTriggerEngine.atPlayerTurnStart(in: &battle) }
         #expect(block(battle) == 4)
@@ -43,9 +42,8 @@ struct ItemAffixAdditionsTests {
         var battle = try BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: capacity),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30, maxMana: 7),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: partnerHealth, heroMana: wearerMana, companionMana: partnerMana,
-            heroModifiers: profile(["arcane"]), appliesFightPacing: false,
+            heroModifiers: profile(["arcane"]),
         )
         _ = battle.chargeTestControl(30, keyword: .stun, to: battle.enemy, sourceActorID: battle.hero.id, applyFightPacing: false)
         #expect(battle.roster.hero.currentMana == expectedWearer)
@@ -77,8 +75,8 @@ struct ItemAffixAdditionsTests {
             hero.triggers.criticalChanceBonus = -1
             companion.triggers.criticalChanceBonus = -1
             var battle = BattleStateTestFactory.makeMinimalBattle(
-                enemy: CombatantFixtures.passiveEnemy(maxHealth: 100), companionHealth: companionHealth,
-                heroModifiers: hero, companionModifiers: companion, appliesFightPacing: false,
+                companionHealth: companionHealth,
+                heroModifiers: hero, companionModifiers: companion,
             )
             let dealt = BattleCardCombatEngine.deal(card, owner: attacker, context: &battle)
             _ = try battle.playCard(cardID: dealt.id)
@@ -98,9 +96,8 @@ struct ItemAffixAdditionsTests {
     @Test func `Shattering needs completed Freeze and Cinderbound strengthens existing Burn ticks`() throws {
         var battle = try BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             enemyEffects: [ActiveEffect(id: 1, effect: .bleed(1), remainingTurns: 2)],
-            heroModifiers: profile(["shattering", "cinderbound"]), appliesFightPacing: false,
+            heroModifiers: profile(["shattering", "cinderbound"]),
         )
         let burn = battle.resolveTestDamage(2, keyword: .burn, options: .resolvedPeriodic)
         #expect(burn.healthLost == 3)
@@ -120,9 +117,7 @@ struct ItemAffixAdditionsTests {
             modifiers: profile,
         )
         for _ in 0 ..< 2 {
-            _ = battle.resolveTestDamage(1, from: .enemy, to: .hero, options: .attack(
-                scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
-            ))
+            _ = battle.resolveTestDamage(1, from: .enemy, to: .hero, options: .flatNoncriticalHit)
         }
         #expect(battle.health(of: battle.hero) == 13)
         #expect(battle.health(of: battle.enemy) == 36)
@@ -158,11 +153,9 @@ struct ItemAffixAdditionsTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 10, companionHealth: 10,
             heroModifiers: wearer == .hero ? profile : .zero,
             companionModifiers: wearer == .companion ? profile : .zero,
-            appliesFightPacing: false,
         )
         let attacker: BattleParticipant = wearer == .hero ? .companion : .hero
         for operation in [DamageOperation.resolvedPeriodic, .reaction()] {
@@ -170,9 +163,7 @@ struct ItemAffixAdditionsTests {
         }
         #expect(battle.roster[wearer].currentHealth == 10)
         for _ in 0 ..< 2 {
-            _ = battle.resolveTestDamage(10, from: attacker, options: .attack(
-                scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
-            ))
+            _ = battle.resolveTestDamage(10, from: attacker, options: .flatNoncriticalHit)
         }
         #expect(battle.roster[wearer].currentHealth == 12)
     }

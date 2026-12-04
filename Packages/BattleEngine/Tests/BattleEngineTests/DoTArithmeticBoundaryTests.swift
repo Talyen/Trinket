@@ -12,9 +12,7 @@ struct DoTArithmeticBoundaryTests {
             .decayingDoT(keyword: keyword, potency: Int.max / 2 + 1),
             to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0,
         )
-        _ = EffectHandlersTestSupport.dispatch(
-            .multiplyDoT(keyword, 2), source: battle.hero, target: battle.enemy, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.multiplyDoT(keyword, 2), target: battle.enemy)
 
         CombatExecutor.run { await DoTApplicator.applyDecayingDoT(
             keyword: keyword, potency: 1, to: battle.enemy,
@@ -103,9 +101,7 @@ struct DoTArithmeticBoundaryTests {
         )
         let healthBefore = battle.health(of: battle.enemy)
 
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .detonateDoT(keyword, 3), source: battle.hero, target: battle.enemy, battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.detonateDoT(keyword, 3), target: battle.enemy)
 
         #expect(outcome.didApply)
         #expect(battle.health(of: battle.enemy) == 0)

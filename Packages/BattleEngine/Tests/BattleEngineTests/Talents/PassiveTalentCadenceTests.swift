@@ -14,7 +14,6 @@ struct PassiveTalentCadenceTests {
         profile.setTriggerAbilityName(.bleedCriticalDrawChancePercent, sharedName ? "Mana Reward" : "Card Reward")
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionMaxMana: 10, companionMana: 0, companionModifiers: profile,
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.companionDeck = CombatDeck(abilities: [.stargaze, .stargaze])
         let attack = Ability(
@@ -73,9 +72,9 @@ struct PassiveTalentCadenceTests {
     private func makeBattle() -> BattleState {
         let profile = CombatModifierProfile.withTriggers { $0.healthOrManaRestoreDrawChancePercent = 1 }
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20, maxMana: 5),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            hero: CombatantFixtures.passiveHero(maxMana: 5),
             heroHealth: 10, heroMana: 0, heroModifiers: profile,
+            appliesFightPacing: true,
         )
         battle.heroDeck = CombatDeck(abilities: [.stab, .stab, .stab])
         battle.appliesFightPacing = false

@@ -21,11 +21,9 @@ struct ControlDamageBonusOwnershipTests {
         }
         let control: Keyword = powerID == "shatter" ? .freeze : .stun
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(), companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             enemyEffects: [ActiveEffect(id: 1, effect: .controlMeter(control, 100, 100), remainingTurns: 1)],
             heroModifiers: companionOwnsPower ? .zero : profile,
-            companionModifiers: companionOwnsPower ? profile : .zero, appliesFightPacing: false,
+            companionModifiers: companionOwnsPower ? profile : .zero,
         )
         let owner = companionOwnsPower ? battle.companion : battle.hero
         let partner = companionOwnsPower ? battle.hero : battle.companion

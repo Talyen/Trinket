@@ -14,7 +14,7 @@ struct CleanseArithmeticBoundaryTests {
         profile.triggers.onCleanseRestoreMana = Int.max
         profile.triggers.onCleansePoisonDealDamagePerStack = Int.max
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20, maxMana: 4),
+            hero: CombatantFixtures.passiveHero(maxMana: 4),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 20),
             companionEffects: [
                 ActiveEffect(id: 1, effect: .poison(1), remainingTurns: 0),
@@ -22,7 +22,7 @@ struct CleanseArithmeticBoundaryTests {
             ],
             companionHealth: 1,
             heroMana: 0,
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         let hero = battle.hero
         let companion = battle.companion

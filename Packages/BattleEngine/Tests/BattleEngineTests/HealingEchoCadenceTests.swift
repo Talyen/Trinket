@@ -10,9 +10,8 @@ struct HealingEchoCadenceTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 10, companionHealth: 10, enemyHealth: 1,
-            companionModifiers: .withTriggers { $0.onHealDealHoly = 1 }, appliesFightPacing: false,
+            companionModifiers: .withTriggers { $0.onHealDealHoly = 1 },
         )
         battle.roster.enemy.hasConsumedDeathsDoor = true
         let sourceID = battle.companion.id

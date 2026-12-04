@@ -8,7 +8,7 @@ extension CombatTriggerTalentControlTests {
     @Test func `poisonous dash deals damage and attaches dot on dodge`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             heroModifiers: .withTriggers { $0.onDodgeApplyPoisonOrBleed = 2 },
             dealOpeningHand: false,
         )
@@ -25,7 +25,7 @@ extension CombatTriggerTalentControlTests {
     @Test func `stun flare deals burn damage on holy attack`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             heroModifiers: .withTriggers { $0.holyAttackApplyBurnAndStunBuildup = 2 },
             dealOpeningHand: false,
         )
@@ -34,7 +34,7 @@ extension CombatTriggerTalentControlTests {
             to: battle.roster.enemy.combatant,
             keyword: .holy,
             sourceActorID: battle.roster.hero.id,
-            options: DamageOperation.attack(scaling: .flat, accuracy: .unavoidable),
+            options: DamageOperation.flatUnavoidableHit,
         )
         #expect(battle.roster.health(for: battle.roster.enemy.combatant) == 93)
         let burns = battle.roster.activeEffects(for: battle.roster.enemy.combatant)
@@ -45,7 +45,7 @@ extension CombatTriggerTalentControlTests {
     @Test func `solar brand deals burn damage when enemy is stunned`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             heroModifiers: .withTriggers { $0.onStunEnemyApplyBurn = 2 },
             dealOpeningHand: false,
         )

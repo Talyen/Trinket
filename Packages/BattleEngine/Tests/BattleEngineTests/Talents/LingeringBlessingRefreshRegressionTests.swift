@@ -6,12 +6,12 @@ import TrinketCore
 struct LingeringBlessingRefreshRegressionTests {
     @Test func `ordinary turn Mana healing preserves the due blessing and queues its own repeat`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionMaxMana: 1, companionMana: 0, companionModifiers: .withTriggers {
+            companionMaxMana: 1, companionMana: 0,
+            companionModifiers: .withTriggers {
                 $0.onGainManaHealFlat = 2
                 $0.healthRestorationRepeatNextTurnChancePercent = 1
                 $0.criticalChanceBonus = -1
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.companion.currentHealth = 1
         battle.roster.companion.talents.timed.lingeringBlessing = LingeringBlessing(
@@ -37,9 +37,7 @@ struct LingeringBlessingRefreshRegressionTests {
         renewal.basic.triggers.apply(to: &profile, abilityName: renewal.title)
         profile.triggers.healthRestorationRepeatNextTurnChancePercent = 1
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         battle.roster.companion.currentHealth = 1
         battle.roster.companion.talents.timed.lingeringBlessing = LingeringBlessing(
             amount: 3, sourceActorID: battle.companion.id, turnsRemaining: 1,

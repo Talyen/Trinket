@@ -418,8 +418,8 @@ extension BattleActionPresentationTests {
         defer { session.endBattle() }
         let snapshot = try #require(session.presentationSnapshot())
         let configurationID = try #require(session.activeBattle?.id)
-        let counter = BattleSessionTestSupport.makeActionEvent(id: 1, kind: .abilityDamage, amount: 2, keyword: .physical)
-        let initial = BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 5, keyword: .physical)
+        let counter = ActionEvent.fixture(1, .abilityDamage, amount: 2)
+        let initial = ActionEvent.fixture(2, .abilityDamage, amount: 5)
         let playback = BattleTransitionPlayback(
             configurationID: configurationID, snapshot: snapshot, events: [counter, initial], automaticCards: [],
             actions: [

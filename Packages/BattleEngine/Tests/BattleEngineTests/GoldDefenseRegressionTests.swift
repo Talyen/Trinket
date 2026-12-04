@@ -8,9 +8,7 @@ struct GoldDefenseRegressionTests {
     func `Golden Plate rewards only its wearers current turn Gold without creating or spending it`(
         owner: BattleParticipant, amount: Int,
     ) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: true)
         let actor = battle.roster[owner].combatant
         let partner = battle.roster[owner == .hero ? .companion : .hero].combatant
         battle.grantGoldEvent(10, to: partner, abilityName: "Partner Gold")
@@ -40,9 +38,7 @@ struct GoldDefenseRegressionTests {
         let signature = try #require(GameContent.unique(matching: "the_returning_gale")?.affixPowers?.first)
         var profile = CombatModifierProfile.zero
         signature.triggers.apply(to: &profile)
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile, dealOpeningHand: true)
         if priorAttack {
             try play(.slash, owner: .hero, in: &battle)
         }

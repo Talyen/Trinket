@@ -9,7 +9,7 @@ extension BattleCardCombatTests {
             heroAbilities: [.slash, .darkPact, .shadowstep],
             companionAbilities: [.block, .heal, .luckPotion],
             enemyMaxHealth: 200,
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         if !opening {
             _ = plain.drawOpeningHand()
@@ -36,7 +36,7 @@ extension BattleCardCombatTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.apple, .darkPact, .shadowstep],
             companionAbilities: [.block, .heal, .luckPotion],
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         let waiting = BattleCard(id: 4, ability: .heal, owner: .companion)
         battle.hand = BattleHand(

@@ -63,7 +63,7 @@ struct HealingOverflowBlockAllocationTests {
         }
         return BattleStateTestFactory.makeMinimalBattle(
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            companionModifiers: profile, appliesFightPacing: false,
+            companionModifiers: profile,
         )
     }
 }

@@ -65,16 +65,12 @@ extension CombatSurvivalTests {
     @Test(arguments: [false, true])
     func `Cleansing Dew removes Poison and Bleed in one operation only after actual healing`(missingHealth: Bool) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20),
-            companion: CombatantFixtures.passiveCompanion(maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             companionHealth: missingHealth ? 10 : 20,
             heroModifiers: .withTriggers {
                 $0.cleansingDew = true
                 $0.cleanseHolyDamage = 3
                 $0.criticalChanceBonus = -1
             },
-            appliesFightPacing: false,
         )
         for effect in [Effect.poison(2), .bleed(2), .burn(2)] {
             battle.insertEffect(effect, to: battle.companion, sourceID: battle.enemy.id, remainingTurns: 2)
@@ -91,9 +87,6 @@ extension CombatSurvivalTests {
     @Test(arguments: [false, true])
     func `party card healing stops when its source falls during the first heal`(survives: Bool) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20),
-            companion: CombatantFixtures.passiveCompanion(maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: survives ? 10 : 1, companionHealth: 5,
             heroModifiers: .withTriggers {
                 $0.cardsPlayedHealPartyThreshold = 1
@@ -102,7 +95,6 @@ extension CombatSurvivalTests {
                 $0.criticalChanceBonus = -1
             },
             enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 4 },
-            appliesFightPacing: false,
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         battle.turnCadence.cardsPlayed[.hero] = 1
@@ -122,12 +114,10 @@ extension CombatSurvivalTests {
         var companionProfile = profile
         companionProfile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20, maxMana: 5),
-            companion: CombatantFixtures.passiveCompanion(maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            hero: CombatantFixtures.passiveHero(maxMana: 5),
             heroHealth: heroHealth, companionHealth: 1, heroMana: 0,
-            heroModifiers: heroModifiers, companionModifiers: companionProfile, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 },
-            appliesFightPacing: false,
+            heroModifiers: heroModifiers, companionModifiers: companionProfile,
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(6, on: battle.enemy, in: &battle)
@@ -139,7 +129,7 @@ extension CombatSurvivalTests {
         let bear = try BattleTestFixtures.catalogBuild(combatantID: "bear", talents: "bear_block_t2_1")
         var battle = BattleStateTestFactory.makeBattle(
             companion: bear.combatant,
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             companionModifiers: bear.modifiers,
             dealOpeningHand: false, appliesFightPacing: false,
         )
@@ -164,7 +154,7 @@ extension CombatSurvivalTests {
         let panther = try BattleTestFixtures.catalogBuild(combatantID: "panther", talents: "panther_bleed_t4_2")
         var battle = BattleStateTestFactory.makeBattle(
             companion: panther.combatant,
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             companionModifiers: panther.modifiers,
             dealOpeningHand: false, appliesFightPacing: false,
         )
@@ -192,13 +182,7 @@ extension CombatSurvivalTests {
     }
 
     private func bleedAttack(from source: Combatant, in battle: inout BattleState) -> CombatOutcome {
-        battle.resolveTestDamage(
-            10,
-            to: battle.enemy,
-            keyword: .bleed,
-            sourceActorID: source.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        battle.resolveTestDamage(10, to: battle.enemy, keyword: .bleed, sourceActorID: source.id, options: .flatNoncriticalHit)
     }
 
     @Test(arguments: [false, true])
@@ -212,14 +196,11 @@ extension CombatSurvivalTests {
                 ActiveEffect(id: 1, effect: .thorns(1), remainingTurns: 0),
                 ActiveEffect(id: 2, effect: buff, remainingTurns: 2),
             ],
-            heroHealth: lethal ? 1 : 2, heroModifiers: profile, appliesFightPacing: false,
+            heroHealth: lethal ? 1 : 2, heroModifiers: profile,
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
 
-        let attack = battle.recordingResult { context in context.resolveTestDamage(
-            1, keyword: .holy,
-            options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let attack = battle.recordTestDamage(1, keyword: .holy, options: .noncriticalHit)
 
         #expect(attack.value.healthLost == 1)
         #expect(battle.health(of: battle.hero) == (lethal ? 0 : 1))
@@ -246,12 +227,11 @@ extension CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30, maxMana: 10),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: companionSource ? 10 : 1,
             companionHealth: companionSource ? 1 : 10, heroMana: 0,
             heroModifiers: companionSource ? .zero : profile,
             companionModifiers: companionSource ? profile : .zero,
-            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 }, appliesFightPacing: false,
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 },
         )
         let source = companionSource ? battle.companion : battle.hero
         let ally = companionSource ? battle.hero : battle.companion
@@ -277,7 +257,6 @@ extension CombatSurvivalTests {
     func `Leech followups stop at lethal Mana Gold and affliction reactions`(checkpoint: String) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30, maxMana: 10),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 1, heroMana: 0,
             heroModifiers: .withTriggers {
                 $0.criticalChanceBonus = -1
@@ -291,7 +270,8 @@ extension CombatSurvivalTests {
                 $0.onLeechApplyBleed = 2
                 $0.onLeechReduceEnemyStrength = 1
                 $0.onLeechReduceEnemyStrengthTurns = 2
-            }, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 }, appliesFightPacing: false,
+            },
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 2 },
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(20, on: battle.enemy, in: &battle)
@@ -313,7 +293,6 @@ extension CombatSurvivalTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30, maxMana: 10),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 10, companionHealth: 1, heroMana: 0,
             companionModifiers: .withTriggers {
                 $0.criticalChanceBonus = -1
@@ -322,7 +301,8 @@ extension CombatSurvivalTests {
                 $0.leechSharesToHeroPercent = firstShare == .soulSharing ? 0 : 1
                 $0.firstLeechRestorationShareAlly = true
                 $0.onCompanionLeechRestoreHeroMana = 2
-            }, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 }, appliesFightPacing: false,
+            },
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 },
         )
         battle.roster.companion.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(20, on: battle.enemy, in: &battle)

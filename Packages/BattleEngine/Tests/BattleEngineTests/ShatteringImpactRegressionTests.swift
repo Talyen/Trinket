@@ -20,15 +20,12 @@ struct ShatteringImpactRegressionTests {
         let profile = CombatModifierProfile.withTriggers { $0.onEnemyBlockBrokenDealPhysical = 1 }
         var battle = BattleStateTestFactory.makeMinimalBattle(
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 20),
-            heroModifiers: profile, companionModifiers: profile, enemyModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile, companionModifiers: profile, enemyModifiers: profile,
         )
         let target = battle.roster[defender].combatant
         DefensePoolEngine.set(2, on: target, in: &battle)
 
-        _ = battle.resolveTestDamage(
-            2, from: attacker, to: defender,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        _ = battle.resolveTestDamage(2, from: attacker, to: defender, options: .flatNoncriticalHit)
 
         #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: target)) == 0)
         #expect(battle.health(of: target) == (triggersImpact ? 19 : 20))
@@ -43,17 +40,14 @@ struct ShatteringImpactRegressionTests {
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 20),
             heroModifiers: .withTriggers { $0.blockAbsorbsCompanionDamage = true },
             companionModifiers: .withTriggers { $0.companionBlockAbsorbsHeroDamage = true },
-            enemyModifiers: attackerProfile, appliesFightPacing: false,
+            enemyModifiers: attackerProfile,
         )
         let owner: BattleParticipant = recipient == .hero ? .companion : .hero
         let protector = battle.roster[owner].combatant
         let target = battle.roster[recipient].combatant
         DefensePoolEngine.set(2, on: protector, in: &battle)
 
-        _ = battle.resolveTestDamage(
-            2, from: .enemy, to: recipient,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        _ = battle.resolveTestDamage(2, from: .enemy, to: recipient, options: .flatNoncriticalHit)
 
         #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: protector)) == 0)
         #expect(battle.health(of: target) == 19)
@@ -64,15 +58,12 @@ struct ShatteringImpactRegressionTests {
         let profile = CombatModifierProfile.withTriggers { $0.onEnemyBlockBrokenDealPhysical = 1 }
         var battle = BattleStateTestFactory.makeMinimalBattle(
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 20),
-            heroHealth: 1, heroModifiers: profile, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 }, appliesFightPacing: false,
+            heroHealth: 1, heroModifiers: profile, enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 3 },
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(2, on: battle.enemy, in: &battle)
 
-        _ = battle.resolveTestDamage(
-            2, from: .hero, to: .enemy,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        _ = battle.resolveTestDamage(2, from: .hero, to: .enemy, options: .flatNoncriticalHit)
 
         #expect(battle.health(of: battle.hero) == 0)
         #expect(battle.health(of: battle.enemy) == 19)

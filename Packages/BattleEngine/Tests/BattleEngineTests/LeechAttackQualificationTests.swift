@@ -25,7 +25,7 @@ struct LeechAttackQualificationTests {
         var battle = BattleTestFixtures.makePipelineContext(heroModifiers: profile, appliesFightPacing: false)
         DefensePoolEngine.set(8, on: battle.enemy, in: &battle)
         let operation: DamageOperation = attack
-            ? .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1) : .periodic
+            ? .flatNoncriticalHit : .periodic
 
         let hit = battle.resolveTestDamage(8, keyword: keyword, options: operation)
 
@@ -62,7 +62,7 @@ struct LeechAttackQualificationTests {
         var battle = BattleTestFixtures.makePipelineContext(heroModifiers: profile, appliesFightPacing: false)
         battle.roster.hero.currentHealth = 1
         let operation: DamageOperation = attack
-            ? .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1) : .periodic
+            ? .flatNoncriticalHit : .periodic
         _ = battle.resolveTestDamage(8, keyword: .poison, options: operation)
         #expect((battle.health(of: battle.hero) > 1) == attack)
     }
@@ -80,7 +80,7 @@ struct LeechAttackQualificationTests {
         battle.insertEffect(.bleed(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 2)
 
         // Seed 9 rolls above ordinary Critical chance and below Taste for Blood's bonus.
-        let result = battle.resolveTestDamage(10, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        let result = battle.resolveTestDamage(10, options: .flatUnavoidableHit)
         #expect(result.isCritical)
         #expect(result.healthLost == 20)
     }
@@ -104,17 +104,17 @@ struct LeechAttackQualificationTests {
         let before = battle.health(of: battle.enemy)
         let serial = battle.resolution.beginCard(actorID: battle.companion.id)
         _ = battle.resolution.beginAction(BattleActionContext(actor: battle.companion, in: battle), origin: .card)
-        let result = battle.recordingResult { context in context.resolveTestDamage(
+        let result = battle.recordTestDamage(
             4,
             from: .companion,
             keyword: .bleed,
             options: .attack(accuracy: .unavoidable, guaranteedCritical: true),
-        ) }
+        )
         #expect(result.value.healthLost == 8)
         #expect(before - battle.health(of: battle.enemy) == 8)
         #expect(!result.events.contains { $0.abilityName == "Toxic Touch" })
         #expect(battle.roster.companion.talents.pending.nextLeechCriticalPoisonAttackBonus?.value == (bloodfire ? 3 : nil))
-        let attack = DamageOperation.attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+        let attack = DamageOperation.noncriticalHit
         #expect(battle.resolveTestDamage(1, from: .companion, keyword: .poison, options: attack).healthLost == 1)
         battle.resolution.endAction()
         battle.resolution.endCard(serial)
@@ -128,8 +128,8 @@ struct LeechAttackQualificationTests {
         var battle = BattleTestFixtures.makePipelineContext(heroModifiers: profile, seed: 9, appliesFightPacing: false)
         battle.roster.hero.currentHealth = 10
         battle.insertEffect(.bleed(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 2)
-        let ordinary = DamageOperation.attack(scaling: .flat, accuracy: .unavoidable)
-        let noncritical = DamageOperation.attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+        let ordinary = DamageOperation.flatUnavoidableHit
+        let noncritical = DamageOperation.flatNoncriticalHit
 
         _ = battle.resolveTestDamage(0, keyword: .bleed, options: ordinary)
         let first = battle.resolveTestDamage(8, keyword: .bleed, options: ordinary)

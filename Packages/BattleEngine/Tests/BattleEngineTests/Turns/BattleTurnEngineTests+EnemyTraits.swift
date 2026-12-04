@@ -25,13 +25,7 @@ extension BattleTurnEngineTests {
         let enemyProfile = CombatModifierProfile.withTriggers { $0.burnIgnoresBlockAndMitigation = true }
         var context = try enemyTraitContext("pyromancer", heroModifiers: defenses, enemyModifiers: enemyProfile)
 
-        let outcome = context.resolveTestDamage(
-            10,
-            from: .enemy,
-            to: .hero,
-            keyword: keyword,
-            options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let outcome = context.resolveTestDamage(10, from: .enemy, to: .hero, keyword: keyword, options: .noncriticalHit)
 
         #expect(outcome.healthLost == (keyword == .burn ? 10 : 2))
     }
@@ -76,13 +70,7 @@ extension BattleTurnEngineTests {
         let enemy = context.enemy
         context.roster.mutateRuntime(for: enemy) { $0.currentHealth = 5 }
 
-        _ = context.resolveTestDamage(
-            2,
-            from: .enemy,
-            to: .hero,
-            keyword: .holy,
-            options: DamageOperation.attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        _ = context.resolveTestDamage(2, from: .enemy, to: .hero, keyword: .holy, options: DamageOperation.noncriticalHit)
 
         #expect(context.roster.enemy.currentHealth == 6)
         #expect(context.roster.hero.currentHealth == 38)
@@ -92,13 +80,7 @@ extension BattleTurnEngineTests {
     @Test(arguments: [Keyword.holy, .stun])
     func `paladin gains block from its damage`(keyword: Keyword) throws {
         var context = try enemyTraitContext("paladin")
-        _ = context.resolveTestDamage(
-            2,
-            from: .enemy,
-            to: .hero,
-            keyword: keyword,
-            options: DamageOperation.attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        _ = context.resolveTestDamage(2, from: .enemy, to: .hero, keyword: keyword, options: DamageOperation.noncriticalHit)
 
         #expect(DefensePoolEngine.blockPoints(in: context.roster.enemy.activeEffects) == 1)
     }
@@ -106,7 +88,7 @@ extension BattleTurnEngineTests {
     @Test func `zealot holy damage strengthens its next attack`() throws {
         var context = try enemyTraitContext("zealot")
         let target = context.hero
-        let options = DamageOperation.attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+        let options = DamageOperation.noncriticalHit
         _ = context.resolveTestDamage(2, from: .enemy, to: .hero, keyword: .holy, options: options)
 
         let healthBefore = context.roster.health(for: target)
@@ -134,12 +116,7 @@ extension BattleTurnEngineTests {
             .controlMeter(.stun, 10, 10), to: target, sourceID: context.enemy.id, remainingTurns: 1,
         )
 
-        let outcome = context.resolveTestDamage(
-            2,
-            from: .enemy,
-            to: .hero,
-            options: DamageOperation.attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let outcome = context.resolveTestDamage(2, from: .enemy, to: .hero, options: DamageOperation.noncriticalHit)
 
         #expect(outcome.healthLost == 3)
     }
@@ -150,10 +127,10 @@ extension BattleTurnEngineTests {
             dealOpeningHand: false, appliesFightPacing: false,
         )
         let heroHealthBefore = battle.roster.hero.currentHealth
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
+        let outcome = battle.recordTestDamage(
             1,
             options: DamageOperation.attack(tier: .basic, scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        )
         #expect(outcome.value.healthLost == 1)
         #expect(!outcome.events.contains { $0.effectKind == .thornsTriggered })
         #expect(battle.roster.hero.currentHealth == heroHealthBefore)
@@ -170,9 +147,10 @@ extension BattleTurnEngineTests {
         }
         DefensePoolEngine.set(block, on: battle.hero, in: &battle)
         let heroHealth = battle.roster.hero.currentHealth
-        let result = battle.recordingResult { context in context.resolveTestDamage(
-            4, options: .attack(tier: .basic, scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let result = battle.recordTestDamage(
+            4,
+            options: .attack(tier: .basic, scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+        )
         let retaliation = result.events.filter { $0.effectKind == .thornsTriggered }
         if block == 2 {
             #expect(retaliation.isEmpty)
@@ -218,7 +196,7 @@ extension BattleTurnEngineTests {
     @Test func `searing body retaliates while cold shocked remains a separate weakness`() throws {
         var context = try enemyTraitContext("fire_elemental")
         let hero = context.hero
-        _ = context.resolveTestDamage(1, options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1))
+        _ = context.resolveTestDamage(1, options: .noncriticalHit)
         #expect(context.roster.hasAffliction(.burn, on: hero))
         #expect(context.enemyModifiers.damageTakenVulnerability[.freeze] == 0.30)
     }
@@ -229,7 +207,7 @@ extension BattleTurnEngineTests {
         _ = context.resolveTestDamage(
             1,
             keyword: .bleed,
-            options: attack ? .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1) : .periodic,
+            options: attack ? .flatNoncriticalHit : .periodic,
         )
         #expect(context.roster.hasAffliction(.burn, on: context.hero) == attack)
     }
@@ -242,13 +220,7 @@ extension BattleTurnEngineTests {
             enemyModifiers: .withTriggers { $0.burnIgnoresBlockAndMitigation = true },
         )
         context.insertEffect(.thorns(2), to: context.hero, sourceID: context.hero.id, remainingTurns: 0)
-        let result = context.resolveTestDamage(
-            20,
-            from: .enemy,
-            to: .hero,
-            keyword: keyword,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let result = context.resolveTestDamage(20, from: .enemy, to: .hero, keyword: keyword, options: .flatNoncriticalHit)
         #expect(result.healthLost == (keyword == .burn ? 20 : 16))
     }
 
@@ -263,13 +235,7 @@ extension BattleTurnEngineTests {
         )
         context.roster.companion.currentMana = 1
         context.roster.companion.talents.pending.nextIncomingDamageMultiplier = PreparedTalentBonus(value: 0.5)
-        let result = context.resolveTestDamage(
-            20,
-            from: .enemy,
-            to: .companion,
-            keyword: keyword,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let result = context.resolveTestDamage(20, from: .enemy, to: .companion, keyword: keyword, options: .flatNoncriticalHit)
         #expect(result.healthLost == (keyword == .burn ? 20 : 8))
         #expect((context.roster.companion.talents.pending.nextIncomingDamageMultiplier != nil) == (keyword == .burn))
     }
@@ -282,13 +248,7 @@ extension BattleTurnEngineTests {
         var context = try enemyTraitContext("cleric")
         let enemy = context.enemy
         context.roster.mutateRuntime(for: enemy) { $0.currentHealth = 5 }
-        let outcome = context.recordingResult { context in context.resolveTestDamage(
-            2,
-            from: .enemy,
-            to: .hero,
-            keyword: .holy,
-            options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let outcome = context.recordTestDamage(2, from: .enemy, to: .hero, keyword: .holy, options: .noncriticalHit)
         #expect(outcome.events.contains { $0.abilityName == "Restoring Light" && $0.targetID == enemy.id })
     }
 
@@ -390,7 +350,7 @@ extension BattleTurnEngineTests {
         var context = try enemyTraitContext("giant_spider")
         let enemy = context.enemy
         let target = context.hero
-        let skillAttack = Ability(id: "spider-skill", name: "Venom Strike", tier: .skill, directDamage: 5, damageKeyword: .physical)
+        let skillAttack = Ability.testAttack("Venom Strike", id: "spider-skill", tier: .skill, hits: .init(5))
         BattleTurnEngine.performAction(ability: skillAttack, actor: enemy, abilityTarget: target, context: &context)
         #expect(context.roster.hasAffliction(.poison, on: target))
     }
@@ -420,7 +380,7 @@ extension BattleTurnEngineTests {
             DefensePoolEngine.set(10, on: context.hero, in: &context)
         }
         let initialHealth = context.health(of: context.hero)
-        let attack = Ability(id: "wolf-hit", name: "Bite", tier: .basic, directDamage: 1, damageKeyword: .physical)
+        let attack = Ability.testAttack("Bite", id: "wolf-hit", hits: .init(1))
 
         let events = context.performTestAction(attack, from: .enemy, to: .hero)
 
@@ -451,7 +411,7 @@ extension BattleTurnEngineTests {
             heroHealth: 40,
             companionHealth: 30,
             heroModifiers: heroModifiers,
-            enemyModifiers: enemyModifiers ?? build.modifiers, appliesFightPacing: false,
+            enemyModifiers: enemyModifiers ?? build.modifiers,
         )
     }
 }

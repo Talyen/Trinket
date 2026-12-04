@@ -1,15 +1,15 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 contagiousJoy	Bool
 livingArchive	Bool
 marrowmend	Bool
 wishspring	Bool
-cleanseSelfHeal	Int			0
-cleanseBonusHeal	Int
+cleanseSelfHeal	Int			0		on_cleanse_self_heal:
+cleanseBonusHeal	Int					on_cleanse_heal:
 onceBelowHealthPercentHeal	Int			13
-blockOnDeathsDoor	Int			14
-holyDamageHealFlat	Int			18
-healthRestoredPoisonPercent	Double			46
-healthPerTurn	Int			49
+blockOnDeathsDoor	Int			14		block_on_deaths_door:
+holyDamageHealFlat	Int			18		on_holy_damage_heal:
+healthRestoredPoisonPercent	Double			46		health_restored_poison_percent:
+healthPerTurn	Int			49		health_per_turn:
 overhealConvertsToBlock	Bool
 overhealConvertsToMaxHealth	Bool
 overhealConvertsToMaxHealthCap	Int	max
@@ -21,7 +21,7 @@ onCompanionLeechRestoreHeroMana	Int
 leechHealingVsAfflictedMultiplier	Double	mul	1
 leechPercentVsLowHealthEnemies	Double
 leechBonusHealVsLowHealthEnemies	Int
-leechChancePercent	Double
+leechChancePercent	Double					leech_chance:
 freezeDamageLeechChancePercent	Double			58
 healingBelowHealthPercentThreshold	Double	max
 healingBelowHealthPercentMultiplier	Double	mul	1
@@ -40,7 +40,7 @@ healthRegenFirstTurnsAmount	Int
 healthRegenFirstTurnsDuration	Int	max
 healthRegenAboveHalfHealth	Int
 onBurnDamageHealLowestAllyFlat	Int
-companionLeechSharePercent	Double			12
+companionLeechSharePercent	Double			12		companion_leech_share_percent:
 onLeechApplyPoison	Int
 onLeechApplyBleed	Int
 onLeechReduceEnemyStrength	Int

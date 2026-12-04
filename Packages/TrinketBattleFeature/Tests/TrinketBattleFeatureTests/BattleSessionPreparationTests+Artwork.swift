@@ -58,10 +58,7 @@ extension BattleSessionPreparationTests {
         let party = BattlePartyFixtures.quickWinParty(heroAbilities: [.slash, .heal, .blizzard])
         var profile = CombatModifierProfile.zero
         profile.triggers.blockedAttackFirstRandomCard = enabled
-        let configuration = BattleRunConfigurationTestSupport.make(
-            hero: party.hero, companion: party.companion, enemy: party.enemy,
-            heroModifiers: profile,
-        ).configuration
+        let configuration = BattleRunConfigurationTestSupport.make(party: party, heroModifiers: profile).configuration
         let names = BattleArtworkPreparation.artworkNames(for: configuration)
         let pool = Set(AbilityCatalog.all.flatMap { ability in
             [ability.artReference?.imageName, ability.artReference?.thumbnailImageName].compactMap(\.self)
@@ -69,10 +66,7 @@ extension BattleSessionPreparationTests {
         if enabled {
             #expect(pool.isSubset(of: names))
         } else {
-            let control = BattleRunConfigurationTestSupport.make(
-                hero: party.hero, companion: party.companion, enemy: party.enemy,
-                heroModifiers: .zero,
-            ).configuration
+            let control = BattleRunConfigurationTestSupport.make(party: party, heroModifiers: .zero).configuration
             #expect(names == BattleArtworkPreparation.artworkNames(for: control))
         }
     }
@@ -226,10 +220,7 @@ extension BattleSessionPreparationTests {
 
     private func artworkConfiguration(key: String, abilities: [Ability]) -> BattleRunConfiguration {
         let party = BattlePartyFixtures.quickWinParty(heroAbilities: abilities)
-        return BattleRunConfigurationTestSupport.make(
-            runKey: BattleRunKey(key), hero: party.hero,
-            companion: party.companion, enemy: party.enemy,
-        ).configuration
+        return BattleRunConfigurationTestSupport.make(runKey: BattleRunKey(key), party: party).configuration
     }
 }
 

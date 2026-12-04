@@ -7,7 +7,7 @@ import TrinketCore
 struct HealingGainBoundaryTests {
     @Test func `defeated Companion cannot gain Block or share a ghost Shield Bond`() {
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            companionHealth: 0, companionModifiers: .withTriggers { $0.companionBlockSharesToHeroPercent = 1 }, appliesFightPacing: false,
+            companionHealth: 0, companionModifiers: .withTriggers { $0.companionBlockSharesToHeroPercent = 1 },
         )
         let gain = battle.recordingResult { battle in
             battle.applyBlockGain(4, to: battle.companion, source: battle.hero, abilityName: "Ally Block")
@@ -21,9 +21,7 @@ struct HealingGainBoundaryTests {
     @Test func `nonpositive Gold grants do not manufacture affix Gold or trigger Windfall`() {
         var profile = CombatModifierProfile(goldGainedBonus: 3)
         profile.triggers.gainGoldBonusHealSelf = 2
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroHealth: 5, heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroHealth: 5, heroModifiers: profile)
         for amount in [0, -1, Int.min] {
             let events = battle.recordingEvents { battle in
                 _ = await battle.grantGold(amount, to: battle.hero, abilityName: "Empty gain")
@@ -35,9 +33,7 @@ struct HealingGainBoundaryTests {
     }
 
     @Test func `negative Mana restoration preserves the balance and later restoration`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxMana: 10, heroMana: 4, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxMana: 10, heroMana: 4)
         #expect(battle.restoreMana(Int.min, to: battle.hero) == 0)
         #expect(battle.mana(of: battle.hero) == 4)
         #expect(battle.restoreMana(2, to: battle.hero) == 2)
@@ -51,7 +47,7 @@ struct HealingGainBoundaryTests {
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: Int.max),
-            heroHealth: 1, heroModifiers: profile, appliesFightPacing: false,
+            heroHealth: 1, heroModifiers: profile,
         )
 
         let outcome = battle.resolveHeal(HealRequest(amount: 1, target: battle.hero, sourceActorID: battle.hero.id))
@@ -66,7 +62,7 @@ struct HealingGainBoundaryTests {
             heroModifiers: .withTriggers {
                 $0.overhealConvertsToMaxHealth = true
                 $0.criticalChanceBonus = -1
-            }, appliesFightPacing: false,
+            },
         )
 
         let result = CombatExecutor.run { await HealingEngine.resolveHealing(
@@ -85,7 +81,7 @@ struct HealingGainBoundaryTests {
         profile.triggers.criticalChanceBonus = critical ? 1 : -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: Int.max),
-            heroHealth: 1, heroModifiers: profile, appliesFightPacing: false,
+            heroHealth: 1, heroModifiers: profile,
         )
         if critical {
             let seed = try #require((UInt64(0) ..< 32).first { seed in
@@ -116,9 +112,8 @@ struct HealingGainBoundaryTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 10,
-            companionModifiers: profile, appliesFightPacing: false,
+            companionModifiers: profile,
         )
         battle.insertEffect(.poison(1), to: battle.companion, sourceID: battle.enemy.id, remainingTurns: 1)
 
@@ -146,10 +141,9 @@ struct HealingGainBoundaryTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: 10,
             heroModifiers: CombatantTalentCatalog.profile(for: [talent]),
-            companionModifiers: CombatantTalentCatalog.profile(for: ["pixie_health_t1_1"]), appliesFightPacing: false,
+            companionModifiers: CombatantTalentCatalog.profile(for: ["pixie_health_t1_1"]),
         )
         battle.insertEffect(.thorns(1), to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
         battle.insertEffect(.healingReductionPercent(reduction, 2), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 2)
@@ -173,7 +167,7 @@ struct HealingGainBoundaryTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
             companionHealth: 10,
             companionModifiers: CombatantTalentCatalog
-                .profile(for: ["bear_block_t3_2"]), appliesFightPacing: false,
+                .profile(for: ["bear_block_t3_2"]),
         )
         battle.roster.companion.talents.pending.nextBlockGainMultiplier = PreparedTalentBonus(value: 2)
 
@@ -197,10 +191,7 @@ struct HealingGainBoundaryTests {
         profile.manaRestoredPercent = 1
         profile.triggers.manaGainDoubleChancePercent = 1
         profile.triggers.gainManaBlockFlat = 2
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionMaxHealth: 10, heroMaxMana: 10,
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionMaxHealth: 10, heroMaxMana: 10, heroModifiers: profile)
         battle.roster.companion.currentHealth = 7
         battle.roster.hero.currentMana = mana
         var request = HealRequest(
@@ -232,7 +223,6 @@ struct HealingGainBoundaryTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionMaxHealth: 10,
             heroModifiers: sourceProfile, companionModifiers: .withTriggers { $0.overhealToBlockPercent = 0.25 },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.hero.currentHealth = alive ? battle.roster.hero.maxHealth - 2 : 0
         var request = HealRequest(amount: 10, target: battle.companion, sourceActorID: battle.hero.id)

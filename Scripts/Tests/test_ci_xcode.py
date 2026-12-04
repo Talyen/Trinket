@@ -5,19 +5,17 @@ import os
 import plistlib
 import subprocess
 import sys
-import tempfile
 import unittest
 from unittest.mock import patch
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 SETUP = load_script('ci_xcode_setup', 'setup-ci-xcode.py')
 
 
 class CIXcodeTests(unittest.TestCase):
     def test_image_rollout_selects_exact_product_build_and_latest_independently(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            apps = Path(temporary)
+        with temporary_path() as apps:
             for name, version, build in [('Xcode_27.app', '27.0', '27A266a'),
                                          ('Xcode_27.1.app', '27.1', '27A9269'),
                                          ('Xcode_beta.app', '27.2', '27B5028f')]:
@@ -71,8 +69,7 @@ class CIXcodeTests(unittest.TestCase):
         pin = dict(version='27.1', build='27A9275', qualified_builds=[
             dict(version='27.1', build='27A9275', native_packages=['BattleEngine', 'TrinketCore', 'TrinketContent']),
             dict(version='27.1', build='27A9269')])
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             (root / 'Scripts/config').mkdir(parents=True)
             (root / 'Scripts/config/ci-xcode.json').write_text(json.dumps(pin))
             for version, build, expected in [('27.1', '27A9275', 'BattleEngine TrinketCore TrinketContent'),
@@ -116,8 +113,7 @@ class CIXcodeTests(unittest.TestCase):
 
     def test_metal_probe_checks_compilation_and_linking_with_selected_sdk(self):
         environment = dict(DEVELOPER_DIR='/selected')
-        with tempfile.TemporaryDirectory() as temporary:
-            directory = Path(temporary)
+        with temporary_path() as directory:
             def compiler(command, **kwargs):
                 self.assertEqual(command[:3], ['xcrun', '--sdk', 'iphonesimulator'])
                 self.assertEqual(kwargs['env'], environment)

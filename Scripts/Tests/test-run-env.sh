@@ -16,17 +16,9 @@ unset DERIVED_DATA_PATH RESULTS_DIR
 
 REPO="$TMP_DIR/repo"
 mkdir -p "$REPO/Scripts/lib" "$REPO/Scripts/internal"
-cp "$ROOT_DIR/Scripts/cleanup-outputs.py" "$REPO/Scripts/cleanup-outputs.py"
-cp "$ROOT_DIR/Scripts/internal/output_retention.py" "$REPO/Scripts/internal/output_retention.py"
-cp "$ROOT_DIR/Scripts/internal/resource_lease.py" "$REPO/Scripts/internal/resource_lease.py"
-cp "$ROOT_DIR/Scripts/internal/cli.py" "$REPO/Scripts/internal/cli.py"
-cp "$ROOT_DIR/Scripts/run-env.sh" "$REPO/Scripts/run-env.sh"
-cp "$ROOT_DIR/Scripts/simctl_json.py" "$REPO/Scripts/simctl_json.py"
-cp "$ROOT_DIR/Scripts/lib/args.sh" "$REPO/Scripts/lib/args.sh"
-cp "$ROOT_DIR/Scripts/lib/slots.sh" "$REPO/Scripts/lib/slots.sh"
-cp "$ROOT_DIR/Scripts/lib/lock.sh" "$REPO/Scripts/lib/lock.sh"
-cp "$ROOT_DIR/Scripts/lib/simctl.sh" "$REPO/Scripts/lib/simctl.sh"
-cp "$ROOT_DIR/Scripts/lib/derived-data.sh" "$REPO/Scripts/lib/derived-data.sh"
+for input in cleanup-outputs.py run-env.sh simctl_json.py internal/{output_retention,resource_lease,cli}.py lib/{args,slots,lock,simctl,derived-data}.sh; do
+  cp "$ROOT_DIR/Scripts/$input" "$REPO/Scripts/$input"
+done
 
 FAKE_BIN="$TMP_DIR/bin"
 FAKE_SHUTDOWN_LOG="$TMP_DIR/shutdown.log"
@@ -99,11 +91,23 @@ exit 1
 FAKE_XCRUN
 chmod +x "$FAKE_BIN/xcrun"
 
+# Each scenario needs its own shell PID and traps for the lease ownership checks.
+run_case() {
+  (cd "$REPO" && bash -eu -o pipefail -c 'source Scripts/run-env.sh
+'"$1" _ "$REPO")
+}
+
+run_cleanup_case() {
+  : > "$FAKE_PREVIEW_LOG"
+  : > "$FAKE_SHUTDOWN_LOG"
+  : > "$FAKE_ERASE_LOG"
+  PATH="$FAKE_BIN:$PATH" TRINKET_ISOLATE=1 TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0 run_case "$1"
+}
+
+export FAKE_PREVIEW_LOG FAKE_SHUTDOWN_LOG FAKE_ERASE_LOG
+
 # --- default shared tenant ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   unset TRINKET_ISOLATE TRINKET_RUN_ID DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT
   trinket_run_env_init
   [[ "$DERIVED_DATA_PATH" == "$PWD/.DerivedData" ]]
@@ -111,13 +115,10 @@ bash -c '
   [[ "$TRINKET_SIMULATOR_NAME" == "Trinket Run" ]]
   [[ "${TRINKET_ISOLATE:-}" != "1" ]]
   [[ -z "${TRINKET_AGENT_SLOT:-}" ]]
-' _ "$REPO"
+'
 
 # --- isolate acquires agent slot 1 ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_RUN_ID TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
   export TRINKET_ISOLATE=1
   export TRINKET_RUN_ID="agent-test-1"
@@ -130,13 +131,10 @@ bash -c '
   [[ -d "$TMPDIR" ]]
   [[ -f "$TRINKET_SIM_ACTIVE_DIR/1.slot" ]]
   trinket_sim_slot_release
-' _ "$REPO"
+'
 
 # --- parent-held slot binds without second lock ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_SIM_SLOT_PATH
   export TRINKET_ISOLATE=1
   export TRINKET_RUN_ID="child-bind"
@@ -147,13 +145,10 @@ bash -c '
   [[ "$TRINKET_SIMULATOR_NAME" == "Trinket Agent 2" ]]
   # No lock file created for parent-held bind
   [[ ! -e "${TRINKET_SIM_ACTIVE_DIR}/2.slot" ]]
-' _ "$REPO"
+'
 
 # --- same-shell subshell cannot release its parent lease ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   export TRINKET_ISOLATE=1 TRINKET_RUN_ID="subshell-owner" TRINKET_MAX_AGENT_SIMS=1
   unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
   trinket_run_env_init
@@ -162,13 +157,10 @@ bash -c '
   [[ -e "$slot" ]]
   trinket_sim_slot_release
   [[ ! -e "$slot" ]]
-' _ "$REPO"
+'
 
 # --- child UI trap cannot release the parent-held simulator slot ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   export TRINKET_ISOLATE=1
   export TRINKET_RUN_ID="parent-child-trap"
   export TRINKET_MAX_AGENT_SIMS=1
@@ -186,13 +178,10 @@ bash -c '
   [[ -e "$slot" ]]
   trinket_sim_slot_release
   [[ ! -e "$slot" ]]
-' _ "$REPO"
+'
 
 # --- explicit DERIVED_DATA_PATH + SIM name honored (skip pool) ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   export TRINKET_ISOLATE=1
   export TRINKET_RUN_ID="agent-test-2"
   export DERIVED_DATA_PATH="$1/custom-dd"
@@ -203,13 +192,10 @@ bash -c '
   [[ "$RESULTS_DIR" == "$1/custom-dd/TestResults" ]]
   [[ "$TRINKET_SIMULATOR_NAME" == "Custom Sim" ]]
   [[ -z "${TRINKET_AGENT_SLOT:-}" ]]
-' _ "$REPO"
+'
 
 # --- agent sim slot fail-fast when pool full ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
   export TRINKET_ISOLATE=1
   export TRINKET_RUN_ID="sim-cap"
@@ -230,13 +216,10 @@ bash -c '
   [[ ! -e "$TRINKET_SIM_ACTIVE_DIR/dead.slot" ]]
   trinket_sim_slot_release
   rm -f "$TRINKET_SIM_ACTIVE_DIR/2.slot"
-' _ "$REPO"
+'
 
 # --- UI slot fail-fast ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   export TRINKET_ISOLATE=1
   export TRINKET_RUN_ID="ui-cap"
   export TRINKET_MAX_CONCURRENT_UI=2
@@ -256,196 +239,78 @@ bash -c '
   trinket_ui_slot_reap
   [[ ! -e "$TRINKET_UI_ACTIVE_DIR/dead.slot" ]]
   rm -f "$TRINKET_UI_ACTIVE_DIR/one.slot" "$TRINKET_UI_ACTIVE_DIR/two.slot"
-' _ "$REPO"
+'
 
-# --- empty Preview set: skip shutdown/delete ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
-  export FAKE_PREVIEW_DEVICES=empty
-  export TRINKET_CLEANUP_PREVIEW_SIMS=1
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="preview-empty"
-  export TRINKET_CLEANUP_SINGLE_WARMED=0
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER
-  source Scripts/run-env.sh
-  trinket_run_env_init
-  trinket_run_env_claim_self_clean_owner
-  trinket_run_env_release_slots
-  [[ ! -s "$FAKE_PREVIEW_LOG" ]]
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
-
-# --- Shutdown-only Preview devices: delete, skip shutdown ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
-  export FAKE_PREVIEW_DEVICES=shutdown
-  export TRINKET_CLEANUP_PREVIEW_SIMS=1
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="preview-shutdown-only"
-  export TRINKET_CLEANUP_SINGLE_WARMED=0
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER
-  source Scripts/run-env.sh
-  trinket_run_env_init
-  trinket_run_env_claim_self_clean_owner
-  trinket_run_env_release_slots
-  ! grep -q "shutdown" "$FAKE_PREVIEW_LOG"
-  grep -Fx "delete" "$FAKE_PREVIEW_LOG"
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
-
-# --- Booted Preview devices: shutdown + delete ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
-  export FAKE_PREVIEW_DEVICES=booted
-  export TRINKET_CLEANUP_PREVIEW_SIMS=1
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="preview-reclaim"
-  # Isolate Preview reclaim from single-warm / idle-pool side effects.
-  export TRINKET_CLEANUP_SINGLE_WARMED=0
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER
-  source Scripts/run-env.sh
-  trinket_run_env_init
-  trinket_run_env_claim_self_clean_owner
-  trinket_run_env_release_slots
-  grep -Fx "shutdown" "$FAKE_PREVIEW_LOG"
-  grep -Fx "delete" "$FAKE_PREVIEW_LOG"
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
+# Preview cleanup must perform precisely the operations appropriate to the device state.
+for state in empty shutdown booted; do
+  FAKE_PREVIEW_DEVICES="$state" run_cleanup_case '
+    export TRINKET_CLEANUP_PREVIEW_SIMS=1 TRINKET_CLEANUP_SINGLE_WARMED=0
+    trinket_run_env_init
+    trinket_run_env_claim_self_clean_owner
+    trinket_run_env_release_slots
+    case "$FAKE_PREVIEW_DEVICES" in
+      empty)    [[ ! -s "$FAKE_PREVIEW_LOG" ]] ;;
+      shutdown) [[ "$(cat "$FAKE_PREVIEW_LOG")" == delete ]] ;;
+      booted)   [[ "$(cat "$FAKE_PREVIEW_LOG")" == "$(printf "shutdown\ndelete")" ]] ;;
+    esac
+  '
+done
 
 # --- self-clean install runs Preview reclaim at start (Booted set) ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
+run_cleanup_case '
   export FAKE_PREVIEW_DEVICES=booted
   export TRINKET_CLEANUP_PREVIEW_SIMS=1
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="start-hygiene"
+  export TRINKET_RUN_ID="start-hygiene"
   export TRINKET_CLEANUP_SINGLE_WARMED=0
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER
-  source Scripts/run-env.sh
   trinket_run_env_init
   trinket_run_env_install_self_clean
   grep -Fx "shutdown" "$FAKE_PREVIEW_LOG"
   grep -Fx "delete" "$FAKE_PREVIEW_LOG"
   # Avoid EXIT double-clean noise; release lease only.
-  unset TRINKET_SELF_CLEAN_OWNER
   trinket_sim_slot_release
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
+'
 
 # --- child without self-clean ownership skips Preview reclaim ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
+run_cleanup_case '
   export FAKE_PREVIEW_DEVICES=booted
   export TRINKET_CLEANUP_PREVIEW_SIMS=1
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="child-no-self-clean"
+  export TRINKET_RUN_ID="child-no-self-clean"
   export TRINKET_CLEANUP_SINGLE_WARMED=0
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
   # Parent-owned token that does not match this process.
   export TRINKET_SELF_CLEAN_OWNER="parent-pid:0"
-  source Scripts/run-env.sh
   trinket_run_env_init
   # Claiming again must not steal ownership from the parent token.
   trinket_run_env_claim_self_clean_owner
   [[ "$TRINKET_SELF_CLEAN_OWNER" == "parent-pid:0" ]]
   trinket_run_env_release_slots
   [[ ! -s "$FAKE_PREVIEW_LOG" ]]
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
+'
 
 # --- single-warm: keep Agent 1, shut down excess Agent 2; never erase ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="single-warm"
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
+run_cleanup_case '
+  export TRINKET_RUN_ID="single-warm"
   export FAKE_SHUTDOWN_COMPLETES=1
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER TRINKET_CLEANUP_SINGLE_WARMED
-  source Scripts/run-env.sh
   trinket_run_env_init
   [[ "$TRINKET_SIMULATOR_NAME" == "Trinket Agent 1" ]]
   trinket_run_env_claim_self_clean_owner
   trinket_run_env_release_slots
-  grep -Fx "agent-2" "$FAKE_SHUTDOWN_LOG"
-  ! grep -q "agent-1" "$FAKE_SHUTDOWN_LOG"
-  ! grep -q "personal-device" "$FAKE_SHUTDOWN_LOG"
+  [[ "$(cat "$FAKE_SHUTDOWN_LOG")" == "agent-2" ]]
   [[ ! -s "$FAKE_ERASE_LOG" ]]
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
+'
 
 # --- held peer slot: keep active Agent 2, shut down Agent 1 ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="held-peer"
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
+run_cleanup_case '
+  export TRINKET_RUN_ID="held-peer"
   export FAKE_SHUTDOWN_COMPLETES=1
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER
-  source Scripts/run-env.sh
   trinket_run_env_init
   trinket_run_env_claim_self_clean_owner
   # Peer still holds slot 2 — prefer that keep-target over our released slot.
   printf "%s peer %s\n" "$$" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRINKET_SIM_ACTIVE_DIR/2.slot"
   trinket_run_env_release_slots
-  grep -Fx "agent-1" "$FAKE_SHUTDOWN_LOG"
-  ! grep -q "agent-2" "$FAKE_SHUTDOWN_LOG"
+  [[ "$(cat "$FAKE_SHUTDOWN_LOG")" == "agent-1" ]]
   [[ ! -s "$FAKE_ERASE_LOG" ]]
   rm -f "$TRINKET_SIM_ACTIVE_DIR/2.slot"
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
+'
 
 # --- simultaneous live leases survive cleanup locally and in CI ---
 for ci in false true; do
@@ -468,63 +333,33 @@ for ci in false true; do
 done
 
 # --- empty pool + single-warm off: keep Agents warm (no shutdown/erase) ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
-  export TRINKET_ISOLATE=1 TRINKET_RUN_ID="idle-pool-warm"
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
+run_cleanup_case '
+  export TRINKET_RUN_ID="idle-pool-warm"
   export TRINKET_CLEANUP_SINGLE_WARMED=0
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER
-  source Scripts/run-env.sh
   trinket_run_env_init
   [[ "$TRINKET_MAX_AGENT_SIMS" == "1" ]]
   trinket_run_env_claim_self_clean_owner
   trinket_run_env_release_slots
   [[ ! -s "$FAKE_SHUTDOWN_LOG" ]]
   [[ ! -s "$FAKE_ERASE_LOG" ]]
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
+'
 
 # --- non-isolate: keep Run Booted, shut down excess Agents; never erase ---
-: > "$FAKE_PREVIEW_LOG"
-: > "$FAKE_SHUTDOWN_LOG"
-: > "$FAKE_ERASE_LOG"
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  export PATH="$2:$PATH"
-  export FAKE_PREVIEW_LOG="$3"
-  export FAKE_SHUTDOWN_LOG="$4"
-  export FAKE_ERASE_LOG="$5"
+run_cleanup_case '
   unset TRINKET_ISOLATE TRINKET_RUN_ID TRINKET_AGENT_SLOT
-  unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_SIM_SLOT_PATH
-  unset TRINKET_SELF_CLEAN_OWNER TRINKET_CLEANUP_SINGLE_WARMED
-  export TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE=0
   export FAKE_SHUTDOWN_COMPLETES=1
-  source Scripts/run-env.sh
   trinket_run_env_init
   [[ "$TRINKET_SIMULATOR_NAME" == "Trinket Run" ]]
   trinket_run_env_claim_self_clean_owner
   trinket_run_env_release_slots
   # Fake list has Run Shutdown + Agents Booted — keep target Run is not Booted, so
   # first Booted managed (agent-1) is kept and agent-2 is shut down.
-  grep -Fx "agent-2" "$FAKE_SHUTDOWN_LOG"
-  ! grep -q "agent-1" "$FAKE_SHUTDOWN_LOG"
+  [[ "$(cat "$FAKE_SHUTDOWN_LOG")" == "agent-2" ]]
   [[ ! -s "$FAKE_ERASE_LOG" ]]
-' _ "$REPO" "$FAKE_BIN" "$FAKE_PREVIEW_LOG" "$FAKE_SHUTDOWN_LOG" "$FAKE_ERASE_LOG"
+'
 
 # --- age-prune drops old TestResults entries, keeps Build ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   unset TRINKET_ISOLATE TRINKET_RUN_ID TRINKET_AGENT_SLOT
   trinket_run_env_init
   mkdir -p "$TRINKET_SHARED_DERIVED_DATA/TestResults/old-bundle"
@@ -538,13 +373,10 @@ bash -c '
   [[ ! -e "$TRINKET_SHARED_DERIVED_DATA/TestResults/old-bundle" ]]
   [[ -d "$TRINKET_SHARED_DERIVED_DATA/TestResults/fresh-bundle" ]]
   [[ -f "$TRINKET_SHARED_DERIVED_DATA/Build/Products/keep" ]]
-' _ "$REPO"
+'
 
 # --- retention preserves package build caches even when aged ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   unset TRINKET_ISOLATE TRINKET_RUN_ID TRINKET_AGENT_SLOT
   trinket_run_env_init
   mkdir -p "$1/Packages/DemoPkg/.build/objects"
@@ -559,7 +391,7 @@ bash -c '
   [[ -d "$1/Packages/DemoPkg/.build" ]]
   [[ -d "$1/Packages/DemoPkg/.DerivedData" ]]
   [[ -d "$1/Packages/DemoPkgFresh/.build" ]]
-' _ "$REPO"
+'
 
 # --- shutdown wait honors TRINKET_SIMULATOR_SHUTDOWN_TIMEOUT_SECONDS ---
 bash -c '
@@ -581,10 +413,7 @@ bash -c '
 ' _ "$REPO" "$FAKE_BIN"
 
 # --- live owners retain leases regardless of age ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   export TRINKET_ISOLATE=1 TRINKET_RUN_ID="stale-age"
   unset DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SIM_SLOT_PATH
   trinket_run_env_init
@@ -597,13 +426,10 @@ bash -c '
   [[ -e "$TRINKET_SIM_ACTIVE_DIR/fresh.slot" ]]
   rm -f "$TRINKET_SIM_ACTIVE_DIR/fresh.slot"
   trinket_sim_slot_release
-' _ "$REPO"
+'
 
 # --- shared-device lease: contention fails fast; release frees the device ---
-bash -c '
-  set -euo pipefail
-  cd "$1"
-  source Scripts/run-env.sh
+run_case '
   unset TRINKET_ISOLATE TRINKET_RUN_ID DERIVED_DATA_PATH RESULTS_DIR TRINKET_SIMULATOR_NAME TRINKET_AGENT_SLOT TRINKET_SHARED_SIM_SLOT_PATH
   trinket_run_env_init
   trinket_shared_sim_lease_acquire
@@ -632,7 +458,7 @@ bash -c '
   read -r holder _ < "$TRINKET_SIM_ACTIVE_DIR/run.slot"
   [[ "$holder" == "$$" ]]
   trinket_shared_sim_lease_release
-' _ "$REPO"
+'
 
 # Process inspection runs in Python, so intercept the executable rather than a shell function.
 cat > "$FAKE_BIN/ps" <<'FAKE_PS'

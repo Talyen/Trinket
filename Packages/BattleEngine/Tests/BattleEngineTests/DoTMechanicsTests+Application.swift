@@ -10,9 +10,7 @@ extension DoTMechanicsTests {
         battle.insertEffect(.bleed(3), to: battle.enemy, sourceID: battle.companion.id, remainingTurns: 1)
         let before = battle.activeEffects(of: battle.enemy)
 
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .multiplyDoT(.bleed, 2), source: battle.hero, target: battle.enemy, battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.multiplyDoT(.bleed, 2), target: battle.enemy)
 
         let after = battle.activeEffects(of: battle.enemy)
         #expect(after.map(\.effect) == [.bleed(4), .bleed(6)])
@@ -36,7 +34,7 @@ extension DoTMechanicsTests {
             let actor = enemyAttacks ? battle.enemy : battle.hero
             let target = enemyAttacks ? battle.hero : battle.enemy
             DefensePoolEngine.set(block, on: target, in: &battle)
-            let ability = Ability(id: "dot-hit", name: "DoT Hit", tier: .basic, directDamage: 4, damageKeyword: keyword)
+            let ability = Ability.testAttack("DoT Hit", hits: .init(4, keyword: keyword))
             let before = battle.health(of: target)
 
             BattleTurnEngine.performAction(ability: ability, actor: actor, abilityTarget: target, context: &battle)
@@ -82,7 +80,7 @@ extension DoTMechanicsTests {
         )
         let target = battle.enemy
         battle.insertEffect(.nextStrikeCritical, to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
-        let ability = Ability(id: "critical-dot", name: "Critical DoT", tier: .skill, directDamage: 4, damageKeyword: keyword)
+        let ability = Ability.testAttack("Critical DoT", tier: .skill, hits: .init(4, keyword: keyword))
         BattleTurnEngine.performAction(ability: ability, actor: battle.hero, abilityTarget: target, context: &battle)
         let active = try #require(battle.activeEffects(of: target).first { $0.keyword == keyword })
         #expect(active.effect.potency == 14)
@@ -127,9 +125,7 @@ extension DoTMechanicsTests {
         battle.insertEffect(.decayingDoT(keyword: keyword, potency: 6), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         let before = battle.health(of: battle.enemy)
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .detonateDoT(keyword, 1), source: battle.hero, target: battle.enemy, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.detonateDoT(keyword, 1), target: battle.enemy)
 
         #expect(before - battle.health(of: battle.enemy) == (keyword == .burn ? 4 : 15))
         #expect(!battle.roster.hasAffliction(keyword, on: battle.enemy))
@@ -155,7 +151,7 @@ extension DoTMechanicsTests {
         )
         let heroBefore = battle.health(of: battle.hero)
 
-        let strike = Ability(id: "strike", name: "Strike", tier: .basic, directDamage: 5, damageKeyword: .physical)
+        let strike = Ability.testAttack("Strike", hits: .init(5))
         _ = battle.performTestAction(strike)
 
         #expect(battle.roster.hasAffliction(.bleed, on: battle.hero))

@@ -41,9 +41,7 @@ extension UniqueCollectionTests {
             $0.bleedProcsBurnChancePercent = keyword == .bleed ? 1 : 0
         })
         let before = context.roster.enemy.currentHealth
-        let options: DamageOperation = periodic ? .periodic : .attack(
-            accuracy: .unavoidable, abilityCriticalChanceBonus: -1,
-        )
+        let options: DamageOperation = periodic ? .periodic : .noncriticalHit
 
         let outcome = context.recordingResult { context in context.resolveTestDamage(
             10,
@@ -202,12 +200,9 @@ extension UniqueCollectionTests {
 
     @Test func `wildheart readiness survives automatic play and makes all damage critical`() throws {
         var context = try battle(["wildhearts_favor", "everkeen"])
-        let poison = Ability(
-            id: "venom",
-            name: "venom",
-            tier: .basic,
-            damageComponents: [DamageComponent(4, keyword: .poison), DamageComponent(3, keyword: .bleed)],
-            criticalChanceBonus: -1,
+        let poison = Ability.testAttack(
+            "venom", criticalChanceBonus: -1,
+            hits: .init(4, keyword: .poison), .init(3, keyword: .bleed),
         )
         context.heroDeck = CombatDeck(abilities: [attack(id: "other"), poison])
         CombatExecutor.run { await UniqueCombatEngine.afterUniqueDodge(
@@ -238,12 +233,9 @@ extension UniqueCollectionTests {
             context.insertEffect(.poison(1), to: context.enemy, sourceID: context.hero.id, remainingTurns: 0)
         }
         block(20, owner: .enemy, in: &context)
-        let mixed = Ability(
-            id: "mixed",
-            name: "mixed",
-            tier: .basic,
-            damageComponents: [DamageComponent(4, keyword: .poison), DamageComponent(10, keyword: .physical)],
-            criticalChanceBonus: -1,
+        let mixed = Ability.testAttack(
+            "mixed", criticalChanceBonus: -1,
+            hits: .init(4, keyword: .poison), .init(10, keyword: .physical),
         )
         try play(mixed, in: &context)
         #expect(blockAmount(.enemy, in: context) == (alreadyPoisoned ? 20 : 8))
@@ -253,7 +245,7 @@ extension UniqueCollectionTests {
 
     @Test(arguments: [false, true])
     func `Knights Answer consumes Poison attack amplification before the next card`(sealedVial: Bool) throws {
-        let poisonAttack = Ability(id: "test-poison", name: "Poison", tier: .basic, directDamage: 1, damageKeyword: .poison)
+        let poisonAttack = Ability.testAttack("Poison", id: "test-poison", hits: .init(1, keyword: .poison))
         let talentID = sealedVial ? "alchemist_poison_t4_1" : "alchemist_poison_t3_2"
         var profile = CombatantTalentCatalog.profile(for: [talentID])
         profile.triggers.criticalChanceBonus = -1

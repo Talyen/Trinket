@@ -1,4 +1,4 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 ghostfrost	Bool
 stolenThunder	Bool
 physicalBonusesApplyToHoly	Bool
@@ -6,12 +6,12 @@ attacksIgnoreBlockWhileTargetPoisoned	Bool
 damageBelowHealthPercentThreshold	Double	max			Threshold gates the condition, not the reward.
 damageBelowHealthPercentKeyword	Keyword?
 damageBelowHealthPercentBonus	Int			9
-damageAfterDodgeBonus	Int			10
-damageWhileTargetFrozenBonus	Int			8
-damageWhileTargetStunnedBonus	Int			23
-ignoreEnemyMitigationPercent	Double			20
+damageAfterDodgeBonus	Int			10		damage_after_dodge:
+damageWhileTargetFrozenBonus	Int			8		damage_while_target_frozen:
+damageWhileTargetStunnedBonus	Int			23		damage_while_target_stunned:
+ignoreEnemyMitigationPercent	Double			20		ignore_enemy_mitigation_percent:
 leechIgnoresMitigation	Bool
-firstHitDoubleDamage	Bool
+firstHitDoubleDamage	Bool					first_hit_double_damage
 firstPhysicalAttackGuaranteedCritical	Bool
 firstAttackBleedBonus	Int
 physicalIgnoreMitigationPercent	Double			21
@@ -19,9 +19,9 @@ turnRandomDamageAllEnemiesKeywordA	Keyword?
 turnRandomDamageAllEnemiesKeywordB	Keyword?
 turnRandomDamageAllEnemiesAmount	Int
 turnRandomDamageAllEnemiesInterval	Int	max	2
-holyDamagePoisonFlat	Int			37
-stunnedDamageMultiplier	Double	mul	1		Word-described magnitude has no patchable number in the card text.
-criticalChanceBonus	Double			52
+holyDamagePoisonFlat	Int			37		on_holy_damage_poison:
+stunnedDamageMultiplier	Double	mul	1		Word-described magnitude has no patchable number in the card text.	stunned_damage_multiplier:
+criticalChanceBonus	Double			52		critical_chance_bonus:
 damageVsBleedingBonus	Int
 damageVsPoisonedMultiplier	Double	add_excess	1
 damageVsBurningMultiplier	Double	add_excess	1

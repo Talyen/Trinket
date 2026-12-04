@@ -7,9 +7,10 @@ import TrinketCore
 extension BattleCardCombatTests {
     @Test func `enemy block protects against player attack before decaying`() throws {
         let guardAbility = Ability(id: "guard", name: "Guard", tier: .basic, effects: [.shield(.block, 11)])
-        let strike = Ability(id: "strike", name: "Strike", tier: .basic, damageComponents: [DamageComponent(6, keyword: .physical)])
+        let strike = Ability.testAttack("Strike", hits: .init(6, keyword: .physical))
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [strike], enemyAbilities: [guardAbility],
+            dealOpeningHand: true, appliesFightPacing: true,
         )
         _ = battle.endTurn()
         #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: battle.enemy)) == 11)
@@ -43,10 +44,7 @@ extension BattleCardCombatTests {
     }
 
     @Test func `party block absorbs enemy attack before round end decay`() {
-        let strike = Ability(
-            id: "strike", name: "Strike", tier: .basic,
-            damageComponents: [DamageComponent(6, keyword: .physical, target: .hero)],
-        )
+        let strike = Ability.testAttack("Strike", hits: .init(6, keyword: .physical, target: .hero))
         var battle = BattleStateTestFactory.makeBattle(
             enemy: CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 100, abilities: [strike]),
             activeHeroEffects: [ActiveEffect(id: 1, effect: .shield(.block, 11), remainingTurns: 0)],

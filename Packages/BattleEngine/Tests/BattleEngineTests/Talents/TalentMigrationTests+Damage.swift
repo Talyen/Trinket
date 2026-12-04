@@ -122,18 +122,11 @@ extension TalentMigrationTests {
     func `blazing feathers attaches burn from retaliation health loss without another hit`(block: Int) {
         var profile = CombatantTalentCatalog.profile(for: ["phoenix_burn_t1_1"])
         profile.triggers.onDamageBurnRetaliationChancePercent = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         DefensePoolEngine.set(block, on: battle.enemy, in: &battle)
         let enemyHealth = battle.roster.enemy.currentHealth
 
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
-            1,
-            from: .enemy,
-            to: .companion,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let outcome = battle.recordTestDamage(1, from: .enemy, to: .companion, options: .flatNoncriticalHit)
 
         let expectedDamage = 4 - block
         let burns = battle.roster.enemy.activeEffects.filter { $0.effect.kind == .burn }

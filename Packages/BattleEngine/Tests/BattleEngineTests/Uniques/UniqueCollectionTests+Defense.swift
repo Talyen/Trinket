@@ -131,7 +131,7 @@ extension UniqueCollectionTests {
         let basic = Ability(id: "answer", name: "Answer", tier: .basic, effects: [.shield(.block, 3)])
         var context = try battle(["the_knights_answer"], heroBasic: basic)
         block(10, owner: .hero, in: &context)
-        let claw = Ability(id: "claw", name: "Claw", tier: .basic, directDamage: 5, damageKeyword: .physical)
+        let claw = Ability.testAttack("Claw", hits: .init(5))
         let (events, performed) = context.recordingResult { context in await BattleTurnEngine.performEnemyAction(
             ability: claw, abilityTarget: context.hero, context: &context,
         ) }
@@ -205,11 +205,7 @@ extension UniqueCollectionTests {
         context.roster.hero.hasConsumedDeathsDoor = finallyDefeated
         context.insertEffect(.thorns(8), to: context.enemy, sourceID: context.enemy.id, remainingTurns: 0)
 
-        let outcome = context.recordingResult { context in context.resolveTestDamage(
-            4,
-            keyword: .freeze,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        ) }
+        let outcome = context.recordTestDamage(4, keyword: .freeze, options: .flatNoncriticalHit)
 
         #expect(context.health(of: context.enemy) == 1996)
         #expect(context.health(of: context.hero) == (finallyDefeated ? 0 : 1))

@@ -10,12 +10,12 @@ struct FullHealthAttackPreparationTests {
         var profile = CombatantTalentCatalog.profile(for: ["warlock_leech_t3_1"])
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            heroHealth: 19, heroModifiers: profile, enemyModifiers: .withTriggers { $0.dodgeChanceBonus = -1 }, appliesFightPacing: false,
+            heroHealth: 19, heroModifiers: profile, enemyModifiers: .withTriggers { $0.dodgeChanceBonus = -1 },
         )
         let card = cardFrame ? battle.resolution.beginCard(actorID: battle.hero.id) : nil
-        let ability = Ability(
-            id: "split-leech", name: "Split Leech", tier: .ultimate,
-            damageComponents: [DamageComponent(2, keyword: .bleed, hasLeech: true), DamageComponent(1, keyword: .poison)],
+        let ability = Ability.testAttack(
+            "Split Leech", tier: .ultimate,
+            hits: .init(2, keyword: .bleed, hasLeech: true), .init(1, keyword: .poison),
         )
 
         let creatingHits = battle.performTestAction(ability)

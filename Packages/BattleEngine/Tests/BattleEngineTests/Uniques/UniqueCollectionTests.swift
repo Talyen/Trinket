@@ -29,7 +29,7 @@ struct UniqueCollectionTests {
             companionMana: 0,
             heroModifiers: owner == .hero ? profile : other,
             companionModifiers: owner == .companion ? profile : other,
-            enemyModifiers: enemyExtra, appliesFightPacing: false,
+            enemyModifiers: enemyExtra,
         )
     }
 

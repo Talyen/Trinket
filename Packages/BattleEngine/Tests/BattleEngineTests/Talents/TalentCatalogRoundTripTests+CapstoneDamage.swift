@@ -7,10 +7,9 @@ extension TalentCatalogRoundTripTests {
     @Test func `emberdrinker grants the first Burn action Leech without granting ticks or later attacks Leech`() {
         var battle = capstoneBattle(companion: ["warlock_leech_t4_1"])
         battle.roster.companion.currentHealth = 1
-        let attack = Ability(
-            id: "double-burn", name: "Double Burn", tier: .basic,
-            damageComponents: [DamageComponent(4, keyword: .burn), DamageComponent(4, keyword: .burn)],
-            criticalChanceBonus: -1,
+        let attack = Ability.testAttack(
+            "Double Burn", criticalChanceBonus: -1,
+            hits: .init(4, keyword: .burn), .init(4, keyword: .burn),
         )
         func strike(_ battle: inout BattleState) -> [ActionEvent] {
             battle.performTestAction(attack, from: .companion)
@@ -85,29 +84,21 @@ extension TalentCatalogRoundTripTests {
     }
 
     @Test func `legacy purge protection prevents purged avatar from dealing damage or granting block`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: .withTriggers { $0.interdict = true },
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: .withTriggers { $0.interdict = true })
         let avatar = Effect.avatar(holyDamage: 6, blockPerTurn: 4, turns: 1)
         seedHeroTalentEffect(avatar, on: .enemy, in: &battle, source: .enemy)
         let purge = Ability(id: "purge-avatar", name: "Purge", tier: .skill, targetedEffects: [TargetedEffect(.purge(nil), target: .enemy)])
         try playHeroTalentCard(purge, owner: .companion, in: &battle)
         let heroHealth = battle.roster.hero.currentHealth
         let companionHealth = battle.roster.companion.currentHealth
-        let blocked = EffectHandlersTestSupport.dispatch(
-            avatar, ability: .avatarOfJustice, source: battle.enemy, target: battle.enemy, battle: &battle,
-        )
+        let blocked = battle.applyTestEffect(avatar, ability: .avatarOfJustice, source: battle.enemy, target: battle.enemy)
         #expect(!blocked.didApply)
         #expect(blocked.events.isEmpty)
         #expect(battle.roster.hero.currentHealth == heroHealth)
         #expect(battle.roster.companion.currentHealth == companionHealth)
         #expect(battle.activeEffects(of: battle.enemy).isEmpty)
         CombatExecutor.run { await CombatTriggerEngine.atPlayerTurnStart(in: &battle) }
-        let applied = EffectHandlersTestSupport.dispatch(
-            avatar, ability: .avatarOfJustice, source: battle.enemy, target: battle.enemy, battle: &battle,
-        )
+        let applied = battle.applyTestEffect(avatar, ability: .avatarOfJustice, source: battle.enemy, target: battle.enemy)
         #expect(applied.didApply)
         #expect(applied.events.contains { $0.effectKind == .avatarApplied })
         #expect(battle.activeEffects(of: battle.enemy).contains { $0.effect.kind == .avatar })
@@ -131,7 +122,6 @@ extension TalentCatalogRoundTripTests {
             heroMaxHealth: 40,
             heroModifiers: CombatModifierProfile.withTriggers { $0.dodgeChanceBonus = -1 },
             companionModifiers: CombatantTalentCatalog.profile(for: ["library_owl_holy_t2_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         try playHeroTalentCard(.smite, owner: .companion, in: &battle)
         #expect(battle.roster.enemy.talents.pending.nextAttackMissChance == 0.20)
@@ -139,7 +129,7 @@ extension TalentCatalogRoundTripTests {
         #expect(dot.healthLost == 2)
         #expect(battle.roster.enemy.talents.pending.nextAttackMissChance == 0.20)
         battle.roster.enemy.talents.pending.nextAttackMissChance = 1
-        let attack = Ability(id: "two-hits", name: "Two Hits", tier: .basic, damageComponents: [DamageComponent(4), DamageComponent(4)])
+        let attack = Ability.testAttack("Two Hits", hits: .init(4), .init(4))
         let avoided = battle.recordingResult { battle in await CombatTriggerEngine.enemyAttackAvoidance(in: &battle) }
         #expect(avoided.value)
         let before = battle.roster.hero.currentHealth

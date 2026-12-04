@@ -5,15 +5,14 @@ import tempfile
 import unittest
 from unittest import mock
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 report = load_script('evidence_audit_test', 'report-evidence.py')
 
 
 class EvidenceAuditTests(unittest.TestCase):
     def test_duplicate_groups_include_protection_and_skip_symlinks(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             common = root / '.git'
             branch = common / 'trinket-evidence/codex/fixture'
             files = []

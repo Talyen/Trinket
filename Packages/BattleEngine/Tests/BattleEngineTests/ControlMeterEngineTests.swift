@@ -74,6 +74,7 @@ struct ControlMeterEngineTests {
             hero: CombatantFixtures.combatant(id: "hero", role: .hero, maxHealth: 50),
             companion: CombatantFixtures.combatant(id: "companion", role: .companion, maxHealth: 50),
             enemy: CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 50),
+            appliesFightPacing: true,
         )
         let target = context.roster[recipient].combatant
         _ = context.chargeTestControl(
@@ -95,6 +96,7 @@ struct ControlMeterEngineTests {
             enemy: CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 50),
             heroEffects: [ActiveEffect(id: 1, effect: .shield(.block, 10), remainingTurns: 0)],
             heroModifiers: CombatModifierProfile.withTriggers { $0.blockedControlBurnResistance = 0.5 },
+            appliesFightPacing: true,
         )
         _ = context.chargeTestControl(4, keyword: keyword, to: context.hero, sourceActorID: context.enemy.id, applyFightPacing: false)
         let meter = try #require(context.roster.activeEffects(for: context.hero).first { $0.keyword == keyword })

@@ -6,9 +6,9 @@ import TrinketCore
 extension TalentCatalogRoundTripTests {
     @Test(arguments: [Keyword.physical, .burn, .poison, .bleed, .stun, .freeze, .holy], [false, true])
     func `loaded strike shares one roll across mixed attack hits without amplifying raw damage`(keyword: Keyword, succeeds: Bool) throws {
-        let attack = Ability(
-            id: "loaded-pair", name: "Mixed Pair", tier: .basic,
-            damageComponents: [DamageComponent(5, keyword: keyword), DamageComponent(5)], criticalChanceBonus: -1,
+        let attack = Ability.testAttack(
+            "Mixed Pair", id: "loaded-pair", criticalChanceBonus: -1,
+            hits: .init(5, keyword: keyword), .init(5),
         )
         var battle = heroTalentBattle("wildcard_physical_t1_2")
         battle.roster.hero.currentMana = 0
@@ -59,11 +59,9 @@ extension TalentCatalogRoundTripTests {
     @Test func `root passage ignores enemy block on every poison component`() throws {
         var battle = heroTalentBattle("druid_poison_t3_1")
         seedHeroTalentEffect(.shield(.block, 1), on: .enemy, in: &battle)
-        let hits = Ability(
-            id: "test-two-poisons",
-            name: "Two Poisons",
-            tier: .basic,
-            damageComponents: [DamageComponent(1, keyword: .poison), DamageComponent(1, keyword: .poison)],
+        let hits = Ability.testAttack(
+            "Two Poisons", id: "test-two-poisons",
+            hits: .init(1, keyword: .poison), .init(1, keyword: .poison),
         )
         let events = try playHeroTalentCard(hits, in: &battle)
         let original = events.filter { $0.kind == .abilityDamage }
@@ -75,9 +73,7 @@ extension TalentCatalogRoundTripTests {
     @Test func `improving odds grows on blocked attacks resets on dodge and caps chance`() {
         var profile = CombatantTalentCatalog.profile(for: ["wildcard_dodge_t3_2"])
         profile.triggers.dodgeChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         seedHeroTalentEffect(.shield(.block, 10), on: .hero, in: &battle)
         for expected in [5, 10] {
             let outcome = battle.resolveTestDamage(1, from: .enemy, to: .hero)
@@ -104,12 +100,7 @@ extension TalentCatalogRoundTripTests {
         try playHeroTalentCard(.block, in: &battle)
         try playHeroTalentCard(.stab, owner: .companion, in: &battle)
         let block = talentPoints(.shield, on: .enemy, in: battle)
-        let doubleHit = Ability(
-            id: "physical-pair",
-            name: "Physical Pair",
-            tier: .basic,
-            damageComponents: [DamageComponent(1), DamageComponent(1)],
-        )
+        let doubleHit = Ability.testAttack("Physical Pair", hits: .init(1), .init(1))
         let events = try playHeroTalentCard(doubleHit, in: &battle)
         #expect(events.filter { $0.kind == .abilityDamage }.allSatisfy { $0.amount > 0 })
         #expect(talentPoints(.shield, on: .enemy, in: battle) == block)

@@ -5,16 +5,14 @@ from unittest.mock import patch
 import os
 import hashlib
 import subprocess
-import tempfile
 
-from script_test_support import ScriptRegressionTestCase
+from script_test_support import ScriptRegressionTestCase, temporary_path
 from internal.content import abilities
 
 
 class CodegenAbilitiesTests(ScriptRegressionTestCase):
     def test_inventory_digest_tracks_formatter_and_dependency_changes(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             dependencies = [
                 "Packages/TrinketContent/Sources/TrinketContent/Abilities/Ability+Localization.swift",
                 "Packages/TrinketCore/Sources/TrinketCore/EffectPresentation+Localization.swift",
@@ -44,8 +42,7 @@ class CodegenAbilitiesTests(ScriptRegressionTestCase):
 
     def test_inventory_failures_retain_complete_logs_with_bounded_exceptions(self) -> None:
         for returncode in (65, 0):
-            with self.subTest(returncode=returncode), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(returncode=returncode), temporary_path() as root:
                 payload = b"error: Swift fixture failure " + b"x" * 1000 + b"\n"
                 def run(command, **kwargs):
                     kwargs["stdout"].write(payload * 1000)
@@ -69,8 +66,7 @@ class CodegenAbilitiesTests(ScriptRegressionTestCase):
                 self.assertFalse((root / "stamp").exists())
 
     def test_inventory_publishes_only_complete_matching_catalogs(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             payload = "id\tname\ttier\tsummary\nslash\tSlash\tbasic\tDeal damage\\nGain Block\n"
             def run(command, **kwargs):
                 Path(command[-1]).write_text(payload)
@@ -113,8 +109,7 @@ class CodegenAbilitiesTests(ScriptRegressionTestCase):
                 self.assertEqual((root / "AbilityInventory.generated.tsv").read_bytes(), published)
 
     def test_tier_sources_share_authored_locations_and_reject_duplicate_symbols(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             for tier in abilities.ABILITY_TIERS:
                 (root / f'AbilityCatalog+{tier}.swift').write_text(
                     f'extension AbilityCatalog {{\n    public static let {tier.lower()}Card = Ability(\n'

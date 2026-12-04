@@ -10,7 +10,7 @@ struct FrostCircuitRegressionTests {
         blocked: Bool,
     ) throws {
         let fixtures = UniqueCollectionTests()
-        let basic = Ability(id: "freeze-basic", name: "Freeze Basic", tier: .basic, directDamage: 4, damageKeyword: .freeze)
+        let basic = Ability.testAttack("Freeze Basic", hits: .init(4, keyword: .freeze))
         var battle = try fixtures.battle(
             counterattack ? ["the_knights_answer"] : [], extra: CombatantTalentCatalog.profile(for: ["wizard_mana_t4_1"]), heroBasic: basic,
         )
@@ -38,7 +38,7 @@ struct FrostCircuitRegressionTests {
         )
         var operation: DamageOperation = periodic ? .periodic : .effect()
         operation.guaranteedCritical = true
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(2, keyword: .freeze, options: operation) }
+        let outcome = battle.recordTestDamage(2, keyword: .freeze, options: operation)
         #expect(outcome.value.flags.contains(.critical))
         #expect(battle.roster.hero.currentMana == 0)
         #expect(!outcome.events.contains { $0.abilityName == "Frost Circuit" })
@@ -48,8 +48,9 @@ struct FrostCircuitRegressionTests {
         var profile = CombatantTalentCatalog.profile(for: ["wizard_mana_t4_1"])
         profile.triggers.guaranteedCritWhileOnDeathsDoor = true
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [.rayOfFrost], enemyMaxHealth: 100,
-            heroMaxMana: 10, heroMana: 0, heroModifiers: profile, appliesFightPacing: false,
+            heroAbilities: [.rayOfFrost],
+            heroMaxMana: 10, heroMana: 0, heroModifiers: profile,
+            dealOpeningHand: true,
         )
         battle.insertEffect(.deathsDoor, to: battle.hero, sourceID: battle.hero.id, remainingTurns: 2)
         let card = try #require(battle.hand.cards.first { $0.owner == .hero })

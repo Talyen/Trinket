@@ -1,8 +1,8 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 undyingEmber	Bool
 borrowedLife	Bool
-onceDeathReviveHealth	Int	max
-onceDeathReviveBlock	Int
+onceDeathReviveHealth	Int	max				once_death_revive_health:
+onceDeathReviveBlock	Int					once_death_revive_block:
 deathsDoorDurationBonusTurns	Int
 reviveDealBurnDamage	Int
 deathsDoorDodgeAndDebuffImmunity	Bool

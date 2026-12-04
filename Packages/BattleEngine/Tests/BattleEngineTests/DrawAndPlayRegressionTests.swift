@@ -5,18 +5,12 @@ import TrinketCore
 
 struct DrawAndPlayRegressionTests {
     @Test func `Pack Tactics draws the ally card before checking its Health cost`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
         battle.roster.companion.currentHealth = 1
         battle.heroDeck = CombatDeck(abilities: [.slash])
         battle.companionDeck = CombatDeck(abilities: [.bloodOffering])
 
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .drawCards(1),
-            ability: .packTactics,
-            source: battle.hero,
-            target: battle.hero,
-            battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.drawCards(1), ability: .packTactics)
 
         #expect(!outcome.events.contains { $0.kind == .abilityDamage })
         #expect(battle.hand.cards.map(\.ability.id) == [Ability.bloodOffering.id])
@@ -28,7 +22,8 @@ struct DrawAndPlayRegressionTests {
     @Test func `Feint cannot borrow a card from the partner's deck`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [AbilityCatalog.feint], companionAbilities: [.slash],
-            enemyMaxHealth: 50, dealOpeningHand: false,
+            enemyMaxHealth: 50,
+            appliesFightPacing: true,
         )
         battle.heroDeck = CombatDeck()
         battle.companionDeck = CombatDeck(abilities: [.slash])
@@ -43,9 +38,7 @@ struct DrawAndPlayRegressionTests {
     }
 
     @Test func `feint draws two manual cards and grants Dodge until the next turn`() {
-        var context = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxHealth: 100, enemyMaxHealth: 100, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var context = BattleStateTestFactory.makeBattleWithAbilities(heroMaxHealth: 100)
         context.heroDeck = CombatDeck(abilities: [.slash, .block])
         let enemyBefore = context.health(of: context.enemy)
 
@@ -58,14 +51,7 @@ struct DrawAndPlayRegressionTests {
         #expect(DamagePipeline.dodgeChance(for: context.hero, attackerID: context.enemy.id, in: context) == 0.1 + 0.4)
         #expect(context.effectSummaries(of: context.hero).contains { $0.keyword == .dodge && $0.text.contains("+40%") })
 
-        let enemyAttack = Ability(
-            id: "enemy-attack",
-            name: "Enemy Attack",
-            tier: .basic,
-            directDamage: 4,
-            damageKeyword: .physical,
-            criticalChanceBonus: -1,
-        )
+        let enemyAttack = Ability.testAttack("Enemy Attack", criticalChanceBonus: -1, hits: .init(4))
         _ = context.performTestAction(enemyAttack, from: .enemy, to: .hero)
         #expect(DamagePipeline.dodgeChance(for: context.hero, attackerID: context.enemy.id, in: context) == 0.1 + 0.4)
         context.roster.mutateRuntime(for: context.hero) { $0.talents.grantDodgeUntilNextTurn(0.5) }
@@ -76,7 +62,7 @@ struct DrawAndPlayRegressionTests {
 
     @Test(arguments: [1, 2])
     func `automatic collection leaves an unaffordable Block card in its deck`(count: Int) {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         let blocked = Ability(
             id: "block-cost", name: "Block Cost", tier: .basic,
             damageComponents: [DamageComponent(1)], blockCost: 3,
@@ -86,9 +72,7 @@ struct DrawAndPlayRegressionTests {
         DefensePoolEngine.set(2, on: battle.hero, in: &battle)
         let health = battle.health(of: battle.enemy)
 
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .drawAndPlayCards(count), source: battle.hero, target: battle.hero, battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.drawAndPlayCards(count))
 
         #expect(outcome.didApply == (count > 1))
         #expect(battle.heroDeck.abilities.map(\.id) == [blocked.id])

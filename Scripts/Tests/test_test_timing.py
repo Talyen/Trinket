@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from script_test_support import load_script, run_captured, write_executable, write_json
+from script_test_support import load_script, run_captured, write_executable, write_json, temporary_path
 
 
 SCRIPT = Path(__file__).parents[1] / "test-timing.py"
@@ -46,8 +46,7 @@ class TestTimingTests(unittest.TestCase):
             ('--skip-suite', [case('Other', 'Skipped')], False),
             ('--skip-suite', [], False),
         ):
-            with self.subTest(flag=flag, cases=cases), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(flag=flag, cases=cases), temporary_path() as root:
                 bundle = root / 'cases.xcresult'
                 bundle.mkdir()
                 (bundle / 'Info.plist').touch()
@@ -76,8 +75,7 @@ class TestTimingTests(unittest.TestCase):
             dict(summary=summary, tests=[{**case, 'arguments': ['Skipped']}]),
             dict(summary=summary, tests=[case, case]),
         ):
-            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(payload=payload), temporary_path() as root:
                 bundle = root / 'cases.xcresult'
                 bundle.mkdir()
                 (bundle / 'Info.plist').touch()
@@ -95,8 +93,7 @@ class TestTimingTests(unittest.TestCase):
         summary = dict(result='Passed', passed=1, failed=0, skipped=1)
         for skipped, request, valid in ((worker, None, True), (worker, 'requested', False),
                                         ({**worker, 'id': 'Other/skipped()'}, None, False)):
-            with self.subTest(skipped=skipped, request=request), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+            with self.subTest(skipped=skipped, request=request), temporary_path() as root:
                 bundle = root / 'cases.xcresult'
                 bundle.mkdir()
                 (bundle / 'Info.plist').touch()
@@ -114,8 +111,7 @@ class TestTimingTests(unittest.TestCase):
                 self.assertIs(json.loads(log.read_text())['scope_validated'], valid)
 
     def test_wall_budget_checks_wall_time_not_the_shorter_test_bundle(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             entry = {'mode': 'unit', 'wall_seconds': 45,
                      'summary': {'passed': 1, 'failed': 0, 'skipped': 0, 'xcresult_seconds': 10}, 'tests': []}
             (root / 'timing-log.jsonl').write_text(json.dumps(entry) + '\n')
@@ -197,8 +193,7 @@ class TestTimingTests(unittest.TestCase):
                 self.assertIn("bundle incomplete", error)
 
     def test_malformed_history_is_skipped_and_numeric_inputs_fail_closed(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            results_dir = Path(directory)
+        with temporary_path() as results_dir:
             log_path = results_dir / "timing-log.jsonl"
             valid_entry = {
                 "schema_version": 1,
@@ -273,8 +268,7 @@ class TestTimingTests(unittest.TestCase):
             self.assertNotIn("Traceback", unknown_option.stderr)
 
     def test_invalid_retention_setting_does_not_write_history(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             log = root / "timing-log.jsonl"
             log.write_text("existing history\n")
             result = self.run_script(root, "record", "--mode", "unit", "--run", "invalid-retention", "--wall", "1",
@@ -284,8 +278,7 @@ class TestTimingTests(unittest.TestCase):
             self.assertEqual(log.read_text(), "existing history\n")
 
     def test_wall_only_record_without_xcresult(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            results_dir = Path(directory)
+        with temporary_path() as results_dir:
             record = self.run_script(
                 results_dir,
                 "record",
@@ -324,8 +317,7 @@ class TestTimingTests(unittest.TestCase):
             self.assertNotIn("Traceback", mutually_exclusive.stderr)
 
     def test_incomplete_xcresult_fails_without_traceback(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            results_dir = Path(directory)
+        with temporary_path() as results_dir:
             partial = results_dir / "partial.xcresult"
             (partial / "Data").mkdir(parents=True)
 
@@ -346,8 +338,7 @@ class TestTimingTests(unittest.TestCase):
             self.assertNotIn("Traceback", record.stderr)
 
     def test_record_summary_and_show_include_run_and_bundle_state(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            results_dir = Path(directory)
+        with temporary_path() as results_dir:
             bundle = results_dir / "ui-20260824T144749Z-59220-12206.xcresult"
             bundle.mkdir(parents=True)
             (bundle / "Info.plist").write_text("complete\n", encoding="utf-8")
@@ -425,8 +416,7 @@ class TestTimingTests(unittest.TestCase):
             self.assertIn("xcresult (pruned)", pruned.stdout)
 
     def test_show_supports_legacy_and_wall_only_entries(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            results_dir = Path(directory)
+        with temporary_path() as results_dir:
             log_path = results_dir / "timing-log.jsonl"
             base = {
                 "schema_version": 1,
@@ -463,8 +453,7 @@ class TestTimingTests(unittest.TestCase):
             self.assertIn("xcresult (not recorded/incomplete)", show.stdout)
 
     def test_class_report_aggregates_test_durations_per_invocation(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             entries = []
             for run, durations in enumerate((
                 {'ExampleTests/one': 10, 'ExampleTests/two': 1, 'OtherTests/one': 4},

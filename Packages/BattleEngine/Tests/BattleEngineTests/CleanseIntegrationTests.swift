@@ -28,14 +28,12 @@ struct CleanseIntegrationTests {
 
     @Test(arguments: [Keyword.stun, .freeze])
     func `cleansing control lets an ally play newly drawn cards this turn`(keyword: Keyword) throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [.slash], dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [.slash], appliesFightPacing: true)
         battle.insertEffect(.controlMeter(keyword, 10, 10), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 0)
         _ = battle.drawOpeningHand()
         #expect(battle.ownersSkippingThisPlayerTurn.contains(.hero))
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(keyword), source: battle.companion, target: battle.hero, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(keyword), source: battle.companion)
         let card = try #require(BattleCardCombatEngine.drawOne(for: .hero, context: &battle))
         #expect(BattleCardCombatEngine.isCardPlayable(card, in: battle))
         _ = try battle.playCard(cardID: card.id)
@@ -47,7 +45,9 @@ struct CleanseIntegrationTests {
         ActiveEffect(id: 90, effect: .damageReductionFlat(3, 3), remainingTurns: 2),
     ])
     func `legacy reflection preserves removed effect`(cleanse: Effect, debuff: ActiveEffect) throws {
-        var battle = BattleStateTestFactory.makeMinimalBattle(companionModifiers: .withTriggers { $0.cleanseReflectDebuffToEnemy = true })
+        var battle = BattleStateTestFactory.makeMinimalBattle(
+            companionModifiers: .withTriggers { $0.cleanseReflectDebuffToEnemy = true }, appliesFightPacing: true,
+        )
         var applied = debuff
         applied.sourceActorID = battle.enemy.id
         battle.roster.hero.activeEffects = [applied]
@@ -73,15 +73,14 @@ struct CleanseIntegrationTests {
             heroModifiers: .withTriggers {
                 $0.cleanseReflectDebuffToEnemy = true
                 $0.bleedDurationVsPoisonedBonus = 1
-            }, dealOpeningHand: false,
+            },
+            appliesFightPacing: true,
         )
         battle.insertEffect(.poison(3), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         battle.insertEffect(.bleed(2), to: battle.companion, sourceID: battle.enemy.id, remainingTurns: 1)
         let health = battle.health(of: battle.enemy)
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(.bleed), source: battle.hero, target: battle.companion, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(.bleed), target: battle.companion)
 
         let reflected = try #require(battle.activeEffects(of: battle.enemy).first { $0.effect.isBleed })
         #expect(reflected.effect == .bleed(2))
@@ -167,24 +166,18 @@ struct CleanseIntegrationTests {
         battle.heroDeck = CombatDeck(abilities: [.slash, .smite, .block])
 
         let initialHandCount = battle.hand.count
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(nil), source: battle.hero, target: battle.hero, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(nil))
 
         #expect(battle.hand.count == initialHandCount)
 
         battle.insertEffect(.poison(3), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 0)
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(nil), source: battle.hero, target: battle.hero, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(nil))
 
         #expect(battle.hand.count == initialHandCount + 1)
 
         // Third cleanse with a new debuff does not draw again (once per combat)
         battle.insertEffect(.bleed(3), to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 1)
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(nil), source: battle.hero, target: battle.hero, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(nil))
         #expect(battle.hand.count == initialHandCount + 1)
     }
 }
@@ -194,8 +187,9 @@ extension CleanseIntegrationTests {
     func `legacy reflection returns triggered control to a tougher enemy`(keyword: Keyword) throws {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.combatant(id: "hero", role: .hero, maxHealth: 20),
-            companion: CombatantFixtures.passiveCompanion(), enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            companionModifiers: .withTriggers { $0.cleanseReflectDebuffToEnemy = true }, dealOpeningHand: false, appliesFightPacing: false,
+            enemy: CombatantFixtures.passiveEnemy(),
+            companionModifiers: .withTriggers { $0.cleanseReflectDebuffToEnemy = true }, dealOpeningHand: false,
+            appliesFightPacing: false,
         )
         let hero = battle.hero
         let enemy = battle.enemy
@@ -220,7 +214,6 @@ extension CleanseIntegrationTests {
     func `reproving light rewards successful removal rather than debuff count`(removedCount: Int) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["library_owl_cleanse_t3_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         for effect in [Effect.poison(2), .burn(2)].prefix(removedCount) {
             battle.insertEffect(effect, to: battle.hero, sourceID: battle.enemy.id, remainingTurns: 0)
@@ -237,11 +230,7 @@ extension CleanseIntegrationTests {
     @Test func `reproving light does not reopen Holy rewards or reward a nested Cleanse`() {
         var profile = CombatantTalentCatalog.profile(for: ["library_owl_cleanse_t3_1"])
         profile.triggers.holyDamageCleanseCount = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile,
-            dealOpeningHand: false,
-            appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         for recipient in [battle.hero, battle.companion] {
             battle.insertEffect(.poison(2), to: recipient, sourceID: battle.enemy.id, remainingTurns: 0)
         }
@@ -266,8 +255,7 @@ extension CleanseIntegrationTests {
 
     @Test func `perfect purity requires removal and prevents debuffs without preventing damage`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: CombatantTalentCatalog.profile(for: ["alchemist_cleanse_t4_1"]), dealOpeningHand: false,
-            appliesFightPacing: false,
+            companionModifiers: CombatantTalentCatalog.profile(for: ["alchemist_cleanse_t4_1"]),
         )
         func cleanse(_ battle: inout BattleState) {
             _ = CombatExecutor.run { await EffectRemovalOperation.resolveCleanse(

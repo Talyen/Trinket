@@ -11,7 +11,7 @@ struct LooseRubbleTests {
         return BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             enemy: build.combatant, heroModifiers: .withTriggers { $0.dodgeChanceBonus = -1 },
-            enemyModifiers: build.modifiers, appliesFightPacing: false,
+            enemyModifiers: build.modifiers,
         )
     }
 
@@ -21,11 +21,9 @@ struct LooseRubbleTests {
         for _ in 0 ..< 2 {
             battle.resolveTestDamage(1, options: operation)
         }
-        let attack = Ability(
-            id: "double_hit",
-            name: "Double Hit",
-            tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .physical), DamageComponent(2, keyword: .physical)],
+        let attack = Ability.testAttack(
+            "Double Hit", id: "double_hit",
+            hits: .init(2, keyword: .physical), .init(2, keyword: .physical),
         )
         for expected in [3, 4] {
             let health = battle.roster.hero.currentHealth

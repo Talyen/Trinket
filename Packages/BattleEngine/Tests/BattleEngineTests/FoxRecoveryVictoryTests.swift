@@ -8,9 +8,7 @@ struct FoxRecoveryVictoryTests {
     func `Golden Recovery restores Health after Steal even on victory`(enemyHealth: Int) throws {
         var profile = CombatantTalentCatalog.profile(for: ["fox_gold_t3_2"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: enemyHealth, companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: enemyHealth, companionModifiers: profile)
         battle.roster.companion.currentHealth = 4
         let card = BattleCardCombatEngine.deal(.steal, owner: .companion, context: &battle)
 
@@ -34,13 +32,11 @@ struct FoxRecoveryVictoryTests {
         let signature = try #require(item.affixPowers?.first)
         profile.merge(signature.modifiers)
         signature.triggers.apply(to: &profile)
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: enemyHealth, companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: enemyHealth, companionModifiers: profile)
         battle.roster.companion.currentHealth = 4
         DefensePoolEngine.set(8, on: battle.companion, in: &battle)
         battle.insertEffect(.evadeNextHit, to: battle.companion, sourceID: battle.companion.id, remainingTurns: 0)
-        let attack = Ability(id: "fox-recovery-enemy-attack", name: "Enemy Attack", tier: .basic, directDamage: 5, criticalChanceBonus: -1)
+        let attack = Ability.testAttack("Enemy Attack", id: "fox-recovery-enemy-attack", criticalChanceBonus: -1, hits: .init(5))
 
         let events = battle.performTestAction(attack, from: .enemy, to: .companion)
 
@@ -60,9 +56,7 @@ struct FoxRecoveryVictoryTests {
         let profile = CombatantTalentCatalog.profile(for: [
             "fox_stun_t3_2", "fox_gold_t2_1", "fox_gold_t3_1",
         ])
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile)
         let firstHit = battle.resolveTestDamage(
             10,
             from: .companion,

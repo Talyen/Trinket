@@ -21,7 +21,7 @@ struct CombatTriggerTalentControlTests {
     @Test func `seismic roar stuns enemy when companion drops below half`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             companionModifiers: .withTriggers {
                 $0.onceBelowHealthPercentStunAllEnemies = true
                 $0.onceBelowHealthPercentThreshold = 0.5
@@ -40,7 +40,7 @@ struct CombatTriggerTalentControlTests {
                 $0.poisonStunChancePercent = chance
                 $0.poisonThresholdStunAmount = 6
             },
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.rng = SeededRandomNumberGenerator(seed: seed)
         battle.insertEffect(.poison(8), to: battle.enemy, sourceID: battle.companion.id, remainingTurns: 0)
@@ -57,11 +57,7 @@ struct CombatTriggerTalentControlTests {
             }, appliesFightPacing: false,
         )
         for amount in [6, 2, 4] {
-            _ = battle.resolveTestDamage(
-                amount,
-                keyword: .holy,
-                options: DamageOperation.attack(scaling: .flat, accuracy: .unavoidable),
-            )
+            _ = battle.resolveTestDamage(amount, keyword: .holy, options: DamageOperation.flatUnavoidableHit)
             #expect(battle.roster.combatant(for: battle.enemy.id)?.talents.history.blindingReduction == 3)
         }
         #expect(!battle.roster.activeEffects(for: battle.enemy).contains { $0.effect == .evadeNextHit })
@@ -71,18 +67,14 @@ struct CombatTriggerTalentControlTests {
     func `holy weakening requires its attacker to survive block retaliation`(survives: Bool) {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 30),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: survives ? 2 : 1,
             heroModifiers: .withTriggers { $0.blindingLight = true },
-            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 1 }, appliesFightPacing: false,
+            enemyModifiers: .withTriggers { $0.onBlockHitDealHoly = 1 },
         )
         battle.roster.hero.hasConsumedDeathsDoor = true
         DefensePoolEngine.set(10, on: battle.enemy, in: &battle)
 
-        let outcome = battle.resolveTestDamage(
-            2, keyword: .holy,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        let outcome = battle.resolveTestDamage(2, keyword: .holy, options: .flatNoncriticalHit)
 
         #expect(outcome.healthLost == 0)
         #expect(battle.roster.hero.isAlive == survives)
@@ -137,7 +129,7 @@ struct CombatTriggerTalentControlTests {
         let profile = CombatModifierProfile.withTriggers { $0.onHeroSpendManaApplyRandomAffliction = true }
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             heroModifiers: owner == .hero ? profile : .zero,
             companionModifiers: owner == .companion ? profile : .zero,
             dealOpeningHand: false,
@@ -159,7 +151,7 @@ struct CombatTriggerTalentControlTests {
     @Test func `spit poison applies from companion when hero attacks poisoned enemy`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             companionModifiers: .withTriggers { $0.onHeroAttackPoisonedEnemyApplyPoison = 1 },
             dealOpeningHand: false,
         )
@@ -185,7 +177,7 @@ struct CombatTriggerTalentControlTests {
         })
     }
 
-    @Test(arguments: [DamageOperation.periodic, .attack(scaling: .flat, accuracy: .unavoidable),
+    @Test(arguments: [DamageOperation.periodic, .flatUnavoidableHit,
                       .reaction(cause: .talent, scaling: .flat, accuracy: .unavoidable)])
     func `harvest essence ignores do T and retaliation`(operation: DamageOperation) {
         var battle = BattleStateTestFactory.makeBattle(

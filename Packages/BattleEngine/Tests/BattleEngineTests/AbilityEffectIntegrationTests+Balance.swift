@@ -8,8 +8,7 @@ extension AbilityEffectIntegrationTests {
     @Test(arguments: [0, 1, 4], [false, true])
     func `Blackjack steals once for existing or newly applied Stun`(initialStun: Int, finishingHit: Bool) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 20, heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 }, dealOpeningHand: false,
-            appliesFightPacing: false,
+            enemyMaxHealth: 20, heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 },
         )
         if initialStun > 0 {
             battle.insertEffect(
@@ -55,9 +54,7 @@ extension AbilityEffectIntegrationTests {
                 $0.freezeDamageLeechChancePercent = 0.5
             }
         }
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         battle.rng = SeededRandomNumberGenerator(seed: seed)
         battle.roster.hero.currentHealth = 1
         _ = battle.resolveDamage(.doTTick(amount: 8, target: battle.enemy, keyword: keyword, sourceActorID: battle.hero.id))
@@ -65,7 +62,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `blessed aegis grants actor block heals lowest ally and deals holy damage`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         battle.roster.companion.currentHealth = 10
         let enemyBefore = battle.health(of: battle.enemy)
 
@@ -80,7 +77,7 @@ extension AbilityEffectIntegrationTests {
     }
 
     @Test func `blessed aegis holy damage does not grow with stored block`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 500, dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 500)
         DefensePoolEngine.set(8, on: battle.hero, in: &battle)
         let before = battle.health(of: battle.enemy)
         battle.performTestAction(.blessedAegis)
@@ -101,7 +98,7 @@ extension AbilityEffectIntegrationTests {
         profile.triggers.leechChancePercent = 0.25
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxHealth: 50, heroMaxMana: 10, heroMana: 0,
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         battle.roster.hero.currentHealth = 10
         _ = battle.resolveTestDamage(8, keyword: keyword, options: .effect(abilityHasLeech: alreadyLeeches))
@@ -115,8 +112,6 @@ extension AbilityEffectIntegrationTests {
                 $0.poisonDamageLeechChancePercent = 1
                 $0.freezeDamageLeechChancePercent = 1
             },
-            dealOpeningHand: false,
-            appliesFightPacing: false,
         )
         battle.roster.hero.currentHealth = 1
         _ = battle.resolveTestDamage(8, keyword: .holy, options: .reaction())

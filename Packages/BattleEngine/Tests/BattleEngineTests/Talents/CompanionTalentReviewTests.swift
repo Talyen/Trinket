@@ -10,9 +10,7 @@ struct CompanionTalentReviewTests {
         owner: BattleParticipant,
     ) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            enemyMaxHealth: 100,
             heroModifiers: CombatantTalentCatalog.profile(for: ["ranger_bleed_t1_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         if targetIsBleeding {
             battle.insertEffect(.bleed(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 2)
@@ -35,11 +33,8 @@ struct CompanionTalentReviewTests {
     @Test func `paralysis can stun when block absorbs a poison attack`() throws {
         var profile = CombatantTalentCatalog.profile(for: ["lizard_scout_poison_t3_1"])
         profile.triggers.poisonAttackStunChancePercent = 1
-        let attack = Ability(id: "poison-attack", name: "Poison Attack", tier: .basic, directDamage: 4, damageKeyword: .poison)
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionAbilities: [attack], enemyMaxHealth: 100,
-            companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        let attack = Ability.testAttack("Poison Attack", hits: .init(4, keyword: .poison))
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionAbilities: [attack], companionModifiers: profile)
         DefensePoolEngine.set(100, on: battle.enemy, in: &battle)
         let before = battle.roster.enemy.currentHealth
         battle.nextCardID += 1
@@ -53,7 +48,6 @@ struct CompanionTalentReviewTests {
     @Test func `seismic reversal retaliates when bear block breaks`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["bear_stun_t4_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         DefensePoolEngine.set(3, on: battle.companion, in: &battle)
         let enemyHealth = battle.roster.enemy.currentHealth
@@ -71,9 +65,7 @@ struct CompanionTalentReviewTests {
     @Test func `living archive grants thorns once per restoring action`() {
         var profile = CombatantTalentCatalog.profile(for: ["library_owl_health_t4_1"])
         profile.triggers.healthRestoreThornsChancePercent = 1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: profile, dealOpeningHand: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(companionModifiers: profile, appliesFightPacing: true)
         battle.roster.hero.currentHealth = 10
 
         _ = battle.resolution.beginAction(BattleActionContext(actor: battle.companion, in: battle), origin: .ability)
@@ -87,7 +79,6 @@ struct CompanionTalentReviewTests {
     @Test func `mans best friend redirects only the first fatal hit`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["golden_retriever_health_t2_2"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.hero.currentHealth = 5
         let companionHealth = battle.roster.companion.currentHealth
@@ -107,7 +98,7 @@ struct CompanionTalentReviewTests {
     @Test func `shared spoils restores the ally after a gold steal`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["lizard_scout_gold_t4_1"]),
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.roster.hero.currentHealth = 5
 
@@ -119,7 +110,6 @@ struct CompanionTalentReviewTests {
     @Test func `undying ember leeches only from phoenix burn during deaths door`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["phoenix_deathsdoor_t4_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.companion.currentHealth = 1
         battle.insertEffect(.deathsDoor, to: battle.companion, sourceID: battle.companion.id, remainingTurns: 2)

@@ -11,9 +11,7 @@ extension TalentCatalogRoundTripTests {
         profile.triggers.burnDamageVsPoisonedFlat = 100
         profile.damageDealtBonus = [.physical: 2, .burn: 100, .freeze: 100]
         profile.outgoingDamagePercent = 0.5
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         DefensePoolEngine.set(2, on: battle.enemy, in: &battle)
         battle.insertEffect(.poison(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         battle.rng = SeededRandomNumberGenerator(seed: seed)
@@ -23,9 +21,9 @@ extension TalentCatalogRoundTripTests {
         } else {
             #expect(keyword == nil)
         }
-        let events = battle.performTestAction(Ability(
-            id: "prismatic-pair", name: "Physical Pair", tier: .basic,
-            damageComponents: [DamageComponent(2), DamageComponent(2)], criticalChanceBonus: -1,
+        let events = battle.performTestAction(Ability.testAttack(
+            "Physical Pair", id: "prismatic-pair", criticalChanceBonus: -1,
+            hits: .init(2), .init(2),
         ))
         #expect(events.filter { $0.kind == .abilityDamage && $0.keyword == .physical }.map(\.amount) == [3, 5])
         let procs = events.filter { $0.kind == .abilityDamage && $0.abilityName == "Prismatic Edge" }
@@ -47,16 +45,14 @@ extension TalentCatalogRoundTripTests {
     func `Prismatic Edge shares its roll across elemental and Physical attack hits without chaining`(keyword: Keyword) {
         var profile = CombatantTalentCatalog.profile(for: ["wildcard_physical_t1_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         battle.rng = SeededRandomNumberGenerator(seed: 23)
         var expectedRNG = battle.rng
         #expect(BattleChance.succeeds(probability: 0.10, using: &expectedRNG))
         #expect(!Bool.random(using: &expectedRNG))
-        let events = battle.performTestAction(Ability(
-            id: "mixed-prismatic", name: "Mixed Pair", tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: keyword), DamageComponent(2)], criticalChanceBonus: -1,
+        let events = battle.performTestAction(Ability.testAttack(
+            "Mixed Pair", id: "mixed-prismatic", criticalChanceBonus: -1,
+            hits: .init(2, keyword: keyword), .init(2),
         ))
         let procs = events.filter { $0.kind == .abilityDamage && $0.abilityName == "Prismatic Edge" }
         #expect(procs.map(\.amount) == [2, 2])
@@ -69,15 +65,13 @@ extension TalentCatalogRoundTripTests {
     @Test func `Prismatic Edge cannot turn blocked attacks or ongoing damage into elemental hits`() {
         var profile = CombatantTalentCatalog.profile(for: ["wildcard_physical_t1_1"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         DefensePoolEngine.set(2, on: battle.enemy, in: &battle)
         battle.rng = SeededRandomNumberGenerator(seed: 23)
         var expectedRNG = battle.rng
-        _ = battle.performTestAction(Ability(
-            id: "blocked-prismatic", name: "Blocked Attack", tier: .basic,
-            damageComponents: [DamageComponent(2)], criticalChanceBonus: -1,
+        _ = battle.performTestAction(Ability.testAttack(
+            "Blocked Attack", id: "blocked-prismatic", criticalChanceBonus: -1,
+            hits: .init(2),
         ))
         #expect(battle.health(of: battle.enemy) == 100)
         let tick = battle.resolveTestDamage(2, keyword: .physical, options: .resolvedPeriodic)
@@ -90,19 +84,16 @@ extension TalentCatalogRoundTripTests {
     func `legacy conditional Physical bonus applies once even against both statuses`(burning: Bool, frozen: Bool) {
         var profile = CombatModifierProfile.withTriggers { $0.physicalAttackDamageVsBurningOrFrozenFlat = 1 }
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         if burning {
             battle.insertEffect(.burn(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
         }
         if frozen {
             battle.insertEffect(.controlMeter(.freeze, 20, 20), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 2)
         }
-        let events = battle.performTestAction(Ability(
-            id: "prismatic-test", name: "Physical Attack", tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .physical), DamageComponent(2, keyword: .physical)],
-            criticalChanceBonus: -1,
+        let events = battle.performTestAction(Ability.testAttack(
+            "Physical Attack", id: "prismatic-test", criticalChanceBonus: -1,
+            hits: .init(2, keyword: .physical), .init(2, keyword: .physical),
         ))
         #expect(battle.health(of: battle.enemy) == (burning || frozen ? 94 : 96))
         #expect(events.filter { $0.kind == .abilityDamage }.map(\.keyword) == [.physical, .physical])
@@ -122,7 +113,7 @@ extension TalentCatalogRoundTripTests {
             to: context.roster[defender].combatant,
             keyword: .physical,
             sourceActorID: context.enemy.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .flatNoncriticalHit,
         ) }
         let poison = defender == .hero && block < 4 ? 1 : 0
         #expect(before - battle.roster.enemy.currentHealth == 4 - block + poison)
@@ -135,7 +126,7 @@ extension TalentCatalogRoundTripTests {
             to: battle.roster[defender].combatant,
             keyword: .physical,
             sourceActorID: battle.enemy.id,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .flatNoncriticalHit,
         )
         #expect(talentPoints(.poison, on: .enemy, in: battle) == (defender == .hero ? 1 : 0))
     }
@@ -145,12 +136,7 @@ extension TalentCatalogRoundTripTests {
         var battle = capstoneBattle(companion: ["lizard_scout_poison_t1_2"])
         DefensePoolEngine.set(block, on: battle.enemy, in: &battle)
         let before = battle.roster.enemy.currentHealth
-        _ = battle.resolveTestDamage(
-            1,
-            from: .enemy,
-            to: .companion,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        _ = battle.resolveTestDamage(1, from: .enemy, to: .companion, options: .flatNoncriticalHit)
         #expect(before - battle.roster.enemy.currentHealth == (block == 0 ? 1 : 0))
         #expect(talentPoints(.poison, on: .enemy, in: battle) == (block == 0 ? 1 : 0))
         #expect(talentPoints(.shield, on: .enemy, in: battle) == max(0, block - 1))

@@ -22,7 +22,7 @@ struct MerchantsFavorTests {
         #expect(battle.gold == 0)
 
         let events = try play(
-            Ability(id: "winner", name: "Winner", tier: .basic, directDamage: 100), owner: owner, in: &battle,
+            Ability.testAttack("Winner", hits: .init(100)), owner: owner, in: &battle,
         )
         let expected = min(7, differentCards + 1)
         #expect(battle.gold == expected)
@@ -40,7 +40,7 @@ struct MerchantsFavorTests {
                 battle.roster.hero.currentHealth = 0
             }
             _ = try play(
-                Ability(id: "partner-winner", name: "Winner", tier: .basic, directDamage: 100),
+                Ability.testAttack("Winner", id: "partner-winner", hits: .init(100)),
                 owner: .companion, in: &battle,
             )
             #expect(battle.gold == 0)
@@ -81,7 +81,6 @@ struct MerchantsFavorTests {
         return BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: owner == .hero ? profile : .zero,
             companionModifiers: owner == .companion ? profile : .zero,
-            dealOpeningHand: false, appliesFightPacing: false,
         )
     }
 

@@ -1,17 +1,15 @@
 """Routine laptop verification cannot start compiled or simulator workloads."""
 from __future__ import annotations
 
-import tempfile
 import json
 import sys
 from pathlib import Path
-from script_test_support import ROOT, ScriptRegressionTestCase, run_captured
+from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, temporary_path
 
 
 class VerificationPolicyTests(ScriptRegressionTestCase):
     def test_playthrough_refuses_local_work_before_simulator_preparation(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             (scripts / 'lib').mkdir(parents=True)
             for name in ('playthrough-sweep.sh', 'lib/verification-policy.sh'):
@@ -85,8 +83,7 @@ class VerificationPolicyTests(ScriptRegressionTestCase):
         self.assertEqual(result.stdout.splitlines()[-2:], ['-jobs', '2'])
 
     def test_common_entrypoints_defer_before_resource_setup_and_preserve_arguments(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             (scripts / 'lib').mkdir(parents=True)
             for name in ('build.sh', 'test.sh', 'test-package.sh', 'run-simulator.sh', 'install-device.sh', 'build-for-testing.sh', 'player-coverage.sh',

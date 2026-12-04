@@ -18,11 +18,9 @@ struct EffectHandlersApplyStatusTests {
     private func `cleanse removes selected debuffs and preserves buffs`(
         effect: Effect, stacks: [ActiveEffect], remaining: [ActiveEffect], feedback: Set<Keyword>?,
     ) {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         battle.seedActiveEffects(stacks, for: battle.hero)
-        let outcome = EffectHandlersTestSupport.dispatch(
-            effect, battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(effect)
         #expect(outcome.didApply)
         #expect(battle.activeEffects(of: battle.hero) == remaining)
         if let feedback {
@@ -38,11 +36,9 @@ struct EffectHandlersApplyStatusTests {
     private func `purge removes selected buffs and emits per-keyword feedback`(
         effect: Effect, stacks: [ActiveEffect], remaining: [ActiveEffect], feedback: Set<Keyword>,
     ) {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         battle.seedActiveEffects(stacks, for: battle.enemy)
-        let outcome = EffectHandlersTestSupport.dispatch(
-            effect, target: battle.enemy, battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(effect, target: battle.enemy)
         #expect(outcome.didApply)
         #expect(battle.activeEffects(of: battle.enemy) == remaining)
         let events = outcome.events.filter { $0.effectKind == .purgeApplied }
@@ -52,13 +48,11 @@ struct EffectHandlersApplyStatusTests {
 
     @Test(arguments: [false, true])
     func `random removal removes one eligible effect`(purge: Bool) {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         let target = purge ? battle.enemy : battle.hero
         let stacks = purge ? [Self.block, Self.thorns] : [Self.poison, Self.burn]
         battle.seedActiveEffects(stacks, for: target)
-        let outcome = EffectHandlersTestSupport.dispatch(
-            purge ? .purgeRandom : .cleanseRandom, target: target, battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(purge ? .purgeRandom : .cleanseRandom, target: target)
         #expect(outcome.didApply)
         let remaining = battle.activeEffects(of: target)
         #expect(remaining.count == 1)
@@ -75,11 +69,7 @@ struct EffectHandlersApplyStatusTests {
             heroModifiers: warded,
             dealOpeningHand: false,
         )
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .damageReductionFlat(2, 2),
-            source: battle.enemy,
-            battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.damageReductionFlat(2, 2), source: battle.enemy)
         try #expect(!outcome.didApply)
         try #expect(!battle.activeEffects(of: battle.hero).contains(where: \.effect.isRemovableDebuff))
     }

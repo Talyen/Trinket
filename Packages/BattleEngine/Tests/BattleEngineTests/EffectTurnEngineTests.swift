@@ -36,6 +36,7 @@ struct EffectTurnEngineTests {
             companion: CombatantFixtures.combatant(id: "companion", role: .companion, maxHealth: 50),
             enemy: CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 50),
             enemyEffects: enemyEffects, heroHealth: heroHP, enemyHealth: enemyHP,
+            appliesFightPacing: true,
         )
     }
 

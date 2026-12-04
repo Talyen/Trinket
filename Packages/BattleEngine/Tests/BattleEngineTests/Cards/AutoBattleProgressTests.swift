@@ -4,7 +4,7 @@ import TrinketContentTestSupport
 
 struct AutoBattleProgressTests {
     @Test func `progress survives healing within a command and expires only after thirty quiet rounds`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(enemy: CombatantFixtures.passiveEnemy(maxHealth: 100))
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         var progress = AutoBattleProgress(in: battle)
         battle.turnCount = 1
         battle.roster.enemy.currentHealth = 50
@@ -36,7 +36,9 @@ struct AutoBattleProgressTests {
     }
 
     @Test func `even one Health of progress allows a long battle to continue`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(enemy: CombatantFixtures.passiveEnemy(maxHealth: Int.max))
+        var battle = BattleStateTestFactory.makeMinimalBattle(
+            enemy: CombatantFixtures.passiveEnemy(maxHealth: Int.max), appliesFightPacing: true,
+        )
         var progress = AutoBattleProgress(in: battle)
         for round in 1 ... 300 {
             battle.turnCount = round

@@ -505,9 +505,7 @@ struct BattleSessionAutoBattleTests {
         session.endBattle()
         let (nextConfiguration, _) = BattleRunConfigurationTestSupport.make(
             rngSeed: CombatantFixtures.deterministicBattleSeedVariant(1),
-            hero: firstConfiguration.hero.combatant,
-            companion: firstConfiguration.companion.combatant,
-            enemy: firstConfiguration.enemy,
+            party: (firstConfiguration.hero.combatant, firstConfiguration.companion.combatant, firstConfiguration.enemy),
         )
         #expect(session.activate(nextConfiguration))
 
@@ -533,9 +531,7 @@ struct BattleSessionAutoBattleTests {
         let party = BattlePartyFixtures.quickWinParty(enemyMaxHealth: 100)
         let (nextConfiguration, _) = BattleRunConfigurationTestSupport.make(
             rngSeed: CombatantFixtures.deterministicBattleSeedVariant(2),
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
         )
         #expect(session.activate(nextConfiguration))
         #expect(session.isAutoBattleEnabled)

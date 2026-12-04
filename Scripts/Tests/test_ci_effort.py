@@ -9,7 +9,7 @@ from unittest.mock import patch
 import subprocess
 import sys
 
-from script_test_support import ROOT, load_script, write_json
+from script_test_support import ROOT, load_script, write_json, temporary_path
 
 REUSE = load_script('ci_reuse_test', 'ci-reuse.py')
 RETRY = load_script('ci_retry_test', 'ci_ui_retry.py')
@@ -25,8 +25,7 @@ class CIEffortTests(unittest.TestCase):
         self.assertEqual({case.split('/')[0] for case in cases}, set(suites))
 
     def test_retry_discovery_includes_inherited_attributed_and_reindented_cases(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             support = root / 'Support'
             support.mkdir()
             (support / 'Base.swift').write_text('''
@@ -54,8 +53,7 @@ class CIEffortTests(unittest.TestCase):
             self.assertEqual(RETRY.expected_cases(['FlowTests/testInherited'], root), ['FlowTests/testInherited'])
 
     def test_retry_discovery_fails_closed_for_unknown_inheritance_and_conditionals(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             source = root / 'Cases.swift'
             for content in (
                 'class FlowTests: ExternalBase { func testCase() {} }',
@@ -69,8 +67,7 @@ class CIEffortTests(unittest.TestCase):
                     self.assertEqual(RETRY.expected_cases(['FlowTests'], root), [])
 
     def test_worktree_inventory_retries_only_timeout_and_never_caches_missing_ownership(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / '.git').mkdir()
             listing = b'worktree ' + os.fsencode(root) + b'\0\0'
             for recovers in (True, False):
@@ -296,8 +293,7 @@ class CIEffortTests(unittest.TestCase):
             self.assertEqual(RETRY.failed_cases(original, report, evidence, ['BattleTests']), [])
 
     def test_recovery_requires_matching_successful_retry_and_keeps_original_failure(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             original, report, evidence = self.retry_fixture(root)
             retry_bundle = root / 'retry.xcresult'
             retry_bundle.mkdir()
@@ -342,8 +338,7 @@ class CIEffortTests(unittest.TestCase):
             self.assertFalse(RETRY.recovery_valid(original, report))
 
     def test_wrapper_retries_only_failed_case_and_aggregate_recognizes_coverage(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             results = root / 'TestResults'
             results.mkdir()
             original, report, evidence = self.retry_fixture(results)

@@ -11,9 +11,7 @@ struct BattleSessionRetreatTests {
     func `retreat freezes progress and immediately presents defeat`(remainingHealth: Int) throws {
         let session = BattleSession(outcomePresentationDelayOverride: 60)
         let (configuration, presentation) = BattleRunConfigurationTestSupport.make(
-            hero: CombatantFixtures.passiveHero(),
-            companion: CombatantFixtures.passiveCompanion(),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            party: (CombatantFixtures.passiveHero(), CombatantFixtures.passiveCompanion(), CombatantFixtures.passiveEnemy()),
             heroExperienceAward: 100,
             companionExperienceAward: 60,
         )

@@ -16,7 +16,6 @@ extension BattleTurnEngineTests {
         )
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyAbilities: [ability], companionModifiers: .withTriggers { $0.negateFirstEnemyAttack = true },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.rng = try BattleTestFixtures.rngSelectingOutcome(ability, in: battle, actor: .enemy) {
             $0.dealsCombatDamage == attacks
@@ -37,7 +36,6 @@ extension BattleTurnEngineTests {
                 $0.negateFirstEnemyAttack = true
                 $0.swapAndDodgeForHeroChance = 1
             },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.insertEffect(.poison(2), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
 
@@ -53,7 +51,6 @@ extension BattleTurnEngineTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyAbilities: [control == nil ? .block : .slash],
             heroModifiers: CombatantTalentCatalog.profile(for: ["ranger_bleed_t3_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.insertEffect(.bleed(2), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 3)
         if let control {

@@ -13,10 +13,10 @@ struct CombatFeedbackBurstTests {
         let kind: ActionEvent.Kind = healing ? .effect(.instantHeal) : .abilityDamage
         let keyword: Keyword = healing ? .health : .physical
         lane.record([
-            BattleSessionTestSupport.makeActionEvent(id: 1, kind: kind, amount: Int.max, keyword: keyword),
+            ActionEvent.fixture(1, kind, amount: Int.max, keyword: keyword),
         ], at: start)
         lane.record([
-            BattleSessionTestSupport.makeActionEvent(id: 2, kind: kind, amount: Int.max, keyword: keyword),
+            ActionEvent.fixture(2, kind, amount: Int.max, keyword: keyword),
         ], at: start.addingTimeInterval(0.1))
 
         let item = try #require(lane.activeItems.first)
@@ -136,10 +136,10 @@ struct CombatFeedbackBurstTests {
         let start = Date.now.addingTimeInterval(10)
         let keywords: [Keyword] = [.physical, .burn, .freeze, .poison]
         lane.record(keywords.enumerated().map { index, keyword in
-            BattleSessionTestSupport.makeActionEvent(id: index + 1, kind: .abilityDamage, amount: 3, keyword: keyword)
+            ActionEvent.fixture(index + 1, .abilityDamage, amount: 3, keyword: keyword)
         }, at: start)
         lane.record(
-            [BattleSessionTestSupport.makeActionEvent(id: 5, kind: .abilityDamage, amount: 4, keyword: .physical)],
+            [ActionEvent.fixture(5, .abilityDamage, amount: 4)],
             at: start.addingTimeInterval(0.1),
         )
         #expect(visible(lane).count == 4)

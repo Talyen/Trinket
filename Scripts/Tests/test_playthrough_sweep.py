@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from script_test_support import load_script, write_json
+from script_test_support import load_script, write_json, temporary_path
 
 MODULE = load_script("playthrough_sweep", "playthrough_sweep.py")
 
@@ -61,8 +61,7 @@ class PlaythroughSweepTests(unittest.TestCase):
             self.assertTrue(all(row['exitCode'] == 124 for row in failed))
 
     def test_stalled_batch_stops_owned_worker_at_the_current_career_deadline(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             folder = root / 'batch'
             folder.mkdir()
             (folder / 'active-career.txt').write_text('0')
@@ -126,8 +125,7 @@ class PlaythroughSweepTests(unittest.TestCase):
                     self.assertEqual(row['seed'] % 2 == 0, report['policy'] == 'random-v1')
 
     def test_worker_configuration_relocates_products_and_passes_request(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             template = root / "template.xctestrun"
             template.write_bytes(plistlib.dumps({"TestConfigurations": [{"TestTargets": [{
                 "TestBundlePath": "__TESTROOT__/Debug/bundle.xctest"}]}]}))
@@ -314,8 +312,7 @@ class PlaythroughSweepTests(unittest.TestCase):
 class CrashBoundaryTests(unittest.TestCase):
     def test_each_boundary_archives_inputs_before_recovery_and_missing_marker_fails(self):
         for missing_cloud_marker in (False, True):
-            with tempfile.TemporaryDirectory() as temporary:
-                root = Path(temporary)
+            with temporary_path() as root:
                 products = root / 'products'
                 products.mkdir()
                 (products / 'tests.xctestrun').write_bytes(b'fixture')

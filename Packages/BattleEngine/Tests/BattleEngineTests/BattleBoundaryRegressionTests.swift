@@ -7,10 +7,12 @@ import TrinketCore
 
 struct BattleBoundaryRegressionTests {
     @Test func `combined Companion draw bonuses saturate and draw only available cards`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: .withTriggers {
-            $0.companionCardsPerTurn = Int.max
-            $0.companionCardsEveryOtherTurn = 1
-        }, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle(
+            heroModifiers: .withTriggers {
+                $0.companionCardsPerTurn = Int.max
+                $0.companionCardsEveryOtherTurn = 1
+            },
+        )
         battle.companionDeck = CombatDeck(abilities: [.slash, .block])
 
         let events = battle.recordingEvents { battle in await CombatTriggerEngine.atPlayerTurnStart(in: &battle) }
@@ -77,7 +79,7 @@ struct BattleBoundaryRegressionTests {
         if prepared {
             battle.roster.mutateRuntime(for: battle.hero) { $0.talents.pending.nextManaEmpowerDiscount = Int.max }
         }
-        let ability = Ability(id: "burn", name: "Burn", tier: .basic, directDamage: 1, damageKeyword: .burn)
+        let ability = Ability.testAttack("Burn", hits: .init(1, keyword: .burn))
         var budget = ManaEmpowermentBudget(ability: ability, actor: battle.hero, in: battle)
         let nextPayment = budget.nextPayment()
         let payment = try #require(nextPayment)
@@ -120,7 +122,7 @@ struct BattleBoundaryRegressionTests {
     @Test func `maximum Mana at capacity emits no restoration feedback`() {
         var battle = makeBattle(profile: CombatModifierProfile(maximumManaBonus: Int.max))
         battle.roster.mutateRuntime(for: battle.hero) { $0.currentMana = Int.max }
-        let outcome = EffectHandlersTestSupport.dispatch(.maximumManaBonus(1), battle: &battle)
+        let outcome = battle.applyTestEffect(.maximumManaBonus(1))
         #expect(!outcome.events.contains { $0.effectKind == .resourceGain })
         #expect(battle.mana(of: battle.hero) == Int.max)
     }
@@ -186,7 +188,7 @@ struct BattleBoundaryRegressionTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxMana: Int.max),
             companion: CombatantFixtures.passiveCompanion(maxMana: Int.max),
-            enemy: CombatantFixtures.passiveEnemy(), heroMana: 0, companionMana: 0, appliesFightPacing: false,
+            heroMana: 0, companionMana: 0,
         )
         let ability = Ability(
             id: "party-mana", name: "Party Mana", tier: .skill,
@@ -220,7 +222,7 @@ struct BattleBoundaryRegressionTests {
 
     @Test func `large Focused bonuses safely publish their percentage and details`() throws {
         var battle = makeBattle(profile: .zero)
-        let outcome = EffectHandlersTestSupport.dispatch(.criticalChanceBonus(1e20, 2), battle: &battle)
+        let outcome = battle.applyTestEffect(.criticalChanceBonus(1e20, 2))
         let event = try #require(outcome.events.first { $0.effectKind == .criticalChanceApplied })
         #expect(event.amount == Int.max)
         let locale = Locale(identifier: "en")
@@ -314,8 +316,8 @@ struct BattleBoundaryRegressionTests {
 
     private func makeBattle(profile: CombatModifierProfile) -> BattleState {
         BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20, maxMana: 4),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 20), heroModifiers: profile, appliesFightPacing: false,
+            hero: CombatantFixtures.passiveHero(maxMana: 4),
+            enemy: CombatantFixtures.passiveEnemy(maxHealth: 20), heroModifiers: profile,
         )
     }
 }

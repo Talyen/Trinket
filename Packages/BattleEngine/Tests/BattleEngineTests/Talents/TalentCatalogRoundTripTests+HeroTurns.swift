@@ -8,7 +8,8 @@ extension TalentCatalogRoundTripTests {
         var profile = CombatantTalentCatalog.profile(for: ["golden_retriever_health_t1_2"])
         profile.triggers.healthRestoreDrawChancePercent = 1
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionAbilities: [.bash, .fangs], companionModifiers: profile, dealOpeningHand: false,
+            companionAbilities: [.bash, .fangs], companionModifiers: profile,
+            appliesFightPacing: true,
         )
         battle.companionDeck = CombatDeck(abilities: [.bash, .fangs])
         battle.roster.hero.currentHealth = 10
@@ -104,9 +105,7 @@ extension TalentCatalogRoundTripTests {
     @Test func `shared current empowers the companion's next attack`() {
         var battle = capstoneBattle(hero: ["druid_mana_t3_1"])
         var ability = Ability.kindling
-        CombatExecutor.run { await BattleTurnEngine.spendManaToEmpowerBurnOrFreezeIfNeeded(
-            for: &ability, actor: battle.hero, context: &battle,
-        ) }
+        battle.empowerTestCard(&ability)
         #expect(battle.roster.companion.talents.pending.cardDamageBonus == 3)
         let hit = battle.resolveTestDamage(3, from: .companion, options: DamageOperation.attack(
             tier: .basic, scaling: .items, accuracy: .unavoidable, abilityCriticalChanceBonus: -1,

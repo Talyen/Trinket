@@ -6,10 +6,7 @@ import TrinketCore
 struct ManaEmpowermentLifetimeTests {
     @Test func `completed empowerment cannot strengthen a later reaction`() {
         var battle = makeBattle()
-        let ability = Ability(
-            id: "empowered-burn", name: "Empowered Burn", tier: .basic,
-            directDamage: 2, damageKeyword: .burn, criticalChanceBonus: -1,
-        )
+        let ability = Ability.testAttack("Empowered Burn", criticalChanceBonus: -1, hits: .init(2, keyword: .burn))
         let events = battle.performTestAction(ability, from: .companion)
         #expect(events.filter { $0.kind == .abilityDamage }.map(\.amount) == [12])
 
@@ -23,10 +20,7 @@ struct ManaEmpowermentLifetimeTests {
         if repeats {
             battle.insertEffect(.playNextCardTwice, to: battle.companion, sourceID: battle.companion.id, remainingTurns: 0)
         }
-        let nested = Ability(
-            id: "nested-hit", name: "Nested Hit", tier: .basic,
-            directDamage: 2, criticalChanceBonus: -1,
-        )
+        let nested = Ability.testAttack("Nested Hit", criticalChanceBonus: -1, hits: .init(2))
         battle.companionDeck = CombatDeck(abilities: [nested])
         let ability = Ability(
             id: "nested-empowered-burn", name: "Nested Empowered Burn", tier: .skill,
@@ -55,7 +49,7 @@ struct ManaEmpowermentLifetimeTests {
                 $0.manaEmpowerDamageMultiplier = 2
                 $0.manaEmpowerBurnFreezeDamageMultiplier = 2
                 $0.empoweredSkillEchoes = echoes
-            }, dealOpeningHand: false, appliesFightPacing: false,
+            },
         )
     }
 }

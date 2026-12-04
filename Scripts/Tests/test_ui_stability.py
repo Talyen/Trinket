@@ -11,7 +11,7 @@ import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
-from script_test_support import ROOT, load_script, run_captured
+from script_test_support import ROOT, load_script, run_captured, temporary_path
 
 PROFILE = load_script('stable_ui_profile', 'ci-ui-profile.py')
 DIAGNOSTIC = load_script('stable_ui_diagnostic', 'ci-diagnostic-ui.py')
@@ -98,8 +98,7 @@ printf '%s\\n' "${XCODEBUILD_ARGS[@]}"
         self.assertEqual(environment['RESULTS_DIR'], '/exact-evidence')
 
     def test_unfinished_localization_bundle_is_skipped_and_complete_bundle_still_exports(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             results = root / 'results'
             incomplete = results / 'interrupted.xcresult'
             complete = results / 'completed.xcresult'

@@ -6,8 +6,8 @@ import TrinketCore
 
 struct PlayPolicyTests {
     @Test func `tie rotation changes equal choices without overriding a better or finishing card`() throws {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 100, dealOpeningHand: false)
-        let ability = Ability(id: "equal", name: "Equal", tier: .basic, directDamage: 2)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(appliesFightPacing: true)
+        let ability = Ability.testAttack("Equal", hits: .init(2))
         let first = BattleCardCombatEngine.deal(ability, owner: .hero, context: &battle)
         let second = BattleCardCombatEngine.deal(ability, owner: .hero, context: &battle)
         let before = battle
@@ -18,7 +18,7 @@ struct PlayPolicyTests {
         var afterRNG = battle.rng
         #expect(previousRNG.next() == afterRNG.next())
         let stronger = BattleCardCombatEngine.deal(
-            Ability(id: "stronger", name: "Stronger", tier: .basic, directDamage: 5), owner: .hero, context: &battle,
+            Ability.testAttack("Stronger", hits: .init(5)), owner: .hero, context: &battle,
         )
         #expect(PlayPolicy.greedy.preferredPlayableCard(in: battle, tieBreakOffset: 1)?.id == stronger.id)
         battle.roster.enemy.currentHealth = 2
@@ -29,9 +29,9 @@ struct PlayPolicyTests {
     }
 
     @Test func `setup policy prefers new Poison over leftmost chip`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 40, dealOpeningHand: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(enemyMaxHealth: 40, appliesFightPacing: true)
         _ = BattleCardCombatEngine.deal(
-            Ability(id: "chip", name: "Chip", tier: .basic, directDamage: 2), owner: .hero, context: &battle,
+            Ability.testAttack("Chip", hits: .init(2)), owner: .hero, context: &battle,
         )
         let preferred = BattleCardCombatEngine.deal(
             Ability(id: "envenom", name: "Envenom", tier: .basic, effects: [.poison(4)]), owner: .hero, context: &battle,
@@ -44,7 +44,7 @@ struct PlayPolicyTests {
         battle.roster.hero.currentHealth = battle.roster.hero.maxHealth
         battle.insertEffect(.onHitDamage(.burn, 2), to: battle.enemy, sourceID: battle.enemy.id, remainingTurns: 0)
         let chip = BattleCardCombatEngine.deal(
-            Ability(id: "chip", name: "Chip", tier: .basic, directDamage: 8), owner: .hero, context: &battle,
+            Ability.testAttack("Chip", hits: .init(8)), owner: .hero, context: &battle,
         )
         let setup = BattleCardCombatEngine.deal(
             Ability(id: "setup", name: "Setup", tier: .basic, effects: [.burn(2)]),
@@ -94,12 +94,12 @@ struct PlayPolicyTests {
     }
 
     @Test func `guaranteed random lethal avoids a companion lost to thorns`() throws {
-        let unsafeStrike = Ability(id: "unsafe-strike", name: "Unsafe Strike", tier: .basic, directDamage: 2, damageKeyword: .stun)
+        let unsafeStrike = Ability.testAttack("Unsafe Strike", hits: .init(2, keyword: .stun))
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.cinderbloom],
             companionAbilities: [unsafeStrike],
             enemyMaxHealth: 3,
-            dealOpeningHand: false,
+            appliesFightPacing: true,
         )
         battle.roster.companion.currentHealth = 1
         battle.roster.companion.hasConsumedDeathsDoor = true
@@ -124,7 +124,8 @@ struct PlayPolicyTests {
 
     @Test func `Auto Battle does not mistake blocked damage for a finishing hit`() throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [.slash, .heal], enemyMaxHealth: 3, dealOpeningHand: false,
+            heroAbilities: [.slash, .heal], enemyMaxHealth: 3,
+            appliesFightPacing: true,
         )
         battle.roster.hero.currentHealth = 1
         DefensePoolEngine.set(3, on: battle.enemy, in: &battle)

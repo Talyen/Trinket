@@ -2,61 +2,30 @@ import Foundation
 import TrinketCore
 
 enum MysteryEventPool {
-    static let all: [MysteryEvent] = [
-        manaBerries,
-        enchantedSpring,
-        fungalGrotto,
-        wisdomTree,
-        fairyRing,
-        ancientAltar,
-        hiddenCache,
-        overgrownTemple,
-        abandonedStudy,
-        mysteriousTome,
-        crystalGeode,
-        meteoriteCrash,
-        forgottenHoard,
-        sacredGrove,
-        mountainPass,
-        murkyPond,
-        necromancersOffer,
-        medicinalHerbGarden,
-        crystalGarden,
-        huntersLodge,
-        roadsideCenser,
-        thePhoenix,
-        theWolf,
-        corruptionAltar,
-    ]
+    static let all = nonAltarEvents + [corruptionAltar]
 
     static func makeEvent(
         id: String,
         title: String,
         narrative: String,
-        artID: String?,
+        artID: String? = nil,
         choices: [(id: String, label: String, effects: [MysteryEffect])],
     ) -> MysteryEvent {
         MysteryEvent(
             id: id,
             title: title,
             narrative: narrative,
-            artID: artID,
+            artID: artID ?? "mystery-\(id)",
             choices: choices.map { MysteryChoice(id: $0.id, label: $0.label, effects: $0.effects) },
         )
     }
 
-    static func item(
-        _ baseTypeID: String,
-        trinkets: Set<String> = [],
-        uniques: Set<String> = [],
-        guaranteedAffixIDs: [String] = [],
-    ) -> MysteryEffect {
-        .gainItem(MysteryItemPool(
-            baseTypeID: baseTypeID,
-            trinketIDs: trinkets,
-            uniqueIDs: uniques,
-            guaranteedAffixIDs: guaranteedAffixIDs,
-        ))
+    static func lootChoice(
+        _ id: String, _ label: String, base: String, bonus: MysteryEffect,
+        trinkets: Set<String> = [], uniques: Set<String> = [], guaranteedAffixIDs: [String] = [],
+    ) -> (id: String, label: String, effects: [MysteryEffect]) {
+        let pool = MysteryItemPool(baseTypeID: base, trinketIDs: trinkets, uniqueIDs: uniques, guaranteedAffixIDs: guaranteedAffixIDs)
+        return (id, label, [.gainItem(pool), bonus])
     }
 
     static let corruptionAltarID = "corruption-altar"
@@ -81,8 +50,6 @@ enum MysteryEventPool {
     static func event(matching id: String) -> MysteryEvent? {
         eventsByID[id]
     }
-
-    private static let nonAltarEvents: [MysteryEvent] = all.filter { $0.id != corruptionAltarID }
 
     static func pickMysteryEvent(
         context: MysteryEventPickContext,

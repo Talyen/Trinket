@@ -72,7 +72,7 @@ struct ControlMeterIntegrationTests {
     }
 
     @Test func `stun damage builds meter triggers and skips next action`() throws {
-        let ability = Ability(id: "test-stun", name: "Test Stun", tier: .basic, directDamage: 1, damageKeyword: .stun)
+        let ability = Ability.testAttack("Test Stun", hits: .init(1, keyword: .stun))
         var battle = makeControlBattle(
             heroAbilities: [ability],
             enemyMaxHealth: 5,
@@ -143,7 +143,7 @@ struct ControlMeterIntegrationTests {
 
     @Test(arguments: [(Keyword.freeze, 2), (.stun, 1)])
     func `shatter and dazed apply during control status linger`(keyword: Keyword, bonus: Int) throws {
-        let jab = Ability(id: "jab", name: "Jab", tier: .basic, directDamage: 1)
+        let jab = Ability.testAttack("Jab", hits: .init(1))
         var triggers = CombatTraitTriggers()
         if keyword == .freeze {
             triggers.damageWhileTargetFrozenBonus = bonus
@@ -238,13 +238,7 @@ struct ControlMeterIntegrationTests {
             ],
         )
 
-        let outcome = EffectHandlersTestSupport.dispatch(
-            .controlMeter(keyword, 20, 10),
-            ability: .slash,
-            source: battle.enemy,
-            target: battle.hero,
-            battle: &battle,
-        )
+        let outcome = battle.applyTestEffect(.controlMeter(keyword, 20, 10), ability: .slash, source: battle.enemy)
 
         try #expect(outcome.didApply)
         try #expect(battle.hand.cards.map(\.ability.id) == [Ability.bash.id, Ability.fangs.id])

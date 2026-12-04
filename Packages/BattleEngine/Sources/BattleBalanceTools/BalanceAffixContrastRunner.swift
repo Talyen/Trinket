@@ -82,24 +82,16 @@ enum BalanceAffixContrastRunner {
                 )
             },
             primes: { _ in (tier: 800021, pair: 151) },
-            makePair: { focus, tier, pairIndex, seed in
-                makePairSetup(
-                    focus: focus,
-                    tier: tier,
-                    pairIndex: pairIndex,
-                    context: context,
-                    pairSeed: seed,
-                )
-            },
+            makePair: makePair,
         )
     }
 
-    private static func makePairSetup(
+    private static func makePair(
         focus: Focus,
         tier: SimulationPowerTier,
         pairIndex: Int,
-        context: BalanceContrastContext,
         pairSeed: UInt64,
+        context: BalanceContrastContext,
     ) -> BalanceContrastSupport.Pair {
         var base = BalanceContrastSupport.sampleBasePair(
             owner: focus.owner,

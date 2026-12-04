@@ -38,12 +38,12 @@ struct AshenVitalityActionPreparationTests {
         let target = battle.enemy
         battle.insertEffect(.evadeNextHit, to: actor, sourceID: actor.id, remainingTurns: 0)
 
-        let result = battle.recordingResult { context in context.resolveTestDamage(
+        let result = battle.recordTestDamage(
             3,
             from: .enemy,
             to: .companion,
             options: .attack(tier: .basic, abilityCriticalChanceBonus: -1),
-        ) }
+        )
 
         #expect(result.value.flags.contains(.dodged))
         #expect(result.events.filter { $0.kind == .abilityDamage && $0.abilityID == basic.id }.map(\.amount) == [4, 4])
@@ -58,7 +58,7 @@ struct AshenVitalityActionPreparationTests {
         profile.triggers.onDodgeCounterBasicAttack = countersAfterDodge
         return BattleStateTestFactory.makeBattle(
             companion: CombatantFixtures.passiveCompanion(abilities: [basic]),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            enemy: CombatantFixtures.passiveEnemy(),
             companionModifiers: profile,
             enemyModifiers: CombatModifierProfile.withTriggers { $0.dodgeChanceBonus = -1 },
             dealOpeningHand: false, appliesFightPacing: false,

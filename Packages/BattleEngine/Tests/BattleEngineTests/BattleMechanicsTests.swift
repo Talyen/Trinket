@@ -13,7 +13,7 @@ struct BattleMechanicsTests {
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 10),
             heroEffects: [ActiveEffect(id: 1, effect: .thorns(1), remainingTurns: 0)],
             heroHealth: 1, companionHealth: 0, enemyHealth: 1,
-            heroModifiers: gold, companionModifiers: gold, appliesFightPacing: false,
+            heroModifiers: gold, companionModifiers: gold,
         )
         battle.roster.mutateRuntime(for: battle.hero) { $0.hasConsumedDeathsDoor = true }
 
@@ -52,6 +52,7 @@ struct BattleMechanicsTests {
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 10),
             companionHealth: 0, enemyHealth: 0,
             companionModifiers: gold,
+            appliesFightPacing: true,
         )
 
         battle.appendDefeatMilestonesIfNeeded()
@@ -61,7 +62,7 @@ struct BattleMechanicsTests {
     }
 
     @Test func `advancing a copied battle expires talent bonuses without changing the original`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle()
+        var battle = BattleStateTestFactory.makeMinimalBattle(appliesFightPacing: true)
         battle.roster.hero.talents.battle.damageBonus = 2
         battle.roster.hero.talents.pending.nextAttackHolyBonus = 4
         battle.roster.hero.talents.turn.cleansedKeywordProtection = [.burn]
@@ -106,6 +107,7 @@ struct BattleMechanicsTests {
             companion: CombatantFixtures.combatant(id: "companion", role: .companion),
             enemy: CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 30),
             enemyEffects: [ActiveEffect(id: 2, effect: .marked(bonus, 6), remainingTurns: 6, sourceActorID: "hero")],
+            appliesFightPacing: true,
         )
         if block == 0 {
             let dot = context.resolveDamage(.doTTick(amount: 3, target: context.enemy, keyword: .burn, sourceActorID: context.hero.id))
@@ -130,12 +132,7 @@ struct BattleMechanicsTests {
     }
 
     @Test func `next strike critical guarantees crit and consumes`() throws {
-        let ability = Ability(
-            id: "test-crit-strike",
-            name: "Test Crit Strike",
-            tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .physical)],
-        )
+        let ability = Ability.testAttack("Test Crit Strike", hits: .init(2, keyword: .physical))
         let hero = CombatantFixtures.combatant(id: "hero", role: .hero, abilities: [ability])
         let companion = CombatantFixtures.combatant(id: "companion", role: .companion)
         let enemy = CombatantFixtures.combatant(id: "enemy", role: .enemy, maxHealth: 100)
@@ -144,6 +141,7 @@ struct BattleMechanicsTests {
             companion: companion,
             enemy: enemy,
             heroEffects: [ActiveEffect(id: 1, effect: .nextStrikeCritical, remainingTurns: 0)],
+            appliesFightPacing: true,
         )
         let events = context.recordingEvents { context in await BattleTurnEngine.performAction(
             ability: ability,
@@ -169,7 +167,6 @@ struct BattleMechanicsTests {
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 30),
             heroEffects: [ActiveEffect(id: 1, effect: .shield(.block, 1), remainingTurns: 0)],
             enemyModifiers: venom,
-            appliesFightPacing: false,
         )
 
         // The strip lands before absorption, so a packet larger than the
@@ -184,7 +181,6 @@ struct BattleMechanicsTests {
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 30),
             heroEffects: [ActiveEffect(id: 1, effect: .shield(.block, 10), remainingTurns: 0)],
             enemyModifiers: venom,
-            appliesFightPacing: false,
         )
 
         let stopped = absorbed.resolveTestDamage(3, from: .enemy, to: .hero, keyword: .poison, options: .attack(accuracy: .unavoidable))

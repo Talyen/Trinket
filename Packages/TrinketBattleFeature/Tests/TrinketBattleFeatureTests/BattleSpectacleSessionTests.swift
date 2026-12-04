@@ -115,9 +115,7 @@ struct BattleSpectacleSessionTests {
     @Test(arguments: [false, true])
     func `abandoned suspended battle releases its presentation and cancels its wait`(atOutcome: Bool) async throws {
         let party = BattlePartyFixtures.quickWinParty()
-        let (configuration, presentation) = BattleRunConfigurationTestSupport.make(
-            hero: party.hero, companion: party.companion, enemy: party.enemy,
-        )
+        let (configuration, presentation) = BattleRunConfigurationTestSupport.make(party: party)
         var session: BattleSession? = BattleSession(
             outcomePresentationDelayOverride: 60, partyCelebrateDelayOverride: 60,
         )

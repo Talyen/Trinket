@@ -4,11 +4,9 @@ import contextlib
 import io
 import shlex
 import subprocess
-import tempfile
 import unittest
-from pathlib import Path
 
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 INVESTIGATE = load_script('agent_investigation', 'agent-investigate.py')
 
@@ -33,8 +31,7 @@ class AgentInvestigationTests(unittest.TestCase):
         return output.getvalue()
 
     def test_complete_bodies_include_assertions_exclude_generated_and_unscoped_calls(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             self.fixture(root)
             (root / 'Tests/test_owner.py').write_text('class Suite:\n    def test_result(self):\n        result = target()\n        assert result == 42\n\n    def test_state(self):\n        assert state == "saved"\n')
             text = self.run_bundle(root, '--test', 'Tests/test_owner.py#Suite', '--max-lines', '12')
@@ -50,8 +47,7 @@ class AgentInvestigationTests(unittest.TestCase):
             self.assertIn('omitted 0', text)
 
     def test_bounds_continue_without_duplicates_and_reject_changed_inputs(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             self.fixture(root)
             first = self.run_bundle(root, '--limit', '1', '--max-lines', '1')
             self.assertIn('Body omitted (line budget)', first)
@@ -69,8 +65,7 @@ class AgentInvestigationTests(unittest.TestCase):
             self.assertEqual(error.exception.code, 2)
 
     def test_ambiguity_invalid_scopes_and_generated_targets_fail_without_body_output(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             self.fixture(root)
             path = root / 'Sources/Owner.py'
             path.write_text(path.read_text() + '\nclass Another:\n    def target(self):\n        return "ambiguous"\n')

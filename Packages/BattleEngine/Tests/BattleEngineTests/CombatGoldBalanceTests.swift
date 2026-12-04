@@ -9,10 +9,7 @@ struct CombatGoldBalanceTests {
     /// Protect currency issuance: failed rolls grant nothing; blocked damage keeps its theft basis.
     @Test(arguments: [Ability.bountyShot, .tithe], [false, true])
     func `card theft rolls once and reports only actual Gold`(ability: Ability, succeeds: Bool) throws {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 }, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 })
         let targeted = try #require(ability.targetedEffects.first)
         battle.rng = try BattleTestFixtures.rngSelectingChance(targeted.chance, succeeds: succeeds)
         var expectedRNG = battle.rng
@@ -35,10 +32,7 @@ struct CombatGoldBalanceTests {
         var profile = CombatModifierProfile.zero
         affix.astral.triggers.apply(to: &profile)
         profile.triggers.goldStealFlatBonus = 2
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
         DefensePoolEngine.set(block, on: battle.enemy, in: &battle)
         battle.rng = try BattleTestFixtures.rngSelectingChance(0.10, succeeds: succeeds)
 
@@ -53,7 +47,7 @@ struct CombatGoldBalanceTests {
         let affix = try #require(GameContent.itemAffixDefinition(matching: "blood_price"))
         var profile = CombatModifierProfile.zero
         affix.astral.triggers.apply(to: &profile)
-        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
         for _ in 0 ..< 2 {
             battle.rng = try BattleTestFixtures.rngSelectingChance(0.10, succeeds: succeeds)
             CombatExecutor.run { await CombatTriggerEngine.afterLeech(by: battle.hero, target: battle.enemy, in: &battle) }
@@ -67,7 +61,7 @@ struct CombatGoldBalanceTests {
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            companionModifiers: profile, appliesFightPacing: false,
+            companionModifiers: profile,
         )
         battle.rng = try BattleTestFixtures.rngSelectingChance(0.10, succeeds: succeeds)
         CombatExecutor.run { _ = await HealingEngine.leechFromDamage(

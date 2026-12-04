@@ -118,9 +118,7 @@ struct CounterattackRewardRegressionTests {
         var profile = CombatantTalentCatalog.profile(for: talents)
         profile.triggers.criticalChanceBonus = -1
         configure(&profile)
-        return BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        return BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
     }
 
     private func counter(

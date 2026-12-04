@@ -15,11 +15,7 @@ struct BattleSessionPreparationTests {
     @Test func `lifecycle transitions update engine and presentation atomically`() {
         let party = BattlePartyFixtures.quickWinParty()
         let session = BattleSession()
-        let (configuration, _) = BattleRunConfigurationTestSupport.make(
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
-        )
+        let (configuration, _) = BattleRunConfigurationTestSupport.make(party: party)
 
         #expect(session.activate(configuration))
         #expect(session.activeBattle?.id == configuration.id)
@@ -192,8 +188,9 @@ struct BattleSessionPreparationTests {
         let session = BattleSession(outcomePresentationDelayOverride: 0)
         session.partyCelebrateDelayOverride = .zero
         let (configuration, presentation) = BattleRunConfigurationTestSupport.make(
-            runKey: BattleRunKey("test|presentation"), hero: party.hero,
-            companion: party.companion, enemy: party.enemy, hasProgressionRewards: true,
+            runKey: BattleRunKey("test|presentation"),
+            party: party,
+            hasProgressionRewards: true,
         )
         let handle = try #require(session.createPreparedRun(configuration))
         #expect(session.activatePreparedBattle(handle, presentation: presentation))
@@ -207,10 +204,7 @@ struct BattleSessionPreparationTests {
 
     private func preparedConfiguration(key: String, seed: UInt64) -> BattleRunConfiguration {
         let party = BattlePartyFixtures.quickWinParty(heroAbilities: [.slash, .heal, .smite])
-        return BattleRunConfigurationTestSupport.make(
-            runKey: BattleRunKey(key), rngSeed: seed,
-            hero: party.hero, companion: party.companion, enemy: party.enemy,
-        ).configuration
+        return BattleRunConfigurationTestSupport.make(runKey: BattleRunKey(key), rngSeed: seed, party: party).configuration
     }
 
     private enum StartupInstallation: CaseIterable { case fresh, prepared, restart }
@@ -235,7 +229,8 @@ struct BattleSessionPreparationTests {
         let companion = CombatantFixtures.passiveCompanion()
         let enemy = CombatantFixtures.passiveEnemy(maxHealth: 1)
         let (_, context) = BattleRunConfigurationTestSupport.make(
-            hero: hero, companion: companion, enemy: enemy, stageRewardsAlreadyClaimed: true,
+            party: (hero, companion, enemy),
+            stageRewardsAlreadyClaimed: true,
         )
         let configuration = BattleRunConfiguration(
             runKey: mode == .prepared ? BattleRunKey("test|opening-victory") : nil,
@@ -272,17 +267,8 @@ struct BattleSessionPreparationTests {
                 + CombatDeck.defaultAbilities(from: party.companion.abilityLoadout).count,
         )
         let session = BattleSession()
-        let (initialConfiguration, _) = BattleRunConfigurationTestSupport.make(
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
-        )
-        let (replacementConfiguration, _) = BattleRunConfigurationTestSupport.make(
-            rngSeed: 1,
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
-        )
+        let (initialConfiguration, _) = BattleRunConfigurationTestSupport.make(party: party)
+        let (replacementConfiguration, _) = BattleRunConfigurationTestSupport.make(rngSeed: 1, party: party)
 
         #expect(session.activate(initialConfiguration))
         #expect(session.restart(replacementConfiguration))
@@ -302,11 +288,7 @@ struct BattleSessionPreparationTests {
     @Test func `hand play gate follows the command window instead of the projection list`() async throws {
         let party = BattlePartyFixtures.quickWinParty()
         let session = BattleSession()
-        let (configuration, _) = BattleRunConfigurationTestSupport.make(
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
-        )
+        let (configuration, _) = BattleRunConfigurationTestSupport.make(party: party)
 
         #expect(session.activate(configuration))
         #expect(try await BattleSessionTestSupport.waitUntil { !session.isDealingOpeningHand })

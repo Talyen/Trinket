@@ -8,7 +8,7 @@ struct AbilityStrategyTests {
         let profile = CombatModifierProfile.withTriggers { $0.criticalChanceBonus = -1 }
         return BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: mana, heroMana: mana,
-            heroModifiers: profile, companionModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
+            heroModifiers: profile, companionModifiers: profile,
         )
     }
 
@@ -47,7 +47,7 @@ struct AbilityStrategyTests {
             heroModifiers: CombatModifierProfile.withTriggers {
                 $0.bleedingEnemyAttackDealDamage = 1
                 $0.criticalChanceBonus = -1
-            }, dealOpeningHand: false, appliesFightPacing: false,
+            },
         )
         DefensePoolEngine.set(2, on: state.enemy, in: &state)
         state.insertEffect(.bleed(1), to: state.enemy, sourceID: state.hero.id, remainingTurns: 3)
@@ -63,7 +63,8 @@ struct AbilityStrategyTests {
 
     @Test func `cancelled enemy shield bash refunds reserved block`() {
         var state = BattleStateTestFactory.makeBattleWithAbilities(
-            companionModifiers: CombatModifierProfile.withTriggers { $0.negateFirstEnemyAttack = true }, dealOpeningHand: false,
+            companionModifiers: CombatModifierProfile.withTriggers { $0.negateFirstEnemyAttack = true },
+            appliesFightPacing: true,
         )
         DefensePoolEngine.set(2, on: state.enemy, in: &state)
         let result = state.recordingResult { state in await BattleTurnEngine.performEnemyAction(
@@ -216,15 +217,13 @@ struct AbilityStrategyTests {
         let chip = try #require(opening.first { $0.effectKind == .partyDamagePreparationApplied })
         #expect(chip.targetID == state.companion.id)
         #expect(chip.amount == 1)
-        let attack = Ability(id: "attack", name: "Attack", tier: .basic, directDamage: 2)
+        let attack = Ability.testAttack("Attack", hits: .init(2))
         _ = try play(attack, in: &state)
         _ = try play(.block, owner: .companion, in: &state)
         #expect(state.resolution.pendingPartyDamage(for: state.companion.id) == 1)
         _ = state.endTurn()
         _ = try play(.sniffOut, in: &state)
-        let multi = Ability(id: "multi", name: "Multi", tier: .basic, damageComponents: [
-            DamageComponent(2, keyword: .physical), DamageComponent(2, keyword: .physical),
-        ])
+        let multi = Ability.testAttack("Multi", hits: .init(2, keyword: .physical), .init(2, keyword: .physical))
         let before = state.roster.enemy.currentHealth
         _ = try play(multi, owner: .companion, in: &state)
         #expect(before - state.roster.enemy.currentHealth == 5)
@@ -244,7 +243,7 @@ struct AbilityStrategyTests {
     @Test func `automatic partner attack consumes preparation but counterattack does not`() throws {
         var state = battle()
         _ = try play(.sniffOut, in: &state)
-        let attack = Ability(id: "followup", name: "Followup", tier: .basic, directDamage: 2)
+        let attack = Ability.testAttack("Followup", hits: .init(2))
         BattleTurnEngine.performAction(
             ability: attack, actor: state.companion, abilityTarget: state.enemy, origin: .counterattack, context: &state,
         )

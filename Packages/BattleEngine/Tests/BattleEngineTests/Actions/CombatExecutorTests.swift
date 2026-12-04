@@ -10,12 +10,7 @@ struct CombatExecutorTests {
         var battle = BattleStateTestFactory.makeBattle(tracksEvents: tracksEvents, dealOpeningHand: false, appliesFightPacing: false)
         battle.insertEffect(.thorns(3), to: battle.hero, sourceID: battle.hero.id, remainingTurns: 0)
         let start = battle.events.count
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(
-            5,
-            from: .enemy,
-            to: .hero,
-            options: .attack(accuracy: .unavoidable),
-        ) }
+        let outcome = battle.recordTestDamage(5, from: .enemy, to: .hero, options: .attack(accuracy: .unavoidable))
         #expect(outcome.value.healthLost == 5)
         #expect(outcome.events.contains { $0.effectKind == .thornsTriggered })
         #expect(outcome.events.map(\.id) == outcome.events.map(\.id).sorted())
@@ -132,7 +127,7 @@ struct CombatExecutorTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [chain, .slash], companionAbilities: [.slash], enemyAbilities: [.slash],
             heroMaxHealth: 100, companionMaxHealth: 100, enemyMaxHealth: 2000,
-            heroModifiers: profile, rngSeed: seed, tracksLog: true, dealOpeningHand: false, appliesFightPacing: false,
+            heroModifiers: profile, rngSeed: seed, tracksLog: true,
         )
         battle.heroDeck = CombatDeck(abilities: [chain, .slash])
         battle.companionDeck = CombatDeck(abilities: [.slash])

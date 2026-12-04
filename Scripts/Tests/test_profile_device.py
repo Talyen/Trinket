@@ -13,7 +13,7 @@ from unittest import mock
 import xml.etree.ElementTree as ET
 
 from internal import device_selection
-from script_test_support import load_script
+from script_test_support import load_script, temporary_path
 
 module = load_script("profile_device", "profile-device.py")
 
@@ -154,8 +154,7 @@ class DeviceProfilingTests(unittest.TestCase):
                 process.wait.assert_called_once_with(timeout=0.2)
 
     def test_distribution_signature_is_refused_before_installation(self):
-        with tempfile.TemporaryDirectory() as directory:
-            app = Path(directory)
+        with temporary_path() as app:
             (app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": module.BUNDLE}))
             entitlements = plistlib.dumps({"get-task-allow": False})
             profile = plistlib.dumps({"Entitlements": {"get-task-allow": False}})

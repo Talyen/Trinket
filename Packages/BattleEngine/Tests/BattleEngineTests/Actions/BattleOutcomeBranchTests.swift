@@ -8,7 +8,6 @@ struct BattleOutcomeBranchTests {
     func `caustic jab resolves one damage type without halving Block`(keyword: Keyword) throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyMaxHealth: 500, heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         DefensePoolEngine.set(10, on: battle.enemy, in: &battle)
         battle.rng = try BattleTestFixtures.rngSelectingOutcome(.causticJab, in: battle) {
@@ -23,7 +22,7 @@ struct BattleOutcomeBranchTests {
     }
 
     @Test func `ordinary abilities preserve their definition and random state`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(rngSeed: 7, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle(rngSeed: 7)
         let initialRNG = battle.rng
         let selected = BattleAbilityRules.resolveOutcome(.slash, actor: battle.hero, in: &battle)
         #expect(selected == .slash)
@@ -35,7 +34,6 @@ struct BattleOutcomeBranchTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroAbilities: [.slash], companionAbilities: [.slash], enemyMaxHealth: 500,
             heroModifiers: .withTriggers { $0.criticalChanceBonus = -1 },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.companion.currentHealth = 1
         battle.rng = try BattleTestFixtures.rngSelectingOutcome(.luckPotion, in: battle) {
@@ -50,7 +48,7 @@ struct BattleOutcomeBranchTests {
 
     @Test(arguments: [0, 1, 100])
     func `luck potion offers both defenses at any ally Health`(companionHealth: Int) {
-        var battle = BattleStateTestFactory.makeMinimalBattle(rngSeed: 7, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle(rngSeed: 7)
         battle.roster.companion.currentHealth = min(companionHealth, battle.roster.companion.maxHealth)
         let outcomes = BattleAbilityRules.possibleOutcomes(
             .luckPotion, action: BattleActionContext(actor: battle.hero, in: battle), in: battle,
@@ -66,7 +64,7 @@ struct BattleOutcomeBranchTests {
     }
 
     @Test func `seeded luck potion replay resolves the same combat outcome`() {
-        var initial = BattleStateTestFactory.makeBattleWithAbilities(rngSeed: 7, dealOpeningHand: false, appliesFightPacing: false)
+        var initial = BattleStateTestFactory.makeBattleWithAbilities(rngSeed: 7)
         initial.roster.companion.currentHealth = 1
         var first = initial
         var second = initial
@@ -77,7 +75,7 @@ struct BattleOutcomeBranchTests {
     }
 
     @Test func `defeated ally target resolves partner when both are alive and picks dead combatant when one is defeated`() {
-        var battle = BattleStateTestFactory.makeMinimalBattle(rngSeed: 1, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeMinimalBattle(rngSeed: 1)
         let heroAction = BattleActionContext(actor: battle.hero, in: battle)
         let companionAction = BattleActionContext(actor: battle.companion, in: battle)
 

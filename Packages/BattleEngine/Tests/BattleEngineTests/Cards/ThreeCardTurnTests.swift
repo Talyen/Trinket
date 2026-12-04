@@ -10,7 +10,6 @@ struct ThreeCardTurnTests {
         return BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxHealth: 100, companionMaxHealth: 100, enemyMaxHealth: 1000,
             heroMaxMana: 12, heroMana: 0, heroModifiers: profile, rngSeed: seed,
-            dealOpeningHand: false, appliesFightPacing: false,
         )
     }
 

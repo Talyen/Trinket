@@ -32,11 +32,7 @@ struct LeechDefenseRewardTests {
             heroModifiers: profile, appliesFightPacing: false,
         )
         battle.roster.hero.currentHealth = 1
-        let ability = Ability(
-            id: "burn-strike", name: "Burn Strike", tier: .basic,
-            damageComponents: [DamageComponent(8, keyword: .burn)],
-            criticalChanceBonus: -1,
-        )
+        let ability = Ability.testAttack("Burn Strike", criticalChanceBonus: -1, hits: .init(8, keyword: .burn))
         let events = battle.performTestAction(ability)
         let hit = events.first { $0.kind == .abilityDamage && $0.targetID == battle.enemy.id }
         #expect(hit?.amount == 4)

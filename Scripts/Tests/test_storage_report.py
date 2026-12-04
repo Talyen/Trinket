@@ -2,10 +2,9 @@
 from pathlib import Path
 import subprocess
 import json
-import tempfile
 from unittest import mock
 
-from script_test_support import ScriptRegressionTestCase, load_script
+from script_test_support import ScriptRegressionTestCase, load_script, temporary_path
 
 report = load_script('storage_report_test', 'report-storage.py')
 
@@ -32,8 +31,7 @@ class StorageReportTests(ScriptRegressionTestCase):
             command.assert_not_called()
 
     def test_checkout_intent_requires_exact_identity(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             record = root / '.git/trinket-evidence/codex/task/checkout-state.json'
             record.parent.mkdir(parents=True)
             record.write_text(json.dumps({'schema': 1, 'branch': 'codex/task', 'head': 'abc',

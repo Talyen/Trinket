@@ -13,16 +13,13 @@ struct EquipmentLeechRegressionTests {
         profile.triggers.leechIgnoresMitigation = true
         profile.triggers.criticalChanceBonus = -1
         var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxHealth: 20),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
             heroHealth: wounded ? 10 : 20,
             heroModifiers: profile, enemyModifiers: CombatModifierProfile(damageTakenFlat: [.physical: 9]),
-            appliesFightPacing: false,
         )
         battle.insertEffect(.bleed(1), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 1)
         DefensePoolEngine.set(20, on: battle.enemy, in: &battle)
 
-        let outcome = battle.resolveTestDamage(10, options: .attack(scaling: .flat, accuracy: .unavoidable))
+        let outcome = battle.resolveTestDamage(10, options: .flatUnavoidableHit)
 
         #expect(outcome.healthLost == 10)
         #expect(DefensePoolEngine.blockPoints(in: battle.activeEffects(of: battle.enemy)) == 10)
@@ -32,14 +29,9 @@ struct EquipmentLeechRegressionTests {
     @Test func `fractional attack Leech qualifies Vitality Infusion at full Health`() {
         var profile = CombatantTalentCatalog.profile(for: ["panther_leech_t2_1"])
         profile.merge(.attackLeechPercent(0.1))
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            companionModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(companionModifiers: profile)
 
-        let outcome = battle.resolveTestDamage(
-            4, from: .companion, options: .attack(scaling: .flat, accuracy: .unavoidable, guaranteedCritical: true),
-        )
+        let outcome = battle.resolveTestDamage(4, from: .companion, options: .flatCriticalHit)
 
         #expect(outcome.healthLost == 8)
         #expect(battle.health(of: battle.companion) == battle.maxHealth(of: battle.companion))

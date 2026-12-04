@@ -5,15 +5,11 @@ import TrinketCore
 
 struct ElementalReactionTests {
     private func battle() -> BattleState {
-        BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        BattleStateTestFactory.makeBattleWithAbilities()
     }
 
     private func attack(_ amount: Int, _ keyword: Keyword, in battle: inout BattleState) -> CombatOutcome {
-        battle.resolveTestDamage(
-            amount,
-            keyword: keyword,
-            options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
-        )
+        battle.resolveTestDamage(amount, keyword: keyword, options: .flatNoncriticalHit)
     }
 
     private func reactions(_ events: [ActionEvent]) -> [CombatReaction] {
@@ -81,12 +77,9 @@ struct ElementalReactionTests {
         state.insertEffect(.bleed(8), to: state.enemy, sourceID: state.hero.id, remainingTurns: 2)
         state.roster.mutateRuntime(for: state.enemy) { $0.reactions.naturalDamage[.bleed] = 20 }
         _ = attack(20, .stun, in: &state)
-        let ability = Ability(
-            id: "reaction-small-wound",
-            name: "Attack",
-            tier: .basic,
-            damageComponents: [DamageComponent(4, keyword: .bleed)],
-            criticalChanceBonus: -1,
+        let ability = Ability.testAttack(
+            "Attack", id: "reaction-small-wound", criticalChanceBonus: -1,
+            hits: .init(4, keyword: .bleed),
         )
         let card = BattleCardCombatEngine.deal(ability, owner: .hero, context: &state)
         let events = try state.playCard(cardID: card.id).events
@@ -123,21 +116,12 @@ struct ElementalReactionTests {
     }
 
     @Test func `Toxic Shock weakens all hits of exactly one actual attack and survives utility actions`() {
-        var state = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: .withTriggers { $0.dodgeChanceBonus = -1 },
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var state = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: .withTriggers { $0.dodgeChanceBonus = -1 })
         state.roster.mutateRuntime(for: state.enemy) { $0.reactions.weakenNextAttack = true }
         let utility = Ability(id: "reaction-utility", name: "Block", tier: .basic, effects: [.shield(.block, 1)])
         BattleTurnEngine.performAction(ability: utility, actor: state.enemy, abilityTarget: state.enemy, context: &state)
         #expect(state.roster.enemy.reactions.weakenNextAttack)
-        let hits = Ability(
-            id: "reaction-multihit",
-            name: "Attack",
-            tier: .basic,
-            damageComponents: [DamageComponent(4), DamageComponent(4)],
-            criticalChanceBonus: -1,
-        )
+        let hits = Ability.testAttack("Attack", id: "reaction-multihit", criticalChanceBonus: -1, hits: .init(4), .init(4))
         let health = state.roster.hero.currentHealth
         BattleTurnEngine.performAction(ability: hits, actor: state.enemy, abilityTarget: state.hero, context: &state)
         #expect(state.roster.hero.currentHealth == health - 4)
@@ -151,13 +135,7 @@ struct ElementalReactionTests {
         state.insertEffect(.poison(16), to: state.enemy, sourceID: state.hero.id, remainingTurns: 0)
         state.insertEffect(.thorns(1), to: state.enemy, sourceID: state.enemy.id, remainingTurns: 0)
         state.roster.mutateRuntime(for: state.enemy) { $0.reactions.naturalDamage[.poison] = 20 }
-        let ability = Ability(
-            id: "reaction-ignition",
-            name: "Attack",
-            tier: .basic,
-            damageComponents: [DamageComponent(4, keyword: .burn)],
-            criticalChanceBonus: -1,
-        )
+        let ability = Ability.testAttack("Attack", id: "reaction-ignition", criticalChanceBonus: -1, hits: .init(4, keyword: .burn))
         let card = BattleCardCombatEngine.deal(ability, owner: .hero, context: &state)
         let events = try state.playCard(cardID: card.id).events
         #expect(reactions(events) == [.venomflash])
@@ -172,12 +150,9 @@ struct ElementalReactionTests {
         state.insertEffect(.bleed(20), to: state.enemy, sourceID: state.hero.id, remainingTurns: 2)
         state.insertEffect(.poison(16), to: state.enemy, sourceID: state.hero.id, remainingTurns: 0)
         state.roster.mutateRuntime(for: state.enemy) { $0.reactions.naturalDamage = [.bleed: 20, .poison: 20] }
-        let ability = Ability(
-            id: "reaction-mixed",
-            name: "Attack",
-            tier: .basic,
-            damageComponents: [DamageComponent(1, keyword: .holy), DamageComponent(1, keyword: .burn)],
-            criticalChanceBonus: -1,
+        let ability = Ability.testAttack(
+            "Attack", id: "reaction-mixed", criticalChanceBonus: -1,
+            hits: .init(1, keyword: .holy), .init(1, keyword: .burn),
         )
         let card = BattleCardCombatEngine.deal(ability, owner: .hero, context: &state)
         let events = try state.playCard(cardID: card.id).events

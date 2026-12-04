@@ -7,7 +7,7 @@ import json
 import shutil
 import unittest
 
-from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, write_executable, write_json
+from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, write_executable, write_json, temporary_path
 
 import tempfile
 from pathlib import Path
@@ -39,8 +39,7 @@ trinket_run_full_gate
         command = '\n'.join(line[10:] for line in command.splitlines())
         failed_push = dict(event='push', head_branch='main', status='completed',
                            conclusion='failure', html_url='https://example.com/main')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             write_executable(
                 root / 'gh',
                 '#!/usr/bin/env python3\n'
@@ -101,8 +100,7 @@ trinket_run_full_gate
         workflow = (ROOT / '.github/workflows/gate.yml').read_text()
         command = workflow.split('        run: |\n', 1)[1].split('      - name:', 1)[0]
         command = '\n'.join(line[10:] for line in command.splitlines())
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             scripts.mkdir()
             (scripts / 'ci-run-budget.py').write_text((ROOT / 'Scripts/ci-run-budget.py').read_text())
@@ -134,8 +132,7 @@ trinket_run_full_gate
                 self.assertEqual(bool(warnings), warning)
                 self.assertNotIn('CI OK](', summary)
         self.assertTrue(module.report([{'jobs': []}])[1])
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             jobs = root / 'jobs.json'
             write_json(jobs, [{'jobs': [job('tests / Exhaustive UI (Battle)', 'failure')]}])
             summary_path = root / 'summary.md'

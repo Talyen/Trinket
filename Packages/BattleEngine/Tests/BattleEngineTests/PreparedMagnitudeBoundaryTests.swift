@@ -13,10 +13,7 @@ struct PreparedMagnitudeBoundaryTests {
             $0.empowerFreezeDamageBonus = maximumBonus ? Int.max : 0
             $0.flashFreeze = maximumBonus
         }
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroMaxMana: 3, heroMana: 3, heroModifiers: profile,
-            dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroMaxMana: 3, heroMana: 3, heroModifiers: profile)
         var ability = Ability(
             id: "empower-boundary", name: "Empower", tier: .skill,
             damageComponents: [DamageComponent(Int.max / 2 + 1, keyword: .freeze, bonusAmount: Int.max / 2 + 1)],

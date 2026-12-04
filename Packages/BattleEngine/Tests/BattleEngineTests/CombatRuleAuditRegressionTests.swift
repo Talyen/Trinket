@@ -7,11 +7,10 @@ struct CombatRuleAuditRegressionTests {
     @Test func `Concussive Blow reduces the recovered enemy action and then expires`() {
         var hero = CombatantTalentCatalog.profile(for: ["knight_stun_t1_2"])
         hero.triggers.dodgeChanceBonus = -1
-        let attack = Ability(id: "recovery-hit", name: "Recovery Hit", tier: .basic, directDamage: 10)
+        let attack = Ability.testAttack("Recovery Hit", hits: .init(10))
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyAbilities: [attack], heroMaxHealth: 100, companionMaxHealth: 100,
-            heroModifiers: hero, companionModifiers: .withTriggers { $0.dodgeChanceBonus = -1 }, dealOpeningHand: false,
-            appliesFightPacing: false,
+            heroModifiers: hero, companionModifiers: .withTriggers { $0.dodgeChanceBonus = -1 },
         )
         _ = battle.chargeTestControl(
             ControlMeterEngine.threshold(for: battle.enemy, in: battle),
@@ -30,8 +29,7 @@ struct CombatRuleAuditRegressionTests {
     @Test(arguments: ["bear_physical_t3_2", "wolf_physical_t2_1"])
     func `Physical Critical removal talents report remaining Block stripped on a counterattacking Basic`(talentID: String) throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            companionAbilities: [.slash], companionModifiers: CombatantTalentCatalog.profile(for: [talentID]), dealOpeningHand: false,
-            appliesFightPacing: false,
+            companionAbilities: [.slash], companionModifiers: CombatantTalentCatalog.profile(for: [talentID]),
         )
         DefensePoolEngine.set(20, on: battle.enemy, in: &battle)
         battle.insertEffect(.nextStrikeCritical, to: battle.companion, sourceID: battle.companion.id, remainingTurns: 0)
@@ -50,17 +48,15 @@ struct CombatRuleAuditRegressionTests {
     }
 
     @Test func `Volatile Remedy waits for the next attack after multi-hit Poison Leech`() throws {
-        let poisonAttack = Ability(id: "test-poison", name: "Poison", tier: .basic, directDamage: 1, damageKeyword: .poison)
-        let poisonFlurry = Ability(
-            id: "test-poison-flurry", name: "Poison Flurry", tier: .skill,
-            damageComponents: [DamageComponent(1, keyword: .poison), DamageComponent(1, keyword: .poison)],
+        let poisonAttack = Ability.testAttack("Poison", id: "test-poison", hits: .init(1, keyword: .poison))
+        let poisonFlurry = Ability.testAttack(
+            "Poison Flurry", id: "test-poison-flurry", tier: .skill,
+            hits: .init(1, keyword: .poison), .init(1, keyword: .poison),
         )
         var profile = CombatantTalentCatalog.profile(for: ["alchemist_health_t3_2"])
         profile.triggers.poisonAttackLeech = true
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         battle.roster.hero.currentHealth = 10
         let flurry = try play(poisonFlurry, in: &battle)
         #expect(flurry.filter { $0.kind == .abilityDamage && $0.abilityID == poisonFlurry.id }.map(\.amount) == [1, 1])
@@ -74,7 +70,7 @@ struct CombatRuleAuditRegressionTests {
             heroModifiers: .withTriggers {
                 $0.manaEmpowerPurgeCount = 1
                 $0.purgeNextHolyAttackBonus = 2
-            }, dealOpeningHand: false, appliesFightPacing: false,
+            },
         )
         battle.insertEffect(.thorns(1), to: battle.enemy, sourceID: battle.enemy.id, remainingTurns: 0)
         _ = try play(.meteor, in: &battle)
@@ -86,9 +82,7 @@ struct CombatRuleAuditRegressionTests {
     @Test func `Gold action summaries include the Gold actually granted by equipment`() throws {
         var profile = CombatModifierProfile.zero
         profile.goldGainedBonus = 2
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         let reward = Ability(id: "gold-reward", name: "Gold Reward", tier: .skill, effects: [.resourceGain(.gold, 1)])
         let events = try play(reward, in: &battle)
         #expect(battle.gold == 3)

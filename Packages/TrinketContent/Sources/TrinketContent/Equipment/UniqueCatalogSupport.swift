@@ -1,45 +1,55 @@
 import TrinketCore
 
 extension UniqueCatalog {
+    enum Support: ExpressibleByStringLiteral {
+        case catalog(String)
+        case pinned(String)
+
+        init(stringLiteral value: String) {
+            self = .catalog(value)
+        }
+    }
+
     static func unique(
         id: String,
-        signatureID: String? = nil,
-        signatureName: String? = nil,
         name: String,
         base: String,
+        signatureID: String? = nil,
         keywords: Set<Keyword>,
+        supports: [Support],
         description: String,
-        triggers: CombatTraitTriggers,
-        supports: [String],
-        pinned: Set<String> = [],
+        triggers: (inout CombatTraitTriggers.Fields) -> Void,
     ) -> UniqueItemDefinition {
         guard let baseType = GameContent.itemBaseType(matching: base) else {
             preconditionFailure("Missing Unique item base: \(base)")
         }
-        let power = ItemAffixPower(description: description, modifiers: [], triggers: triggers)
+        let power = ItemAffixPower(description: description, modifiers: [], triggers: CombatTraitTriggers(triggers))
         let signature = ItemAffixDefinition(
             id: signatureID ?? id,
-            title: signatureName ?? name,
+            title: name,
             slot: baseType.slot,
             keywords: keywords,
             weight: 0,
             basic: power,
             astral: power,
         )
-        let supporting: [UniqueAffixSource] = supports.map { supportID in
-            guard pinned.contains(supportID) else { return .catalog(id: supportID) }
-            guard let definition = GameContent.itemAffixDefinition(matching: supportID) else {
-                preconditionFailure("Missing Unique supporting affix: \(supportID)")
+        let supporting: [UniqueAffixSource] = supports.map { support in
+            switch support {
+            case let .catalog(id): return .catalog(id: id)
+            case let .pinned(supportID):
+                guard let definition = GameContent.itemAffixDefinition(matching: supportID) else {
+                    preconditionFailure("Missing Unique supporting affix: \(supportID)")
+                }
+                return .bespoke(ItemAffixDefinition(
+                    id: supportID == "manabound" ? "manabound_pinned" : "\(id)_\(supportID)_pinned",
+                    title: definition.title,
+                    slot: baseType.slot,
+                    keywords: supportID == "manabound" ? [.mana] : definition.keywords,
+                    weight: 0,
+                    basic: definition.astral,
+                    astral: definition.astral,
+                ))
             }
-            return .bespoke(ItemAffixDefinition(
-                id: supportID == "manabound" ? "manabound_pinned" : "\(id)_\(supportID)_pinned",
-                title: definition.title,
-                slot: baseType.slot,
-                keywords: supportID == "manabound" ? [.mana] : definition.keywords,
-                weight: 0,
-                basic: definition.astral,
-                astral: definition.astral,
-            ))
         }
         return UniqueItemDefinition(
             id: id,

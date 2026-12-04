@@ -1,17 +1,16 @@
 """Cross-checkout cache maintenance never widens the existing retention scope."""
 from pathlib import Path
 import subprocess
-import tempfile
 import unittest
 from unittest import mock
 
 from internal import worktree_retention
+from script_test_support import temporary_path
 
 
 class WorktreeRetentionTests(unittest.TestCase):
     def test_only_registered_unlocked_task_checkouts_are_scanned(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             good = root / '.worktrees/good'
             locked = root / '.worktrees/locked'
             for path in (good, locked):

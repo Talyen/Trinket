@@ -27,6 +27,7 @@ private func makeTurnContext(
         heroHealth: heroHealth,
         heroModifiers: heroModifiers,
         rngSeed: seed,
+        appliesFightPacing: true,
     )
 }
 
@@ -78,7 +79,7 @@ struct BattleTurnEngineTests {
     func `next hit bonuses match their keyword and consume only on a qualifying attack`(
         effect: Effect, keyword: Keyword, damage: Int, consumed: Bool,
     ) throws {
-        let ability = Ability(id: "test-bonus", name: "Test Bonus", tier: .basic, damageComponents: [DamageComponent(2, keyword: keyword)])
+        let ability = Ability.testAttack("Test Bonus", hits: .init(2, keyword: keyword))
         var context = makeTurnContext(
             heroAbilities: [ability], heroEffects: [ActiveEffect(id: 1, effect: effect, remainingTurns: 0)],
         )
@@ -95,15 +96,7 @@ struct BattleTurnEngineTests {
     }
 
     @Test func `mixed damage components emit exact feedback events and one log summary`() {
-        let ability = Ability(
-            id: "mixed-strike",
-            name: "Mixed Strike",
-            tier: .basic,
-            damageComponents: [
-                DamageComponent(2, keyword: .physical),
-                DamageComponent(2, keyword: .burn),
-            ],
-        )
+        let ability = Ability.testAttack("Mixed Strike", hits: .init(2, keyword: .physical), .init(2, keyword: .burn))
         var context = makeTurnContext(heroAbilities: [ability])
         let events = context.performTestAction(ability)
 
@@ -206,7 +199,7 @@ struct BattleTurnEngineTests {
     }
 
     @Test func `next holy strike burn uses authored not doubled potency`() throws {
-        let ability = Ability(id: "holy-strike", name: "Holy Strike", tier: .basic, damageComponents: [DamageComponent(10, keyword: .holy)])
+        let ability = Ability.testAttack("Holy Strike", hits: .init(10, keyword: .holy))
         var context = makeTurnContext(
             heroAbilities: [ability],
             heroEffects: [ActiveEffect(id: 1, effect: .nextHolyStrike, remainingTurns: 0)],
@@ -224,15 +217,7 @@ struct BattleTurnEngineTests {
     }
 
     @Test func `multi target components emit ability damage for every resolved target and sum in summary`() throws {
-        let ability = Ability(
-            id: "sweep",
-            name: "Sweep",
-            tier: .basic,
-            damageComponents: [
-                DamageComponent(2, keyword: .physical),
-                DamageComponent(3, keyword: .physical, target: .enemy),
-            ],
-        )
+        let ability = Ability.testAttack("Sweep", hits: .init(2, keyword: .physical), .init(3, keyword: .physical, target: .enemy))
         var context = makeTurnContext(heroAbilities: [ability])
 
         let events = context.performTestAction(ability)

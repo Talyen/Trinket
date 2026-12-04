@@ -1,9 +1,9 @@
-name	type	merge	default	roll_order	fixed_reason
+name	type	merge	default	roll_order	fixed_reason	shorthand
 interdict	Bool
 lessonLearned	Bool
-cleanseBonusDraw	Int
-holyDamageCleanseCount	Int			17
-holyDamagePurgeCount	Int			25
+cleanseBonusDraw	Int					on_cleanse_draw:
+holyDamageCleanseCount	Int			17		on_holy_damage_cleanse:
+holyDamagePurgeCount	Int			25		on_holy_damage_purge:
 holyDamagePurgeAll	Bool
 cleanseBlockPerStack	Int
 cleanseAffectsBothHeroAndCompanion	Bool

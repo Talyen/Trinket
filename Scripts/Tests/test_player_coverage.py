@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from script_test_support import ROOT, load_script, run_captured, write_executable, write_json
+from script_test_support import ROOT, load_script, run_captured, write_executable, write_json, temporary_path
 
 MODULE = load_script('coverage_profiles', 'coverage_profiles.py')
 
@@ -313,8 +313,7 @@ class PlayerCoverageTests(unittest.TestCase):
 
     def test_profile_artifacts_keep_screenshots_and_fall_back_to_full_bundle(self):
         for category, export_fails in [('passed', False), ('passed', True), ('passed', 'empty'), ('test-failure', False)]:
-            with self.subTest(category=category, export_fails=export_fails), tempfile.TemporaryDirectory() as temporary:
-                root = Path(temporary)
+            with self.subTest(category=category, export_fails=export_fails), temporary_path() as root:
                 results, output = root / 'TestResults', root / 'artifact'
                 results.mkdir()
                 output.mkdir()
@@ -339,8 +338,7 @@ class PlayerCoverageTests(unittest.TestCase):
                 self.assertEqual((output / bundle.name / 'Info.plist').exists(), bool(export_fails))
 
     def test_soak_failure_does_not_hide_career_or_recovery_results(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             (scripts / 'lib').mkdir(parents=True)
             (scripts / 'player-coverage.sh').write_text((ROOT / 'Scripts/player-coverage.sh').read_text())
@@ -445,8 +443,7 @@ trinket_run_env_install_self_clean() { :; }
         self.assertEqual(action.count('uses: actions/upload-artifact@'), 2)
 
     def test_reward_and_rotation_run_without_native_settings(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+        with temporary_path() as root:
             scripts = root / 'Scripts'
             (scripts / 'lib').mkdir(parents=True)
             (scripts / 'player-coverage.sh').write_text((ROOT / 'Scripts/player-coverage.sh').read_text())

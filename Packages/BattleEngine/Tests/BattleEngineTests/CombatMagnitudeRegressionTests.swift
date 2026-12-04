@@ -24,7 +24,7 @@ struct CombatMagnitudeRegressionTests {
         var battle = makeBattle()
         battle.insertEffect(.marked(Int.max, 2), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 2)
 
-        let outcome = battle.recordingResult { context in context.resolveTestDamage(1, options: .attack(accuracy: .unavoidable)) }
+        let outcome = battle.recordTestDamage(1, options: .attack(accuracy: .unavoidable))
 
         #expect(outcome.value.healthLost == 3)
         #expect(!battle.activeEffects(of: battle.enemy).contains { $0.effect.kind == .marked })
@@ -73,7 +73,7 @@ struct CombatMagnitudeRegressionTests {
         return BattleStateTestFactory.makeMinimalBattle(
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 20),
             heroModifiers: heroProfile,
-            enemyModifiers: .withTriggers { $0.maxDamagePerHitCap = 3 }, appliesFightPacing: false,
+            enemyModifiers: .withTriggers { $0.maxDamagePerHitCap = 3 },
         )
     }
 }

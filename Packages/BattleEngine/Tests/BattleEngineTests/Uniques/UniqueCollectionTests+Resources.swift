@@ -216,7 +216,7 @@ extension UniqueCollectionTests {
         (Keyword.burn, DamageOperation.resolvedPeriodic),
         (.freeze, .periodic),
         (.holy, .reaction()),
-        (.holy, .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1)),
+        (.holy, .noncriticalHit),
     ], [BattleParticipant.hero, .companion])
     func `Threefold rewards each qualifying elemental damage packet once`(
         packet: (Keyword, DamageOperation),
@@ -323,9 +323,9 @@ extension UniqueCollectionTests {
         var battle = try battle(["the_final_spark"])
         battle.roster.mutateRuntime(for: battle.hero) { $0.currentMana = 3 }
         battle.rng = SeededRandomNumberGenerator(seed: 1)
-        let ability = Ability(
-            id: "critical_spell", name: "critical_spell", tier: .basic,
-            directDamage: 10, damageKeyword: .freeze, criticalChanceBonus: 0.4,
+        let ability = Ability.testAttack(
+            "critical_spell", id: "critical_spell", criticalChanceBonus: 0.4,
+            hits: .init(10, keyword: .freeze),
         )
 
         let events = try play(ability, in: &battle)
@@ -382,11 +382,11 @@ extension UniqueCollectionTests {
         #expect(context.health(of: context.enemy) == 1996)
         #expect(context.health(of: context.hero) == 9)
         #expect(!events.contains { $0.abilityName == "Beacon" })
-        let attack = DamageOperation.attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1)
+        let attack = DamageOperation.flatNoncriticalHit
         block(10, owner: .enemy, in: &context)
         _ = context.resolveTestDamage(10, keyword: .holy, options: attack)
         #expect(context.health(of: context.hero) == 9)
-        let first = context.recordingResult { context in context.resolveTestDamage(1, keyword: .holy, options: attack) }
+        let first = context.recordTestDamage(1, keyword: .holy, options: attack)
         #expect(context.health(of: context.hero) == 11)
         #expect(first.events.filter { $0.abilityName == "Beacon" && $0.effectKind == .instantHeal }.map(\.amount) == [2])
         _ = context.resolveTestDamage(1, keyword: .holy, options: attack)
@@ -517,7 +517,7 @@ extension UniqueCollectionTests {
                 to: target,
                 keyword: keyword,
                 sourceActorID: context.roster[attacker].id,
-                options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+                options: .noncriticalHit,
             )
         }
         #expect(context.roster[owner].currentMana == 3)
@@ -528,7 +528,7 @@ extension UniqueCollectionTests {
             to: target,
             keyword: .physical,
             sourceActorID: context.roster[attacker].id,
-            options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .noncriticalHit,
         )
         #expect(context.roster[owner].currentMana == 3)
     }
@@ -543,7 +543,7 @@ extension UniqueCollectionTests {
             to: target,
             keyword: .holy,
             sourceActorID: context.roster.hero.id,
-            options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1),
+            options: .noncriticalHit,
         ) }
 
         #expect(context.roster.hasControlStatus(for: target, keyword: .stun))

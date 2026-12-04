@@ -15,8 +15,7 @@ extension TalentCatalogRoundTripTests {
     ) -> BattleState {
         BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxMana: 10, companionMaxMana: companionMana,
-            heroModifiers: CombatantTalentCatalog.profile(for: Set(talents)), rngSeed: seed, dealOpeningHand: false,
-            appliesFightPacing: false,
+            heroModifiers: CombatantTalentCatalog.profile(for: Set(talents)), rngSeed: seed,
         )
     }
 
@@ -26,7 +25,6 @@ extension TalentCatalogRoundTripTests {
             heroMaxMana: 10, companionMaxMana: 10,
             heroModifiers: CombatantTalentCatalog.profile(for: Set(hero)),
             companionModifiers: CombatantTalentCatalog.profile(for: Set(companion)),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
     }
 

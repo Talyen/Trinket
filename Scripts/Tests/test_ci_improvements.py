@@ -14,7 +14,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from script_test_support import ROOT, load_script, run_captured, write_executable
+from script_test_support import ROOT, load_script, run_captured, write_executable, temporary_path
 
 NATIVE = load_script('native_proof_test', 'native-test-results.py')
 BUDGET = load_script('ci_budget_test', 'ci-run-budget.py')
@@ -37,8 +37,7 @@ class CIImprovementsTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/diagnostic-ui.yml').read_text()
         retained = workflow.split('name: Retain diagnostic driver independently of the source revision\n', 1)[1]
         commands = retained.split('run: |\n', 1)[1].split('\n      - uses:', 1)[0]
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             env = {**os.environ, 'RUNNER_TEMP': str(root), 'RESULTS_DIR': str(root / 'results')}
             env.pop('TRINKET_CI_DEADLINE_EPOCH', None)
             env.pop('PYTHONPATH', None)
@@ -255,8 +254,7 @@ class CIImprovementsTests(unittest.TestCase):
             self.assertIn("no member 'kind'", compiler['message'])
 
     def test_terminal_failed_boot_is_infrastructure_without_masking_product_assertions(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             message = 'Status=3, isTerminal=YES\nData Migration Failed\nError: Simulator boot failed: bootstatus reported a terminal failed boot.\n'
             for extra, expected in [('', 'simulator-infrastructure'),
                                     ('\nFlow.swift:10: error: XCTAssertTrue failed - locked content', 'test-failure')]:
@@ -393,8 +391,7 @@ class CIImprovementsTests(unittest.TestCase):
 
     def test_player_prerequisite_timeout_has_its_own_infrastructure_phase(self):
         for phase in ('text-size-readiness', 'launch-service'):
-            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as directory:
-                results = Path(directory)
+            with self.subTest(phase=phase), temporary_path() as results:
                 service = phase.removesuffix('-readiness')
                 output = (f"Simulator {service} query timed out after 30s; retrying once.\n"
                           f"Player coverage simulator prerequisite timed out: {phase}: simctl timed out")
@@ -474,8 +471,7 @@ class CIImprovementsTests(unittest.TestCase):
                        if key not in {'TRINKET_CI_NATIVE_PACKAGES', 'TRINKET_CI_NATIVE_LOGIC',
                                       'TRINKET_CI_SIMULATOR_AVAILABLE', 'TRINKET_CI_ADAPTIVE',
                                       'NATIVE_STATUS', 'IOS_STATUS'}}
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+        with temporary_path() as root:
             (root / 'Scripts').mkdir()
             for name in ('test-ci-packages.sh', 'build-inputs.env'):
                 shutil.copy(ROOT / 'Scripts' / name, root / 'Scripts' / name)

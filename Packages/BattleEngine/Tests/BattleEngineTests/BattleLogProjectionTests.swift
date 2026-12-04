@@ -144,10 +144,7 @@ struct BattleLogProjectionTests {
 
     @Test(arguments: [9, 12])
     func `Mana Potion logs only Mana actually restored`(initialMana: Int) {
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxMana: 12),
-            heroMana: initialMana, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(hero: CombatantFixtures.passiveHero(maxMana: 12), heroMana: initialMana)
         let events = battle.performTestAction(.manaPotion)
         #expect(battle.roster.hero.currentMana == 12)
         let restored = 12 - initialMana
@@ -191,10 +188,7 @@ struct BattleLogProjectionTests {
     }
 
     private func makeSupportBattle() -> BattleState {
-        BattleStateTestFactory.makeMinimalBattle(
-            hero: CombatantFixtures.passiveHero(maxMana: 5),
-            heroMana: 0, appliesFightPacing: false,
-        )
+        BattleStateTestFactory.makeMinimalBattle(hero: CombatantFixtures.passiveHero(maxMana: 5), heroMana: 0)
     }
 
     @Test func `blood offering logs its health cost separately from enemy damage`() throws {
@@ -217,10 +211,7 @@ struct BattleLogProjectionTests {
 
     @Test func `mixed damage attacks log both damage types`() throws {
         var battle = makeActionDamageLogBattle()
-        let ability = Ability(
-            id: "split-hit", name: "Split Hit", tier: .ultimate,
-            damageComponents: [DamageComponent(2, keyword: .bleed), DamageComponent(1, keyword: .poison)],
-        )
+        let ability = Ability.testAttack("Split Hit", tier: .ultimate, hits: .init(2, keyword: .bleed), .init(1, keyword: .poison))
         let events = battle.performTestAction(ability)
         let summary = try #require(events.last { $0.kind == .ability })
         let line = try #require(BattleLogProjection.entries(from: events).first { $0.id == events.firstIndex(of: summary) })
@@ -232,6 +223,6 @@ struct BattleLogProjectionTests {
 
     private func makeActionDamageLogBattle() -> BattleState {
         let profile = CombatModifierProfile.withTriggers { $0.criticalChanceBonus = -1 }
-        return BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile, appliesFightPacing: false)
+        return BattleStateTestFactory.makeMinimalBattle(heroModifiers: profile)
     }
 }

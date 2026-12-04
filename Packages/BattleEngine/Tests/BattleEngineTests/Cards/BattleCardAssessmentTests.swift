@@ -10,7 +10,7 @@ struct BattleCardAssessmentTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 100, maxMana: Int.max),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 1000),
-            heroMana: Int.max, appliesFightPacing: false,
+            heroMana: Int.max,
         )
         let card = deal(.meteor, in: &state)
         let use = try #require(state.assessCard(card).resources.first { $0.keyword == .mana })
@@ -108,7 +108,6 @@ struct BattleCardAssessmentTests {
     func `Panacea healing cue accounts for a preceding Fresh Batch heal`(hasDebuff: Bool) throws {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: CombatantTalentCatalog.profile(for: ["alchemist_cleanse_t1_2"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.hero.currentHealth = 5
         battle.roster.companion.currentHealth = 6
@@ -280,9 +279,9 @@ struct BattleCardAssessmentTests {
         var state = battle()
         state.roster.hero.currentHealth = health
         DefensePoolEngine.set(10, on: state.hero, in: &state)
-        let ability = Ability(
-            id: "scaled-cost", name: "Scaled Cost", tier: .basic,
-            damageComponents: [DamageComponent(0, target: .actor, scaling: .actorBlockFraction(divisor: 2, minimum: 1))],
+        let ability = Ability.testAttack(
+            "Scaled Cost",
+            hits: .init(0, target: .actor, scaling: .actorBlockFraction(divisor: 2, minimum: 1)),
         )
         let card = deal(ability, in: &state)
         let assessment = state.assessCard(card)
@@ -370,7 +369,7 @@ struct BattleCardAssessmentTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100, maxMana: 12),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 1000),
             heroMana: heroMana, companionMana: companionMana,
-            heroModifiers: heroModifiers, companionModifiers: companionModifiers, appliesFightPacing: false,
+            heroModifiers: heroModifiers, companionModifiers: companionModifiers,
         )
     }
 
@@ -391,7 +390,7 @@ extension BattleCardAssessmentTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 1000),
             heroHealth: heroAlive ? 5 : 0, companionHealth: 6,
-            companionModifiers: companion, enemyModifiers: enemy, appliesFightPacing: false,
+            companionModifiers: companion, enemyModifiers: enemy,
         )
         if hasDebuff {
             state.insertEffect(.poison(1), to: state.companion, sourceID: state.enemy.id, remainingTurns: 2)

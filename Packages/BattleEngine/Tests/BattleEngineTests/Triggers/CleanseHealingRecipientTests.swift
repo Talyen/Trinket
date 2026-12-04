@@ -10,9 +10,7 @@ struct CleanseHealingRecipientTests {
         triggers.cleanseBonusHeal = 2
         var battle = makeBattle(triggers: triggers, companionHealth: companionHealth)
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(nil), source: battle.hero, target: battle.companion, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(nil), target: battle.companion)
 
         #expect(battle.health(of: battle.hero) == 5)
         #expect(battle.health(of: battle.companion) == min(20, companionHealth + 2))
@@ -24,18 +22,14 @@ struct CleanseHealingRecipientTests {
         triggers.cleanseSelfHeal = 2
         var battle = makeBattle(triggers: triggers, companionHealth: 15)
 
-        _ = EffectHandlersTestSupport.dispatch(
-            .cleanse(nil), source: battle.hero, target: battle.companion, battle: &battle,
-        )
+        _ = battle.applyTestEffect(.cleanse(nil), target: battle.companion)
 
         #expect(battle.health(of: battle.hero) == 7)
         #expect(battle.health(of: battle.companion) == 15)
     }
 
     private func makeBattle(triggers: CombatTraitTriggers, companionHealth: Int) -> BattleState {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: CombatModifierProfile(triggers: triggers), dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: CombatModifierProfile(triggers: triggers))
         battle.roster.hero.currentHealth = 5
         battle.roster.companion.currentHealth = companionHealth
         battle.insertEffect(.poison(3), to: battle.companion, sourceID: battle.enemy.id, remainingTurns: 0)

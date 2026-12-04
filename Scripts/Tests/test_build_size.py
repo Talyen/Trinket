@@ -2,21 +2,20 @@
 
 import json
 from pathlib import Path
-import tempfile
 import unittest
 from unittest import mock
 import subprocess
 import zipfile
 
 from internal.cli import load_sibling
+from script_test_support import temporary_path
 
 size = load_sibling('build_size', 'report-build-size.py')
 
 
 class BuildSizeTests(unittest.TestCase):
     def test_thinned_catalogs_are_inspected_before_temporary_products_disappear(self):
-        with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory)
+        with temporary_path() as output:
             def export(arguments, **kwargs):
                 destination = Path(arguments[arguments.index('-exportPath') + 1])
                 (destination / 'App Thinning Size Report.txt').write_text('native size evidence')
@@ -48,8 +47,7 @@ class BuildSizeTests(unittest.TestCase):
         self.assertNotIn('residentBytes', result)
 
     def test_thinned_export_failure_cleans_products_and_never_uploads(self):
-        with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory)
+        with temporary_path() as output:
             def fail(arguments, **kwargs):
                 self.assertNotIn('-allowProvisioningUpdates', arguments)
                 options = size.plistlib.loads((output / 'ExportOptions.plist').read_bytes())

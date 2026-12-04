@@ -15,7 +15,7 @@ struct BlockCombatTests {
             ),
             blockCost: 3,
         )
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         DefensePoolEngine.set(block, on: battle.hero, in: &battle)
         DefensePoolEngine.set(enemyHasBlock ? 1 : 0, on: battle.enemy, in: &battle)
         let card = BattleCardCombatEngine.deal(ability, owner: .hero, context: &battle)
@@ -44,7 +44,6 @@ struct BlockCombatTests {
             enemyAbilities: [attack],
             heroModifiers: .withTriggers { $0.onDodgeDrawAndPlayCardChainOnCrit = nestedBlock > 0 },
             companionModifiers: .withTriggers { $0.negateFirstEnemyAttack = true },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         DefensePoolEngine.set(startingBlock, on: battle.enemy, in: &battle)
         if nestedBlock > 0 {
@@ -76,7 +75,6 @@ struct BlockCombatTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             enemyAbilities: [attack],
             companionModifiers: .withTriggers { $0.onEnemyAbilityGold = 5 },
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         DefensePoolEngine.set(1, on: battle.enemy, in: &battle)
         var performed = true
@@ -101,7 +99,7 @@ struct BlockCombatTests {
             id: "block-cost-slash", name: "Block Cost Slash", tier: .basic,
             damageComponents: [DamageComponent(1)], blockCost: 3,
         )
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         DefensePoolEngine.set(1, on: battle.hero, in: &battle)
         battle.hand = BattleHand()
         let card = BattleCardCombatEngine.deal(ability, owner: .hero, context: &battle)
@@ -116,9 +114,7 @@ struct BlockCombatTests {
     func `nonpositive Block requests do not create bonus Block or spend the next gain`(amount: Int) {
         var profile = CombatModifierProfile.zero
         profile.blockGainedBonus = 7
-        var battle = BattleStateTestFactory.makeMinimalBattle(
-            companionModifiers: profile, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeMinimalBattle(companionModifiers: profile)
         battle.roster.companion.talents.pending.nextBlockGainMultiplier = PreparedTalentBonus(value: 2)
 
         let events = battle.recordingEvents { state in
@@ -159,7 +155,6 @@ struct BlockCombatTests {
     func `Sunder Shield reports stripped Block without absorption`(block: Int) {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             companionModifiers: CombatantTalentCatalog.profile(for: ["shield_scarab_stun_t1_1"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         DefensePoolEngine.set(block, on: battle.enemy, in: &battle)
         let events = battle.chargeTestControl(
@@ -175,7 +170,7 @@ struct BlockCombatTests {
     }
 
     @Test func `preventing new Block does not erase retained or spent Block`() {
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(dealOpeningHand: false, appliesFightPacing: false)
+        var battle = BattleStateTestFactory.makeBattleWithAbilities()
         DefensePoolEngine.set(12, on: battle.enemy, in: &battle)
         battle.roster.enemy.talents.turn.blockGainPrevented = true
 
@@ -189,7 +184,7 @@ struct BlockCombatTests {
 
     @Test func `resolved enemy Block does not repeat Burning gain reduction`() {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: .withTriggers { $0.burningEnemyBlockGainMultiplier = 0.5 }, dealOpeningHand: false, appliesFightPacing: false,
+            heroModifiers: .withTriggers { $0.burningEnemyBlockGainMultiplier = 0.5 },
         )
         battle.insertEffect(.burn(2), to: battle.enemy, sourceID: battle.hero.id, remainingTurns: 0)
 
@@ -207,9 +202,7 @@ struct BlockCombatTests {
         let laughingGuard = try #require(GameContent.unique(matching: "laughing_guard")?.affixPowers?.first)
         profile.triggers.merge(laughingGuard.triggers)
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroAbilities: [.slash], heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroAbilities: [.slash], heroModifiers: profile)
         DefensePoolEngine.set(8, on: battle.hero, in: &battle)
         DefensePoolEngine.set(2, on: battle.enemy, in: &battle)
 
@@ -226,14 +219,9 @@ struct BlockCombatTests {
     @Test func `Block break preparation waits for the next card rather than a later hit`() throws {
         var profile = CombatantTalentCatalog.profile(for: ["wildcard_physical_t2_2"])
         profile.triggers.criticalChanceBonus = -1
-        var battle = BattleStateTestFactory.makeBattleWithAbilities(
-            heroModifiers: profile, dealOpeningHand: false, appliesFightPacing: false,
-        )
+        var battle = BattleStateTestFactory.makeBattleWithAbilities(heroModifiers: profile)
         DefensePoolEngine.set(1, on: battle.enemy, in: &battle)
-        let twoHits = Ability(
-            id: "two-physical-hits", name: "Two Physical Hits", tier: .basic,
-            damageComponents: [DamageComponent(2, keyword: .physical), DamageComponent(2, keyword: .physical)],
-        )
+        let twoHits = Ability.testAttack("Two Physical Hits", hits: .init(2, keyword: .physical), .init(2, keyword: .physical))
         let card = BattleCardCombatEngine.deal(twoHits, owner: .hero, context: &battle)
         let creating = try battle.playCard(cardID: card.id).events
         #expect(creating.filter { $0.kind == .abilityDamage }.allSatisfy { !$0.isCritical })
@@ -254,8 +242,7 @@ struct BlockCombatTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 100),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 100),
-            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
-            heroModifiers: profile, appliesFightPacing: false,
+            heroModifiers: profile,
         )
         battle.roster.setActiveEffects([
             ActiveEffect(id: 100, effect: .shield(.block, 2), remainingTurns: 0, sourceActorID: battle.hero.id),
@@ -297,7 +284,7 @@ struct BlockCombatTests {
 
         #expect(BattleTestFixtures.shieldPoints(for: battle.enemy, in: battle) == 1)
         #expect(battle.events.count(where: { $0.abilityName == "Watchful Guard" }) == 1)
-        let hit = battle.resolveTestDamage(1, options: .attack(accuracy: .unavoidable, abilityCriticalChanceBonus: -1))
+        let hit = battle.resolveTestDamage(1, options: .noncriticalHit)
         #expect(hit.healthLost == 0)
         #expect(BattleTestFixtures.shieldPoints(for: battle.enemy, in: battle) == 0)
 

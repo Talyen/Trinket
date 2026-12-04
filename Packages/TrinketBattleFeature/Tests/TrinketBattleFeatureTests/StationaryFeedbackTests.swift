@@ -12,8 +12,8 @@ struct StationaryFeedbackTests {
         let start = Date.now.addingTimeInterval(10)
         lane.record([event(1, amount: 4)], at: start)
         lane.record([
-            BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 5, keyword: .physical, isCritical: true),
-            BattleSessionTestSupport.makeActionEvent(id: 3, kind: .abilityDamage, amount: 5, keyword: .physical, targetID: "hero"),
+            ActionEvent.fixture(2, .abilityDamage, amount: 5, isCritical: true),
+            ActionEvent.fixture(3, .abilityDamage, amount: 5, targetID: "hero"),
         ], at: start.addingTimeInterval(0.1))
         let first = try #require(lane.activeItems.first)
         #expect(first.isCritical && first.firstScheduledAt == start)
@@ -107,12 +107,12 @@ struct StationaryFeedbackTests {
         let lane = BattleFeedbackLane()
         defer { lane.release() }
         let events = [
-            BattleSessionTestSupport.makeActionEvent(id: 1, kind: .effect(.cleanseApplied), amount: 1, keyword: .poison),
-            BattleSessionTestSupport.makeActionEvent(id: 2, kind: .effect(.purgeApplied), amount: 1, keyword: .block),
-            BattleSessionTestSupport.makeActionEvent(id: 3, kind: .effect(.markedApplied), amount: 1, keyword: .physical),
-            BattleSessionTestSupport.makeActionEvent(id: 4, kind: .effect(.wardApplied), amount: 1, keyword: .holy),
-            BattleSessionTestSupport.makeActionEvent(id: 5, kind: .status, amount: 3, keyword: .poison),
-            BattleSessionTestSupport.makeActionEvent(id: 6, kind: .effect(.instantHeal), amount: 4, keyword: .health),
+            ActionEvent.fixture(1, .effect(.cleanseApplied), amount: 1, keyword: .poison),
+            ActionEvent.fixture(2, .effect(.purgeApplied), amount: 1, keyword: .block),
+            ActionEvent.fixture(3, .effect(.markedApplied), amount: 1),
+            ActionEvent.fixture(4, .effect(.wardApplied), amount: 1, keyword: .holy),
+            ActionEvent.fixture(5, .status, amount: 3, keyword: .poison),
+            ActionEvent.fixture(6, .effect(.instantHeal), amount: 4, keyword: .health),
         ]
         lane.record(events)
         for (id, region) in [(1, CombatFeedbackRegion.benefit), (2, .setback), (3, .setback), (4, .benefit), (5, .impact), (6, .impact)] {
@@ -124,12 +124,8 @@ struct StationaryFeedbackTests {
         let lane = BattleFeedbackLane()
         defer { lane.release() }
         let start = Date.now.addingTimeInterval(10)
-        let first = BattleSessionTestSupport.makeActionEvent(
-            id: 1, kind: .effect(.cleanseApplied), amount: 1, keyword: .poison,
-        )
-        let second = BattleSessionTestSupport.makeActionEvent(
-            id: 2, kind: .effect(.cleanseApplied), amount: 1, keyword: .poison,
-        )
+        let first = ActionEvent.fixture(1, .effect(.cleanseApplied), amount: 1, keyword: .poison)
+        let second = ActionEvent.fixture(2, .effect(.cleanseApplied), amount: 1, keyword: .poison)
         lane.record([first], at: start)
         let original = try #require(lane.activeItems.first)
         let date = start.addingTimeInterval(0.2)
@@ -194,7 +190,7 @@ struct StationaryFeedbackTests {
         #expect(shine.mask?.contents != nil)
         let mergeAt = start.addingTimeInterval(0.2)
         lane.record(
-            [BattleSessionTestSupport.makeActionEvent(id: 2, kind: .abilityDamage, amount: 5, keyword: .physical, isCritical: true)],
+            [ActionEvent.fixture(2, .abilityDamage, amount: 5, isCritical: true)],
             at: mergeAt,
         )
         let merged = try #require(lane.activeItems.first)
@@ -255,7 +251,7 @@ struct StationaryFeedbackTests {
     }
 
     private func event(_ id: Int, amount: Int) -> BattleEngine.ActionEvent {
-        BattleSessionTestSupport.makeActionEvent(id: id, kind: .abilityDamage, amount: amount, keyword: .physical, actionID: id)
+        ActionEvent.fixture(id, .abilityDamage, amount: amount)
     }
 }
 

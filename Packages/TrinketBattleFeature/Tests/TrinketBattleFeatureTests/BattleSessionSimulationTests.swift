@@ -54,12 +54,7 @@ struct BattleSessionSimulationTests {
         let party = BattlePartyFixtures.quickWinParty()
         let session = BattleSession(outcomePresentationDelayOverride: 0.05)
         session.partyCelebrateDelayOverride = .zero
-        let (configuration, presentation) = BattleRunConfigurationTestSupport.make(
-            rngSeed: 0,
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
-        )
+        let (configuration, presentation) = BattleRunConfigurationTestSupport.make(rngSeed: 0, party: party)
         _ = session.activate(configuration, presentation: presentation)
 
         #expect(session.canRetreat)
@@ -92,9 +87,7 @@ struct BattleSessionSimulationTests {
         let (configuration, presentation) = BattleRunConfigurationTestSupport.make(
             runKey: BattleRunKey("journey|\(stage.id)"),
             rngSeed: 0,
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
             stageRewardsAlreadyClaimed: true,
             hasProgressionRewards: true,
             musicStageID: stage.id,
@@ -191,8 +184,7 @@ struct BattleSessionSimulationTests {
             let replacementHero = try #require(session.activeBattle?.hero.combatant)
             let replacementCompanion = try #require(session.activeBattle?.companion.combatant)
             let replacement = BattleRunConfigurationTestSupport.make(
-                hero: replacementHero,
-                companion: replacementCompanion,
+                party: (replacementHero, replacementCompanion, Enemy.fallbackCombatant),
             ).configuration
             #expect(session.restart(replacement))
             #expect(session.activeBattle?.id == replacement.id)
@@ -255,9 +247,7 @@ struct BattleSessionSimulationTests {
 
         _ = session.restart(BattleRunConfigurationTestSupport.make(
             rngSeed: CombatantFixtures.deterministicBattleSeed,
-            hero: party.hero,
-            companion: party.companion,
-            enemy: party.enemy,
+            party: party,
         ).configuration)
 
         #expect(session.feedback.activeItems.isEmpty)
@@ -274,9 +264,11 @@ struct BattleSessionSimulationTests {
         ])
         let (configuration, _) = BattleRunConfigurationTestSupport.make(
             rngSeed: 0,
-            hero: CombatantFixtures.combatant(id: "hero", role: .hero),
-            companion: CombatantFixtures.combatant(id: "companion", role: .companion),
-            enemy: enemy.combatant,
+            party: (
+                CombatantFixtures.combatant(id: "hero", role: .hero),
+                CombatantFixtures.combatant(id: "companion", role: .companion),
+                enemy.combatant,
+            ),
             enemyModifiers: enemyModifiers,
         )
         let session = BattleSession()
@@ -284,9 +276,11 @@ struct BattleSessionSimulationTests {
 
         _ = session.restart(BattleRunConfigurationTestSupport.make(
             rngSeed: 1,
-            hero: CombatantFixtures.combatant(id: "hero", role: .hero),
-            companion: CombatantFixtures.combatant(id: "companion", role: .companion),
-            enemy: enemy.combatant,
+            party: (
+                CombatantFixtures.combatant(id: "hero", role: .hero),
+                CombatantFixtures.combatant(id: "companion", role: .companion),
+                enemy.combatant,
+            ),
             enemyModifiers: enemyModifiers,
         ).configuration)
 

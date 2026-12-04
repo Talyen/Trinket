@@ -14,7 +14,7 @@ struct AttackOnlyBonusRegressionTests {
         let result = battle.resolveTestDamage(
             3,
             from: .companion,
-            options: attack ? .attack(scaling: .flat, accuracy: .unavoidable) : .reaction(),
+            options: attack ? .flatUnavoidableHit : .reaction(),
         )
 
         #expect(result.healthLost == 0)
@@ -30,7 +30,7 @@ struct AttackOnlyBonusRegressionTests {
         DefensePoolEngine.set(10, on: battle.hero, in: &battle)
         battle.insertEffect(.thorns(3), to: battle.enemy, sourceID: battle.enemy.id, remainingTurns: 0)
 
-        let result = battle.resolveTestDamage(1, options: .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1))
+        let result = battle.resolveTestDamage(1, options: .flatNoncriticalHit)
 
         #expect(result.healthLost == 1)
         #expect(BattleTestFixtures.shieldPoints(for: battle.hero, in: battle) == 7)

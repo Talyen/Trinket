@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 import TrinketContentTestSupport
 import TrinketCore
@@ -17,7 +18,7 @@ enum BattleTestFixtures {
             heroEffects: heroEffects,
             enemyEffects: enemyEffects,
             heroHealth: heroHealth,
-            heroModifiers: modifiers, appliesFightPacing: false,
+            heroModifiers: modifiers,
         )
     }
 
@@ -180,5 +181,18 @@ extension BattleTestFixtures {
             return BattleChance.succeeds(probability: probability, using: &rng) == succeeds
         })
         return SeededRandomNumberGenerator(seed: seed)
+    }
+}
+
+extension Ability {
+    /// A synthetic attack card with its hits in resolution order.
+    static func testAttack(
+        _ name: String, id: String? = nil, tier: AbilityTier = .basic,
+        criticalChanceBonus: Double = 0, hits: DamageComponent...,
+    ) -> Ability {
+        Ability(
+            id: id ?? name.lowercased().replacingOccurrences(of: " ", with: "-"),
+            name: name, tier: tier, damageComponents: hits, criticalChanceBonus: criticalChanceBonus,
+        )
     }
 }

@@ -11,7 +11,6 @@ struct HealingReductionTests {
             heroMaxHealth: 40, companionMaxHealth: 40,
             heroMaxMana: 3,
             heroModifiers: CombatantTalentCatalog.profile(for: ["warlock_leech_t2_1", "warlock_leech_t2_2"]),
-            dealOpeningHand: false, appliesFightPacing: false,
         )
         battle.roster.hero.currentMana = 0
         battle.roster.hero.currentHealth -= missingHealth
@@ -32,6 +31,7 @@ struct HealingReductionTests {
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             heroHealth: 10,
             heroModifiers: .withTriggers { $0.criticalChanceBonus = 0.5 },
+            appliesFightPacing: true,
         )
         var visible = silent
         let silentResult = silent.resolveHeal(HealRequest(
@@ -54,7 +54,7 @@ struct HealingReductionTests {
         var battle = BattleStateTestFactory.makeMinimalBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 40),
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
-            enemy: CombatantFixtures.passiveEnemy(abilities: [.serratedEdge]), appliesFightPacing: false,
+            enemy: CombatantFixtures.passiveEnemy(abilities: [.serratedEdge]),
         )
         let target = battle.roster[recipient].combatant
         BattleTurnEngine.performAction(
@@ -152,7 +152,7 @@ extension HealingReductionTests {
         var battle = BattleStateTestFactory.makeBattleWithAbilities(
             heroMaxHealth: 100, companionMaxHealth: 100,
             heroModifiers: owner == .hero ? profile : .zero,
-            companionModifiers: owner == .companion ? profile : .zero, dealOpeningHand: false, appliesFightPacing: false,
+            companionModifiers: owner == .companion ? profile : .zero,
         )
         battle.roster.hero.currentHealth = 10
         battle.roster.companion.currentHealth = 10
@@ -173,7 +173,7 @@ extension HealingReductionTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 40),
             heroHealth: heroHealth,
-            companionModifiers: CombatantTalentCatalog.profile(for: ["panther_bleed_t3_2"]), appliesFightPacing: false,
+            companionModifiers: CombatantTalentCatalog.profile(for: ["panther_bleed_t3_2"]),
         )
         battle.roster.enemy.currentHealth = 10
         battle.insertEffect(.bleed(1), to: battle.enemy, sourceID: battle.companion.id, remainingTurns: 2)
@@ -189,7 +189,7 @@ extension HealingReductionTests {
             companion: CombatantFixtures.passiveCompanion(maxHealth: 40),
             enemy: CombatantFixtures.passiveEnemy(maxHealth: 40),
             heroHealth: 10, companionHealth: 10,
-            companionModifiers: CombatantTalentCatalog.profile(for: ["risen_skeleton_leech_t2_2"]), appliesFightPacing: false,
+            companionModifiers: CombatantTalentCatalog.profile(for: ["risen_skeleton_leech_t2_2"]),
         )
         battle.roster.enemy.currentHealth = 8
         battle.roster.enemy.hasConsumedDeathsDoor = true
