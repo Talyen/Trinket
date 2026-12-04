@@ -73,8 +73,18 @@ struct CloudSaveJournal: Codable, Equatable, Sendable, Sequence {
         return lhs.history.sharesStorage(with: rhs.history) || lhs.records.elementsEqual(rhs.records)
     }
 
-    mutating func acknowledge(_ ids: Set<String>) {
-        guard !ids.isEmpty, records.contains(where: { ids.contains($0.id) }) else { return }
+    mutating func acknowledge(_ applied: Self) {
+        guard !isEmpty, !applied.isEmpty else { return }
+        if id == applied.id, history.sharesStorage(with: applied.history) {
+            self = Self()
+            return
+        }
+        let ids = Set(applied.records.lazy.map(\.id))
+        if records.allSatisfy({ ids.contains($0.id) }) {
+            self = Self()
+            return
+        }
+        guard records.contains(where: { ids.contains($0.id) }) else { return }
         // Rebase only after receipt; old prefixes remain immutable if an archive
         // still references them. Separate domain action IDs survive the rebase.
         var remaining = Self()

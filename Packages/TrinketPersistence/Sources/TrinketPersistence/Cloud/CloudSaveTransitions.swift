@@ -127,9 +127,8 @@ enum CloudSaveTransitions {
                 isCurrent: false,
             )
         }
-        if let applied = request.mutations, !applied.isEmpty {
-            let ids = Set(applied.records.lazy.map(\.id))
-            state.account.journal?.acknowledge(ids)
+        if let applied = request.mutations {
+            state.account.journal?.acknowledge(applied)
         }
         let sourceUnchanged = local == request.revision.snapshot
         let transition: CloudSaveTransition

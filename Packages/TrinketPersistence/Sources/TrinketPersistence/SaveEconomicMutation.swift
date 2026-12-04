@@ -26,7 +26,7 @@ final class SaveEconomicMutation {
         case incompleteEffects
     }
 
-    private let sourceSave: PlayerSave
+    private let sourceBalances: SaveEconomicBalances
     let sourceRevision: UInt64
     var save: PlayerSave
     private(set) var actions: [ResolvedSaveAction] = []
@@ -44,7 +44,7 @@ final class SaveEconomicMutation {
 
     init(_ save: PlayerSave, sourceRevision: UInt64) {
         self.sourceRevision = sourceRevision
-        sourceSave = save
+        sourceBalances = SaveEconomicBalances(save)
         self.save = save
     }
 
@@ -75,12 +75,12 @@ final class SaveEconomicMutation {
     func finalizedActions(at candidate: PlayerSave) throws -> [ResolvedSaveAction] {
         guard let last = actions.last else { return [] }
         do {
-            var previous = CloudSaveSnapshot(sourceSave)
+            var previous = sourceBalances
             for action in actions {
-                try ResolvedSaveAction.requireNonEconomicChange(from: previous, to: action.before)
-                previous = action.after
+                try previous.requireNoChange(to: SaveEconomicBalances(action.before))
+                previous = SaveEconomicBalances(action.after)
             }
-            try ResolvedSaveAction.requireNonEconomicChange(from: last.after, to: CloudSaveSnapshot(save))
+            try previous.requireNoChange(to: SaveEconomicBalances(save))
         } catch {
             throw ValidationFailure.incompleteEffects
         }

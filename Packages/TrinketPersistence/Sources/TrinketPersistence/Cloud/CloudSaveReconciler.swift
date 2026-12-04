@@ -268,11 +268,14 @@ enum CloudSaveReconciler {
     }
 
     private static func preferred(_ lhs: CloudSaveRevision, over rhs: CloudSaveRevision) -> Bool {
-        if lhs.snapshot.hasProgress != rhs.snapshot.hasProgress {
-            return lhs.snapshot.hasProgress
+        let lhsHasProgress = lhs.snapshot.hasProgress
+        if lhsHasProgress != rhs.snapshot.hasProgress {
+            return lhsHasProgress
         }
-        if lhs.snapshot.campaignRank != rhs.snapshot.campaignRank {
-            return lhs.snapshot.campaignRank > rhs.snapshot.campaignRank
+        let lhsRank = lhs.snapshot.campaignRank
+        let rhsRank = rhs.snapshot.campaignRank
+        if lhsRank != rhsRank {
+            return lhsRank > rhsRank
         }
         if lhs.snapshot.modifiedAt != rhs.snapshot.modifiedAt {
             return lhs.snapshot.modifiedAt > rhs.snapshot.modifiedAt

@@ -127,10 +127,10 @@ public final class VoyagePlayMode {
     private func request(runID: String, node: VoyageNode) -> (input: BattleLaunchInput, route: PlayBattleRoute)? {
         guard let run = playerSave.voyage.activeRun, run.id == runID,
               let encounter = resolvedEncounter(for: node) else { return nil }
-        let modifiers = ModeBattleModifiers(
-            definitions: RewardOwnership(playerSave.inventory).modifiers(ids: node.modifierIDs, enemyIsBoss: node.type == .boss),
-        )
         let lootContext = BattleLootContext(playerSave: playerSave)
+        let modifiers = ModeBattleModifiers(
+            definitions: lootContext.ownership.modifiers(ids: node.modifierIDs, enemyIsBoss: node.type == .boss),
+        )
         let finalLoot = node.type == .boss ? lootContext.finalVoyage(node: node, offer: run.offer, encounterLevel: encounter.level) : nil
         let loot = finalLoot?.primary
             ?? lootContext.voyage(node: node, encounterLevel: encounter.level)

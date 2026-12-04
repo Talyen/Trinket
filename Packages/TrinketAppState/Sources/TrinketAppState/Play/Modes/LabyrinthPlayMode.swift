@@ -151,11 +151,12 @@ extension LabyrinthPlayMode {
         labyrinth: PlayerLabyrinthState,
         encounter: ScaledEncounter,
     ) -> (input: BattleLaunchInput, route: PlayBattleRoute)? {
-        guard let loot = BattleLootContext(playerSave: playerSave, worldSeed: labyrinth.worldSeed).labyrinth(
+        let lootContext = BattleLootContext(playerSave: playerSave, worldSeed: labyrinth.worldSeed)
+        guard let loot = lootContext.labyrinth(
             for: node, effects: labyrinth.effects(for: node.id), encounterLevel: encounter.level,
         ) else { return nil }
         let modifiers = ModeBattleModifiers(
-            definitions: RewardOwnership(playerSave.inventory).modifiers(ids: node.modifierIDs, enemyIsBoss: node.type == .boss),
+            definitions: lootContext.ownership.modifiers(ids: node.modifierIDs, enemyIsBoss: node.type == .boss),
         )
         let input = ModeBattleSpec.launchInput(
             origin: .labyrinth(nodeID: node.id),

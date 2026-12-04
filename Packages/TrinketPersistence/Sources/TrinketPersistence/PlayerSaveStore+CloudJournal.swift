@@ -37,7 +37,7 @@ extension PlayerSaveStore {
         state.account.collectionPositions = positions.isEmpty ? nil : positions
         let mutation = CloudSaveMutation(
             id: UUID().uuidString, changedSliceMask: slices.rawValue,
-            before: before, after: CloudSaveSnapshot(candidate),
+            before: before, after: actions?.last?.after ?? CloudSaveSnapshot(candidate),
             economy: receipts == nil && actions == nil ? CloudEconomicAction.record(from: snapshot, to: candidate) : nil,
             receipts: receipts, actions: actionRecords,
             collectionPositions: receipts == nil && actions == nil ? nil : positions,

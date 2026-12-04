@@ -4,9 +4,14 @@ import TrinketCore
 enum LabyrinthSanitizer {
     static func sanitize(
         _ labyrinth: PlayerLabyrinthState,
-        eligibleRecruitEventIDs: [String] = [],
-        eligibleRewards: [RewardModifier] = RewardModifier.allCases,
+        eligibleRecruitEventIDs: @autoclosure () -> [String] = [],
+        eligibleRewards: @autoclosure () -> [RewardModifier] = RewardModifier.allCases,
     ) -> PlayerLabyrinthState {
+        if !labyrinth.hasEntered, !labyrinth.isMapPayloadUnreadable, labyrinth.nodes.isEmpty, labyrinth.clusters.isEmpty {
+            return labyrinth
+        }
+        let eligibleRecruitEventIDs = eligibleRecruitEventIDs()
+        let eligibleRewards = eligibleRewards()
         var sanitized = labyrinth
         if sanitized.isMapPayloadUnreadable {
             sanitized.ensureMap(
@@ -35,13 +40,12 @@ enum LabyrinthSanitizer {
             )
         }
 
-        let validClusterIDs = Set(sanitized.clusters.lazy.map(\.id))
+        let clustersByID = Dictionary(sanitized.clusters.lazy.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         sanitized.nodes = sanitized.nodes.filter { _, node in
-            validClusterIDs.contains(node.clusterID) || node.id == LabyrinthGenerator.entranceNodeID
+            clustersByID.keys.contains(node.clusterID) || node.id == LabyrinthGenerator.entranceNodeID
         }
 
-        let validNodeIDs = Set(sanitized.nodes.keys)
-        let clustersByID = Dictionary(sanitized.clusters.lazy.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let validNodeIDs = sanitized.nodes.keys
         let worldSeed = sanitized.worldSeed
         sanitized.nodes = sanitized.nodes.mapValues { node in
             sanitizedLabyrinthNode(
@@ -147,7 +151,7 @@ enum LabyrinthSanitizer {
 
     private static func sanitizedLabyrinthNode(
         _ node: LabyrinthNode,
-        validNodeIDs: Set<String>,
+        validNodeIDs: Dictionary<String, LabyrinthNode>.Keys,
         cluster: LabyrinthCluster?,
         worldSeed: UInt64,
         eligibleRewards: [RewardModifier],

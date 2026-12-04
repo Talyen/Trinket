@@ -95,9 +95,10 @@ public final class SpiresPlayMode {
         encounter: ScaledEncounter,
     ) -> (input: BattleLaunchInput, route: PlayBattleRoute) {
         let selected = GameContent.spireModifier(for: floor, worldSeed: playerSave.worldSeed)
-        let modifiers = ModeBattleModifiers(definitions: RewardOwnership(playerSave.inventory)
+        let lootContext = BattleLootContext(playerSave: playerSave)
+        let modifiers = ModeBattleModifiers(definitions: lootContext.ownership
             .modifiers(ids: selected.map { [$0.id] } ?? [], enemyIsBoss: GameContent.enemy(matching: floor.enemyID)?.isBoss == true))
-        let loot = BattleLootContext(playerSave: playerSave).spire(
+        let loot = lootContext.spire(
             for: floor, encounterLevel: encounter.level, modifier: selected,
         )
         let input = ModeBattleSpec.launchInput(

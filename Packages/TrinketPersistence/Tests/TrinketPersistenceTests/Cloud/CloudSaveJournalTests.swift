@@ -5,6 +5,31 @@ import TrinketCore
 @testable import TrinketPersistence
 
 struct CloudSaveJournalTests {
+    @Test func `acknowledgement removes only matching mutations across journal copies`() {
+        var snapshot = CloudSaveSnapshot(PlayerSave.fresh)
+        let changes = ["one", "two", "three"].map { id in
+            let before = snapshot
+            snapshot.roster.gold += 1
+            return CloudSaveMutation(id: id, changedSliceMask: PlayerSaveSlice.roster.rawValue, before: before, after: snapshot)
+        }
+        let original = CloudSaveJournal(changes)
+        var active = original
+        active.acknowledge(original)
+        #expect(active.isEmpty)
+        #expect(Array(original) == changes)
+
+        active = original
+        active.acknowledge(CloudSaveJournal([changes[0], changes[2]]))
+        #expect(Array(active) == [changes[1]])
+        let retainedID = active.id
+        active.acknowledge(CloudSaveJournal([changes[0]]))
+        #expect(active.id == retainedID)
+        #expect(Array(active) == [changes[1]])
+
+        active.acknowledge(CloudSaveJournal([changes[1]]))
+        #expect(active.isEmpty)
+    }
+
     @Test func `different journal checkpoints invalidate a prepared cloud transition`() throws {
         var initial = CloudSaveSnapshot(PlayerSave.fresh)
         initial.worldSeed = 1

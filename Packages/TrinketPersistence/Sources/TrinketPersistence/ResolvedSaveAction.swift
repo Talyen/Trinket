@@ -19,8 +19,7 @@ struct ResolvedSaveAction: Equatable, Sendable {
     }
 
     static func requireNonEconomicChange(from before: CloudSaveSnapshot, to after: CloudSaveSnapshot) throws {
-        guard SaveEconomicReceipt.resolved(from: before, to: after, kind: .reward, claim: nil).effects == .committed()
-        else { throw CloudSaveError.unsupportedSave }
+        try SaveEconomicBalances(before).requireNoChange(to: SaveEconomicBalances(after))
     }
 
     static func records(
@@ -74,6 +73,33 @@ struct ResolvedSaveAction: Equatable, Sendable {
     }
 }
 
+/// The stored values that determine a receipt, shared by local admission and cloud replay.
+struct SaveEconomicBalances {
+    let gold: Int
+    let progressions: [String: CombatantProgression]
+    let resources: [HomesteadResource: Int]
+    let remainders: HomesteadRewardRemainders
+
+    init(_ save: PlayerSave) {
+        gold = save.roster.gold
+        progressions = save.roster.progressions
+        resources = save.homestead.resources
+        remainders = save.homestead.rewardRemainders ?? .zero
+    }
+
+    init(_ snapshot: CloudSaveSnapshot) {
+        gold = snapshot.roster.gold
+        progressions = snapshot.roster.progressions
+        resources = snapshot.homestead.resources
+        remainders = snapshot.homestead.rewardRemainders ?? .zero
+    }
+
+    func requireNoChange(to after: Self) throws {
+        guard SaveEconomicReceipt.resolved(from: self, to: after, kind: .reward, claim: nil).effects == .committed()
+        else { throw CloudSaveError.unsupportedSave }
+    }
+}
+
 extension SaveEconomicReceipt {
     /// Compute from stored values before catalog repair: replay must retain the
     /// admitted amounts even when the current content differs from the writer's.
@@ -81,30 +107,35 @@ extension SaveEconomicReceipt {
         from before: CloudSaveSnapshot, to after: CloudSaveSnapshot,
         kind: Kind, claim: CloudEconomicAction.Claim?,
     ) -> Self {
+        resolved(from: SaveEconomicBalances(before), to: SaveEconomicBalances(after), kind: kind, claim: claim)
+    }
+
+    fileprivate static func resolved(
+        from before: SaveEconomicBalances, to after: SaveEconomicBalances,
+        kind: Kind, claim: CloudEconomicAction.Claim?,
+    ) -> Self {
         var materials: [HomesteadResource: Int] = [:]
         for resource in HomesteadResource.allCases where resource != .gold {
             let delta = SaturatedArithmetic.saturatingSub(
-                after.homestead.resources[resource, default: 0], before.homestead.resources[resource, default: 0],
+                after.resources[resource, default: 0], before.resources[resource, default: 0],
             )
             if delta != 0 {
                 materials[resource] = delta
             }
         }
         var experience: [String: Int] = [:]
-        for id in Set(before.roster.progressions.keys).union(after.roster.progressions.keys) {
-            let delta = (after.roster.progressions[id] ?? .initial)
-                .experienceGained(since: before.roster.progressions[id] ?? .initial) ?? -1
+        for id in Set(before.progressions.keys).union(after.progressions.keys) {
+            let delta = (after.progressions[id] ?? .initial)
+                .experienceGained(since: before.progressions[id] ?? .initial) ?? -1
             if delta != 0 {
                 experience[id] = delta
             }
         }
-        let first = before.homestead.rewardRemainders ?? .zero
-        let last = after.homestead.rewardRemainders ?? .zero
         return Self(kind: kind, effects: .committed(
-            claim: claim, gold: SaturatedArithmetic.saturatingSub(after.roster.gold, before.roster.gold), materials: materials,
+            claim: claim, gold: SaturatedArithmetic.saturatingSub(after.gold, before.gold), materials: materials,
             experience: experience,
-            goldRemainder: SaturatedArithmetic.saturatingSub(last.gold, first.gold),
-            gemsRemainder: SaturatedArithmetic.saturatingSub(last.gems, first.gems),
+            goldRemainder: SaturatedArithmetic.saturatingSub(after.remainders.gold, before.remainders.gold),
+            gemsRemainder: SaturatedArithmetic.saturatingSub(after.remainders.gems, before.remainders.gems),
         ))
     }
 }
