@@ -118,7 +118,7 @@ run_logged() {
 echo "=== Script syntax ==="
 syntax_started=$SECONDS
 syntax_list=()
-syntax_skipped=()
+syntax_skipped=0
 if (( ${#requested_paths[@]} > 0 )); then
   for candidate in "${requested_paths[@]}"; do
     case "$candidate" in
@@ -126,7 +126,7 @@ if (( ${#requested_paths[@]} > 0 )); then
         [[ -f "$candidate" ]] || continue
         syntax_list+=("$candidate") ;;
       *)
-        syntax_skipped+=("$candidate") ;;
+        ((syntax_skipped += 1)) ;;
     esac
   done
 else
@@ -141,8 +141,8 @@ else
     report_failure "Script syntax inventory" "$TEST_LOG_DIR/syntax.log" "$?"
   fi
 fi
-if (( ${#syntax_skipped[@]} > 0 )); then
-  printf 'Syntax scope note: %d selected path(s) live outside Scripts/ and are covered by their own owners, not script syntax.\n' "${#syntax_skipped[@]}" >&2
+if (( syntax_skipped > 0 )); then
+  printf 'Script syntax skipped %d path(s) outside its file patterns.\n' "$syntax_skipped" >&2
 fi
 python_syntax=()
 for script in "${syntax_list[@]+"${syntax_list[@]}"}"; do

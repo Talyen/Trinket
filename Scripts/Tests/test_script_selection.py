@@ -18,9 +18,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 from script_test_support import ROOT, ROUTING_MODULES, run_captured, write_executable
-
-sys.path.insert(0, str(ROOT / "Scripts"))
-from script_test_selection import regression_families, INTENTIONALLY_UNMAPPED, select_tests
+from script_test_selection import INTENTIONALLY_UNMAPPED, regression_routes, select_tests
 
 
 def script_leaves() -> set[str]:
@@ -30,8 +28,6 @@ def script_leaves() -> set[str]:
         if not path.is_file():
             continue
         relative = path.relative_to(ROOT).as_posix()
-        if relative.startswith("Scripts/Tests/"):
-            continue
         if path.suffix in {".md", ".pyc"} or path.name == "__pycache__" or ".DerivedData" in path.parts:
             continue
         if path.name.startswith("."):
@@ -41,27 +37,19 @@ def script_leaves() -> set[str]:
 
 
 class ScriptSelectionTests(unittest.TestCase):
-    def test_every_python_regression_has_an_owner(self) -> None:
-        registered = {module for _, modules in regression_families()
-                      for module in modules if module.endswith(".py")}
-        available = {path.relative_to(ROOT).as_posix() for path in (ROOT / "Scripts/Tests").glob("test*.py")}
-        self.assertEqual(registered, available)
+    def test_every_regression_suite_has_an_owner(self) -> None:
+        registered = set().union(*regression_routes().values())
+        self.assertEqual(registered, set(select_tests([])))
 
     def test_every_leaf_is_routed_or_intentionally_unmapped(self) -> None:
-        patterns = {owner for owners, _ in regression_families() for owner in owners}
-        unaccounted = {leaf for leaf in script_leaves() if leaf not in INTENTIONALLY_UNMAPPED
-                       and not any(fnmatchcase(leaf, pattern) for pattern in patterns)}
+        patterns = regression_routes()
+        inputs = script_leaves() - set(select_tests([])) - INTENTIONALLY_UNMAPPED.keys()
+        unaccounted = {leaf for leaf in inputs if not any(fnmatchcase(leaf, pattern) for pattern in patterns)}
         self.assertEqual(unaccounted, set())
 
     def test_routing_references_exist(self) -> None:
-        available = {
-            path.relative_to(ROOT).as_posix() for path in (ROOT / "Scripts/Tests").iterdir()
-        }
-        for owners, modules in regression_families():
-            for owner in owners:
-                self.assertTrue(list(ROOT.glob(owner)), f"routed leaf is missing: {owner}")
-            for module in modules:
-                self.assertIn(module, available, f"selected module is missing: {module}")
+        for owner in regression_routes():
+            self.assertTrue(list(ROOT.glob(owner)), f"routed leaf is missing: {owner}")
         for leaf in INTENTIONALLY_UNMAPPED:
             self.assertTrue((ROOT / leaf).exists(), f"unmapped leaf is missing: {leaf}")
 
@@ -325,7 +313,8 @@ class ScriptSelectionTests(unittest.TestCase):
                 "Scripts/domain/*.json\ttest_one.py\n"
                 "Scripts/domain/known.json\ttest_two.py\n"
                 "Scripts/other.py\ttest_two.py\n"
-                "Packages/Game/Sources/Owned.swift\ttest_one.py\n")
+                "Packages/Game/Sources/Owned.swift\ttest_one.py\n"
+                "Packages/Game/Asset[12].json\ttest_two.py\n")
             all_tests = select_tests([], root)
             self.assertEqual(select_tests(['Scripts/domain/known.json'], root), all_tests)
             self.assertEqual(select_tests(['Scripts/domain/new.json'], root), ['Scripts/Tests/test_one.py'])
@@ -334,6 +323,8 @@ class ScriptSelectionTests(unittest.TestCase):
                              ['Scripts/Tests/test_one.py'])
             self.assertEqual(select_tests(['Scripts/domain/new.json', 'Packages/Game/Sources/Other.swift'], root),
                              ['Scripts/Tests/test_one.py'])
+            self.assertEqual(select_tests(['Packages/Game/Asset1.json'], root), ['Scripts/Tests/test_two.py'])
+            self.assertEqual(select_tests(['Packages/Game/Asset[12].json'], root), [])
             self.assertEqual(select_tests(['Scripts/unmapped.py'], root), all_tests)
             self.assertEqual(select_tests(['Scripts/Tests/test_two.py'], root), ['Scripts/Tests/test_two.py'])
             self.assertEqual(select_tests(['Scripts/config/script-regressions.tsv'], root), all_tests)

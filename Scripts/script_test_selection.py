@@ -13,6 +13,7 @@ from internal.cli import ROOT, validate_repo_paths
 # test_script_selection.py requires every other Scripts/ leaf to have an owner.
 INTENTIONALLY_UNMAPPED = {
     "Scripts/internal/cli.py": "shared CLI and file helpers; a narrow route would miss consumers",
+    "Scripts/Tests/script_test_support.py": "shared fixtures used across regression suites",
     "Scripts/test-scripts.sh": "the runner itself; self-hosted, always full suite",
     "Scripts/config/script-regressions.tsv": "shared regression ownership; verify all consumers",
     ".github/workflows/tests.yml": "shared test orchestration; declared consumers cannot narrow its coverage",
@@ -27,10 +28,9 @@ PRODUCT_ROOTS = frozenset({
 REGISTRY = "Scripts/config/script-regressions.tsv"
 
 
-def regression_families(root: Path = ROOT) -> list[tuple[set[str], set[str]]]:
+def regression_routes(root: Path = ROOT) -> dict[str, set[str]]:
     """Read the shared dependency registry without importing test modules."""
-    families = []
-    seen: set[str] = set()
+    routes: dict[str, set[str]] = {}
     try:
         for number, line in enumerate((root / REGISTRY).read_text().splitlines(), 1):
             if not line.strip() or line.startswith("#"):
@@ -42,9 +42,8 @@ def regression_families(root: Path = ROOT) -> list[tuple[set[str], set[str]]]:
             if (not owner or owner != owner.strip() or Path(owner).is_absolute()
                     or ".." in Path(owner).parts or (root / owner).is_dir()):
                 raise ValueError(f"line {number}: invalid input path: {owner!r}")
-            if owner in seen:
+            if owner in routes:
                 raise ValueError(f"line {number}: duplicate input: {owner}")
-            seen.add(owner)
             modules = names.split(",")
             if len(modules) != len(set(modules)) or any(
                 Path(name).name != name or name != name.strip() or not (
@@ -53,18 +52,20 @@ def regression_families(root: Path = ROOT) -> list[tuple[set[str], set[str]]]:
                 ) for name in modules
             ):
                 raise ValueError(f"line {number}: expected unique test suite basenames")
-            families.append(({owner}, {f"Scripts/Tests/{name}" for name in modules}))
+            routes[owner] = {f"Scripts/Tests/{name}" for name in modules}
     except (OSError, ValueError) as error:
         raise ValueError(f"{REGISTRY}: invalid test ownership: {error}") from error
-    return families
+    return routes
 
 
 def select_tests(paths: list[str], root: Path = ROOT) -> list[str]:
     available = sorted(
         path.relative_to(root).as_posix()
         for path in (root / "Scripts/Tests").iterdir()
-        if (path.name.startswith("test") and path.suffix == ".py")
-        or (path.name.startswith("test-") and path.suffix == ".sh")
+        if path.is_file() and (
+            (path.name.startswith("test") and path.suffix == ".py")
+            or (path.name.startswith("test-") and path.suffix == ".sh")
+        )
     )
     if not paths:
         return available
@@ -73,7 +74,13 @@ def select_tests(paths: list[str], root: Path = ROOT) -> list[str]:
     if any(Path(path).is_absolute() for path in paths):
         raise ValueError("--paths requires repository-relative files")
     validate_repo_paths(paths, root)
-    routes = regression_families(root)
+    exact = {}
+    globs = {}
+    for owner, suites in regression_routes(root).items():
+        if any(symbol in owner for symbol in "*?["):
+            globs[owner] = suites
+        else:
+            exact[owner] = suites
     available_set = set(available)
     selected: set[str] = set()
     for path in paths:
@@ -85,14 +92,14 @@ def select_tests(paths: list[str], root: Path = ROOT) -> list[str]:
         if path in available_set:
             selected.add(path)
             continue
-        families = [modules for owners, modules in routes
-                    if any(fnmatchcase(path, owner) for owner in owners)]
-        if not families:
-            if path.partition("/")[0] in PRODUCT_ROOTS:
-                continue
+        suites = set(exact.get(path, ()))
+        for pattern, consumers in globs.items():
+            if fnmatchcase(path, pattern):
+                suites.update(consumers)
+        if suites:
+            selected.update(suites)
+        elif path.partition("/")[0] not in PRODUCT_ROOTS:
             return available
-        for modules in families:
-            selected.update(modules)
     missing = selected - available_set
     if missing:
         raise ValueError(f"selected regression modules are missing: {', '.join(sorted(missing))}")

@@ -39,9 +39,10 @@ for script-test additions and retirement.
 
 [script-regressions.tsv](config/script-regressions.tsv) maps each repository-relative
 input file or glob to comma-separated test suite basenames. Keep one row per input;
-list all consumers together when adding or moving coverage. Python and shell suites
-share this registry, which the selector validates without importing test modules.
-Literal directories, duplicate inputs, and malformed suite names are rejected.
+list every Python and shell suite that consumes it, including shared fixture inputs.
+The selector combines exact matches with every matching glob and validates the
+registry without importing test modules. It rejects literal directories, duplicate
+inputs, and malformed suite names.
 List direct inputs even when a shared source already takes the full-suite route.
 Explicit full-suite exceptions remain in `script_test_selection.py`; changing the
 registry itself runs the full suite. Unknown script and infrastructure inputs fall

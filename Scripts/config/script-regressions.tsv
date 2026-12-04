@@ -18,8 +18,17 @@
 Gemfile	test_testflight.py
 Gemfile.lock	test_testflight.py
 Packages/*/Package.swift	test_ci_path_filter.py
+Scripts/Tests/Fixtures/attachments-multiple.json	test_failure_diagnostics.py
+Scripts/Tests/Fixtures/build-failure.json	test_failure_diagnostics.py
+Scripts/Tests/Fixtures/build-results.json	test_failure_diagnostics.py
+Scripts/Tests/Fixtures/test-details.json	test_failure_diagnostics.py
+Scripts/Tests/Fixtures/test-summary-multiple.json	test_failure_diagnostics.py
+Scripts/Tests/Fixtures/test-summary.json	test-xcode-runner.sh,test_failure_diagnostics.py
+Scripts/Tests/Fixtures/tests-multiple.json	test_failure_diagnostics.py
+Scripts/Tests/Fixtures/tests.json	test_failure_diagnostics.py
 Scripts/Tests/performance_test_support.py	test_aggregate_performance.py,test_compare_performance.py
 Scripts/Tests/testflight_test.rb	test_testflight.py
+Scripts/Tests/worktree-storage-check.mjs	test_worktree_storage.py
 Scripts/agent-brief.py	test_agent_context.py,test_agent_read.py
 Scripts/agent-context.sh	test_agent_context.py,test_agent_read.py
 Scripts/agent-diff.py	test_agent_diff.py
