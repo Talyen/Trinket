@@ -474,61 +474,85 @@ p:last-child {
 
 /* Character progression */
 .progression-band {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  background: var(--surface);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at 78% 50%, #242d47, transparent 54%), #101017;
+  scroll-margin-top: 4.25rem;
 }
 
-.progression-band h2 {
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.progression-stats {
+.progression-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 4rem);
 }
 
-.progression-stats li {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 0.9rem;
-  padding-inline: 1rem;
-  text-align: center;
+.progression-copy h2 {
+  margin-bottom: 1.5rem;
 }
 
-.progression-stats li + li {
-  border-inline-start: 1px solid var(--line);
+.progression-copy p {
+  color: var(--text);
 }
 
-.progression-stats img {
-  display: block;
-  width: 7rem;
-  height: 7rem;
-  object-fit: cover;
-  border: 1px solid var(--line-strong);
-  border-radius: 0.75rem;
+.progression-abilities {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: 1.1;
 }
 
-.progression-stats strong {
-  display: block;
-  font: 400 var(--text-heading)/1 var(--font-display);
+.progression-abilities strong,
+.progression-talents strong {
   color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 400;
 }
 
-.progression-stats h3 {
-  margin: 0.3rem 0 0;
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: 600;
+.progression-abilities strong {
+  display: block;
+  font-size: clamp(3.75rem, 8vw, 6rem);
+  line-height: 0.9;
 }
 
-.progression-stats p {
-  margin: 0.35rem 0 0;
-  font-size: var(--text-sm);
+.progression-talents {
+  width: fit-content;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.progression-talents strong {
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+.progression-fan {
+  position: relative;
+  width: min(100%, 29rem);
+  aspect-ratio: 1.46;
+  margin-inline: auto;
+}
+
+.progression-fan img {
+  position: absolute;
+  display: block;
+  width: 44%;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.55rem;
+  box-shadow: 0 1rem 1.75rem #070810b0;
+}
+
+.progression-fireball {
+  inset: 16% auto auto 7%;
+  transform: rotate(-15deg);
+}
+
+.progression-frostbolt {
+  inset: 16% 7% auto auto;
+  transform: rotate(15deg);
+}
+
+.progression-astral-arrow {
+  inset: 3% auto auto 50%;
+  transform: translateX(-50%);
 }
 
 /* Modes & Equipment Editorial Splits (100% Uncropped Full-Ratio Art) */
@@ -1149,34 +1173,21 @@ p:last-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .progression-band h2 {
-    margin-bottom: 0.75rem;
-    text-align: start;
+  .progression-band {
+    background: radial-gradient(ellipse at 50% 25%, #242d47, transparent 68%), #101017;
   }
 
-  .progression-stats {
+  .progression-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .progression-stats li {
-    grid-template-columns: 5rem minmax(0, 1fr);
-    align-items: center;
-    justify-items: start;
-    padding: 0.9rem 0;
-    text-align: start;
-  }
-
-  .progression-stats li + li {
-    border-inline-start: 0;
-    border-block-start: 1px solid var(--line);
-  }
-
-  .progression-stats img {
-    width: 5rem;
-    height: 5rem;
+  .progression-fan {
+    order: -1;
+    width: min(100%, 20rem);
   }
 
   .roster-band,
+  .progression-band,
   .features-band,
   .gallery-band {
     scroll-margin-top: 6rem;
