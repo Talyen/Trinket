@@ -122,8 +122,21 @@
 .roster-panel { --stat-color: #a8daed; --stat-icon: #83c7df; background: linear-gradient(155deg,#24343f,#1c2026 65%); }
 .equipment-panel { grid-column: 1 / -1; --stat-color: #b1ddba; --stat-icon: #90c79b; background: linear-gradient(135deg, #23342c, #1c2421 65%); }
 @media (min-width: 721px) {
-  .equipment-panel { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); align-items: center; }
-  .equipment-panel .launch-art { align-self: start; border-bottom: 0; border-inline-end: 2px solid var(--stat-icon); }
+  .equipment-panel { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); align-items: start; }
+  .equipment-panel .launch-art {
+    position: relative;
+    align-self: stretch;
+    min-height: clamp(13rem, 21vw, 18.5rem);
+    border-bottom: 0;
+    border-inline-end: 2px solid var(--stat-icon);
+  }
+  .equipment-panel .launch-art img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 64% 55%;
+  }
   .equipment-panel .launch-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
