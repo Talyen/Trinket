@@ -23,17 +23,18 @@ struct ItemAffixAdditionsTests {
         _ = battle.chargeTestControl(1, keyword: .stun, to: battle.enemy, sourceActorID: battle.hero.id, applyFightPacing: false)
         #expect(block(battle) == 0 && battle.roster.hero.currentMana == 0)
         _ = battle.chargeTestControl(30, keyword: .stun, to: battle.enemy, sourceActorID: battle.hero.id, applyFightPacing: false)
-        #expect(block(battle) == 3 && battle.roster.hero.currentMana == 1)
+        #expect(block(battle) == 3 && battle.roster.hero.currentMana == 3)
         _ = battle.chargeTestControl(30, keyword: .stun, to: battle.enemy, sourceActorID: battle.hero.id, applyFightPacing: false)
-        #expect(block(battle) == 3 && battle.roster.hero.currentMana == 1)
+        #expect(block(battle) == 3 && battle.roster.hero.currentMana == 3)
     }
 
     @Test(arguments: [
-        (0, 0, 2, 30, 0, 3), // A noncaster can supply the partner.
-        (5, 2, 2, 30, 2, 3), // The partner is missing more Mana.
-        (5, 2, 5, 30, 3, 5), // The wearer is missing more.
-        (5, 2, 4, 30, 3, 4), // Both are missing three; the wearer takes the tie.
-        (5, 2, 2, 0, 3, 2), // A defeated partner is ineligible.
+        (0, 0, 2, 30, 0, 5), // A noncaster can supply the partner.
+        (5, 2, 2, 30, 2, 5), // The partner is missing more Mana.
+        (5, 2, 5, 30, 5, 5), // The wearer is missing more.
+        (5, 2, 4, 30, 5, 4), // Both are missing three; the wearer takes the tie.
+        (5, 2, 2, 0, 5, 2), // A defeated partner is ineligible.
+        (5, 5, 6, 30, 5, 7), // Restoration stops at maximum Mana.
         (5, 5, 7, 30, 5, 7), // Both Mana pools are full.
     ])
     func `Arcane restores Mana to the living ally missing the most`(

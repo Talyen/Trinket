@@ -1,7 +1,26 @@
 import TrinketCore
 
 extension InventoryItem {
-    static func migratedShreddingPower(_ power: ItemAffixPower, affixID: String, rarity: Rarity) -> ItemAffixPower {
+    static func migratedStoredPower(_ power: ItemAffixPower, affixID: String, rarity: Rarity) -> ItemAffixPower {
+        guard affixID == "arcane" else { return migratedShreddingPower(power, affixID: affixID, rarity: rarity) }
+        guard power.triggers.stunManaIfNone > 0,
+              (power.triggerRollRanges[.stunManaIfNone]?.lowerBound ?? 1) == 1,
+              let current = GameContent.itemAffixDefinition(matching: affixID)?.power(for: rarity)
+        else { return power }
+
+        // Update the stored roll before equipment scaling. The new range also marks the migration as complete.
+        var triggers = power.triggers
+        triggers.stunManaIfNone = SaturatedArithmetic.saturatingAdd(triggers.stunManaIfNone, 2)
+        var ranges = power.triggerRollRanges
+        ranges[.stunManaIfNone] = current.triggerRollRanges[.stunManaIfNone]
+        let migrated = ItemAffixPower(
+            description: power.description, modifiers: power.modifiers, triggers: triggers,
+            triggerRollRanges: ranges, modifierRollRanges: power.modifierRollRanges,
+        )
+        return normalizedPartyEquipmentPower(migrated, affixID: affixID)
+    }
+
+    private static func migratedShreddingPower(_ power: ItemAffixPower, affixID: String, rarity: Rarity) -> ItemAffixPower {
         guard affixID == "shredding", !power.modifiers.contains(where: {
             if case .damageDealt(.physical, _) = $0 {
                 return true

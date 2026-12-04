@@ -1178,8 +1178,8 @@ enum ItemAffixCatalogGenerated {
             slot: .accessory,
             keywords: [.stun, .mana],
             weight: 8,
-            basic: ItemAffixPower(description: "Your Stuns restore 1 Mana to the ally missing the most", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 1 }, triggerRollRanges: [.stunManaIfNone: 1 ... 1]),
-            astral: ItemAffixPower(description: "Your Stuns restore 2 Mana to the ally missing the most", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 2 }, triggerRollRanges: [.stunManaIfNone: 1 ... 2])
+            basic: ItemAffixPower(description: "Your Stuns restore 3 Mana to the ally missing the most", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 3 }, triggerRollRanges: [.stunManaIfNone: 3 ... 3]),
+            astral: ItemAffixPower(description: "Your Stuns restore 4 Mana to the ally missing the most", modifiers: [], triggers: CombatTraitTriggers { $0.stunManaIfNone = 4 }, triggerRollRanges: [.stunManaIfNone: 3 ... 4])
         ),
         ItemAffixCatalog.affix(
             id: "shattering",

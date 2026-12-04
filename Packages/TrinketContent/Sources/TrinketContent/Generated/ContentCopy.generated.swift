@@ -755,10 +755,10 @@ public enum ContentCopy {
             return (L10n.affixes_antidotal_basic_description(20), [20])
         case "Antidotal":
             return (L10n.affixes_antidotal_title, [])
-        case "Your Stuns restore 2 Mana to the ally missing the most":
-            return (L10n.affixes_arcane_astral_description(2), [2])
-        case "Your Stuns restore 1 Mana to the ally missing the most":
-            return (L10n.affixes_arcane_basic_description(1), [1])
+        case "Your Stuns restore 4 Mana to the ally missing the most":
+            return (L10n.affixes_arcane_astral_description(4), [4])
+        case "Your Stuns restore 3 Mana to the ally missing the most":
+            return (L10n.affixes_arcane_basic_description(3), [3])
         case "Arcane":
             return (L10n.affixes_arcane_title, [])
         case "Gain 2 Block when you gain Mana":
@@ -2089,6 +2089,8 @@ public enum ContentCopy {
             return (L10n.authored_9508d92548bb9235, [])
         case "Critical Hits detonate and consume all remaining Bleed and Poison damage":
             return (L10n.authored_95448989a64f2d08, [])
+        case "Your Stuns restore 1 Mana to the ally missing the most":
+            return (L10n.authored_95473be2c172e884(1), [1])
         case "Trickery":
             return (L10n.authored_962596a25b5ec18f, [])
         case "Couldn't read the Labyrinth map\nProgress is preserved\nTry again later", "Couldn't read the Labyrinth map. Progress is preserved. Try again later.":

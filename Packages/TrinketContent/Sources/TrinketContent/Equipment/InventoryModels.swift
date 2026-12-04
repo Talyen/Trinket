@@ -63,7 +63,7 @@ public struct InventoryItem: Identifiable, Equatable, Hashable, Sendable {
         if let affixPowers, affixPowers.indices.contains(affixIndex) {
             let power = affixPowers[affixIndex]
             guard affixes.indices.contains(affixIndex) else { return power }
-            return Self.migratedShreddingPower(power, affixID: affixes[affixIndex].id, rarity: rarity)
+            return Self.migratedStoredPower(power, affixID: affixes[affixIndex].id, rarity: rarity)
         }
         guard affixes.indices.contains(affixIndex) else { return nil }
         return GameContent.itemAffixDefinition(matching: affixes[affixIndex].id)?.power(for: rarity)

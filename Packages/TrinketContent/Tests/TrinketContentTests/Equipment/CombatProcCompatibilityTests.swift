@@ -18,6 +18,24 @@ struct CombatProcCompatibilityTests {
         #expect(InventoryItem.normalizedPower(saved, affixID: id) == current)
     }
 
+    @Test(arguments: [(Rarity.basic, 1), (.astral, 1), (.astral, 2), (.astral, 3)])
+    func `stored Arcane gains two Mana exactly once including improved rolls`(rarity: Rarity, roll: Int) throws {
+        let oldRange: ClosedRange<Double> = rarity == .basic ? 1 ... 1 : 1 ... 2
+        for range in [nil, oldRange] {
+            let old = ItemAffixPower(
+                description: "When you Stun with no Mana, restore \(roll) Mana",
+                triggers: CombatTraitTriggers { $0.stunManaIfNone = roll },
+                triggerRollRanges: range.map { [.stunManaIfNone: $0] } ?? [:],
+            )
+            let power = InventoryItem.migratedStoredPower(old, affixID: "arcane", rarity: rarity)
+            #expect(power.triggers.stunManaIfNone == roll + 2)
+            #expect(power.triggerRollRanges[.stunManaIfNone] == (rarity == .basic ? 3 ... 3 : 3 ... 4))
+            #expect(power.description == "Your Stuns restore \(roll + 2) Mana to the ally missing the most")
+            let reloaded = try #require(ItemAffixPowerCoding.decode(ItemAffixPowerCoding.encode([power])).first)
+            #expect(InventoryItem.migratedStoredPower(reloaded, affixID: "arcane", rarity: rarity) == power)
+        }
+    }
+
     @Test(arguments: ["keen", "beacon", "beastbond", "the_returning_gale", "red_harvest", "blood_price", "infected", "denouncing"])
     func `compatibility transforms retain unrelated saved roll ranges`(id: String) throws {
         let original = ItemAffixPower(

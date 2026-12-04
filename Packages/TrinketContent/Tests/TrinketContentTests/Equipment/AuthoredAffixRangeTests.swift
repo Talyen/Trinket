@@ -8,7 +8,7 @@ struct AuthoredAffixRangeTests {
             ("bastioned", \.startBattleBlock, 3 ... 5, 6 ... 8),
             ("cinderbound", \.burnDamageVsBleedingFlat, 1 ... 1, 1 ... 2),
             ("steadfast", \.stunBlockIfNone, 2 ... 3, 4 ... 5),
-            ("arcane", \.stunManaIfNone, 1 ... 1, 1 ... 2),
+            ("arcane", \.stunManaIfNone, 3 ... 3, 3 ... 4),
             ("shattering", \.freezeDealPhysicalFlat, 2 ... 3, 4 ... 5),
             ("resolute", \.blockBrokenHealFlat, 1 ... 1, 1 ... 2),
             ("reactive", \.blockBrokenStunFlat, 1 ... 1, 1 ... 2),
