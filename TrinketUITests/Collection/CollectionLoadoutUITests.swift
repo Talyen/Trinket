@@ -47,13 +47,22 @@ final class CollectionLoadoutUITests: TrinketUITestCase {
             additionalModifiers: combatant.role == .hero ? effects.heroModifiers : effects.companionModifiers,
         )
         launchApp(arguments: TestLaunchArg.allForScreen(screen))
-        let health = any(AccessibilityID.CombatantDetail.healthBar)
+        let health = vitalRow(named: "Health")
         XCTAssertTrue(health.trinketWaitForExistence(timeout: 12))
         XCTAssertEqual(try integer(in: health), build.effectiveMaxHealth)
+        XCTAssertEqual(health.label, "Health, \(build.effectiveMaxHealth) of \(build.effectiveMaxHealth)")
         if build.effectiveMaxMana > 0 {
-            let mana = any(AccessibilityID.CombatantDetail.manaBar)
+            let mana = vitalRow(named: "Mana")
             XCTAssertTrue(mana.trinketWaitForExistence(timeout: 12))
             XCTAssertEqual(try integer(in: mana), build.effectiveMaxMana)
+            XCTAssertEqual(mana.label, "Mana, \(build.effectiveMaxMana) of \(build.effectiveMaxMana)")
         }
+    }
+
+    private func vitalRow(named name: String) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(
+            format: "identifier == %@ AND label BEGINSWITH %@",
+            AccessibilityID.CombatantDetail.vitalBarsSection, "\(name),",
+        )).firstMatch
     }
 }

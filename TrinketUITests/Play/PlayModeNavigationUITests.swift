@@ -135,7 +135,10 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
             format: "identifier ENDSWITH %@", AccessibilityID.CombatantDetail.header(name: ""),
         )).firstMatch
         XCTAssertTrue(detailHeader.waitForExistence(timeout: 12), "The combat stage should open enemy details")
-        let health = any(AccessibilityID.CombatantDetail.healthBar)
+        let health = app.staticTexts.matching(NSPredicate(
+            format: "identifier == %@ AND label BEGINSWITH %@",
+            AccessibilityID.CombatantDetail.vitalBarsSection, "Health,",
+        )).firstMatch
         XCTAssertTrue(health.waitForExistence(timeout: 12))
         let previewHealth = health.label
         XCTAssertTrue(previewHealth.contains(where: \.isNumber), "The preview should expose its numeric Health")
@@ -161,7 +164,7 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
         tapButtonAfterScroll(AccessibilityID.Voyage.artwork(stageID))
         XCTAssertTrue(health.waitForExistence(timeout: 12))
         XCTAssertEqual(health.label, previewHealth, "The offer and active Voyage should show the same enemy Health")
-        dismissSheet(AccessibilityID.CombatantDetail.healthBar)
+        dismissSheet(AccessibilityID.CombatantDetail.vitalBarsSection)
         tapButton(AccessibilityID.Voyage.options)
         tapButton(AccessibilityID.Voyage.abandon)
         tapButton(AccessibilityID.Voyage.confirmAbandon)
