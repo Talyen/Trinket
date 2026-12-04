@@ -7,6 +7,7 @@ import hashlib
 import html
 import json
 import math
+import stat
 import statistics
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ import signal
 import subprocess
 import time
 
+from internal.cli import file_sha256
 from internal.playthrough_report import render_agent_preview
 
 
@@ -54,14 +56,30 @@ def command_output(*command):
     return subprocess.check_output(command, text=True).strip()
 
 
+def dirty_sha256(root):
+    tracked = ["git", "diff", "--no-ext-diff", "--no-textconv", "--binary", "HEAD", "--"]
+    digest = hashlib.sha256(subprocess.check_output(tracked, cwd=root))
+    names = subprocess.check_output(["git", "ls-files", "-z", "--others", "--exclude-standard"], cwd=root)
+    for name in names.split(b"\0"):
+        if not name:
+            continue
+        path = root / os.fsdecode(name)
+        mode = path.lstat().st_mode
+        if stat.S_ISLNK(mode):
+            kind = b"120000"
+            contents = hashlib.sha256(os.fsencode(os.readlink(path))).hexdigest()
+        elif stat.S_ISREG(mode):
+            kind = b"100755" if mode & stat.S_IXUSR else b"100644"
+            contents = file_sha256(path)
+        else:
+            continue
+        digest.update(b"\0".join((b"", kind, name, contents.encode("ascii"))))
+    return digest.hexdigest()
+
+
 def identity():
-    diff = subprocess.check_output(["git", "diff", "--binary", "HEAD"])
-    for name in command_output("git", "ls-files", "--others", "--exclude-standard").splitlines():
-        path = Path(name)
-        if path.is_file():
-            diff += name.encode() + path.read_bytes()
     return {"commit": command_output("git", "rev-parse", "HEAD"),
-            "dirtySHA256": hashlib.sha256(diff).hexdigest(),
+            "dirtySHA256": dirty_sha256(Path.cwd()), "dirtyHashVersion": 2,
             "host": command_output("sw_vers"), "xcode": command_output("xcodebuild", "-version"),
             "swift": command_output("xcrun", "swift", "--version"),
             "simulators": json.loads(command_output("xcrun", "simctl", "list", "devices", "booted", "--json"))}

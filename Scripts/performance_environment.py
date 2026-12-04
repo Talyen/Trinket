@@ -10,7 +10,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from internal.cli import write_json_atomic
+from internal.cli import file_sha256, write_json_atomic
 
 
 def command(*args: str, raw: bool = False, required: bool = False) -> str | bytes:
@@ -55,7 +55,7 @@ def main() -> None:
         "gitStatus": git_status,
         "trackedDiffSHA256": hashlib.sha256(command("git", "diff", "--binary", "HEAD", raw=True, required=True)).hexdigest(),
         "untrackedSourceSHA256": {
-            str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+            str(path): file_sha256(path)
             for path in untracked if path.is_file() and path.suffix in {".swift", ".py", ".sh", ".json", ".xctestplan",
                                                               ".yml", ".yaml", ".plist", ".xcconfig", ".mjs", ".rb"}
         },

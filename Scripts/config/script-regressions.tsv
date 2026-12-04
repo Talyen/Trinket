@@ -137,7 +137,7 @@ Scripts/report-cache-footprint.py	test_cache_footprint.py,test_ci_improvements.p
 Scripts/report-profile-inventory.py	test_profile_inventory.py
 Scripts/internal/cheap_slices.py	test_ci_gate_scripts.py,test_ci_handoff_routing.py,test_documentation.py
 Scripts/internal/change_routing.py	test_agent_context.py,test_ci_handoff_routing.py,test_ui_registration.py
-Scripts/internal/cli.py	test_ci_effort.py,test_internal_cli.py,test_localization.py,test_testflight.py,test_release_retention.py,test_build_size.py
+Scripts/internal/cli.py	test_ci_effort.py,test_internal_cli.py,test_localization.py,test_testflight.py,test_release_retention.py,test_build_size.py,test_playthrough_sweep.py,test_evidence_compaction.py,test_build_symbols.py,test_performance_scenarios.py
 Scripts/internal/ci_simulator_services.py	test_ci_simulator_services.py,test_ci_xcode.py,test_player_coverage.py,test_ui_stability.py
 Scripts/internal/ci_capabilities.py	test_ci_capabilities.py,test_full_ui.py,test_deploy_verification.py,test_player_coverage.py
 Scripts/internal/deploy_cache.py	test_deploy_verification.py

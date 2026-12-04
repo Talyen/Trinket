@@ -1,9 +1,11 @@
 """Regression checks for playthrough evidence and report acceptance."""
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import plistlib
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -15,6 +17,44 @@ MODULE = load_script("playthrough_sweep", "playthrough_sweep.py")
 
 
 class PlaythroughSweepTests(unittest.TestCase):
+    def test_dirty_hash_tracks_untracked_names_modes_and_link_targets(self):
+        with temporary_path() as parent:
+            root = parent / 'checkout'
+            root.mkdir()
+            def git(*args):
+                return subprocess.check_output(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                                                '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', *args], cwd=root)
+            git('init', '-q')
+            tracked = root / 'tracked'
+            tracked.write_bytes(b'original')
+            git('add', 'tracked')
+            git('commit', '-qm', 'baseline')
+            tracked.write_bytes(b'changed')
+            tracked_only = hashlib.sha256(git('diff', '--binary', 'HEAD')).hexdigest()
+            self.assertEqual(MODULE.dirty_sha256(root), tracked_only)
+
+            file = root / 'a\tb\nc'
+            file.write_bytes(b'payload')
+            first = MODULE.dirty_sha256(root)
+            self.assertNotEqual(first, tracked_only)
+            file.write_bytes(b'edited')
+            self.assertNotEqual(MODULE.dirty_sha256(root), first)
+            file.write_bytes(b'payload')
+            file.chmod(0o755)
+            self.assertNotEqual(MODULE.dirty_sha256(root), first)
+            file.unlink()
+
+            target = parent / 'outside'
+            link = root / 'link'
+            link.symlink_to(target)
+            dangling = MODULE.dirty_sha256(root)
+            self.assertNotEqual(dangling, tracked_only)
+            target.write_bytes(b'external')
+            self.assertEqual(MODULE.dirty_sha256(root), dangling)
+            link.unlink()
+            link.symlink_to(parent / 'other')
+            self.assertNotEqual(MODULE.dirty_sha256(root), dangling)
+
     def test_timeout_cleanup_preserves_reused_pid_and_reaps_vanished_process_group(self):
         process = Mock(pid=100)
         process.wait.side_effect = [MODULE.subprocess.TimeoutExpired('fixture', 10), 0]

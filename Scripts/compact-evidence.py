@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import ctypes
 import fcntl
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,20 +14,12 @@ import sys
 import tempfile
 import time
 
-from internal.cli import ROOT
+from internal.cli import ROOT, file_sha256
 
 TEXT = {'.json', '.jsonl', '.log', '.txt', '.md'}
 MINIMUM = 1024 * 1024
 MAXIMUM = 128 * 1024 * 1024
 AGE = 7 * 86400
-
-
-def digest(path: Path) -> str:
-    value = hashlib.sha256()
-    with path.open('rb') as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-            value.update(chunk)
-    return value.hexdigest()
 
 
 def identity(path: Path) -> tuple:
@@ -184,7 +175,7 @@ def compact(common: Path, root: Path, *, seconds: float = 12, max_attempts: int 
                     continue
                 attempts += 1
                 before = identity(path)
-                source_hash = digest(path)
+                source_hash = file_sha256(path)
                 source_meta = metadata(path)
                 descriptor, name = tempfile.mkstemp(prefix='.compact-', dir=maintenance)
                 os.close(descriptor)
@@ -197,7 +188,7 @@ def compact(common: Path, root: Path, *, seconds: float = 12, max_attempts: int 
                         if not safe(candidate, common, active, now):
                             continue
                         previous_before = identity(candidate)
-                        if digest(candidate) == source_hash and metadata(candidate) == source_meta:
+                        if file_sha256(candidate) == source_hash and metadata(candidate) == source_meta:
                             clone = getattr(ctypes.CDLL(None, use_errno=True), 'clonefile', None)
                             if clone is not None:
                                 clone.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
@@ -218,7 +209,7 @@ def compact(common: Path, root: Path, *, seconds: float = 12, max_attempts: int 
                         if result.returncode or not temp.is_file():
                             continue
                     temp_info = temp.stat()
-                    if (digest(temp) != source_hash or metadata(temp) != source_meta or identity(path) != before
+                    if (file_sha256(temp) != source_hash or metadata(temp) != source_meta or identity(path) != before
                             or not safe(path, common, active_branches(root), time.time())):
                         continue
                     # Compression only replaces a file when it actually allocates less.

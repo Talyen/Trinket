@@ -15,20 +15,12 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
-from internal.cli import write_json_atomic
+from internal.cli import file_sha256 as digest, write_json_atomic
 
 
 def artifact_root() -> Path:
     return Path(os.environ.get("TRINKET_SYMBOL_BACKUP_ROOT",
                                Path.home() / "Library/Developer/Trinket/BuildArtifacts")).expanduser().resolve()
-
-
-def digest(path: Path) -> str:
-    with path.open("rb") as stream:
-        value = hashlib.sha256()
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            value.update(block)
-    return value.hexdigest()
 
 
 def uuids(path: Path) -> set[tuple[str, str]]:

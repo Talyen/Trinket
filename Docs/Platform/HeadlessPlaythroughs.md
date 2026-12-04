@@ -118,9 +118,14 @@ also identifies and stops only its registered test worker and owned process grou
 In-process primary/total-write failure tests remain distinct from this proof.
 
 Exact replay is a same-input/code/content experiment. `identity.json` records
-commit, dirty-change hash, OS, Xcode, Swift, and booted runtime identity. Changed-code
-replay reports the first divergence and is a regression experiment. Preserve a
-failing directory before inspection; store initialization may recover and repair
+commit, dirty-change hash, OS, Xcode, Swift, and booted runtime identity.
+The version 2 hash includes the tracked binary diff and the exact paths, executable
+bits, and contents of untracked files. For symlinks it records the link target.
+Compare dirty hashes across reports with the same `dirtyHashVersion`. Reports
+without this field use version 1.
+
+Changed-code replay reports the first divergence and is a regression experiment.
+Preserve a failing directory before inspection. Store initialization may recover and repair
 files. A replay that reproduces a recorded rejection reports `reproducedFailure`,
 never `completedObjective`.
 
