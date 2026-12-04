@@ -31,8 +31,8 @@ struct JourneyCatalogTests {
             let openingEnemyID = try #require(stages[0].encounter.battleEnemyID)
             try #expect(GameContent.enemy(matching: openingEnemyID)?.isBoss == false)
 
-            let bossEnemyID = try #require(stages.last?.encounter.battleEnemyID)
-            try #expect(GameContent.enemy(matching: bossEnemyID)?.isBoss == true)
+            let lastStage = try #require(stages.last)
+            try #expect(lastStage.isBossEncounter)
             let shopIndex = try #require(stages.firstIndex { $0.encounter == .shop })
             try #expect(shopIndex >= 7)
             try #expect(shopIndex < stages.count - 1)

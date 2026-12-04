@@ -97,7 +97,7 @@ public final class SpiresPlayMode {
         let selected = GameContent.spireModifier(for: floor, worldSeed: playerSave.worldSeed)
         let lootContext = BattleLootContext(playerSave: playerSave)
         let modifiers = ModeBattleModifiers(definitions: lootContext.ownership
-            .modifiers(ids: selected.map { [$0.id] } ?? [], enemyIsBoss: GameContent.enemy(matching: floor.enemyID)?.isBoss == true))
+            .modifiers(ids: selected.map { [$0.id] } ?? [], enemyIsBoss: GameContent.isBoss(enemyID: floor.enemyID)))
         let loot = lootContext.spire(
             for: floor, encounterLevel: encounter.level, modifier: selected,
         )

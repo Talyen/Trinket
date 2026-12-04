@@ -138,7 +138,7 @@ struct SpireClimbView: View {
             level: encounter.level,
             nodeModifiers: RewardOwnership(playerSave.inventory).modifiers(
                 ids: modifier.map { [$0.id] } ?? [],
-                enemyIsBoss: GameContent.enemy(matching: floor.enemyID)?.isBoss == true,
+                enemyIsBoss: GameContent.isBoss(enemyID: floor.enemyID),
             ),
         ))
     }

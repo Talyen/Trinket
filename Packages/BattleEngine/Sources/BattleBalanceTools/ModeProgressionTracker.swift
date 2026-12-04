@@ -77,7 +77,7 @@ public struct ModeProgressionTracker: Sendable {
                     displayTitle: "\(spire.title) Floor \(floor.floor)",
                     enemyID: floor.enemyID,
                     enemyLevel: EncounterLevelResolver.spireEnemyLevel(for: floor),
-                    isBoss: GameContent.enemy(matching: floor.enemyID)?.isBoss == true,
+                    isBoss: GameContent.isBoss(enemyID: floor.enemyID),
                     keywordBias: spire.keyword,
                 )
             }

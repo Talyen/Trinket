@@ -25,7 +25,7 @@ enum ContractsCompletion {
             }
             let modifier = RewardOwnership(save).resolved(
                 offer.rewardModifier,
-                enemyIsBoss: GameContent.enemy(matching: offer.enemyID)?.isBoss == true,
+                enemyIsBoss: GameContent.isBoss(enemyID: offer.enemyID),
             )
             return VictoryRewardApplier.settleVictoryRewards(
                 party: (hero, companion),

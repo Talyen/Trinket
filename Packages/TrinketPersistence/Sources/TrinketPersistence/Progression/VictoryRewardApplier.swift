@@ -2,12 +2,7 @@ import Foundation
 import TrinketContent
 import TrinketCore
 
-public enum VictoryRewardApplier {
-    public static func isBoss(enemyID: String?) -> Bool {
-        guard let enemyID else { return false }
-        return GameContent.enemy(matching: enemyID)?.isBoss == true
-    }
-
+enum VictoryRewardApplier {
     /// Resolves encounter rewards that have no settled battle award.
     /// Duplicate headline items convert to level-scaled consolation Gold.
     static func settleVictoryRewards(

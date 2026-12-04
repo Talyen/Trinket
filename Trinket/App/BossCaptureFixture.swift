@@ -15,7 +15,7 @@ struct BossCaptureFixture {
         guard let flag = arguments.firstIndex(of: "-boss-capture") else { return nil }
         guard arguments.contains("-development-unlocked"), arguments.count > flag + 3,
               let floor = GameContent.spireFloor(spireID: SpireID(arguments[flag + 1]), floor: 10),
-              GameContent.enemy(matching: floor.enemyID)?.isBoss == true
+              GameContent.isBoss(enemyID: floor.enemyID)
         else {
             throw PlayerSavePersistenceError.invalidSave("Invalid boss capture checkpoint.")
         }

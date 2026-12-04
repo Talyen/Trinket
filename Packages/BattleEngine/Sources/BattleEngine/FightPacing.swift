@@ -54,7 +54,7 @@ package enum FightPacing {
     }
 
     package static func isBossEnemy(in context: BattleState) -> Bool {
-        GameContent.enemy(matching: context.enemy.id)?.isBoss == true
+        GameContent.isBoss(enemyID: context.enemy.id)
     }
 
     package static func side(for sourceActorID: String, in context: BattleState) -> Side? {

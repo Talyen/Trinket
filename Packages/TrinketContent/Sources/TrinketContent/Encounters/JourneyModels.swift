@@ -51,6 +51,10 @@ public struct Stage: Identifiable, Hashable, Sendable {
         self.rewards = rewards
     }
 
+    public var isBossEncounter: Bool {
+        GameContent.isBoss(enemyID: encounter.battleEnemyID)
+    }
+
     public func resolvedBattleEnemyID(worldSeed: UInt64) -> String? {
         if let enemyID = encounter.battleEnemyID {
             return enemyID
@@ -103,7 +107,7 @@ public enum StageEncounter: Hashable, Sendable {
     public var iconID: String {
         switch self {
         case let .battle(enemyID):
-            GameContent.enemy(matching: enemyID)?.isBoss == true
+            GameContent.isBoss(enemyID: enemyID)
                 ? StageTypeIconID.boss
                 : StageTypeIconID.battle
         case .randomBattle:

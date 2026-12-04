@@ -33,6 +33,10 @@ public extension GameContent {
         enemiesByID[id]
     }
 
+    static func isBoss(enemyID: String?) -> Bool {
+        enemyID.flatMap(enemy(matching:))?.isBoss == true
+    }
+
     static let bossEnemies: [Enemy] = enemies.filter(\.isBoss)
     static let nonBossEnemies: [Enemy] = enemies.filter { !$0.isBoss }
     static let bossEnemyIDs: [String] = bossEnemies.map(\.id)

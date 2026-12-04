@@ -83,7 +83,7 @@ extension PlaythroughCareer {
             try require(battle.activeBattle == nil, "victory exit")
             summary.outcomes.append("victory")
             recordBattleOutcome("victory", configuration: config)
-            if VictoryRewardApplier.isBoss(enemyID: config.enemy?.id) {
+            if GameContent.isBoss(enemyID: config.enemy?.id) {
                 summary.bossVictories += 1
             }
         case let .defeat(retry):

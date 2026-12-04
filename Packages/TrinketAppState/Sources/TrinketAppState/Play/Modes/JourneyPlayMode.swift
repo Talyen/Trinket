@@ -129,7 +129,7 @@ extension JourneyPlayMode {
     ) -> (input: BattleLaunchInput, route: PlayBattleRoute) {
         let loot = BattleLootContext(playerSave: playerSave).journey(
             for: stage, encounterLevel: encounter.level,
-            enemyIsBoss: GameContent.enemy(matching: encounter.combatant.id)?.isBoss == true,
+            enemyIsBoss: GameContent.isBoss(enemyID: encounter.combatant.id),
         )
         let input = ModeBattleSpec.launchInput(
             origin: .journey(stageID: stage.id),

@@ -84,7 +84,7 @@ public final class ContractsPlayMode {
             roster: playerSave.roster,
             experienceBonusPercent: lootContext.ownership.resolved(
                 offer.rewardModifier,
-                enemyIsBoss: GameContent.enemy(matching: offer.enemyID)?.isBoss == true,
+                enemyIsBoss: GameContent.isBoss(enemyID: offer.enemyID),
             )
             .experienceBonusPercent,
         )

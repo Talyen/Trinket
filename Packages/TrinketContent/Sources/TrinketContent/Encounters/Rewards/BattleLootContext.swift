@@ -34,9 +34,7 @@ public struct BattleLootContext: Equatable, Sendable {
     ) -> BattleLootResult {
         var request = LootRequest.journey(stage: stage)
         if !claimedJourneyRewardStageIDs.contains(stage.id) {
-            let openingBoss = chapters.lazy.flatMap(\.stages).first {
-                Self.bossEnemyIDs.contains($0.encounter.battleEnemyID ?? "")
-            }
+            let openingBoss = chapters.lazy.flatMap(\.stages).first(where: \.isBossEncounter)
             request.guaranteesTrinket = stage.id == openingBoss?.id
         } else {
             request.guaranteesTrinket = false
@@ -44,7 +42,7 @@ public struct BattleLootContext: Equatable, Sendable {
         return resolve(
             request,
             encounterLevel: encounterLevel ?? EncounterLevelResolver.journeyEnemyLevel(for: stage, in: chapters),
-            enemyIsBoss: enemyIsBoss ?? isBoss(enemyID: stage.encounter.battleEnemyID),
+            enemyIsBoss: enemyIsBoss ?? stage.isBossEncounter,
         )
     }
 
@@ -54,7 +52,7 @@ public struct BattleLootContext: Equatable, Sendable {
         modifier: NodeModifierDefinition? = nil,
     ) -> BattleLootResult {
         let selected = modifier ?? GameContent.spireModifier(for: floor, worldSeed: worldSeed)
-        let enemyIsBoss = isBoss(enemyID: floor.enemyID)
+        let enemyIsBoss = GameContent.isBoss(enemyID: floor.enemyID)
         let definitions = ownership.modifiers(ids: selected.map { [$0.id] } ?? [], enemyIsBoss: enemyIsBoss)
         let effects = NodeModifierEffects.combining(definitions)
         return resolve(
@@ -73,12 +71,12 @@ public struct BattleLootContext: Equatable, Sendable {
         return resolve(
             .labyrinth(node: node, effects: effects),
             encounterLevel: encounterLevel ?? EncounterLevelResolver.labyrinthEnemyLevel(for: node),
-            enemyIsBoss: node.type == .boss || isBoss(enemyID: node.enemyID),
+            enemyIsBoss: node.type == .boss || GameContent.isBoss(enemyID: node.enemyID),
         )
     }
 
     public func contract(for offer: ContractOffer, encounterLevel: Int) -> BattleLootResult {
-        let enemyIsBoss = isBoss(enemyID: offer.enemyID)
+        let enemyIsBoss = GameContent.isBoss(enemyID: offer.enemyID)
         return resolve(
             .contract(offerID: offer.id, modifier: ownership.resolved(offer.rewardModifier, enemyIsBoss: enemyIsBoss)),
             encounterLevel: encounterLevel,
@@ -103,10 +101,4 @@ public struct BattleLootContext: Equatable, Sendable {
             wishedTemplateID: wishedTemplateID, partyBias: partyBias,
         )
     }
-
-    private func isBoss(enemyID: String?) -> Bool {
-        enemyID.flatMap(GameContent.enemy(matching:))?.isBoss == true
-    }
-
-    private static let bossEnemyIDs: Set<String> = Set(GameContent.bossEnemies.lazy.map(\.id))
 }

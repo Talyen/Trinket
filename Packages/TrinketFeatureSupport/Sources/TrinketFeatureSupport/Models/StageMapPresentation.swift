@@ -132,11 +132,6 @@ public extension Stage {
         }
         return encounter.title
     }
-
-    var isBossEncounter: Bool {
-        guard let enemyID = encounter.battleEnemyID else { return false }
-        return GameContent.enemy(matching: enemyID)?.isBoss == true
-    }
 }
 
 public extension StageEncounter {

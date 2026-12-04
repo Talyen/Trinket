@@ -137,7 +137,7 @@ final class PlaythroughCareer {
         guard let config = battle.activeBattle, let engine = battle.engineState else { return }
         if observedBattleID != config.id {
             observedBattleID = config.id
-            if VictoryRewardApplier.isBoss(enemyID: config.enemy?.id) {
+            if GameContent.isBoss(enemyID: config.enemy?.id) {
                 summary.bossAttempts += 1
             }
             seenCards = []
