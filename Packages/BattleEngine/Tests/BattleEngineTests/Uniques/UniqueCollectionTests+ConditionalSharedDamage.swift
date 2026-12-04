@@ -26,6 +26,21 @@ extension UniqueCollectionTests {
         }
     }
 
+    @Test(arguments: [false, true], [false, true])
+    func `bloodember shares Blood Groove with Burn against unbled enemies`(shared: Bool, bleeding: Bool) throws {
+        let definition = try #require(GameContent.itemAffixDefinition(matching: "blood_groove"))
+        var profile = CombatModifierProfile.zero
+        definition.basic.triggers.apply(to: &profile)
+        var context = try battle(shared ? ["bloodember_pendant"] : [], extra: profile)
+        if bleeding {
+            context.insertEffect(.bleed(1), to: context.enemy, sourceID: context.hero.id, remainingTurns: 3)
+        }
+
+        try play(attack(.burn, amount: 20), in: &context)
+
+        #expect(context.health(of: context.enemy) == (shared && !bleeding ? 1979 : 1980))
+    }
+
     @Test(arguments: [Keyword.burn, .bleed])
     func `bloodember adds each native and shared conditional bonus once`(keyword: Keyword) throws {
         let profile = CombatModifierProfile.withTriggers {

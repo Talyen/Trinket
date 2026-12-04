@@ -1,4 +1,5 @@
 from datetime import timedelta
+import base64
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -25,15 +26,18 @@ class PressLinks(HTMLParser):
         self.files = set()
         self.players = []
         self.downloads = set()
+        self.tracks = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == "audio" and "controls" in attributes:
             self.players.append(attributes["src"])
+        if tag == "track":
+            self.tracks.append(attributes["src"])
         if tag == "a" and "download" in attributes and "href" in attributes:
             self.downloads.add(attributes["href"])
         for key, value in attrs:
-            if key in ("href", "src", "poster") and not value.startswith(("#", "https:", "mailto:")):
+            if key in ("href", "src", "poster") and not value.startswith(("#", "https:", "mailto:", "data:")):
                 self.files.add(value.partition("#")[0])
 
 
@@ -55,6 +59,8 @@ class PublicPressKitTests(unittest.TestCase):
                     (press / relative).touch()
             logo = press.parent / "test-logo.png"
             logo.write_bytes(b"test logo")
+            captions = b"WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nA caption.\n"
+            (press / "video/Trinket-feature-reel.en.vtt").write_bytes(captions)
             package(press, logo, logo, homepage=home)
             expected = {
                 f"music/{path.stem.removeprefix('boss_').replace('_', '-')}.m4a"
@@ -80,6 +86,13 @@ class PublicPressKitTests(unittest.TestCase):
                 offline = PressLinks()
                 offline_html = kit.read("index.html").decode()
                 offline.feed(offline_html)
+                self.assertEqual(links.tracks, ["video/Trinket-feature-reel.en.vtt"] * 2)
+                self.assertEqual(len(offline.tracks), 2)
+                for track in offline.tracks:
+                    prefix = "data:text/vtt;base64,"
+                    self.assertTrue(track.startswith(prefix))
+                    self.assertEqual(base64.b64decode(track.removeprefix(prefix)), captions)
+                self.assertIn("video/Trinket-feature-reel.en.srt", offline.downloads)
                 self.assertEqual(offline.players, links.players)
                 self.assertTrue(expected <= offline.downloads)
                 self.assertTrue(artwork <= offline.files)
@@ -195,6 +208,7 @@ class LaunchSwitchTests(unittest.TestCase):
                     (press / folder).mkdir()
                 (press / "screenshots/Captions.txt").write_text("Suggested credit: Trinket!\n")
                 (press / "video" / FEATURE_REEL).write_bytes(b"pre-order reel")
+                (press / "video/Trinket-feature-reel.en.vtt").write_text("WEBVTT\n\n")
                 (site / "launch-media").mkdir()
                 (site / "launch-media" / LAUNCH_REEL).write_bytes(b"released reel")
                 logo = site / "test-logo.png"

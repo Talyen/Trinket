@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from internal.localization_sources import content_sources, difficulty_sources, spire_sources
+from internal.localization_sources import battle_modifier_sources, content_sources, difficulty_sources, spire_sources
 
 
 class EncounterCopyInventoryTests(unittest.TestCase):
@@ -11,6 +11,26 @@ class EncounterCopyInventoryTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
+
+    def test_battle_log_modifiers_are_inventoried_by_identity(self):
+        directory = self.root / 'Packages/TrinketContent/Sources/TrinketContent/Encounters'
+        directory.mkdir(parents=True)
+        catalog = directory / 'NodeModifierCatalog.swift'
+        catalog.write_text('''combat("shieldedArrival", "Shielded Arrival", .startBattleBlock(6)),
+combat("sunderedGuard", "Sundered Guard", .attackBlockRemoval(2)),
+combat("unbindingStrike", "Unbinding Strike", .attackPurge(1)),
+combat("ironPressure", "Iron Pressure", .damageDealt(keyword: .physical, amount: 1)),
+''')
+        entries = battle_modifier_sources(self.root)
+        self.assertEqual(len(entries), 3)
+        self.assertEqual(entries['node_modifier.shieldedarrival.title']['text'], 'Shielded Arrival')
+        self.assertEqual(entries['node_modifier.sunderedguard.title']['text'], 'Sundered Guard')
+        self.assertEqual(entries['node_modifier.unbindingstrike.title']['text'], 'Unbinding Strike')
+        catalog.write_text(catalog.read_text().replace('Shielded Arrival', 'Revised Arrival'))
+        self.assertEqual(battle_modifier_sources(self.root)['node_modifier.shieldedarrival.title']['text'], 'Revised Arrival')
+        catalog.write_text(catalog.read_text().replace('"Revised Arrival"', 'dynamicTitle'))
+        with self.assertRaisesRegex(ValueError, 'unsupported visible battle modifier declaration'):
+            battle_modifier_sources(self.root)
 
     def test_computed_encounter_actions_are_current_and_unsupported_shapes_fail(self):
         directory = self.root / 'Packages/TrinketContent/Sources/TrinketContent/Encounters'

@@ -4,6 +4,34 @@ import TrinketCore
 @testable import BattleEngine
 
 struct LeechAttackQualificationTests {
+    @Test(arguments: ["bloodfire_signet", "parasitic_bloom", "chance"], [false, true])
+    func `Soulpiercer recognizes guaranteed equipment Leech on attacks`(equipment: String, attack: Bool) throws {
+        var profile = CombatantTalentCatalog.profile(for: ["warlock_leech_t1_2"])
+        let keyword: Keyword
+        switch equipment {
+        case "bloodfire_signet":
+            let item = try #require(GameContent.unique(matching: equipment))
+            let signature = try #require(item.affixPowers?.first)
+            signature.triggers.apply(to: &profile)
+            keyword = .bleed
+        case "parasitic_bloom":
+            let affix = try #require(GameContent.itemAffixDefinition(matching: equipment))
+            affix.basic.triggers.apply(to: &profile)
+            keyword = .poison
+        default:
+            profile.triggers.leechChancePercent = 1
+            keyword = .physical
+        }
+        var battle = BattleTestFixtures.makePipelineContext(heroModifiers: profile, appliesFightPacing: false)
+        DefensePoolEngine.set(8, on: battle.enemy, in: &battle)
+        let operation: DamageOperation = attack
+            ? .attack(scaling: .flat, accuracy: .unavoidable, abilityCriticalChanceBonus: -1) : .periodic
+
+        let hit = battle.resolveTestDamage(8, keyword: keyword, options: operation)
+
+        #expect(hit.healthLost == (attack && equipment != "chance" ? 4 : 0))
+    }
+
     @Test(arguments: [false, true], [false, true])
     func `natural Bleed uses stronger successful Leech or its own Health-loss rate`(
         chanceSucceeds: Bool, guaranteed: Bool,

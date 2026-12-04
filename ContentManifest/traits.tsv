@@ -49,5 +49,5 @@ flickering	Flickering	Taking Health damage reduces the next attack’s damage by
 frail	Frail	Physical damage taken increased by 30%	damage_taken_vulnerability:physical:0.30		negative
 lumbering	Lumbering	Stun damage taken increased by 30%	damage_taken_vulnerability:stun:0.30		negative
 reckless	Reckless	Physical damage taken increased by 30%	damage_taken_vulnerability:physical:0.30		negative
-self_sacrifice	Self-Sacrifice	Loses 1 Health after each attack hit.		attackHealthRecoil:1	negative
+self_sacrifice	Self-Sacrifice	Loses 1 Health after each attempted attack hit, even if dodged.		attackHealthRecoil:1	negative
 thawing	Thawing	Burn damage taken increased by 30%	damage_taken_vulnerability:burn:0.30		negative

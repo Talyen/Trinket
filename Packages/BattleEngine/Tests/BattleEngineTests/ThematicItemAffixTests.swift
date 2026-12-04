@@ -96,6 +96,28 @@ struct ThematicItemAffixTests {
         }
     }
 
+    @Test func `Quench Tongs leaves Banked Ember ready for the first scheduled Burn tick`() throws {
+        let modifiers = try profile(["banked_ember", "quench_tongs"])
+        var battle = BattleStateTestFactory.makeMinimalBattle(
+            hero: CombatantFixtures.passiveHero(maxHealth: 40, maxMana: 10),
+            enemy: CombatantFixtures.passiveEnemy(maxHealth: 100),
+            heroModifiers: modifiers, appliesFightPacing: false,
+        )
+        _ = battle.recordingEvents { context in
+            await context.applyDecayingDoT(
+                keyword: .burn, potency: 12, to: context.enemy, sourceActorID: context.hero.id, application: .attached,
+            )
+        }
+        _ = battle.chargeTestControl(100, keyword: .freeze, to: battle.enemy, sourceActorID: battle.hero.id)
+        #expect(battle.activeEffects(of: battle.enemy).first { $0.effect.keyword == .burn }?.effect.potency == 6)
+
+        _ = battle.recordingEvents { await EffectTurnEngine.advanceEffects(on: $0.enemy, context: &$0) }
+        #expect(battle.activeEffects(of: battle.enemy).first { $0.effect.keyword == .burn }?.effect.potency == 4)
+
+        _ = battle.recordingEvents { await EffectTurnEngine.advanceEffects(on: $0.enemy, context: &$0) }
+        #expect(battle.activeEffects(of: battle.enemy).first { $0.effect.keyword == .burn }?.effect.potency == 2)
+    }
+
     @Test func `Ally support refreshes Dodge and real card healing grants Thorns and prepares Holy damage`() throws {
         var battle = try BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: profile(["side_laced", "thornstitch", "votive"]), dealOpeningHand: false, appliesFightPacing: false,

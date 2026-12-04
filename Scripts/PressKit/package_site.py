@@ -1,4 +1,5 @@
 """Assemble the public press downloads and offline kit in a staging directory."""
+import base64
 from html import escape
 from pathlib import Path
 import shutil
@@ -65,6 +66,11 @@ def package(press, master, preview, *, output=None, homepage=None):
         raise ValueError("Prepare downloads in a fresh copy of Website/press")
     before_footer_badge, _, after_footer_badge = html.split(hosted_footer_marker)
     offline_html = before_footer_badge.rstrip() + after_footer_badge
+    track_source = 'src="video/Trinket-feature-reel.en.vtt"'
+    if track_source in offline_html:
+        captions = (press / "video/Trinket-feature-reel.en.vtt").read_bytes()
+        encoded_captions = base64.b64encode(captions).decode("ascii")
+        offline_html = offline_html.replace(track_source, f'src="data:text/vtt;base64,{encoded_captions}"')
 
     music = press / "music"
     music.mkdir(exist_ok=True)

@@ -6815,7 +6815,7 @@ enum L10n {
     }
 
     static func traits_self_sacrifice_description(_ value1: Int) -> LocalizedStringResource {
-        LocalizedStringResource("traits.self_sacrifice.description", defaultValue: "Loses <value id=\"quantity_1\">\(value1)</value> <keyword id=\"health\">Health</keyword> after each attack hit.", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        LocalizedStringResource("traits.self_sacrifice.description", defaultValue: "Loses <value id=\"quantity_1\">\(value1)</value> <keyword id=\"health\">Health</keyword> after each attempted attack hit, even if dodged.", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
     static var traits_shieldbreaker_description: LocalizedStringResource {
@@ -7296,6 +7296,9 @@ enum ContentLabel: String {
     case item_bases_venom_flask_name = "item_bases.venom_flask.name"
     case item_bases_wand_name = "item_bases.wand.name"
     case item_bases_wishing_well_coin_name = "item_bases.wishing_well_coin.name"
+    case node_modifier_shieldedarrival_title = "node_modifier.shieldedarrival.title"
+    case node_modifier_sunderedguard_title = "node_modifier.sunderedguard.title"
+    case node_modifier_unbindingstrike_title = "node_modifier.unbindingstrike.title"
     case spire_aureatechoir_title = "spire.aureatechoir.title"
     case spire_cinderspire_title = "spire.cinderspire.title"
     case spire_ironvein_title = "spire.ironvein.title"
@@ -8243,6 +8246,9 @@ enum ContentLabel: String {
         case .item_bases_venom_flask_name: return LocalizedStringResource("item_bases.venom_flask.name", defaultValue: "Venom Flask", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
         case .item_bases_wand_name: return LocalizedStringResource("item_bases.wand.name", defaultValue: "Wand", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
         case .item_bases_wishing_well_coin_name: return LocalizedStringResource("item_bases.wishing_well_coin.name", defaultValue: "Wishing Well Coin", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        case .node_modifier_shieldedarrival_title: return LocalizedStringResource("node_modifier.shieldedarrival.title", defaultValue: "Shielded Arrival", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        case .node_modifier_sunderedguard_title: return LocalizedStringResource("node_modifier.sunderedguard.title", defaultValue: "Sundered Guard", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+        case .node_modifier_unbindingstrike_title: return LocalizedStringResource("node_modifier.unbindingstrike.title", defaultValue: "Unbinding Strike", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
         case .spire_aureatechoir_title: return LocalizedStringResource("spire.aureatechoir.title", defaultValue: "Aureate Choir", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
         case .spire_cinderspire_title: return LocalizedStringResource("spire.cinderspire.title", defaultValue: "Cinder Spire", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
         case .spire_ironvein_title: return LocalizedStringResource("spire.ironvein.title", defaultValue: "Iron Vein", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))

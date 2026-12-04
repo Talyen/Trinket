@@ -409,6 +409,34 @@ extension BattleTurnEngineTests {
         #expect(!next.contains { $0.abilityName == "Hidden Fangs" })
     }
 
+    @Test(arguments: [false, true])
+    func `winter wolf reports Chilling Strikes health damage`(blocked: Bool) throws {
+        let modifiers = CombatModifierProfile.withTriggers {
+            $0.basicAttackFreezeBuildup = 1
+            $0.criticalChanceBonus = -1
+        }
+        var context = try enemyTraitContext("winter_wolf", enemyModifiers: modifiers)
+        if blocked {
+            DefensePoolEngine.set(10, on: context.hero, in: &context)
+        }
+        let initialHealth = context.health(of: context.hero)
+        let attack = Ability(id: "wolf-hit", name: "Bite", tier: .basic, directDamage: 1, damageKeyword: .physical)
+
+        let events = context.performTestAction(attack, from: .enemy, to: .hero)
+
+        let freeze = events.filter { $0.kind == .abilityDamage && $0.abilityName == "Chilling Strikes" }
+        #expect(freeze.count == (blocked ? 0 : 1))
+        if let hit = freeze.first {
+            #expect(hit.amount == 1)
+            #expect(hit.keyword == .freeze)
+            #expect(hit.actorID == context.enemy.id)
+            #expect(hit.targetID == context.hero.id)
+        }
+        let reportedDamage = events.filter { $0.kind == .abilityDamage && $0.targetID == context.hero.id }
+            .reduce(0) { $0 + $1.amount }
+        #expect(initialHealth - context.health(of: context.hero) == reportedDamage)
+    }
+
     private func enemyTraitContext(
         _ enemyID: String,
         heroModifiers: CombatModifierProfile = .zero,

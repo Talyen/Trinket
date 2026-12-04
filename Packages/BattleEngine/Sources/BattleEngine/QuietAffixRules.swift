@@ -10,7 +10,8 @@ enum QuietAffixRules {
                   $0.target != .actor && $0.hasPotentialDamage
                       && BattleDamageRules.isEnabled($0, action: facts.action, in: context)
               }) else { return 0 }
-        return prepareAttackType(component.keyword, actor: actor, in: &context)
+        let keyword = BattleTurnEngine.activeDamageKeywordOverride(for: actor, in: context)?.keyword ?? component.keyword
+        return prepareAttackType(keyword, actor: actor, in: &context)
     }
 
     private static func prepareAttackType(_ keyword: Keyword, actor: Combatant, in context: inout BattleState) -> Int {
@@ -50,7 +51,7 @@ enum QuietAffixRules {
             0
         }
         bonus = SaturatedArithmetic.saturatingAdd(bonus, prismatic)
-        if state.damageKeyword == .bleed, !state.targetStatus.isBleeding {
+        if DamageKeywords(state.damageKeyword, triggers: triggers).contains(.bleed), !state.targetStatus.isBleeding {
             bonus = SaturatedArithmetic.saturatingAdd(bonus, triggers.bleedAttackVsUnbledBonus)
         }
         if state.damageKeyword == .holy, source.talents.turn.healedAlly {

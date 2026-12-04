@@ -78,7 +78,12 @@ enum DamageDefensePolicy {
             if state.damageKeyword == .stun, state.options.isAttackHit {
                 ignored = max(ignored, triggers.stunBlockIgnorePercent)
             }
-            if state.hasGuaranteedAttackLeech(in: context) {
+            if triggers.leechAttackBlockIgnorePercent > 0, state.options.isAttackHit,
+               let source = context.roster.combatant(for: sourceID),
+               state.hasGuaranteedAttackLeech(in: context) || HealingEngine.grantsLeech(
+                   to: source, keyword: state.damageKeyword, criticalAttack: state.isCritical,
+                   attackHit: true, in: context,
+               ) {
                 ignored = max(ignored, triggers.leechAttackBlockIgnorePercent)
             }
         }

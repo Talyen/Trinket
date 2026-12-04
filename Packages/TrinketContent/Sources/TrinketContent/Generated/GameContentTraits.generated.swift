@@ -395,7 +395,7 @@ enum GameContentTraitsGenerated {
         list.append(CombatantTraitDefinition(
             id: "self_sacrifice",
             name: "Self-Sacrifice",
-            description: "Loses 1 Health after each attack hit.",
+            description: "Loses 1 Health after each attempted attack hit, even if dodged.",
             polarity: .negative,
             triggers: CombatTraitTriggers { $0.attackHealthRecoil = 1 }
         ))

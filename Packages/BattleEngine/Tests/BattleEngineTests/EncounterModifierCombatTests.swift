@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 import TrinketContent
 import TrinketContentTestSupport
@@ -5,6 +6,32 @@ import TrinketCore
 @testable import BattleEngine
 
 struct EncounterModifierCombatTests {
+    @Test func `battle log localizes encounter modifier names`() throws {
+        let ids = ["shieldedArrival", "sunderedGuard", "unbindingStrike"]
+        let definitions = try ids.map { try #require(NodeModifierCatalog.modifier(id: NodeModifierID($0))) }
+        let modifiers = NodeModifierEffects.combining(definitions).combatModifiers
+        var battle = BattleStateTestFactory.makeBattle(
+            enemy: CombatantFixtures.passiveEnemy(),
+            enemyModifiers: CombatModifierProfile(modifiers: modifiers),
+            dealOpeningHand: false,
+        )
+        var events = battle.events
+        DefensePoolEngine.set(6, on: battle.hero, in: &battle)
+        events += battle.recordingEvents { context in
+            _ = await context.resolveDamage(DamageRequest(
+                amount: 1, target: context.hero, keyword: .physical, sourceActorID: context.enemy.id,
+                options: .attack(scaling: .flat, accuracy: .unavoidable),
+            ))
+        }
+        let german = Locale(identifier: "de")
+        let lines = BattleLogProjection.entries(from: events).map { $0.localizedText(locale: german) }
+        for definition in definitions {
+            let translated = ContentCopy.localized(definition.title, locale: german)
+            #expect(translated != definition.title)
+            #expect(lines.contains { $0.contains(translated) })
+        }
+    }
+
     @Test func `shielded arrival grants enemy block before play`() {
         let battle = BattleStateTestFactory.makeBattle(
             enemy: CombatantFixtures.passiveEnemy(),

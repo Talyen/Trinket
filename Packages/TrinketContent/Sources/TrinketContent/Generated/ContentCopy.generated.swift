@@ -2610,6 +2610,12 @@ extension ContentCopy {
             return (L10n.legacy_affixes_unmaking_astral_description, [])
         case "Purge a buff from the enemy when you Critically Hit":
             return (L10n.legacy_affixes_unmaking_basic_description(1), [1])
+        case "Shielded Arrival":
+            return (ContentLabel.node_modifier_shieldedarrival_title.resource, [])
+        case "Sundered Guard":
+            return (ContentLabel.node_modifier_sunderedguard_title.resource, [])
+        case "Unbinding Strike":
+            return (ContentLabel.node_modifier_unbindingstrike_title.resource, [])
         case "Light that judges":
             return (L10n.spire_aureatechoir_epithet, [])
         case "Aureate Choir":
@@ -4546,7 +4552,7 @@ extension ContentCopy {
             return (L10n.traits_seismic_pulse_description(1), [1])
         case "Seismic Pulse":
             return (ContentLabel.traits_seismic_pulse_name.resource, [])
-        case "Loses 1 Health after each attack hit", "Loses 1 Health after each attack hit.":
+        case "Loses 1 Health after each attempted attack hit, even if dodged", "Loses 1 Health after each attempted attack hit, even if dodged.":
             return (L10n.traits_self_sacrifice_description(1), [1])
         case "Self-Sacrifice":
             return (ContentLabel.traits_self_sacrifice_name.resource, [])
@@ -5128,7 +5134,7 @@ extension ContentCopy {
         NumericTemplate(prefix: "Reaching full Health makes the next attack deal ", pattern: "^Reaching\\ full\\ Health\\ makes\\ the\\ next\\ attack\\ deal\\ ([0-9]+)\\ additional\\ damage$") { values in L10n.traits_sated_fury_description(values[0]) },
         NumericTemplate(prefix: "Apply ", pattern: "^Apply\\ ([0-9]+)\\ Burn\\ to\\ attackers\\ when\\ hit$") { values in L10n.traits_searing_body_description(values[0]) },
         NumericTemplate(prefix: "Deals ", pattern: "^Deals\\ ([0-9]+)\\ Physical\\ damage\\ every\\ other\\ turns?$") { values in L10n.traits_seismic_pulse_description(values[0]) },
-        NumericTemplate(prefix: "Loses ", pattern: "^Loses\\ ([0-9]+)\\ Health\\ after\\ each\\ attack\\ hit$") { values in L10n.traits_self_sacrifice_description(values[0]) },
+        NumericTemplate(prefix: "Loses ", pattern: "^Loses\\ ([0-9]+)\\ Health\\ after\\ each\\ attempted\\ attack\\ hit,\\ even\\ if\\ dodged$") { values in L10n.traits_self_sacrifice_description(values[0]) },
         NumericTemplate(prefix: "Attack hits restore ", pattern: "^Attack\\ hits\\ restore\\ ([0-9]+)\\ Health$") { values in L10n.traits_siphon_description(values[0]) },
         NumericTemplate(prefix: "Deals ", pattern: "^Deals\\ ([0-9]+)\\ Physical\\ or\\ Stun\\ damage\\ every\\ other\\ turns?$") { values in L10n.traits_thunderous_tremor_description(values[0]) },
         NumericTemplate(prefix: "Attack hits inflict ", pattern: "^Attack\\ hits\\ inflict\\ ([0-9]+)\\ Poison$") { values in L10n.traits_venomous_strikes_description(values[0]) },

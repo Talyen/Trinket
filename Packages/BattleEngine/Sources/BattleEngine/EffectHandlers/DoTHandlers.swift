@@ -16,7 +16,7 @@ extension EffectHandlers {
         )
         let potency = active.effect.potency ?? 0
         var nextPotency = progression.turnPotency(from: potency, using: &context.rng)
-        if context.resolution.bankedEmberEffectID == active.id {
+        if !extraSingleTick, context.resolution.bankedEmberEffectID == active.id {
             context.resolution.bankedEmberEffectID = nil
             if let sourceID = active.sourceActorID, nextPotency < potency {
                 let preserve = context.modifiers(for: sourceID).triggers.firstBurnTickPreserveFlat

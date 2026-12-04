@@ -96,6 +96,29 @@ def difficulty_sources(root: Path) -> dict:
     return entries
 
 
+def battle_modifier_sources(root: Path) -> dict:
+    path = root / 'Packages/TrinketContent/Sources/TrinketContent/Encounters/NodeModifierCatalog.swift'
+    if not path.exists():
+        return {}
+    source = path.read_text()
+    effects = r'startBattleBlock|attackBlockRemoval|attackPurge'
+    declaration = r'combat\(\s*"([A-Za-z0-9]+)"\s*,\s*("(?:[^"\\]|\\.)*")\s*,\s*\.(' + effects + r')\s*\('
+    matches = list(re.finditer(declaration, source))
+    if len(matches) != len(re.findall(r'\.(' + effects + r')\s*\(', source)):
+        raise ValueError(f'{path.relative_to(root)}: unsupported visible battle modifier declaration')
+    entries = {}
+    for match in matches:
+        identifier, title, effect = match.groups()
+        key = f'node_modifier.{identifier.lower()}.title'
+        if key in entries:
+            raise ValueError(f'{path.relative_to(root)}: duplicate battle modifier identity {identifier}')
+        entries[key] = {
+            'text': json.loads(title),
+            'context': f'{path.relative_to(root)}: {identifier}, battle log name for {effect}',
+        }
+    return entries
+
+
 def content_sources(root: Path, *, bootstrap_keys: dict | None = None) -> dict:
     entries = manifest_entries(root)
     legacy = root / 'Localization/legacy-content.json'
@@ -105,6 +128,7 @@ def content_sources(root: Path, *, bootstrap_keys: dict | None = None) -> dict:
                 'text': text, 'context': f'Localization/legacy-content.json: saved equipment description {key}'}
     entries.update(spire_sources(root))
     entries.update(difficulty_sources(root))
+    entries.update(battle_modifier_sources(root))
     aliases_path = root / 'Localization/source-keys.json'
     aliases = json.loads(aliases_path.read_text()) if aliases_path.exists() else {}
     anchors = {}

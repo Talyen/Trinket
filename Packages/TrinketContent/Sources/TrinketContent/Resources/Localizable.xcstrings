@@ -22653,6 +22653,48 @@
         "zh-Hant": {"variations": {"plural": {"other": {"stringUnit": {"state": "translated", "value": "造成暴擊時，<keyword id=\"purge\">驅散</keyword>敵人的<value id=\"quantity_1\">%1$lld</value>項增益效果"}}}}}
       }
     },
+    "node_modifier.shieldedarrival.title": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Encounters/NodeModifierCatalog.swift: shieldedArrival, battle log name for startBattleBlock",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Geschützter Kampfbeginn"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Shielded Arrival"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Entrada con escudo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Entrée sous protection"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "盾を構えて参戦"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "방패를 들고 참전"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Entrada com escudo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "持盾入陣"}}
+      }
+    },
+    "node_modifier.sunderedguard.title": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Encounters/NodeModifierCatalog.swift: sunderedGuard, battle log name for attackBlockRemoval",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Gebrochene Deckung"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Sundered Guard"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Guardia quebrada"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Garde brisée"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "崩された守り"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "무너진 방어"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Guarda rompida"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "防禦瓦解"}}
+      }
+    },
+    "node_modifier.unbindingstrike.title": {
+      "comment": "Packages/TrinketContent/Sources/TrinketContent/Encounters/NodeModifierCatalog.swift: unbindingStrike, battle log name for attackPurge",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Bannbrechender Schlag"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Unbinding Strike"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Golpe disipador"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Frappe de dissipation"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "術解きの一撃"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "해제의 일격"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Golpe de dissipação"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "驅散一擊"}}
+      }
+    },
     "rule.ability.alternative": {
       "comment": "Ability rule template. Integer arguments have semantic value labels. String arguments are complete localized rule/condition clauses or keyword names, in source order. Preserve actor, enemy/ally target, condition, chance and quantity.",
       "extractionState": "manual",
@@ -36923,14 +36965,14 @@
       "comment": "ContentManifest/traits.tsv: self_sacrifice, description",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Verliert nach jedem eigenen Angriffstreffer <value id=\"quantity_1\">%1$lld</value> <keyword id=\"health\">Gesundheit</keyword>."}},
-        "en": {"stringUnit": {"state": "translated", "value": "Loses <value id=\"quantity_1\">%1$lld</value> <keyword id=\"health\">Health</keyword> after each attack hit."}},
-        "es": {"stringUnit": {"state": "translated", "value": "Pierde <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Salud</keyword> después de cada impacto de sus ataques."}},
-        "fr": {"stringUnit": {"state": "translated", "value": "Perd <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Santé</keyword> après chaque coup porté lors de ses attaques."}},
-        "ja": {"stringUnit": {"state": "translated", "value": "攻撃の各ヒット後に<keyword id=\"health\">体力</keyword>を<value id=\"quantity_1\">%1$lld</value>失う。"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "공격이 적중할 때마다 그 직후 <keyword id=\"health\">체력</keyword>을 <value id=\"quantity_1\">%1$lld</value> 잃는다."}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "Perde <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Vida</keyword> após cada acerto de seus ataques."}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "每次攻擊命中後，失去<value id=\"quantity_1\">%1$lld</value>點<keyword id=\"health\">生命值</keyword>。"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Verliert nach jedem einzelnen Schlag eines eigenen Angriffs <value id=\"quantity_1\">%1$lld</value> <keyword id=\"health\">Gesundheit</keyword>, auch wenn das Ziel ausweicht."}},
+        "en": {"stringUnit": {"state": "translated", "value": "Loses <value id=\"quantity_1\">%1$lld</value> <keyword id=\"health\">Health</keyword> after each attempted attack hit, even if dodged."}},
+        "es": {"stringUnit": {"state": "translated", "value": "Pierde <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Salud</keyword> después de cada golpe de sus ataques, incluso si el objetivo lo esquiva."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Perd <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Santé</keyword> après chacun de ses coups, même si la cible l’esquive."}},
+        "ja": {"stringUnit": {"state": "translated", "value": "一撃を放つたびに、その直後に自身の<keyword id=\"health\">体力</keyword>を<value id=\"quantity_1\">%1$lld</value>失う。相手に回避された一撃でも同様。"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "공격 중 타격을 시도할 때마다 그 직후 자신의 <keyword id=\"health\">체력</keyword>을 <value id=\"quantity_1\">%1$lld</value> 잃는다. 대상이 해당 타격을 회피해도 마찬가지다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Perde <value id=\"quantity_1\">%1$lld</value> de <keyword id=\"health\">Vida</keyword> após cada golpe de seus ataques, mesmo que o alvo se esquive."}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "攻擊時，每一擊過後都會失去<value id=\"quantity_1\">%1$lld</value>點<keyword id=\"health\">生命值</keyword>，即使目標閃過那一擊也一樣。"}}
       }
     },
     "traits.self_sacrifice.name": {

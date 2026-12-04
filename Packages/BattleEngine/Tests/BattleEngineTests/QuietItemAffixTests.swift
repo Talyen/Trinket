@@ -5,6 +5,23 @@ import TrinketCore
 @testable import BattleEngine
 
 struct QuietItemAffixTests {
+    @Test func `Prismatic compares Avatar converted attacks by their actual damage type`() throws {
+        var battle = try BattleStateTestFactory.makeBattleWithAbilities(
+            heroModifiers: profile(["prismatic"]), dealOpeningHand: false, appliesFightPacing: false,
+        )
+        let physical = attack(.physical)
+        _ = try play(physical, owner: .hero, in: &battle)
+        let avatar = try play(.avatarOfJustice, owner: .hero, in: &battle)
+        #expect(avatar.first { $0.kind == .abilityDamage }?.amount == 7)
+
+        let converted = try play(physical, owner: .hero, in: &battle)
+        #expect(converted.filter { $0.kind == .abilityDamage }.map(\.keyword) == [.holy, .holy])
+        #expect(converted.filter { $0.kind == .abilityDamage }.map(\.amount) == [4, 4])
+
+        let physicalAgain = try play(physical, owner: .hero, in: &battle)
+        #expect(physicalAgain.filter { $0.kind == .abilityDamage }.map(\.amount) == [5, 5])
+    }
+
     @Test func `Relay refreshes without feedback and Prismatic compares whole attacks per wearer`() throws {
         var battle = try BattleStateTestFactory.makeBattleWithAbilities(
             heroModifiers: profile(["relay", "prismatic"]), dealOpeningHand: false, appliesFightPacing: false,

@@ -64,9 +64,17 @@ package enum EnemyTraitEngine {
     }
 
     private static func basicFreezeDamage(from state: CommittedDamage, context: inout BattleState) async {
-        let amount = context.enemyModifiers.triggers.basicAttackFreezeBuildup
+        let profile = context.enemyModifiers
+        let amount = profile.triggers.basicAttackFreezeBuildup
         guard amount > 0 else { return }
-        _ = await context.dealReactionDamage(amount, to: state.combatant, keyword: .freeze, sourceActorID: context.enemy.id)
+        let outcome = await context.dealReactionDamage(amount, to: state.combatant, keyword: .freeze, sourceActorID: context.enemy.id)
+        if outcome.healthLost > 0 {
+            context.nextEvent(
+                kind: .abilityDamage, source: .init(context.enemy),
+                abilityName: profile.triggerAbilityName(.basicAttackFreezeBuildup, fallback: "Chilling Strikes"),
+                target: state.combatant, amount: outcome.healthLost, keyword: .freeze, isCritical: outcome.isCritical,
+            )
+        }
     }
 
     package static func turnFreeze(

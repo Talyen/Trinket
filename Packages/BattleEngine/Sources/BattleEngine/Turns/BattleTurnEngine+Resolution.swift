@@ -227,10 +227,10 @@ extension BattleTurnEngine {
         for actor: Combatant,
         in context: BattleState,
     ) -> (keyword: Keyword, bonus: Int)? {
+        if let keyword = nextStrikeKeywordOverride(for: actor, in: context) {
+            return (keyword, 0)
+        }
         for active in context.roster.activeEffects(for: actor) {
-            if case let .nextStrikeDamageKeywordOverride(keyword) = active.effect {
-                return (keyword, 0)
-            }
             if active.remainingTurns > 0,
                case let .damageKeywordOverride(keyword, bonus, _) = active.effect {
                 return (keyword, bonus)
@@ -239,14 +239,20 @@ extension BattleTurnEngine {
         return nil
     }
 
-    private static func reserveNextStrikeKeywordOverride(for actor: Combatant, in context: inout BattleState) -> Keyword? {
+    private static func nextStrikeKeywordOverride(for actor: Combatant, in context: BattleState) -> Keyword? {
         for active in context.roster.activeEffects(for: actor) {
-            guard case let .nextStrikeDamageKeywordOverride(keyword) = active.effect else { continue }
-            // Reserve before reactions or automatic plays; only this action's remaining hits share it.
-            ActiveEffectMutation.removeMatching(from: actor, in: &context) { $0.kind == .nextStrikeDamageKeywordOverride }
-            return keyword
+            if case let .nextStrikeDamageKeywordOverride(keyword) = active.effect {
+                return keyword
+            }
         }
         return nil
+    }
+
+    private static func reserveNextStrikeKeywordOverride(for actor: Combatant, in context: inout BattleState) -> Keyword? {
+        guard let keyword = nextStrikeKeywordOverride(for: actor, in: context) else { return nil }
+        // Reserve before reactions or automatic plays; only this action's remaining hits share it.
+        ActiveEffectMutation.removeMatching(from: actor, in: &context) { $0.kind == .nextStrikeDamageKeywordOverride }
+        return keyword
     }
 
     private static func nextStrikePreparation(
