@@ -177,3 +177,75 @@
   .premiere-intro h1 img { width: 120px; margin: 0; }
   .launch-panel { background: white; --stat-color: black; }
 }
+
+/* Keep navigation in reach on the long kit; the bar spans the window while content keeps the page width. */
+@media (min-width: 641px) {
+  body > header {
+    --header-pad: clamp(18px, 4vw, 54px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    max-width: none;
+    padding-inline: max(var(--header-pad), calc((100% - 1160px) / 2 + var(--header-pad)));
+    background: rgba(12, 11, 16, 0.88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  main section, #footage, #images h3, #contact { scroll-margin-top: 5.5rem; }
+}
+
+/* Screenshot contact sheet: short categories pair up, the roster spans the full width. */
+.gallery-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(18px, 3.5vw, 44px);
+}
+.gallery-group { min-width: 0; }
+.gallery-group-wide { grid-column: 1 / -1; }
+.gallery-groups .gallery { gap: 24px 14px; }
+.gallery-group-wide .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gallery-groups figcaption { font-size: .875rem; line-height: 1.45; }
+.gallery-groups .gallery a { border-radius: 10px; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.gallery-groups .gallery a:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line-strong); }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-groups .gallery a:hover { transform: none; }
+}
+@media (max-width: 960px) {
+  .gallery-groups { grid-template-columns: minmax(0, 1fr); }
+  .gallery-group-wide .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .gallery-group-wide .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .gallery-group-wide .gallery { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* On phones, each category and the boss list become swipeable rows instead of one very long column. */
+@media (max-width: 640px) {
+  .gallery-groups .gallery,
+  #music .boss-songs {
+    --row-pad: clamp(18px, 4vw, 54px);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 62%;
+    justify-content: start;
+    gap: 14px;
+    margin-inline: calc(-1 * var(--row-pad));
+    padding: 0 var(--row-pad) 4px;
+    scroll-padding-inline: var(--row-pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .gallery-groups .gallery::-webkit-scrollbar,
+  #music .boss-songs::-webkit-scrollbar { display: none; }
+  .gallery-groups .gallery > *,
+  #music .boss-songs > * { scroll-snap-align: start; }
+  #music .boss-songs { grid-auto-columns: 74%; }
+  .gallery-groups .gallery a { width: fit-content; }
+  .gallery-groups .gallery img { width: auto; height: 200cqi; }
+}

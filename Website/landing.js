@@ -9,6 +9,53 @@
     window.addEventListener("scroll", syncHeader, { passive: true });
   }
 
+  // Navigation: mark the section in view and show which edges can still scroll
+  const nav = document.querySelector(".site-nav");
+  if (nav) {
+    const syncEdges = () => {
+      const maxScroll = nav.scrollWidth - nav.clientWidth;
+      nav.classList.toggle("can-scroll-start", nav.scrollLeft > 4);
+      nav.classList.toggle("can-scroll-end", maxScroll - nav.scrollLeft > 4);
+    };
+    syncEdges();
+    nav.addEventListener("scroll", syncEdges, { passive: true });
+    window.addEventListener("resize", syncEdges, { passive: true });
+
+    const links = new Map(
+      [...nav.querySelectorAll('a[href^="#"]')]
+        .map((link) => [document.getElementById(link.hash.slice(1)), link])
+        .filter(([section]) => section)
+    );
+    if (links.size) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let marked;
+      const markCurrent = () => {
+        const line = window.innerHeight * 0.4;
+        let current;
+        for (const section of links.keys()) {
+          const box = section.getBoundingClientRect();
+          if (box.top <= line && box.bottom > line) current = section;
+        }
+        if (current === marked) return;
+        marked = current;
+        for (const [section, link] of links) {
+          if (section === current) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+        const link = links.get(current);
+        if (link && nav.scrollWidth > nav.clientWidth) {
+          const navBox = nav.getBoundingClientRect();
+          const linkBox = link.getBoundingClientRect();
+          const target = nav.scrollLeft + linkBox.left - navBox.left - (navBox.width - linkBox.width) / 2;
+          nav.scrollTo({ left: target, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        }
+      };
+      markCurrent();
+      window.addEventListener("scroll", markCurrent, { passive: true });
+      window.addEventListener("resize", markCurrent, { passive: true });
+    }
+  }
+
   // Trailer player preloading and interactive chapter seeking
   const player = document.querySelector("[data-trailer-player]");
   if (player) {
