@@ -472,89 +472,6 @@ p:last-child {
   line-height: 1;
 }
 
-/* Progression and equipment */
-.progression-band {
-  padding-block: clamp(1.5rem, 4vw, 3rem);
-  scroll-margin-top: 4.25rem;
-}
-
-.progression-panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-}
-
-.progression-panel {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: end;
-  min-height: clamp(12rem, 20vw, 16rem);
-  overflow: hidden;
-  padding: clamp(1rem, 2.75vw, 2rem);
-  background: var(--progression-surface);
-}
-
-.progression-talents {
-  --progression-surface: #101725;
-  --progression-accent: #c3dcf5;
-}
-
-.progression-equipment {
-  --progression-surface: #1c1510;
-  --progression-accent: var(--gold);
-  border-inline-start: 1px solid var(--line);
-}
-
-.progression-panel img {
-  position: absolute;
-  z-index: -2;
-  inset: 0 0 0 auto;
-  width: 77%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-}
-
-.progression-panel::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(0deg, var(--progression-surface) 7%, color-mix(in srgb, var(--progression-surface) 82%, transparent) 30%, transparent 83%),
-    linear-gradient(90deg, var(--progression-surface) 23%, transparent 72%);
-  content: "";
-}
-
-.progression-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin: 0;
-}
-
-.progression-stats > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
-.progression-stats dt {
-  color: var(--text);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.progression-stats dd {
-  margin: 0;
-  color: var(--progression-accent);
-  font: 400 var(--text-heading)/0.95 var(--font-display);
-}
-
 /* Modes & Equipment Editorial Splits (100% Uncropped Full-Ratio Art) */
 .features-band {
   background: var(--bg);
@@ -592,11 +509,28 @@ p:last-child {
   height: auto;
 }
 
+.progression-showcase {
+  scroll-margin-top: 4.25rem;
+}
+
+.progression-art {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+
 .stat-grid {
   margin: 0 0 1.65rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 1.75rem;
+}
+
+.progression-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem clamp(0.6rem, 2vw, 1.75rem);
+  margin-bottom: 0;
 }
 
 .stat-grid > div {
@@ -1173,21 +1107,8 @@ p:last-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .progression-panels {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .progression-panel {
-    min-height: 10rem;
-  }
-
-  .progression-equipment {
-    border-inline-start: 0;
-    border-block-start: 1px solid var(--line);
-  }
-
   .roster-band,
-  .progression-band,
+  .progression-showcase,
   .features-band,
   .gallery-band {
     scroll-margin-top: 6rem;
