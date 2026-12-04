@@ -22,12 +22,20 @@ def api(endpoint: str) -> list[dict]:
     return json.loads(result.stdout)
 
 
-def matching_run(run: dict, sha: str, branch: str) -> bool:
-    required = {"head_sha": sha, "head_branch": branch, "status": "completed"}
+def matches_source(run: dict, sha: str, branch: str) -> bool:
     verified_event = run.get('event') == 'push' or (
         run.get('event') == 'workflow_dispatch' and run.get('display_title') == 'Trinket CI (verified)')
-    return (verified_event and run.get('conclusion') in ('success', 'failure')
-            and all(run.get(key) == value for key, value in required.items()))
+    return verified_event and run.get('head_sha') == sha and run.get('head_branch') == branch
+
+
+def source_runs(repository: str, sha: str, branch: str) -> list[dict]:
+    pages = api(f'repos/{repository}/actions/workflows/ci.yml/runs?head_sha={sha}&per_page=20')
+    return [run for page in pages for run in page.get('workflow_runs', [])
+            if isinstance(run, dict) and matches_source(run, sha, branch)]
+
+
+def completed_run(run: dict) -> bool:
+    return run.get('status') == 'completed' and run.get('conclusion') in ('success', 'failure')
 
 
 def only_advisory_ui_failed(jobs: list[dict]) -> bool:
@@ -97,9 +105,7 @@ def product_proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, 
                   *, history: list[dict] | None = None) -> dict[str, str] | None:
     # Transferring exact-revision products never substitutes for another gate.
     # A path-filtered, still-running, or UI-failed workflow can have a valid archive.
-    qualified = run.get('event') == 'push' or (
-        run.get('event') == 'workflow_dispatch' and run.get('display_title') == 'Trinket CI (verified)')
-    if not qualified or run.get('head_sha') != sha or run.get('head_branch') != branch:
+    if not matches_source(run, sha, branch):
         return None
     builds = [job for job in jobs if job.get('name') == 'tests / Build and smoke UI']
     if len(builds) != 1 or builds[0].get('head_sha') != sha:
@@ -115,7 +121,7 @@ def product_proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, 
 
 def proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, branch: str,
           *, history: list[dict] | None = None, screenshot_failure: bool = False) -> dict[str, str] | None:
-    if not matching_run(run, sha, branch):
+    if not matches_source(run, sha, branch) or not completed_run(run):
         return None
     if run.get('conclusion') == 'failure':
         # Only a fully identified screenshot failure may coexist with green standard proof.
@@ -162,10 +168,8 @@ def find_proof(repository: str, sha: str, branch: str, run_id: str, products_onl
     if products_only:
         fallback['products'] = 'false'
     try:
-        pages = api(f"repos/{repository}/actions/workflows/ci.yml/runs?head_sha={sha}&per_page=20")
-        for run in (run for page in pages for run in page.get("workflow_runs", []) if isinstance(run, dict)):
-            if (str(run.get("id")) == run_id or run.get('head_sha') != sha or run.get('head_branch') != branch
-                    or (not products_only and not matching_run(run, sha, branch))):
+        for run in source_runs(repository, sha, branch):
+            if str(run.get('id')) == run_id or (not products_only and not completed_run(run)):
                 continue
             try:
                 # filter=all retains successful jobs from previous attempts after a

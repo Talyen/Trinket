@@ -64,16 +64,25 @@ def focused_cases(paths):
 def changed_since_release(base):
     if not base:
         return None
-    capture('git', 'rev-parse', '--verify', f'{base}^{{commit}}')
-    return capture('git', 'diff', '--no-renames', '--name-only', base, 'HEAD').splitlines()
+    commit = capture('git', 'rev-parse', '--verify', '--end-of-options', f'{base}^{{commit}}')
+    paths = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', commit, 'HEAD', '--'], timeout=60)
+    return [os.fsdecode(path) for path in paths.split(b'\0') if path]
+
+
+def github_repository():
+    remote = capture('git', 'remote', 'get-url', 'origin')
+    match = re.fullmatch(r'(?:https://github\.com/|git@github\.com:)([^/]+/[^/]+?)(?:\.git)?', remote)
+    if not match:
+        raise ValueError('Hosted verification requires a GitHub origin.')
+    return match[1]
+
+
+def origin_default_branch():
+    return capture('git', 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').removeprefix('origin/')
 
 
 def beta_ci_status(repository, commit, branch):
-    pages = REUSE.api(f'repos/{repository}/actions/workflows/ci.yml/runs?head_sha={commit}&per_page=20')
-    runs = [run for page in pages for run in page.get('workflow_runs', [])
-            if run.get('head_sha') == commit and run.get('head_branch') == branch
-            and (run.get('event') == 'push' or (run.get('event') == 'workflow_dispatch'
-                 and run.get('display_title') == 'Trinket CI (verified)'))]
+    runs = REUSE.source_runs(repository, commit, branch)
     if not runs:
         return dict(status='missing', smoke=False)
     run = max(runs, key=lambda item: int(item['id']))
@@ -102,11 +111,7 @@ def beta_ci_status(repository, commit, branch):
 
 
 def full_ui_ci_status(repository, commit, branch):
-    pages = REUSE.api(f'repos/{repository}/actions/workflows/ci.yml/runs?head_sha={commit}&per_page=20')
-    runs = [run for page in pages for run in page.get('workflow_runs', [])
-            if run.get('head_sha') == commit and run.get('head_branch') == branch
-            and (run.get('event') == 'push' or (run.get('event') == 'workflow_dispatch'
-                 and run.get('display_title') == 'Trinket CI (verified)'))]
+    runs = REUSE.source_runs(repository, commit, branch)
     for run in sorted(runs, key=lambda item: int(item['id']), reverse=True):
         pages = REUSE.api(f'repos/{repository}/actions/runs/{run["id"]}/jobs?filter=latest&per_page=100')
         jobs = [job for page in pages for job in page.get('jobs', [])
@@ -125,12 +130,9 @@ def full_ui_ci_status(repository, commit, branch):
 
 
 def require_hosted_full_ui(commit):
-    remote = capture('git', 'remote', 'get-url', 'origin')
-    match = re.fullmatch(r'(?:https://github.com/|git@github.com:)([^/]+/[^/]+?)(?:\.git)?', remote)
-    if not match:
-        raise ValueError('FullUI release verification requires a GitHub origin.')
-    branch = capture('git', 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').removeprefix('origin/')
-    status = full_ui_ci_status(match[1], commit, branch)
+    repository = github_repository()
+    branch = origin_default_branch()
+    status = full_ui_ci_status(repository, commit, branch)
     if not status['passed']:
         raise ValueError(f'Exact-commit hosted FullUI has not passed ({status}); run verified exhaustive CI, then resume.')
     return status
@@ -154,14 +156,11 @@ def failed_ui_cases(repository, jobs):
 
 
 def wait_for_beta_ci(commit, cache=None):
-    remote = capture('git', 'remote', 'get-url', 'origin')
-    match = re.fullmatch(r'(?:https://github.com/|git@github.com:)([^/]+/[^/]+?)(?:\.git)?', remote)
-    if not match:
-        raise ValueError('Beta deployment requires a GitHub origin and green exact-commit CI.')
-    branch = capture('git', 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').removeprefix('origin/')
+    repository = github_repository()
+    branch = origin_default_branch()
     deadline = time.monotonic() + int(os.environ.get('TRINKET_CI_WAIT_SECONDS', '1800'))
     while True:
-        status = beta_ci_status(match[1], commit, branch)
+        status = beta_ci_status(repository, commit, branch)
         if status['status'] == 'completed':
             if status.get('conclusion') != 'success' and not status.get('standard_passed'):
                 if cache:
@@ -169,7 +168,7 @@ def wait_for_beta_ci(commit, cache=None):
                         cache.failed(f'ui:{selector}')
                 raise ValueError(f'Exact-commit CI {status.get("run_id")} failed: {status.get("conclusion")}')
             label = 'Standard CI passed; screenshot assessment failed' if status.get('standard_passed') else 'Green CI'
-            print(f'{label}: https://github.com/{match[1]}/actions/runs/{status["run_id"]}', flush=True)
+            print(f'{label}: https://github.com/{repository}/actions/runs/{status["run_id"]}', flush=True)
             return status
         if time.monotonic() >= deadline:
             raise ValueError('Exact-commit CI is not green yet; resume this retained deployment after CI completes.')
@@ -247,12 +246,8 @@ def hosted_release_status(repository, commit, branch):
 
 
 def wait_for_release_ci(commit):
-    remote = capture('git', 'remote', 'get-url', 'origin')
-    match = re.fullmatch(r'(?:https://github.com/|git@github.com:)([^/]+/[^/]+?)(?:\.git)?', remote)
-    if not match:
-        raise ValueError('Release verification requires a GitHub origin.')
-    repository = match[1]
-    branch = capture('git', 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').removeprefix('origin/')
+    repository = github_repository()
+    branch = origin_default_branch()
     deadline = time.monotonic() + int(os.environ.get('TRINKET_CI_WAIT_SECONDS', '3600'))
     dispatched = False
     while True:
@@ -322,8 +317,7 @@ def validate_release_receipt(saved, identity):
 
 
 def release_receipt(status, identity):
-    remote = capture('git', 'remote', 'get-url', 'origin')
-    repository = re.fullmatch(r'(?:https://github.com/|git@github.com:)([^/]+/[^/]+?)(?:\.git)?', remote)[1]
+    repository = github_repository()
     with tempfile.TemporaryDirectory(prefix='trinket-release-proof-') as directory:
         capture('gh', 'run', 'download', str(status['run_id']), '--repo', repository,
                 '--name', f'release-proof-{status["run_id"]}-{status["attempt"]}', '--dir', directory)
@@ -549,15 +543,10 @@ class Verification:
 
 def hosted_proof(commit):
     try:
-        remote = capture('git', 'remote', 'get-url', 'origin')
-        # Only the configured GitHub origin is queried; gh uses existing auth.
-        match = re.fullmatch(r'(?:https://github.com/|git@github.com:)([^/]+/[^/]+?)(?:\.git)?', remote)
-        if not match:
-            return None
-        branch = capture('git', 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').removeprefix('origin/')
-        proof = REUSE.find_proof(match[1], commit, branch, '')
+        repository = github_repository()
+        proof = REUSE.find_proof(repository, commit, origin_default_branch(), '')
         if proof['standard'] == 'true':
-            return dict(repository=match[1], **proof)
+            return dict(repository=repository, **proof)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f'Hosted proof unavailable; running local phases: {error}', flush=True)
     return None

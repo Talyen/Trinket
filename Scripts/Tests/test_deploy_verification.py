@@ -318,6 +318,28 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
                 status([run], jobs)
         self.assertEqual(status([{**run, 'conclusion': 'failure'}], [])['conclusion'], 'failure')
 
+    def test_release_diff_preserves_git_paths_for_ui_selection(self):
+        with temporary_path() as root:
+            self.content_fixture(root)
+            identity, _ = self.commit_inputs(root)
+            old = 'TrinketUITests/Battle/AudioTests.swift'
+            renamed = 'TrinketUITests/Battle/Audio\tChecks.swift'
+            (root / old).rename(root / renamed)
+            _, inputs = self.commit_inputs(root)
+            with patch.dict(os.environ, GIT_DIR=str(root / '.git'), GIT_WORK_TREE=str(root)):
+                paths = DEPLOY.changed_since_release(identity['build']['commit'])
+                self.assertCountEqual(paths, [old, renamed])
+                self.assertIn('AudioTests', inputs.changed_cases(paths))
+                self.assertEqual(DEPLOY.changed_since_release('HEAD'), [])
+
+    def test_hosted_verification_uses_the_configured_github_origin(self):
+        for remote in ('https://github.com/owner/repo.git', 'git@github.com:owner/repo'):
+            with self.subTest(remote=remote), patch.object(DEPLOY, 'capture', return_value=remote):
+                self.assertEqual(DEPLOY.github_repository(), 'owner/repo')
+        with patch.object(DEPLOY, 'capture', return_value='https://githubXcom/owner/repo.git'):
+            with self.assertRaisesRegex(ValueError, 'GitHub origin'):
+                DEPLOY.github_repository()
+
     def test_beta_selection_compares_shipping_changes_and_unknown_product_ownership_fails_broad(self):
         self.assertEqual(DEPLOY.focused_cases([]), [])
         self.assertEqual(DEPLOY.focused_cases(['Scripts/internal/testflight.rb', 'Docs/Platform/Release.md']), [])
