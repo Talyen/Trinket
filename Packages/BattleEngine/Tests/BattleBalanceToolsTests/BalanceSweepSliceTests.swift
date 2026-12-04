@@ -51,11 +51,13 @@ struct BalanceSweepSliceTests {
     @Test func `policy comparison uses the other policy after an explicit override`() {
         var config = Self.config(mode: .identity)
         config.comparePolicies = true
-        config.workLimit = 1
+        config.workLimit = 2
         let report = BalanceSweepRunner.run(config: config, policy: .setupAware)
         #expect(report.policyID == "setup-v1")
         #expect(report.comparedPolicyID == "greedy-v1")
-        #expect(report.comparedRecords.map(\.policyID) == ["greedy-v1"])
+        config.comparePolicies = false
+        #expect(report.records == BalanceSweepRunner.run(config: config, policy: .setupAware).records)
+        #expect(report.comparedRecords == BalanceSweepRunner.run(config: config, policy: .greedy).records)
     }
 
     private static func config(mode: BalanceSweepMode) -> BalanceSweepConfig {

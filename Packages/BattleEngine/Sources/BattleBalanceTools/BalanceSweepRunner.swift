@@ -19,31 +19,13 @@ public enum BalanceSweepRunner {
 
         let resolvedPolicy = policy ?? config.policy
         let started = ContinuousClock.now
-        let records = config.mode == .identity || config.mode == .all
-            ? runIdentitySweep(
-                config: config,
-                policy: resolvedPolicy,
-                heroes: resolvedHeroes,
-                companions: resolvedCompanions,
-                enemies: resolvedEnemies,
-            )
-            : []
-        let comparedRecords: [BalanceBattleRecord]
-        let comparedPolicyID: String?
-        if config.comparePolicies, config.mode == .identity || config.mode == .all {
-            let other: PlayPolicy = resolvedPolicy == .setupAware ? .greedy : .setupAware
-            comparedPolicyID = other.id
-            comparedRecords = runIdentitySweep(
-                config: config,
-                policy: other,
-                heroes: resolvedHeroes,
-                companions: resolvedCompanions,
-                enemies: resolvedEnemies,
-            )
-        } else {
-            comparedPolicyID = nil
-            comparedRecords = []
-        }
+        let includesIdentity = config.mode == .identity || config.mode == .all
+        let otherPolicy: PlayPolicy? = config.comparePolicies && includesIdentity
+            ? (resolvedPolicy == .setupAware ? .greedy : .setupAware) : nil
+        let (records, comparedRecords) = includesIdentity ? runIdentitySweep(
+            config: config, policy: resolvedPolicy, otherPolicy: otherPolicy,
+            heroes: resolvedHeroes, companions: resolvedCompanions, enemies: resolvedEnemies,
+        ) : ([], [])
         let contrasts = runContrastsIfNeeded(
             config: config,
             policy: resolvedPolicy,
@@ -58,7 +40,7 @@ public enum BalanceSweepRunner {
             config: config,
             policyID: resolvedPolicy.id,
             records: records,
-            comparedPolicyID: comparedPolicyID,
+            comparedPolicyID: otherPolicy?.id,
             comparedRecords: comparedRecords,
             abilityContrasts: contrasts.ability,
             affixContrasts: contrasts.affix,
@@ -126,38 +108,56 @@ public enum BalanceSweepRunner {
     private static func runIdentitySweep(
         config: BalanceSweepConfig,
         policy: PlayPolicy,
+        otherPolicy: PlayPolicy?,
         heroes: [Combatant],
         companions: [Combatant],
         enemies: [Enemy],
-    ) -> [BalanceBattleRecord] {
+    ) -> ([BalanceBattleRecord], [BalanceBattleRecord]) {
         let roster = BalanceSweepRoster(heroes: heroes, companions: companions, enemies: enemies)
         let work = config.workIndices(count: config.tiers.count * enemies.count * config.battlesPerTier)
-        let jobs = config.resolvedJobs
-        return SweepWorkerPool.map(count: work.count, jobs: jobs) { index -> BalanceBattleRecord? in
-            // Preserve tier → enemy → sample order across process slices.
-            let globalIndex = work.lowerBound + index
-            let sampleIndex = globalIndex % config.battlesPerTier
-            let tierEnemyIndex = globalIndex / config.battlesPerTier
-            return simulateIdentityBattle(
-                config: config,
-                policy: policy,
-                roster: roster,
-                tier: config.tiers[tierEnemyIndex / enemies.count],
-                enemyIndex: tierEnemyIndex % enemies.count,
-                sampleIndex: sampleIndex,
-            )
+        @Sendable func makeMatchup(at index: Int) -> (ConfiguredSimulationMatchup, Enemy) {
+            let global = work.lowerBound + index
+            let tierEnemy = global / config.battlesPerTier
+            let enemy = enemies[tierEnemy % enemies.count]
+            return (identityMatchup(
+                config: config, roster: roster, tier: config.tiers[tierEnemy / enemies.count],
+                enemy: enemy, sampleIndex: global % config.battlesPerTier,
+            ), enemy)
         }
+        @Sendable func simulate(_ battle: inout BattleState, policy: PlayPolicy) -> BattleSimResult {
+            BattleSimulator.run(battle: &battle, policy: policy, maxRounds: config.maxRounds, maxActions: config.maxActions)
+        }
+        guard let otherPolicy else {
+            let records: [BalanceBattleRecord] = SweepWorkerPool.map(count: work.count, jobs: config.resolvedJobs) { index in
+                let (matchup, enemy) = makeMatchup(at: index)
+                var battle = BattleSimulator.makeBattle(matchup: matchup, appliesFightPacing: config.appliesFightPacing)
+                return makeIdentityRecord(matchup: matchup, enemy: enemy, policyID: policy.id, result: simulate(&battle, policy: policy))
+            }
+            return (records, [])
+        }
+        let pairs: [(BalanceBattleRecord, BattleSimResult)] = SweepWorkerPool.map(count: work.count, jobs: config.resolvedJobs) { index in
+            let (matchup, enemy) = makeMatchup(at: index)
+            var battle = BattleSimulator.makeBattle(matchup: matchup, appliesFightPacing: config.appliesFightPacing)
+            var comparison = battle
+            let record = makeIdentityRecord(matchup: matchup, enemy: enemy, policyID: policy.id, result: simulate(&battle, policy: policy))
+            return (record, simulate(&comparison, policy: otherPolicy))
+        }
+        let compared = pairs.map { record, result in
+            var comparison = record
+            comparison.policyID = otherPolicy.id
+            comparison.result = result
+            return comparison
+        }
+        return (pairs.map(\.0), compared)
     }
 
-    private static func simulateIdentityBattle(
+    private static func identityMatchup(
         config: BalanceSweepConfig,
-        policy: PlayPolicy,
         roster: BalanceSweepRoster,
         tier: SimulationPowerTier,
-        enemyIndex: Int,
+        enemy: Enemy,
         sampleIndex: Int,
-    ) -> BalanceBattleRecord {
-        let enemy = roster.enemies[enemyIndex]
+    ) -> ConfiguredSimulationMatchup {
         let battleSeed = config.seed
             &+ UInt64(tier.level) &* 1000003
             &+ BalanceContrastSupport.stableHash64(enemy.id) &* 10007
@@ -181,7 +181,7 @@ public enum BalanceSweepRunner {
             tier: tier,
             rng: &rng,
         )
-        let matchup = SimulationMatchupBuilder.build(
+        return SimulationMatchupBuilder.build(
             hero: hero,
             companion: companion,
             enemy: enemy,
@@ -195,14 +195,6 @@ public enum BalanceSweepRunner {
             heroTalents: starter.heroTalents,
             companionTalents: starter.companionTalents,
         )
-        let result = BattleSimulator.run(
-            matchup: matchup,
-            policy: policy,
-            maxRounds: config.maxRounds,
-            maxActions: config.maxActions,
-            appliesFightPacing: config.appliesFightPacing,
-        )
-        return makeIdentityRecord(matchup: matchup, enemy: enemy, policyID: policy.id, result: result)
     }
 
     /// Round-robin both owners first, then shift when that pairing sequence repeats.

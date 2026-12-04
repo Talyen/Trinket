@@ -24,12 +24,16 @@ private enum HeuristicCardScoring {
         for offset in cards.indices {
             let card = cards[(first + offset) % cards.count]
             guard BattleCardCombatEngine.playError(for: card, in: battle) == nil else { continue }
+            // On the last candidate a winning score already settles the choice.
+            // A tied or lower score can still win by finishing the battle.
+            if offset == cards.count - 1 {
+                let cardScore = score(card, in: battle, setupAware: setupAware)
+                return cardScore > bestScore || finishesBattle(card, in: battle) ? card : bestCard
+            }
             if finishesBattle(card, in: battle) {
                 return card
             }
-            let cardScore = score(
-                card, in: battle, setupAware: setupAware,
-            )
+            let cardScore = score(card, in: battle, setupAware: setupAware)
             if cardScore > bestScore {
                 bestScore = cardScore
                 bestCard = card
@@ -42,9 +46,8 @@ private enum HeuristicCardScoring {
         // Resolve only on a value copy: selection must preserve the live RNG,
         // hand, preparations and recording callback. Reuse combat rules rather
         // than treating printed damage as damage that will reach the enemy.
-        var forecast = battle
-        forecast.events = []
-        guard (try? forecast.playCard(cardID: card.id, rebuildLog: false)) != nil else { return false }
+        var forecast = battle.previewWithoutRecording()
+        guard (try? forecast.simulateCardPlay(cardID: card.id)) != nil else { return false }
         return forecast.isEnemyDefeated && forecast.roster[card.owner].isAlive
     }
 

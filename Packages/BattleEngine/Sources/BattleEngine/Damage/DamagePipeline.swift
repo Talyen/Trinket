@@ -202,9 +202,7 @@ package enum DamagePipeline {
         // resolveDamage below; holding a full BattleState across nested
         // damage needlessly peaks worker-thread stacks.
         let amount: Int = {
-            var preview = context
-            // The preview owns its mutations, including emitted feedback.
-            preview.commandOutput = nil
+            var preview = context.previewWithoutRecording()
             var avoided = state
             avoided.targetStatus = DamageTargetStatus(for: state.combatant, in: preview)
             applyOutgoingDamage(to: &avoided, in: &preview)

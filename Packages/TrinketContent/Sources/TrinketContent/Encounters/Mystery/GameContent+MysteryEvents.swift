@@ -89,21 +89,20 @@ public extension GameContent {
     ) -> RecruitEncounterResolution {
         let roleFilter: Combatant.Role? =
             configuredEventID == StageEncounter.randomCompanionRecruitID ? .companion : nil
-        let configured = configuredEventID.flatMap { recruitEvent(matching: $0) }
-        var eligible: [MysteryEvent] = []
-        for event in recruitEvents where isEligibleRecruit(
-            event, unlockedHeroIDs: unlockedHeroIDs, unlockedCompanionIDs: unlockedCompanionIDs,
-            role: roleFilter, access: access,
-        ) {
-            if event == configured {
-                return .recruit(event)
-            }
-            eligible.append(event)
+        func eligible(_ event: MysteryEvent) -> Bool {
+            isEligibleRecruit(
+                event, unlockedHeroIDs: unlockedHeroIDs, unlockedCompanionIDs: unlockedCompanionIDs,
+                role: roleFilter, access: access,
+            )
         }
+        if let configuredEventID, let configured = recruitEvent(matching: configuredEventID), eligible(configured) {
+            return .recruit(configured)
+        }
+        let candidates = recruitEvents.filter(eligible)
         var randomNumberGenerator = SeededRandomNumberGenerator(
             seed: encounterSeed(worldSeed, salt: "recruit-resolution-\(encounterID)"),
         )
-        if let recruit = eligible.randomElement(using: &randomNumberGenerator) {
+        if let recruit = candidates.randomElement(using: &randomNumberGenerator) {
             return .recruit(recruit)
         }
         return .mystery(pickMysteryEvent(using: &randomNumberGenerator))

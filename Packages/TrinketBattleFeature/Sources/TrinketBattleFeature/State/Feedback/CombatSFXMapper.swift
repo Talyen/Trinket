@@ -90,25 +90,30 @@ enum CombatSFXMapper {
         guard !events.isEmpty || !damage.isEmpty else { return nil }
         var selection = Selection()
         let cardSources = CombatCardSourceKey.cardSources(in: events)
-        let thornsSources = Set(events.lazy.filter { $0.effectKind == .thornsApplied }.compactMap(CombatCardSourceKey.init))
-        let recorded = Set(damage.lazy.map { DamageKey(targetID: $0.targetID, keyword: $0.keyword) })
+        var thornsSources: Set<CombatCardSourceKey> = []
         var absorptionOrder: Int?
-        var searchedForAbsorption = false
-        for (index, hit) in damage.enumerated() {
-            var firstMatch: Int?
-            var firstAbilityDamage: Int?
-            for eventIndex in events.indices {
-                let event = events[eventIndex]
-                guard event.targetID == hit.targetID, event.keyword == hit.keyword, isDamageEvent(event) else { continue }
-                if firstMatch == nil {
-                    firstMatch = eventIndex
-                }
-                if event.kind == .abilityDamage {
-                    firstAbilityDamage = eventIndex
-                    break
-                }
+        // The end index marks a recorded impact with no matching event.
+        var recorded: [DamageKey: Int] = [:]
+        for hit in damage {
+            recorded[DamageKey(targetID: hit.targetID, keyword: hit.keyword)] = events.endIndex
+        }
+        for (order, event) in events.enumerated() {
+            if event.effectKind == .thornsApplied, let source = CombatCardSourceKey(event) {
+                thornsSources.insert(source)
             }
-            let order = firstAbilityDamage ?? firstMatch ?? (events.count + index)
+            if absorptionOrder == nil, event.effectKind == .shieldAbsorbed {
+                absorptionOrder = order
+            }
+            guard !recorded.isEmpty, isDamageEvent(event) else { continue }
+            let key = DamageKey(targetID: event.targetID, keyword: event.keyword)
+            guard let previous = recorded[key] else { continue }
+            if previous == events.endIndex || (event.kind == .abilityDamage && events[previous].kind != .abilityDamage) {
+                recorded[key] = order
+            }
+        }
+        for (index, hit) in damage.enumerated() {
+            let match = recorded[DamageKey(targetID: hit.targetID, keyword: hit.keyword)] ?? events.endIndex
+            let order = match == events.endIndex ? events.count + index : match
             switch hit.impact {
             case .dodged:
                 selection.offer(SFXID.dodge, priority: 0, order: order)
@@ -121,10 +126,6 @@ enum CombatSFXMapper {
                     order: order, isCritical: hit.isCritical,
                 )
                 if blocked > 0 {
-                    if !searchedForAbsorption {
-                        absorptionOrder = events.firstIndex { $0.effectKind == .shieldAbsorbed }
-                        searchedForAbsorption = true
-                    }
                     selection.add(
                         blocked, kind: .blockAbsorption, keyword: .block, clip: SFXID.blockAbsorb, order: absorptionOrder ?? order,
                     )
@@ -154,7 +155,7 @@ enum CombatSFXMapper {
         _ event: ActionEvent,
         order: Int,
         cardSources: Set<CombatCardSourceKey>,
-        recorded: Set<DamageKey>,
+        recorded: [DamageKey: Int],
         thornsSources: Set<CombatCardSourceKey>,
         to selection: inout Selection,
     ) {
@@ -162,7 +163,7 @@ enum CombatSFXMapper {
         if isDamageEvent(event) {
             // Structured impacts omit Health costs and already include immediate retaliation/DoT damage.
             let isHealthCost = event.kind == .abilityDamage && !event.actorID.isEmpty && event.actorID == event.targetID
-            if !isHealthCost, !recorded.contains(key) {
+            if !isHealthCost, recorded[key] == nil {
                 selection.add(
                     event.amount, kind: .damage, keyword: event.keyword, clip: damageClipID(
                         event.keyword,

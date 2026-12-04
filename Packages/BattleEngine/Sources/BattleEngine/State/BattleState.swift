@@ -11,9 +11,9 @@ public struct BattleState {
 
     public let rngSeed: UInt64
 
-    public let tracksLog: Bool
+    public private(set) var tracksLog: Bool
 
-    public let tracksEvents: Bool
+    public private(set) var tracksEvents: Bool
 
     public package(set) var appliesFightPacing: Bool
 
@@ -188,6 +188,27 @@ public struct BattleState {
         if tracksLog {
             syncLog()
         }
+    }
+
+    /// Forecast rules use the live inputs and RNG, with no presentation observers or history.
+    func previewWithoutRecording() -> Self {
+        var copy = self
+        copy.commandOutput = nil
+        copy.tracksEvents = false
+        copy.tracksLog = false
+        copy.events = []
+        copy.logProjection = nil
+        return copy
+    }
+
+    /// Simulation callers consume the mutated state. Explicit history, when enabled, still records normally.
+    package mutating func simulateCardPlay(cardID: Int) throws {
+        guard !isBattleOver else { throw BattlePlayError.battleOver }
+        try CombatExecutor.run { try await BattleCardCombatEngine.playCard(cardID: cardID, context: &self) }
+    }
+
+    package mutating func simulateEndTurn() {
+        CombatExecutor.run { await BattleCardCombatEngine.endTurn(context: &self) }
     }
 
     public var log: [LogEntry] {

@@ -74,12 +74,12 @@ public enum BattleSimulator {
             actions += 1
             if let card = policy.preferredPlayableCard(in: battle) {
                 do {
-                    _ = try battle.playCard(cardID: card.id, rebuildLog: false)
+                    try battle.simulateCardPlay(cardID: card.id)
                 } catch {
-                    _ = battle.endTurn(rebuildLog: false)
+                    battle.simulateEndTurn()
                 }
             } else if battle.phase == .playerTurn {
-                _ = battle.endTurn(rebuildLog: false)
+                battle.simulateEndTurn()
             }
         }
 

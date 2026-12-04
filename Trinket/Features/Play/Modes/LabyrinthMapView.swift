@@ -279,7 +279,8 @@ struct LabyrinthMapSnapshot {
     }
 
     func recruitArtwork(for node: LabyrinthNode) -> EncounterArtReference? {
-        LabyrinthMapPresentation.recruitEncounterArtReference(
+        guard node.type == .recruit else { return nil }
+        return LabyrinthMapPresentation.recruitEncounterArtReference(
             for: node,
             worldSeed: worldSeed,
             unlockedHeroIDs: unlockedHeroIDs,

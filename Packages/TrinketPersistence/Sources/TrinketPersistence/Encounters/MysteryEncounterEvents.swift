@@ -124,7 +124,7 @@ public struct LabyrinthMysteryPreview: Equatable {
     }
 
     public func events(for nodeIDs: [String]) -> [String: MysteryEvent] {
-        let context = MysteryEventPickContext.labyrinth(inventory: inventory, corruptionAltarCooldownRemaining: cooldown)
+        lazy var context = MysteryEventPickContext.labyrinth(inventory: inventory, corruptionAltarCooldownRemaining: cooldown)
         var events: [String: MysteryEvent] = [:]
         for nodeID in nodeIDs {
             if let node = labyrinth.nodes[nodeID], let event = event(for: node, context: context, forcedEventID: nil) {
@@ -143,7 +143,11 @@ public struct LabyrinthMysteryPreview: Equatable {
         )
     }
 
-    private func event(for node: LabyrinthNode, context: MysteryEventPickContext, forcedEventID: String?) -> MysteryEvent? {
+    private func event(
+        for node: LabyrinthNode,
+        context: @autoclosure () -> MysteryEventPickContext,
+        forcedEventID: String?,
+    ) -> MysteryEvent? {
         guard node.type == .mystery || node.type == .recruit else { return nil }
         let pinnedID = node.mysteryEventID
         var pinned = pinnedID.flatMap { GameContent.mysteryEvent(matching: $0) ?? GameContent.recruitEvent(matching: $0) }
@@ -162,7 +166,7 @@ public struct LabyrinthMysteryPreview: Equatable {
             ).event
         } else {
             GameContent.resolveLabyrinthMysteryEvent(
-                nodeID: node.id, worldSeed: worldSeed, forcedEventID: forcedEventID, context: context,
+                nodeID: node.id, worldSeed: worldSeed, forcedEventID: forcedEventID, context: context(),
             )
         }
         return resolved
