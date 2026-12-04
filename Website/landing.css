@@ -399,121 +399,70 @@ p:last-child {
   margin-bottom: 0;
 }
 
-/* Heroes & Companions Showcase */
+/* Character rosters */
+.roster-band {
+  scroll-margin-top: 4.25rem;
+}
+
 .heroes-band {
   background:
     radial-gradient(ellipse 65% 55% at 50% 0%, rgba(162, 213, 234, 0.08), transparent 68%),
     linear-gradient(180deg, #10141c 0%, #0d0e14 100%);
-  scroll-margin-top: 4.25rem;
 }
 
-.section-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-  margin-bottom: 2.5rem;
+.companions-band {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(242, 198, 116, 0.08), transparent 68%),
+    linear-gradient(180deg, #18140f 0%, var(--bg) 100%);
 }
 
-.section-top h2 {
-  margin: 0;
-}
-
-.stat-strip {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem 2.5rem;
-}
-
-.stat-strip > div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-.stat-strip dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-heading);
-  line-height: 1;
-  color: var(--sky);
-}
-
-.stat-strip dt {
-  margin-top: 0.35rem;
-  font-size: var(--text-sm);
-  color: var(--muted);
+.roster-band h2 {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
 .portrait-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 1.65rem);
+  gap: clamp(0.75rem, 1.7vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.companions-band .portrait-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .portrait-card {
-  margin: 0;
-  border-radius: 0.85rem;
   overflow: hidden;
   border: 1px solid rgba(162, 213, 234, 0.24);
+  border-radius: 0.85rem;
   background: #131822;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
 
-.portrait-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(162, 213, 234, 0.55);
+.companions-band .portrait-card {
+  border-color: var(--line);
+  background: #1b1612;
 }
 
 .portrait-card img {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-.portrait-card figcaption {
-  padding: 0.85rem 1rem;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  border-top: 1px solid rgba(162, 213, 234, 0.14);
-}
-
-.portrait-card strong {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-body);
-  color: var(--text);
 }
 
 .portrait-card span {
-  font-size: var(--text-sm);
-  color: var(--sky);
-}
-
-.roster-details {
-  margin: 2.5rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem 2.25rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
-}
-
-.roster-details dt {
-  font-size: var(--text-sm);
-  font-weight: 600;
+  display: block;
+  padding: 0.65rem 0.75rem;
   color: var(--text);
-  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.roster-details dd {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--muted);
+.roster-progression {
+  margin-top: 1.5rem;
 }
 
 /* Modes & Equipment Editorial Splits (100% Uncropped Full-Ratio Art) */
@@ -1006,13 +955,8 @@ p:last-child {
     width: min(100%, 19rem, calc(38svh - 24px));
   }
 
-  .portrait-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .roster-details {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+  .companions-band .portrait-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .showcase-split {
@@ -1030,6 +974,20 @@ p:last-child {
 
   .fairplay-header {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    column-gap: 1rem;
+  }
+
+  .site-nav {
+    gap: 0.5rem;
+  }
+
+  .site-nav a {
+    font-size: 0.875rem;
   }
 }
 
@@ -1120,7 +1078,12 @@ p:last-child {
     border-top: 1px solid var(--line);
   }
 
-  .heroes-band,
+  .portrait-grid,
+  .companions-band .portrait-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roster-band,
   .features-band,
   .gallery-band {
     scroll-margin-top: 6rem;
