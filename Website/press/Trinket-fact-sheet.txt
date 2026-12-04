@@ -9,7 +9,7 @@ Beyond the Campaign, climb seven Spires, push into an endless Labyrinth, chart a
 Key features:
 - Shared-hand turn-based combat: Pair a hero and companion who share one hand of cards each turn to set up combos.
 - Original vocal boss tracks: Seven Campaign bosses, each with an original song and synchronized live lyrics in battle.
-- Deep builds and loot: 8 heroes, 13 companions, 65 abilities, 446 talents, 150 item affixes, 24 trinkets, and 29 unique items.
+- Deep builds and loot: 8 heroes, 13 companions, 65 abilities, 446 talents, 125 gear affixes, 31 trinkets, and 44 unique items.
 - Five playable modes: 70-stage Campaign, seven 20-floor Spires, endless Labyrinth, repeatable Voyages, and single-battle Contracts.
 - Player-friendly pricing: Free to start with no ads, subscriptions, or energy timers; US$4.99 one-time Full Game unlock with Apple Family Sharing.
 
@@ -40,7 +40,7 @@ Heroes: 8 heroes. Ranger, Knight, Rogue, Wizard, Druid, Warlock, Alchemist, Wild
 Companions: 13 companions. Wolf, Bear, Frost Whelp, Lizard Scout, Panther, Phoenix, Golden Retriever, Library Owl, Risen Skeleton, Mana Moth, Pixie, Shield Scarab, Fox.
 Abilities: 65 distinct equippable abilities across the roster, including 20 basics, 26 skills, and 19 ultimates.
 Talents: 446 talents across 63 trees, three trees per character. The Wizard can specialize in Cryomancy, Pyromancy, or Arcana.
-Equipment: Basic and Astral gear draws from 150 item affixes. Basic gear rolls 1 to 2 affixes per item and Astral gear rolls 3 to 4. There are also 24 trinkets and 29 unique items.
+Equipment: Basic and Astral gear can roll 125 different affixes. Basic gear rolls 1 to 2 affixes per item and Astral gear rolls 3 to 4. There are also 31 trinkets and 44 unique items.
 Crafting: 26 equipment recipes. The Homestead offers 14 Blacksmith Forge recipes, 8 Archery Range recipes, and 4 Wool Tailoring recipes.
 
 Free play includes the Knight, Ranger, Rogue, and Wizard, plus the Wolf, Bear, Frost Whelp, and Library Owl. Each has their full ability and talent progression. A full-game purchase opens the rest of the roster for recruitment.

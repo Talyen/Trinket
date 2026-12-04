@@ -461,8 +461,74 @@ p:last-child {
   text-wrap: balance;
 }
 
-.roster-progression {
-  margin-top: 1.5rem;
+.portrait-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 492 / 660;
+  background: var(--surface);
+  color: #66646b;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+/* Character progression */
+.progression-band {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--surface);
+}
+
+.progression-band h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.progression-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progression-stats li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.9rem;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.progression-stats li + li {
+  border-inline-start: 1px solid var(--line);
+}
+
+.progression-stats img {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+}
+
+.progression-stats strong {
+  display: block;
+  font: 400 var(--text-heading)/1 var(--font-display);
+  color: var(--gold);
+}
+
+.progression-stats h3 {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.progression-stats p {
+  margin: 0.35rem 0 0;
+  font-size: var(--text-sm);
 }
 
 /* Modes & Equipment Editorial Splits (100% Uncropped Full-Ratio Art) */
@@ -1081,6 +1147,33 @@ p:last-child {
   .portrait-grid,
   .companions-band .portrait-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .progression-band h2 {
+    margin-bottom: 0.75rem;
+    text-align: start;
+  }
+
+  .progression-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progression-stats li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    padding: 0.9rem 0;
+    text-align: start;
+  }
+
+  .progression-stats li + li {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .progression-stats img {
+    width: 5rem;
+    height: 5rem;
   }
 
   .roster-band,
