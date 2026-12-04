@@ -318,6 +318,30 @@ struct Owner {
         self.assertEqual((by_name['Owner.second'].start, by_name['Owner.second'].end), (14, 14))
         self.assertEqual(by_name['Owner.second'].documentation, '')
 
+    def test_web_outlines_list_landmark_ranges_for_html_css_and_javascript(self) -> None:
+        with temporary_path() as root:
+            (root / 'page.html').write_text(
+                '<html>\n<head>\n<style>\n.hero {\n  color: red;\n}\n</style>\n</head>\n'
+                '<body>\n<svg><symbol id="icon"></symbol></svg>\n<section id="facts">\n<p>x</p>\n</section>\n</body>\n</html>\n')
+            (root / 'site.css').write_text(
+                '/* { */\n.card { content: "}"; }\n@media (max-width: 640px) {\n  .hero {\n    margin: 0;\n  }\n}\n')
+            (root / 'site.js').write_text(
+                '(() => {\n  // Header sync\n  const header = 1;\n  const sync = () => {\n    const url = "{";\n  };\n})();\n')
+            output, _ = self.read(root, ['page.html', '--outline'])
+            self.assertIn('4:6 .hero', output)
+            self.assertIn('11:13 section#facts', output)
+            self.assertNotIn('icon', output)
+            output, _ = self.read(root, ['site.css', '--match', 'hero'])
+            self.assertIn('4:6 .hero  [in @media (max-width: 640px)]', output)
+            self.assertNotIn('.card', output)
+            output, _ = self.read(root, ['site.css'])
+            self.assertIn('2:2 .card', output)
+            output, _ = self.read(root, ['site.js'])
+            self.assertIn('2:2 // Header sync', output)
+            self.assertIn('4:6 const sync', output)
+            _, errors = self.read(root, ['site.js', '--symbol', 'sync'], expected=2)
+            self.assertIn('--outline', errors)
+
     def test_large_documents_require_explicit_read_and_outline_can_be_paged(self) -> None:
         with temporary_path() as root:
             text = '# Guide\n## Rules\n' + 'important rule\n' * 1000 + '## End\nLast rule\n'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read Markdown sections, source line ranges, or declaration-location outlines."""
+"""Read Markdown sections, source line ranges, or declaration and web landmark outlines."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from internal.markdown import headings
 from internal.cli import ROOT, physical_lines
 from internal.agent_arguments import AgentArgumentParser
 from internal.source_declarations import source_declarations
+from internal.web_outline import WEB_SUFFIXES, web_outline
 
 DOCUMENT_CHAR_BUDGET = 12_000
 RANGE_SUFFIXES = {".sh", ".env", ".json", ".yml", ".yaml", ".toml", ".tsv", ".txt",
@@ -92,6 +93,8 @@ def recovery_command(target: str, args: argparse.Namespace, root: Path) -> list[
         elif path.suffix in {".swift", ".py"}:
             command = command[:2] + [name]
             command += ["--lines", f"1:{len(lines)}"] if args.full else ["--outline"]
+        elif path.suffix in WEB_SUFFIXES and not args.full:
+            command = command[:2] + [name, "--outline"]
         elif path.suffix in RANGE_SUFFIXES:
             command = command[:2] + [name, "--lines", f"1:{len(lines) if args.full else min(80, len(lines))}"]
         else:
@@ -113,11 +116,11 @@ def read_target(target: str, args: argparse.Namespace, root: Path,
                           or args.signatures or args.kind or args.match):
             raise ValueError("--full cannot combine with other read modes")
         relative = path.relative_to(root.resolve()).as_posix()
-        supported = {".md", ".swift", ".py"}
+        supported = {".md", ".swift", ".py"} | WEB_SUFFIXES
         if args.lines or args.full:
             supported |= RANGE_SUFFIXES
         if not name or path.suffix not in supported:
-            raise ValueError("target must be Markdown, Swift, or Python; shell/config text requires --lines or --full within the repository")
+            raise ValueError("target must be Markdown, Swift, Python, HTML, CSS, or JavaScript; other text requires --lines or --full within the repository")
         if separator and path.suffix != ".md":
             raise ValueError("anchors require Markdown")
         data = path.read_bytes()
@@ -140,7 +143,7 @@ def read_target(target: str, args: argparse.Namespace, root: Path,
                     printed.add(number)
         if (args.signatures or args.kind) and path.suffix not in {".swift", ".py"}:
             raise ValueError("signatures and declaration filters require Swift or Python")
-        if (args.kind or args.match) and not (args.outline or args.signatures):
+        if (args.kind or args.match) and not (args.outline or args.signatures or path.suffix in WEB_SUFFIXES):
             raise ValueError("declaration filters require --outline or --signatures")
         if args.full and path.suffix != ".md":
             print(f"{relative}:1-{len(lines)} (complete text file)")
@@ -154,6 +157,28 @@ def read_target(target: str, args: argparse.Namespace, root: Path,
                 raise ValueError(f"line range must be within 1:{len(lines)}")
             print(f"{relative}:{start}-{end} (requested range; not a completeness claim)")
             print_lines(start, end)
+            return 0
+        if path.suffix in WEB_SUFFIXES:
+            if args.symbol or args.include_locals:
+                raise ValueError("--symbol and --include-locals require Swift or Python; use --outline then --lines")
+            entries = web_outline(path.suffix, source)
+            if args.match:
+                entries = [entry for entry in entries if args.match.casefold() in entry.label.casefold()]
+            if args.offset > len(entries):
+                raise ValueError("--offset is beyond the last outline entry")
+            stop = min(len(entries), args.offset + args.limit)
+            print(f"{relative} — {len(lines)} lines; landmark ranges (navigation only; read with --lines START:END)")
+            for entry in entries[args.offset:stop]:
+                print(f"{'  ' * (entry.depth + 1)}{entry.start}:{entry.end} {entry.label[:100]}")
+            if not entries:
+                print("No matching landmarks; omit --match or use --lines START:END.")
+            print(f"Entries {args.offset}:{stop} of {len(entries)}; omitted {len(entries) - stop} after this page.")
+            if stop < len(entries):
+                command = ["python3", "Scripts/agent-read.py", relative, "--outline",
+                           "--offset", str(stop), "--limit", str(args.limit)]
+                if args.match:
+                    command += ["--match", args.match]
+                print("Continue: " + shlex.join(command))
             return 0
         if path.suffix in {".swift", ".py"}:
             navigation = args.outline or args.signatures
