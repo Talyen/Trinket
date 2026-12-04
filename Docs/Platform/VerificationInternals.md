@@ -121,7 +121,7 @@ gates and the machinery used by explicit diagnostic/release routes.
 
 | Gate | Composition |
 |---|---|
-| `ci-gate.sh` | Pinned-tool ensure, generation and idempotence, assert against HEAD, full-tree style, module boundaries, script syntax and regression tests, API-ban policy (incl. XCTest migration), release-note validation; compiled artwork-budget behavior belongs to FeatureSupport package tests |
+| `ci-gate.sh` | Verifies pinned tools, checks generated outputs and idempotence, runs full-tree style and script checks, then runs the remaining [registry checks](../../Scripts/config/cheap-slices.txt). The FeatureSupport package tests cover the compiled artwork budget |
 | `ci-gate.sh --fast` | Only the ordered commands in [the cheap-slice registry](../../Scripts/config/cheap-slices.txt) |
 | `ci-assets-gate.sh` | Check committed prepared assets and manifest/resource integrity without source masters |
 | `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while `--mode beta` consumes hosted proof without a local heavy run. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |

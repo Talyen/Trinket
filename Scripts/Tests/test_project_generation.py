@@ -9,7 +9,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from script_test_support import ROOT, run_captured
+from script_test_support import ROOT, ROUTING_MODULES, run_captured
 
 
 class ProjectGenerationTests(unittest.TestCase):
@@ -302,11 +302,7 @@ printf cached > "$cache"
 
     def test_push_hook_keeps_commit_completeness_for_project_changes(self):
         for relative in ('.githooks/pre-push', 'Scripts/pre-push-paths.py', 'Scripts/agent-push-gate.sh',
-                         'Scripts/assert-generated-output.sh', 'Scripts/internal/change_routing.py',
-                         'Scripts/internal/path_matching.py',
-                         'Scripts/internal/source_ownership.py',
-                         'Scripts/internal/agent_status.py', 'Scripts/internal/cli.py',
-                         'Scripts/internal/ui_registration.py',
+                         'Scripts/assert-generated-output.sh', *ROUTING_MODULES,
                          'Scripts/lib/generated-paths.sh',
                          'Scripts/config/ui-tests.tsv',
                           'Scripts/build-inputs.env', 'Scripts/format-dirs.env'):

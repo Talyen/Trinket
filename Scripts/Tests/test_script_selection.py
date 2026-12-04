@@ -17,7 +17,7 @@ import unittest
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-from script_test_support import ROOT, run_captured, write_executable
+from script_test_support import ROOT, ROUTING_MODULES, run_captured, write_executable
 
 sys.path.insert(0, str(ROOT / "Scripts"))
 from script_test_selection import regression_families, INTENTIONALLY_UNMAPPED, select_tests
@@ -115,9 +115,8 @@ class ScriptSelectionTests(unittest.TestCase):
             scripts = root / 'Scripts'
             # Exercise the real normalization, selector, syntax pass and worker;
             # the leaf suite's behavior already has its own independent owner.
-            for name in ('internal/change_routing.py', 'internal/path_matching.py',
-                         'internal/source_ownership.py', 'internal/agent_status.py', 'internal/ui_registration.py'):
-                shutil.copy2(ROOT / 'Scripts' / name, scripts / name)
+            for path in ROUTING_MODULES:
+                shutil.copy2(ROOT / path, root / path)
             (scripts / 'config/script-regressions.tsv').write_text('')
             relative = 'Scripts/Tests/test_probe.py'
             probe = root / relative

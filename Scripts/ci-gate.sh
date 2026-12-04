@@ -9,8 +9,6 @@ source Scripts/lib/tools.sh
 source Scripts/run-env.sh
 # shellcheck source=build-freshness.sh
 source Scripts/build-freshness.sh
-# shellcheck source=lib/cheap-slices.sh
-source Scripts/lib/cheap-slices.sh
 # shellcheck source=lib/gate.sh
 source Scripts/lib/gate.sh
 
@@ -23,12 +21,9 @@ while [[ $# -gt 0 ]]; do
       cat <<'USAGE'
 Usage: ./Scripts/ci-gate.sh [--fast]
 
-Full gate (default): generation, style, module boundaries, script regressions,
-API-ban policy (incl. XCTest migration), release-note validation, and artwork budget.
-
---fast skips generation and style (already covered by handoff/push) and runs
-only the cheap full-tree slices: module boundaries, API-ban policy,
-release-note validation, and artwork budget.
+The full gate checks generation, committed outputs, style and script regressions,
+then runs the remaining checks in Scripts/config/cheap-slices.txt.
+--fast runs only the ordered checks in that registry.
 USAGE
       exit 0
       ;;
@@ -41,8 +36,8 @@ USAGE
 done
 
 if [[ "$FAST" == true ]]; then
-  trinket_log_section "Cheap slices (boundaries, API bans, release notes)"
-  trinket_run_gate_slices
+  trinket_log_section "Cheap slices"
+  python3 Scripts/internal/cheap_slices.py
   trinket_log_section "Fast gate checks passed"
   exit 0
 fi

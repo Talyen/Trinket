@@ -15,16 +15,16 @@ from pathlib import Path
 class CIGateScriptTests(ScriptRegressionTestCase):
     def test_full_gate_rejects_a_failed_second_generation_pass(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = self.make_repo_fixture(directory, ('Scripts/lib/gate.sh',))
+            root = self.make_repo_fixture(directory, ('Scripts/lib/gate.sh', 'Scripts/internal/cheap_slices.py'))
             for name in ('generate.sh', 'test.sh', 'test-scripts.sh', 'assert-generated-output.sh'):
                 write_executable(root / 'Scripts' / name, '#!/bin/bash\n' 'if [[ "${1:-}" == --idempotent ]]; then ' 'exit "${IDEMPOTENCE_STATUS:-0}"; fi\n')
+            (root / 'slices').write_text("false  # skip-when-style-checked\ntrue\n")
             command = '''
 source Scripts/lib/gate.sh
 trinket_gate_ensure_tools() { :; }
 trinket_run_env_init() { RESULTS_DIR=results; }
-touch_generate_stamp() { :; }
 trinket_log_section() { :; }
-trinket_run_gate_slices() { :; }
+export TRINKET_CHEAP_SLICES_CONFIG=slices
 trinket_run_full_gate
 '''
             for status in (0, 17):
@@ -255,16 +255,20 @@ trinket_run_full_gate
             self.assertIn('Focused.swift', default.stdout)
             run_captured([*command, '--working-tree'], cwd=root, expected=0)
 
-    def test_cheap_slices_require_a_readable_nonempty_registry(self) -> None:
+    def test_fast_gate_requires_a_registry_and_propagates_command_failures(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             registry = Path(directory) / "slices"
-            script = 'source Scripts/lib/cheap-slices.sh; TRINKET_CHEAP_SLICES_CONFIG="$1"; trinket_run_cheap_slices'
-            for content, status in ((None, 1), ("# empty\n", 1), ("exit 17\n", 17), ("true\n", 0)):
-                if content is not None:
-                    registry.write_text(content)
-                result = run_captured(["bash", "-eu", "-c", script, "_", str(registry)], cwd=ROOT)
-                self.assertEqual(result.returncode, status, result.stdout + result.stderr)
-
+            marker = Path(directory) / "after failure"
+            later = f'touch "{marker}"'
+            for content, status in ((None, 1), ("# empty\n", 1),
+                                    (f"sh -c 'exit 17'\n{later}", 17), (later, 0)):
+                with self.subTest(content=content):
+                    if content is not None:
+                        registry.write_text(content)
+                    result = run_captured(["./Scripts/ci-gate.sh", "--fast"], cwd=ROOT,
+                                          env={**os.environ, "TRINKET_CHEAP_SLICES_CONFIG": str(registry)})
+                    self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+                    self.assertEqual(marker.exists(), status == 0)
 
 
 if __name__ == "__main__":

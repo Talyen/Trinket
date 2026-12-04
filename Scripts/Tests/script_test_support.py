@@ -19,6 +19,18 @@ sys.path.insert(0, str(ROOT / "Scripts"))
 from internal.cli import load_sibling as load_script
 
 
+# Imports needed by fixtures that exercise the real path router.
+ROUTING_MODULES = (
+    'Scripts/internal/change_routing.py',
+    'Scripts/internal/agent_status.py',
+    'Scripts/internal/cheap_slices.py',
+    'Scripts/internal/cli.py',
+    'Scripts/internal/path_matching.py',
+    'Scripts/internal/source_ownership.py',
+    'Scripts/internal/ui_registration.py',
+)
+
+
 def run_captured(command, *, expected: int | None = None, **options) -> subprocess.CompletedProcess[str]:
     """Capture both text streams; callers retain exit-code and environment policy."""
     result = subprocess.run(command, capture_output=True, text=True, **options)
@@ -86,12 +98,9 @@ class ScriptRegressionTestCase(unittest.TestCase):
         root = Path(directory)
         files = tuple(files)
         if set(files) & {'Scripts/handoff.sh', 'Scripts/agent-context.sh', 'Scripts/agent-push-gate.sh', 'Scripts/change-budget.sh'}:
-            files = tuple(dict.fromkeys((*files, 'Scripts/verify.py', 'Scripts/agent-brief.py',
-                'Scripts/internal/change_routing.py', 'Scripts/internal/path_matching.py',
-                'Scripts/internal/source_ownership.py', 'Scripts/internal/ui_registration.py',
-                'Scripts/internal/agent_status.py',
+            files = tuple(dict.fromkeys((*files, *ROUTING_MODULES, 'Scripts/verify.py', 'Scripts/agent-brief.py',
                 'Scripts/internal/agent_tasks.py', 'Scripts/internal/agent_arguments.py',
-                'Scripts/internal/markdown.py', 'Scripts/internal/cli.py',
+                'Scripts/internal/markdown.py',
                 'Scripts/internal/output_retention.py', 'Scripts/build-inputs.env',
                 'Scripts/config/ui-tests.tsv', 'Scripts/config/cheap-slices.txt')))
         policy_entries = {f'Scripts/check-{name}.sh' for name in
