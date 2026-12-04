@@ -116,7 +116,9 @@ struct EnemyIdentityTraitTests {
 
         let hit = try #require(events.first { $0.kind == .abilityDamage && $0.abilityName == "Gathering Zeal" })
         #expect(hit.amount == 1 && hit.keyword == .holy && hit.actorID == context.enemy.id && hit.targetID == context.hero.id)
-        #expect(before - context.roster.hero.currentHealth == events.filter { $0.kind == .abilityDamage }.reduce(0) { $0 + $1.amount })
+        let heroDamage = events.filter { $0.kind == .abilityDamage && $0.targetID == context.hero.id }
+        #expect(heroDamage.count == 2)
+        #expect(before - context.roster.hero.currentHealth == heroDamage.reduce(0) { $0 + $1.amount })
     }
 
     @Test(arguments: [false, true])
@@ -125,6 +127,8 @@ struct EnemyIdentityTraitTests {
         context.roster.hero.currentHealth = blocked ? 24 : 1
         if blocked {
             DefensePoolEngine.set(2, on: context.hero, in: &context)
+        } else {
+            context.roster.hero.hasConsumedDeathsDoor = true
         }
         let attack = Ability(id: "strike", name: "Strike", tier: .basic, directDamage: 1, criticalChanceBonus: -1)
 
@@ -132,6 +136,21 @@ struct EnemyIdentityTraitTests {
 
         #expect(!events.contains { $0.kind == .abilityDamage && $0.abilityName == "Condemn" })
         #expect(context.roster.hero.currentHealth == (blocked ? 24 : 0))
+    }
+
+    @Test func `condemn reports both hits when deaths door saves the primary target`() throws {
+        var context = try makeBattle("inquisitor")
+        context.roster.hero.currentHealth = 1
+        let attack = Ability(id: "strike", name: "Strike", tier: .basic, directDamage: 1, criticalChanceBonus: -1)
+
+        let events = context.performTestAction(attack, from: .enemy, to: .hero)
+
+        let heroDamage = events.filter { $0.kind == .abilityDamage && $0.targetID == context.hero.id }
+        #expect(heroDamage.count == 2)
+        #expect(heroDamage.contains { $0.abilityName == "Strike" && $0.amount == 1 })
+        #expect(heroDamage.contains { $0.abilityName == "Condemn" && $0.amount == 1 && $0.keyword == .holy })
+        #expect(events.count(where: { $0.effectKind == .deathsDoorTriggered && $0.targetID == context.hero.id }) == 1)
+        #expect(context.roster.hero.currentHealth == 1)
     }
 
     @Test func `cowardly reduces the whole attack once below half Health`() throws {

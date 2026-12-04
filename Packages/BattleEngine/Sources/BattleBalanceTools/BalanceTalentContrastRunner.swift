@@ -158,8 +158,8 @@ enum BalanceTalentContrastRunner {
                 baselineTalents: f.prefix.union([f.siblingID].compactMap(\.self)),
                 tier: tier,
                 pairIndex: pairIndex,
-                context: context,
                 pairSeed: seed,
+                context: context,
             )
         case let .kit(f):
             guard isKitLegal(focus: f, tier: tier) else { return nil }
@@ -169,8 +169,8 @@ enum BalanceTalentContrastRunner {
                 baselineTalents: [],
                 tier: tier,
                 pairIndex: pairIndex,
-                context: context,
                 pairSeed: seed,
+                context: context,
                 fillsRemainingTalents: false,
             )
         }
