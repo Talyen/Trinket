@@ -5,6 +5,118 @@ All notable changes to Trinket are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-04
+
+
+### Added
+
+
+- Add PixelPicked badge to the online press kit
+
+- Add playable boss themes to the website and offline press kit
+
+- automate the App Store launch switch
+
+- Restore native video/audio controls and remove pillar strip
+
+
+
+### Changed
+
+
+- fetch only the scheduled storefront checker
+
+- simplify card draws and effect dispatch
+
+- share loot resolution and item admission
+
+- share verification checks between handoff and CI
+
+- reduce repeated save, map, gear and media work
+
+- unify content label lookups
+
+- simplify task briefs and isolate scope fixtures
+
+- streamline script regression selection
+
+- skip unused combat forecasts and repeated encounter work
+
+- share wallet inputs across battle previews and claims
+
+- avoid redundant save snapshots and encounter inventory scans
+
+- trim inventory repair and loot generation work
+
+- decode sparse combat triggers and reduce battle and loot allocations
+
+- reuse labyrinth row connections and prune room placement work
+
+- narrow affix catalog scans and share default combat triggers
+
+- initialize numeric copy patterns on demand and reuse combat queue storage
+
+
+
+### Fixed
+
+
+- credit Trinket! in the press kit
+
+- give State and Persistence builds more time
+
+- verify cited evidence and scope documentation checks
+
+- reuse pinned git-cliff across task worktrees
+
+- Fix ten verified combat, website, and tooling bugs
+
+- make cleanup scopes and storage reports consistent
+
+- Fix ten player-facing combat, localization, and website bugs
+
+- verify selections across all registered UI plans
+
+- Fix ten player-facing combat, reward, preview, and navigation bugs
+
+
+
+### Chore
+
+
+- fix release cleanup timestamps and trim stale plans
+
+- simplify first run and check directory links consistently
+
+
+
+### Docs
+
+
+- use break-even for Apple Ads
+
+- verify paid acquisition setup
+
+- allow an early paid launch pilot
+
+- add PixelPicked launch-week checklist
+
+- record build 15 and update launch plans
+
+- draft paid acquisition experiments
+
+- shortlist self-serve acquisition tests
+
+- plan six paid channel pilots
+
+- reconcile paid acquisition experiments with launch plan
+
+- record archive locations for launch media
+
+- plan the Alchemy equipment and artwork port
+
+- close retired TestFlight backup checks
+
 ## [1.1.0] - 2026-11-25
 
 

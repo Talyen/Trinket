@@ -1,4 +1,3 @@
-The Campaign now spans seven chapters.
+Discover 11 new equipment types, 7 new trinkets, and 15 new Unique items.
 
-• Find 14 new equipment affixes that reward building around combat keywords.
-• Head straight to Explore modes after completing the Campaign.
+Packhunter’s Fletching now boosts Archery cards played by either ally. With the Arcane affix, your Stuns restore Mana to the ally missing the most. This update also fixes issues with combat previews, healing, and rewards.
