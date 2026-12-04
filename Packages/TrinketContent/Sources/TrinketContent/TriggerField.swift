@@ -5,7 +5,7 @@ import TrinketCore
 struct TriggerField<Root: Sendable>: Sendable {
     let field: CombatTriggerField
     let merge: @Sendable (Root, inout Root) -> Void
-    let differs: @Sendable (Root, Root) -> Bool
+    let differsFromDefault: @Sendable (Root) -> Bool
     let decode: @Sendable (KeyedDecodingContainer<CombatTriggerField>, inout Root) throws -> Void
     let encode: @Sendable (Root, inout KeyedEncodingContainer<CombatTriggerField>) throws -> Void
 
@@ -19,7 +19,7 @@ struct TriggerField<Root: Sendable>: Sendable {
         merge = { incoming, root in
             root[keyPath: keyPath] = rule.combine(root[keyPath: keyPath], incoming[keyPath: keyPath])
         }
-        differs = { $0[keyPath: keyPath] != $1[keyPath: keyPath] }
+        differsFromDefault = { $0[keyPath: keyPath] != defaultValue }
         decode = { values, root in
             root[keyPath: keyPath] = try values.decodeIfPresent(Value.self, forKey: field) ?? defaultValue
         }

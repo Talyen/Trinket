@@ -3,6 +3,7 @@ import TrinketCore
 
 enum ItemAffixCatalog {
     static let definitions: [ItemAffixDefinition] = ItemAffixCatalogGenerated.definitions
+    static let definitionsBySlot = Dictionary(grouping: definitions, by: \.slot)
 
     static func affix(
         id: String,

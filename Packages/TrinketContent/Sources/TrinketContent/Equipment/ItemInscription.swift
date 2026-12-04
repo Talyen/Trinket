@@ -17,11 +17,12 @@ public struct ItemInscriptionPlan: Sendable {
 
     public static func choices(for item: InventoryItem, index: Int) -> [ItemAffixDefinition] {
         guard canSelectAffix(for: item, index: index) else { return [] }
+        let eligible = ItemGenerator().eligibleAffixes(for: item.baseType)
         if item.affixes.count == 1 {
-            return GameContent.itemAffixDefinitions.filter { $0.isEligible(for: item.baseType) }
+            return Array(eligible)
         }
         let occupied = Set(item.affixes.enumerated().lazy.filter { $0.offset != index }.map(\.element.id))
-        return GameContent.itemAffixDefinitions.filter { $0.isEligible(for: item.baseType) && !occupied.contains($0.id) }
+        return eligible.filter { !occupied.contains($0.id) }
     }
 
     private static func canSelectAffix(for item: InventoryItem, index: Int) -> Bool {

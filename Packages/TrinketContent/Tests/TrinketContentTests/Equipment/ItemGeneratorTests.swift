@@ -4,6 +4,27 @@ import TrinketContentTestSupport
 import TrinketCore
 
 struct ItemGeneratorTests {
+    @Test func `slot lookup preserves seeded rolls and respects catalog edits`() throws {
+        let catalog = ItemGenerator()
+        let fullScan = ItemGenerator(affixDefinitions: catalog.affixDefinitions)
+        var indexedRandom = SeededRandomNumberGenerator(seed: 42)
+        var scanRandom = indexedRandom
+        for base in GameContent.itemBaseTypes {
+            let indexed = catalog.generate(id: base.id, baseType: base, rarity: .astral, using: &indexedRandom)
+            let scanned = fullScan.generate(id: base.id, baseType: base, rarity: .astral, using: &scanRandom)
+            #expect(indexed == scanned)
+            #expect(indexedRandom == scanRandom)
+        }
+
+        let base = try ItemFixtures.baseType("longsword")
+        let sole = try #require(catalog.affixDefinitions.first { $0.weight > 0 && $0.isEligible(for: base) })
+        var edited = catalog
+        edited.affixDefinitions.removeAll { $0.id != sole.id }
+        let item = edited.generate(id: base.id, baseType: base, rarity: .basic, using: &indexedRandom)
+        #expect(item.affixes.map(\.id) == [sole.id])
+        #expect(catalog.affixDefinitions.count > edited.affixDefinitions.count)
+    }
+
     @Test func `zero affix gear leaves the random generator untouched`() throws {
         let base = try ItemFixtures.baseType("longsword")
         var rng = SeededRandomNumberGenerator(seed: 3)

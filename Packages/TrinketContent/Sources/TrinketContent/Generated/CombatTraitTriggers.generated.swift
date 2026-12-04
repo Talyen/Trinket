@@ -2921,8 +2921,8 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
 
     private final class Storage {
         var value: Fields
-        // A decoded field outside this list still has its schema default.
-        var decodedIndices: [Int]?
+        // Fields outside this list are known to have their schema defaults.
+        var candidateIndices: [Int]?
 
         init(_ value: Fields) {
             self.value = value
@@ -2937,16 +2937,27 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
             if !isKnownUniquelyReferenced(&storage) {
                 storage = Storage(storage.value)
             } else {
-                storage.decodedIndices = nil
+                storage.candidateIndices = nil
             }
             yield &storage.value
         }
     }
 
-    public init(_ configure: (inout Fields) -> Void = { _ in }) {
+    private static let empty = Self(Fields(), candidateIndices: [])
+
+    private init(_ value: Fields, candidateIndices: [Int]?) {
+        storage = Storage(value)
+        storage.candidateIndices = candidateIndices
+    }
+
+    public init() {
+        self = Self.empty
+    }
+
+    public init(_ configure: (inout Fields) -> Void) {
         var value = Fields()
         configure(&value)
-        storage = Storage(value)
+        self.init(value, candidateIndices: nil)
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -2963,10 +2974,9 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
     }
 
     public var populatedFields: [CombatTriggerField] {
-        let defaults = Fields()
-        return (storage.decodedIndices ?? Self.schemaIndices).compactMap { index in
+        (storage.candidateIndices ?? Self.schemaIndices).compactMap { index in
             let field = Self.schema[index]
-            return field.differs(fields, defaults) ? field.field : nil
+            return field.differsFromDefault(fields) ? field.field : nil
         }
     }
 
@@ -2976,18 +2986,22 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
 
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CombatTriggerField.self)
+        let keys = values.allKeys
+        guard !keys.isEmpty else {
+            self = Self.empty
+            return
+        }
         var decoded = Fields()
-        let indices = values.allKeys.compactMap { Self.schemaIndexByField[$0] }.sorted()
+        let indices = keys.compactMap { Self.schemaIndexByField[$0] }.sorted()
         for index in indices {
             try Self.schema[index].decode(values, &decoded)
         }
-        storage = Storage(decoded)
-        storage.decodedIndices = indices
+        self.init(decoded, candidateIndices: indices)
     }
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CombatTriggerField.self)
-        for index in storage.decodedIndices ?? Self.schemaIndices {
+        for index in storage.candidateIndices ?? Self.schemaIndices {
             try Self.schema[index].encode(fields, &container)
         }
     }

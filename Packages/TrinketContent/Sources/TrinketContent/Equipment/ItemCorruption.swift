@@ -178,7 +178,7 @@ public enum ItemCorruption {
         using randomNumberGenerator: inout some RandomNumberGenerator,
     ) {
         guard kinds.contains(.replaceAffix) || kinds.contains(.addAffix) else { return }
-        let catalog = GameContent.itemAffixDefinitions.filter { $0.isEligible(for: baseType) }
+        let catalog = Array(ItemGenerator().eligibleAffixes(for: baseType))
         for kind in [CorruptionEffectKind.replaceAffix, .addAffix] where kinds.contains(kind) {
             let index: Int
             if kind == .replaceAffix {

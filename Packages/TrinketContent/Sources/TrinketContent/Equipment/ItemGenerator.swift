@@ -1,10 +1,24 @@
 import TrinketCore
 
 public struct ItemGenerator: Sendable {
-    public var affixDefinitions: [ItemAffixDefinition]
+    private var usesCatalog: Bool
+    public var affixDefinitions: [ItemAffixDefinition] {
+        didSet { usesCatalog = false }
+    }
 
-    public init(affixDefinitions: [ItemAffixDefinition] = GameContent.itemAffixDefinitions) {
+    public init() {
+        affixDefinitions = GameContent.itemAffixDefinitions
+        usesCatalog = true
+    }
+
+    public init(affixDefinitions: [ItemAffixDefinition]) {
         self.affixDefinitions = affixDefinitions
+        usesCatalog = false
+    }
+
+    func eligibleAffixes(for baseType: ItemBaseType) -> some Sequence<ItemAffixDefinition> {
+        let candidates = usesCatalog ? ItemAffixCatalog.definitionsBySlot[baseType.slot, default: []] : affixDefinitions
+        return candidates.lazy.filter { $0.isEligible(for: baseType) }
     }
 
     public func generate(
@@ -23,10 +37,8 @@ public struct ItemGenerator: Sendable {
         if let fixedAffixCount, fixedAffixCount <= 0, guaranteedAffixIDs.isEmpty, requiredKeyword == nil {
             return Self.emptyItem(id: id, templateID: templateID, baseType: baseType, rarity: rarity)
         }
-        let eligibleAffixes = affixDefinitions.filter { definition in
-            definition.isEligible(for: baseType)
-                && (!requireBuildAlignment || definition.isAligned(withBuildKeywords: keywordBias))
-        }
+        let eligible = eligibleAffixes(for: baseType)
+        let eligibleAffixes = requireBuildAlignment ? eligible.filter { $0.isAligned(withBuildKeywords: keywordBias) } : Array(eligible)
 
         var guaranteedDefinitions: [ItemAffixDefinition] = []
         var guaranteedIDs: Set<String> = []

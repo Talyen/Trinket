@@ -174,9 +174,7 @@ public enum ItemRewardGenerator {
         itemGenerator: ItemGenerator,
     ) -> Bool {
         base.slot != .trinket && base.keywordAffinities.contains(keyword)
-            && itemGenerator.affixDefinitions.contains {
-                $0.weight > 0 && $0.keywords.contains(keyword) && $0.isEligible(for: base)
-            }
+            && itemGenerator.eligibleAffixes(for: base).contains { $0.weight > 0 && $0.keywords.contains(keyword) }
     }
 
     private static func rewardBaseType(

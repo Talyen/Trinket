@@ -88,8 +88,8 @@ public struct ThemedGearGenerator: Sendable {
                         .isAligned(withBuildKeywords: keywordBias) == true else { continue }
                 }
             } else if requireBuildAlignment {
-                guard itemGenerator.affixDefinitions.contains(where: {
-                    $0.weight > 0 && $0.isEligible(for: baseType) && $0.isAligned(withBuildKeywords: keywordBias)
+                guard itemGenerator.eligibleAffixes(for: baseType).contains(where: {
+                    $0.weight > 0 && $0.isAligned(withBuildKeywords: keywordBias)
                 }) else { continue }
             }
             let affinity = baseType.keywordAffinities.count(where: keywordBias.contains)

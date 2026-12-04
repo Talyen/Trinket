@@ -3,6 +3,18 @@ import Testing
 @testable import TrinketContent
 
 struct TriggerCodingTests {
+    @Test func `empty saved and fresh triggers isolate edits to their defaults`() throws {
+        let fresh = CombatTraitTriggers()
+        let decoded = try JSONDecoder().decode(CombatTraitTriggers.self, from: Data(#"{"futureField":7}"#.utf8))
+        var equipped = decoded
+        equipped.bonusManaOnTurns.append(5)
+        #expect(equipped.populatedFields == [.bonusManaOnTurns])
+        #expect(decoded.bonusManaOnTurns.isEmpty && fresh.bonusManaOnTurns.isEmpty)
+        #expect(decoded.populatedFields.isEmpty && decoded == fresh)
+        let encoded = try JSONEncoder().encode(fresh)
+        #expect(try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any]).isEmpty)
+    }
+
     @Test func `editing a decoded trigger saves newly populated fields`() throws {
         let data = Data(#"{"blockPerTurn":2,"goldPerTurn":null,"futureField":9}"#.utf8)
         let original = try JSONDecoder().decode(CombatTraitTriggers.self, from: data)
