@@ -23,16 +23,12 @@ enum ContractsCompletion {
             let loot = overrides.resolveLoot {
                 BattleLootContext(save: save).contract(for: offer, encounterLevel: encounterLevel)
             }
-            let modifier = RewardOwnership(save).resolved(
-                offer.rewardModifier,
-                enemyIsBoss: GameContent.isBoss(enemyID: offer.enemyID),
-            )
             return VictoryRewardApplier.settleVictoryRewards(
                 party: (hero, companion),
                 encounterLevel: encounterLevel,
                 stageGold: loot.gold,
                 battleGold: overrides.battleGold,
-                experienceEarnedPercent: modifier.experienceBonusPercent,
+                experienceEarnedPercent: offer.rewardModifier.experienceBonusPercent,
                 materialRewards: loot.materials,
                 item: loot.item,
                 save: save,

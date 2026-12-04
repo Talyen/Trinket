@@ -75,18 +75,13 @@ public final class ContractsPlayMode {
         for offer: ContractOffer,
         encounter: ScaledEncounter,
     ) -> (input: BattleLaunchInput, route: PlayBattleRoute) {
-        let lootContext = BattleLootContext(playerSave: playerSave)
-        let loot = lootContext.contract(for: offer, encounterLevel: encounter.level)
+        let loot = BattleLootContext(playerSave: playerSave).contract(for: offer, encounterLevel: encounter.level)
         let input = ModeBattleSpec.launchInput(
             origin: .contract(offerID: offer.id),
             encounter: encounter,
             loot: loot,
             roster: playerSave.roster,
-            experienceBonusPercent: lootContext.ownership.resolved(
-                offer.rewardModifier,
-                enemyIsBoss: GameContent.isBoss(enemyID: offer.enemyID),
-            )
-            .experienceBonusPercent,
+            experienceBonusPercent: offer.rewardModifier.experienceBonusPercent,
         )
         return (input, .contract(offerID: offer.id))
     }

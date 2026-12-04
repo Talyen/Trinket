@@ -52,9 +52,7 @@ public enum BattleLoot {
             seed: GameContent.encounterSeed(worldSeed, salt: request.seedSalt),
         )
         let modifier = request.rewardModifier.map { ownership.resolved($0, enemyIsBoss: enemyIsBoss) }
-        let additionalModifier = request.additionalRewardModifier?.resolved(
-            ownedTrinketIDs: ownership.ownedTrinketIDs, ownedUniqueIDs: ownership.ownedUniqueIDs,
-        )
+        let additionalModifier = request.additionalRewardModifier.map { ownership.resolved($0) }
         let itemModifier = modifier?.isItemFocused == true ? modifier
             : additionalModifier?.isItemFocused == true ? additionalModifier : nil
         var focuses: [HomesteadResource] = []

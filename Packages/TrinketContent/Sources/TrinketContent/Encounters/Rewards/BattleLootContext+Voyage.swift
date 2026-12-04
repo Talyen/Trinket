@@ -11,15 +11,9 @@ public extension BattleLootContext {
     ) -> VoyageResolvedLoot {
         let effects = NodeModifierEffects.combining(ownership.modifiers(ids: node.modifierIDs, enemyIsBoss: true))
         let destination = ownership.resolved(offer.rewardModifier)
-        var primary = BattleLoot.resolve(
-            .voyage(
-                node: node,
-                effects: effects, additionalRewardModifier: destination,
-            ),
+        var primary = resolve(
+            .voyage(node: node, effects: effects, additionalRewardModifier: destination),
             encounterLevel: encounterLevel, enemyIsBoss: true,
-            worldSeed: worldSeed, ownership: ownership,
-            astralChanceBonusPercent: astralChanceBonusPercent,
-            wishedTemplateID: wishedTemplateID, partyBias: partyBias,
         )
         guard destination.isItemFocused else {
             return VoyageResolvedLoot(primary: primary, additionalItem: nil)

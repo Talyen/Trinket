@@ -74,6 +74,21 @@ struct RewardModifierTests {
         }
     }
 
+    @Test func `collectible ownership and boss fallbacks preserve the offered experience bonus`() {
+        let exhausted = RewardOwnership(
+            ownedTrinketIDs: Set(GameContent.trinketItems.map(\.templateID)),
+            ownedUniqueIDs: Set(GameContent.uniqueItems.map(\.templateID)),
+        )
+        for ownership in [RewardOwnership(), exhausted] {
+            for boss in [false, true] {
+                for modifier in RewardModifier.allCases {
+                    let resolved = ownership.resolved(modifier, enemyIsBoss: boss)
+                    #expect(resolved.experienceBonusPercent == modifier.experienceBonusPercent)
+                }
+            }
+        }
+    }
+
     @Test(arguments: Keyword.allCases)
     func `every keyword guarantees matching generated gear with normal affix counts`(keyword: Keyword) throws {
         let matchingBases = GameContent.itemBaseTypes.filter { base in

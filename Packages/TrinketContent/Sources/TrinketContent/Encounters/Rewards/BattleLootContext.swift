@@ -78,7 +78,7 @@ public struct BattleLootContext: Equatable, Sendable {
     public func contract(for offer: ContractOffer, encounterLevel: Int) -> BattleLootResult {
         let enemyIsBoss = GameContent.isBoss(enemyID: offer.enemyID)
         return resolve(
-            .contract(offerID: offer.id, modifier: ownership.resolved(offer.rewardModifier, enemyIsBoss: enemyIsBoss)),
+            .contract(offerID: offer.id, modifier: offer.rewardModifier),
             encounterLevel: encounterLevel,
             enemyIsBoss: enemyIsBoss,
         )
@@ -93,7 +93,7 @@ public struct BattleLootContext: Equatable, Sendable {
         )
     }
 
-    private func resolve(_ request: LootRequest, encounterLevel: Int, enemyIsBoss: Bool) -> BattleLootResult {
+    func resolve(_ request: LootRequest, encounterLevel: Int, enemyIsBoss: Bool) -> BattleLootResult {
         BattleLoot.resolve(
             request, encounterLevel: encounterLevel, enemyIsBoss: enemyIsBoss,
             worldSeed: worldSeed, ownership: ownership,
