@@ -142,9 +142,9 @@ def generated_resources(root: Path, catalogs: dict) -> dict[Path, bytes]:
             symbol = key.replace('.', '_')
             resource = f'ContentLabel.{symbol}.resource' if key in content_labels else f'L10n.{symbol}{args}'
             lines.extend([f'        case {", ".join(aliases)}:', f'            return ({resource}, {quantities})'])
-        lines.extend(['        default: return nil', '        }', '    }', '',
-                      '    static let numericTemplates: [NumericTemplate] = ['])
+        lines.extend(['        default: return nil', '        }', '    }', ''])
         seen_patterns = set()
+        numeric_groups = {}
         for key, entry in sorted(sources.items()):
             numbers = entry['numbers']
             if not numbers:
@@ -161,9 +161,21 @@ def generated_resources(root: Path, catalogs: dict) -> dict[Path, bytes]:
                 continue
             seen_patterns.add(pattern)
             args = ', '.join(f'values[{index}]' for index in range(len(numbers)))
-            lines.append(f'        NumericTemplate(prefix: {swift_string(prefix)}, pattern: {swift_string(pattern)}) {{ values in L10n.{key.replace(".", "_")}({args}) }},')
-        lines.extend(['    ]', '',
-                      '    static func narrativeResource(_ english: String, first: String, second: String) -> LocalizedStringResource? {',
+            # Numeric patterns are anchored. Optional plurals retain their first
+            # letter, and a leading capture always starts with an ASCII digit.
+            first = pieces[0][:1]
+            group = first if first.isascii() and first.isalpha() else 'Other'
+            numeric_groups.setdefault(group, []).append(f'        NumericTemplate(prefix: {swift_string(prefix)}, pattern: {swift_string(pattern)}) {{ values in L10n.{key.replace(".", "_")}({args}) }},')
+        lines.extend(['    static func numericTemplates(for english: String) -> [NumericTemplate] {',
+                      '        switch english.unicodeScalars.first {'])
+        for group in sorted(numeric_groups):
+            if group != 'Other':
+                lines.append(f'        case "{group}": numericTemplates{group}')
+        fallback = 'numericTemplatesOther' if 'Other' in numeric_groups else '[]'
+        lines.extend([f'        default: {fallback}', '        }', '    }', ''])
+        for group, declarations in sorted(numeric_groups.items()):
+            lines.extend([f'    private static let numericTemplates{group}: [NumericTemplate] = [', *declarations, '    ]', ''])
+        lines.extend(['    static func narrativeResource(_ english: String, first: String, second: String) -> LocalizedStringResource? {',
                       '        switch english {'])
         for key, entry in sorted(narratives.items()):
             args = ', '.join(value for marker, value in [('{A}', 'first'), ('{B}', 'second')] if marker in entry['text'])

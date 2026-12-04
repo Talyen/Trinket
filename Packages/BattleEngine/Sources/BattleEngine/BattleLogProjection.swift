@@ -90,60 +90,79 @@ public struct LogEntry: Identifiable, Equatable {
     }
 
     public func localizedText(locale: Locale) -> String {
-        let actor = ContentCopy.resource(event.actorName)
-        let target = ContentCopy.resource(event.targetName)
-        let ability = ContentCopy.resource(event.abilityName)
-        let keyword = event.keyword.nameResource
-        let resources: [LocalizedStringResource]
-        switch event.kind {
+        var actor: LocalizedStringResource {
+            ContentCopy.resource(event.actorName)
+        }
+        var target: LocalizedStringResource {
+            ContentCopy.resource(event.targetName)
+        }
+        var ability: LocalizedStringResource {
+            ContentCopy.resource(event.abilityName)
+        }
+        var keyword: LocalizedStringResource {
+            event.keyword.nameResource
+        }
+        let resources: [LocalizedStringResource] = switch event.kind {
         case .reaction:
-            resources = []
+            []
         case .ability:
-            var parts = [L10n.log_use(actor, ability)]
-            parts.append(contentsOf: damage.lazy.map {
-                L10n.log_damage(actor, $0.amount, $0.keyword.nameResource, ContentCopy.resource($0.targetName), ability)
-            })
-            if healthCost > 0 {
-                parts.append(L10n.log_cost(actor, healthCost))
-            }
-            let effects = localizedEffects(locale: locale)
-            if !effects.isEmpty {
-                parts.append(L10n.log_applies(actor, BattleCopy.list(effects)))
-            }
-            resources = parts
+            abilityLogResources(actor: actor, ability: ability, locale: locale)
         case .abilityDamage:
-            resources = [L10n.log_damage(actor, event.amount, keyword, target, ability)]
+            [L10n.log_damage(actor, event.amount, keyword, target, ability)]
         case .status:
-            resources = [L10n.log_status(target, event.amount, keyword)]
+            [L10n.log_status(target, event.amount, keyword)]
         case let .milestone(milestone):
             switch milestone {
             case let .battleStarted(hero, companion):
-                resources = [L10n.log_start(ContentCopy.resource(hero), ContentCopy.resource(companion), target)]
-            case .enemyDefeated: resources = [L10n.log_defeated(target)]
-            case .partyDefeated: resources = [L10n.log_party_defeated(target)]
+                [L10n.log_start(ContentCopy.resource(hero), ContentCopy.resource(companion), target)]
+            case .enemyDefeated: [L10n.log_defeated(target)]
+            case .partyDefeated: [L10n.log_party_defeated(target)]
             }
         case let .effect(outcome):
             switch outcome {
-            case .deathsDoorTriggered: resources = [L10n.log_door(target)]
-            case .deathsDoorExpired: resources = [L10n.log_door_fades(target)]
-            case .controlTriggered: resources = [L10n.log_control(
+            case .deathsDoorTriggered: [L10n.log_door(target)]
+            case .deathsDoorExpired: [L10n.log_door_fades(target)]
+            case .controlTriggered: [L10n.log_control(
                     target,
                     ContentCopy.resource(event.keyword.statusName),
                 )]
-            case .shieldApplied: resources = [L10n.log_block(target, event.amount, ability)]
-            case .instantHeal, .leechHeal: resources = [L10n.log_heal(target, event.amount, ability)]
+            case .shieldApplied: [L10n.log_block(target, event.amount, ability)]
+            case .instantHeal, .leechHeal: [L10n.log_heal(target, event.amount, ability)]
             case .thornsTriggered:
-                resources = event.abilityName.isEmpty ? [L10n.log_reflect(actor, event.amount, keyword, target)]
+                event.abilityName.isEmpty ? [L10n.log_reflect(actor, event.amount, keyword, target)]
                     : [L10n.log_damage(actor, event.amount, keyword, target, ability)]
-            case .cleanseApplied: resources = [L10n.log_cleanse(target, keyword, ability)]
-            case .purgeApplied: resources = [L10n.log_purge(target, keyword, ability)]
-            case .blockStripped: resources = [L10n.log_strip(actor, event.amount, target, ability)]
-            case .damageReduced: resources = [L10n.log_reduced(actor, event.amount, ability)]
-            case .hemorrhageTriggered: resources = [L10n.log_hemorrhage(target, event.amount)]
-            default: resources = []
+            case .cleanseApplied: [L10n.log_cleanse(target, keyword, ability)]
+            case .purgeApplied: [L10n.log_purge(target, keyword, ability)]
+            case .blockStripped: [L10n.log_strip(actor, event.amount, target, ability)]
+            case .damageReduced: [L10n.log_reduced(actor, event.amount, ability)]
+            case .hemorrhageTriggered: [L10n.log_hemorrhage(target, event.amount)]
+            default: []
             }
         }
         return resources.lazy.map { LocalizedGameText($0, locale: locale).text }.joined(separator: "\n")
+    }
+
+    private func abilityLogResources(
+        actor: LocalizedStringResource, ability: LocalizedStringResource, locale: Locale,
+    ) -> [LocalizedStringResource] {
+        var parts = [L10n.log_use(actor, ability)]
+        for packet in damage {
+            parts.append(L10n.log_damage(
+                actor,
+                packet.amount,
+                packet.keyword.nameResource,
+                ContentCopy.resource(packet.targetName),
+                ability,
+            ))
+        }
+        if healthCost > 0 {
+            parts.append(L10n.log_cost(actor, healthCost))
+        }
+        let effects = localizedEffects(locale: locale)
+        if !effects.isEmpty {
+            parts.append(L10n.log_applies(actor, BattleCopy.list(effects)))
+        }
+        return parts
     }
 
     private func localizedEffects(locale: Locale) -> [LocalizedStringResource] {

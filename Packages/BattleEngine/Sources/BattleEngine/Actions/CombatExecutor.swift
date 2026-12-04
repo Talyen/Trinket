@@ -75,8 +75,14 @@ package final class CombatExecutor: TaskExecutor, @unchecked Sendable {
     private func next() -> Work? {
         lock.withLock {
             guard cursor < work.count else { return nil }
-            defer { cursor += 1 }
-            return work[cursor]
+            let item = work[cursor]
+            cursor += 1
+            if cursor == work.count {
+                // Nested combat usually schedules one successor at a time.
+                work.removeAll(keepingCapacity: true)
+                cursor = 0
+            }
+            return item
         }
     }
 
@@ -88,10 +94,6 @@ package final class CombatExecutor: TaskExecutor, @unchecked Sendable {
             case let .resume(continuation):
                 continuation.resume()
             }
-        }
-        lock.withLock {
-            work.removeAll(keepingCapacity: false)
-            cursor = 0
         }
     }
 }

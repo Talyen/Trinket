@@ -30,6 +30,13 @@ struct AbilityLocalizationTests {
         }
     }
 
+    @Test(arguments: ["+17% Critical Hit chance against Bleeding enemies", "17% chance to intercept and Dodge for an ally"])
+    func `rolled descriptions can start with a sign or a quantity`(description: String) {
+        let localized = ContentCopy.description(description, locale: Locale(identifier: "ja"))
+        #expect(localized.values["quantity_1"] == 17)
+        #expect(localized.text != description)
+    }
+
     @Test func `item nouns stay distinct from attacks with the same English name`() throws {
         let base = try #require(GameContent.itemBaseType(matching: "maul"))
         let item = InventoryItem(id: "localization-maul", baseType: base, rarity: .basic, displayName: base.name, affixes: [])

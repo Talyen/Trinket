@@ -33,7 +33,7 @@ public enum ContentCopy {
               english.contains(where: { $0.isASCII && $0.isLetter }) else { return nil }
         let source = english as NSString
         let fullRange = NSRange(location: 0, length: source.length)
-        for template in numericTemplates where english.hasPrefix(template.prefix) {
+        for template in numericTemplates(for: english) where english.hasPrefix(template.prefix) {
             guard let match = template.regex?.firstMatch(in: english, range: fullRange) else { continue }
             let captures = 1 ..< match.numberOfRanges
             let numbers = captures.compactMap { Int(source.substring(with: match.range(at: $0))) }
