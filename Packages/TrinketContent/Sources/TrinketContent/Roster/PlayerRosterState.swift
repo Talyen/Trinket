@@ -262,7 +262,11 @@ public struct PlayerRosterState: Equatable, Sendable {
     }
 
     public static func availableGoldCapacity(gold: Int, reservedGold: Int) -> Int {
-        max(0, maxGoldBalance - gold - reservedGold)
+        availableGoldCapacity(gold: gold, reservedGold: reservedGold, limit: maxGoldBalance)
+    }
+
+    static func availableGoldCapacity(gold: Int, reservedGold: Int, limit: Int) -> Int {
+        max(0, SaturatedArithmetic.saturatingSub(SaturatedArithmetic.saturatingSub(limit, gold), reservedGold))
     }
 
     public static func cappedPendingGold(_ amount: Double) -> Double {

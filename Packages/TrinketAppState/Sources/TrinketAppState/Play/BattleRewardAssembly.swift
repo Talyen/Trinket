@@ -2,7 +2,6 @@ import BattleEngine
 import TrinketContent
 import TrinketCore
 import TrinketFeatureContracts
-import TrinketPersistence
 
 enum BattleRewardAssembly {
     static func makePlan(
@@ -57,12 +56,9 @@ enum BattleRewardAssembly {
             nodeModifiers: inputs.launch.nodeModifiers,
             rewardInputs: RewardSettlementInputs(
                 gold: inputs.party.roster.gold,
-                reservedGold: PlayerRosterState.reservedGold(from: inputs.party.homestead.pendingProduction),
-                goldLimit: PlayerRosterState.maxGoldBalance,
+                homestead: inputs.party.homestead,
                 heroProgression: configuration.hero.progression,
                 companionProgression: configuration.companion.progression,
-                productionDate: inputs.party.homestead.lastProductionAt,
-                rewardRemainders: inputs.party.homestead.rewardRemainders ?? .zero,
             ),
         )
     }

@@ -27,9 +27,10 @@ Homestead Gold bonuses; both apply additively to encounter and earned combat Gol
 before spending. Later party changes or Companion defeat do not revoke the captured
 bonus. Defeat and noncombat rewards do not receive it.
 Battle launch captures reward quantities, recipients, bonuses, and Gold-overflow
-XP in that plan. `RewardSettlementInputs` projects wallet reservations
-and recipient progression at a recorded production date. Content's pure settlement
-produces `BattleRewardSettlement`; the same value drives the reveal and completion.
+XP in that plan. Launch takes `RewardSettlementInputs` from the captured party and
+Homestead. When settling from a save, Persistence projects Homestead production
+to the requested date before capturing reserved Gold and fractional rewards.
+Content produces the `BattleRewardSettlement` used for the reveal and completion.
 If a captured item becomes owned before settlement, the plan retains the other
 rolls and converts the duplicate to the usual level-scaled consolation Gold.
 Claim revalidation repeats that check so a later ownership change refreshes the reveal.

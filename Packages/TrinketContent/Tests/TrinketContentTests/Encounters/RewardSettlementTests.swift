@@ -258,6 +258,7 @@ struct RewardSettlementTests {
     }
 
     @Test func `capacity and gold overflow saturate`() {
+        #expect(PlayerRosterState.availableGoldCapacity(gold: .min, reservedGold: 0) == .max)
         let extreme = RewardSettlementInputs(
             gold: Int.min, reservedGold: Int.min, goldLimit: Int.max,
             heroProgression: .initial, companionProgression: .initial,

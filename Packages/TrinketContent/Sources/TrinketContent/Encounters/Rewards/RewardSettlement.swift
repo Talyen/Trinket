@@ -11,9 +11,20 @@ public struct RewardSettlementInputs: Equatable, Sendable {
     public let productionDate: Date
 
     public var goldCapacity: Int {
-        max(0, SaturatedArithmetic.saturatingSub(
-            SaturatedArithmetic.saturatingSub(goldLimit, gold), reservedGold,
-        ))
+        PlayerRosterState.availableGoldCapacity(gold: gold, reservedGold: reservedGold, limit: goldLimit)
+    }
+
+    /// Captures the wallet and party at the Homestead's recorded production date.
+    public init(
+        gold: Int, homestead: PlayerHomesteadState,
+        heroProgression: CombatantProgression, companionProgression: CombatantProgression,
+    ) {
+        self.init(
+            gold: gold, reservedGold: PlayerRosterState.reservedGold(from: homestead.pendingProduction),
+            goldLimit: PlayerRosterState.maxGoldBalance,
+            heroProgression: heroProgression, companionProgression: companionProgression,
+            productionDate: homestead.lastProductionAt, rewardRemainders: homestead.rewardRemainders ?? .zero,
+        )
     }
 
     public init(
@@ -126,5 +137,17 @@ public enum RewardExperiencePolicy {
 
     public static func sharedAward(_ amount: Int, hero: CombatantProgression, companion: CombatantProgression) -> Int {
         min(ExperienceScaling.cappedAward(amount, for: hero), ExperienceScaling.cappedAward(amount, for: companion))
+    }
+
+    public static func encounterAward(encounterLevel: Int, roster: PlayerRosterState, percent: Int = 0) -> Int {
+        encounterAward(
+            encounterLevel: encounterLevel,
+            hero: roster.progression(for: roster.activeHero), companion: roster.progression(for: roster.activeCompanion),
+            percent: percent,
+        )
+    }
+
+    public static func sharedAward(_ amount: Int, roster: PlayerRosterState) -> Int {
+        sharedAward(amount, hero: roster.progression(for: roster.activeHero), companion: roster.progression(for: roster.activeCompanion))
     }
 }
