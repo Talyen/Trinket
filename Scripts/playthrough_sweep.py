@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Manual Simulator playthrough workers, durable evidence, and report generation."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import zip_longest
 import hashlib
 import html
@@ -19,6 +19,13 @@ import time
 
 from internal.cli import file_sha256
 from internal.playthrough_report import render_agent_preview
+
+
+COVERAGE_PORTFOLIO = tuple(
+    (mode, seed, "random-v1" if seed % 2 == 0 else "setupAware-v1")
+    for mode in ("campaign", "contracts", "labyrinth", "spires")
+    for seed in range(101, 106)
+)
 
 
 def positive(value):
@@ -193,19 +200,23 @@ def worker(args, template, name, operation="run", source=None, crash_after=None,
     return summary
 
 
+def read_career_seconds(path):
+    try:
+        seconds = float(path.read_text())
+    except (OSError, ValueError):
+        return None
+    return seconds if math.isfinite(seconds) and seconds >= 0 else None
+
+
 def batch_workers(args, template):
-    careers = [dict(operation="run", output=str(args.output / f"career-{index:04}"),
-                    seed=args.seed + index * args.seed_stride, horizon=args.horizon,
-                    fullAccess=args.full_access, mode=args.mode, policy=args.policy,
-                    hero=args.hero, companion=args.companion)
-               for index in range(args.scenarios)]
+    common = dict(operation="run", horizon=args.horizon, fullAccess=args.full_access,
+                  hero=args.hero, companion=args.companion)
     if getattr(args, "coverage_portfolio", False):
-        careers = [dict(operation="run", output=str(args.output / f"{mode}-{seed}"),
-                        seed=seed, horizon=args.horizon, fullAccess=args.full_access, mode=mode,
-                        policy="random-v1" if seed % 2 == 0 else "setupAware-v1",
-                        hero=args.hero, companion=args.companion)
-                   for mode in ("campaign", "contracts", "labyrinth", "spires")
-                   for seed in (101, 102, 103, 104, 105)]
+        careers = [dict(common, output=str(args.output / f"{mode}-{seed}"), mode=mode, policy=policy, seed=seed)
+                   for mode, seed, policy in COVERAGE_PORTFOLIO]
+    else:
+        careers = [dict(common, output=str(args.output / f"career-{index:04}"), mode=args.mode, policy=args.policy,
+                        seed=args.seed + index * args.seed_stride) for index in range(args.scenarios)]
     invocation = worker(args, template, "batch", operation="batch", careers=careers)
     summaries = []
     for request in careers:
@@ -216,11 +227,13 @@ def batch_workers(args, template):
         actual = json.loads(manifest.read_text()) if manifest.is_file() else {}
         expected = dict(worldSeed=request["seed"], attempts=request["horizon"], fullAccess=request["fullAccess"],
                         mode=request["mode"], policy=request["policy"], heroID=request["hero"], companionID=request["companion"])
-        completed = summary_path.is_file() and elapsed_path.is_file() and all(actual.get(key) == value for key, value in expected.items())
+        seconds = read_career_seconds(elapsed_path)
+        completed = summary_path.is_file() and seconds is not None and all(actual.get(key) == value for key, value in expected.items())
         summary["scenarioManifest"] = actual
-        summary.update(worker=folder.name, seed=request["seed"], population="fresh-save",
+        if seconds is not None:
+            summary["careerBodySeconds"] = seconds
+        summary.update(worker=folder.name, seed=request["seed"], mode=request["mode"], policy=request["policy"], population="fresh-save",
                        exitCode=invocation["exitCode"] or (0 if completed else 1),
-                       careerBodySeconds=float(elapsed_path.read_text()) if elapsed_path.is_file() else 0,
                        timingScope="career-body", batchProcessWallSeconds=invocation["processWallSeconds"])
         if summary["exitCode"] and summary.get("termination") == "completedObjective":
             summary["termination"] = "workerFailure"
@@ -291,8 +304,6 @@ def failure_contexts(summaries):
 
 def build_agent_report(args, result):
     workers = result["workers"]
-    completed = [summary for summary in workers
-                 if summary.get("termination") == "completedObjective" and summary.get("exitCode") == 0]
     outcomes = [outcome for summary in workers for outcome in summary.get("outcomes", [])]
     outcome_counts = Counter(outcomes)
     victories = outcome_counts.get("victory", 0)
@@ -318,7 +329,7 @@ def build_agent_report(args, result):
     failure_contexts_by_encounter, failure_examples = failure_contexts(workers)
     total_failures = sum(context["failures"] for context in failure_contexts_by_encounter)
     incomplete = result.get("incomplete", 0)
-    career_count = len(completed)
+    career_count = result["completed"]
     confidence = "high" if career_count >= 50 and incomplete == 0 else "medium" if career_count >= 20 and incomplete == 0 else "low"
     verdict = "insufficient-data" if career_count == 0 else "incomplete-run" if incomplete else "directional-signal"
     comparison_policy = "greedy-v1" if result["policy"] == "setupAware-v1" else "setupAware-v1"
@@ -527,6 +538,13 @@ def baseline_workers(baseline, current):
     return old
 
 
+def worker_wall_time(summary):
+    seconds = summary.get("processWallSeconds", summary.get("careerBodySeconds"))
+    if seconds is None:
+        return "Unavailable"
+    return f"{seconds:.2f} ({html.escape(summary.get('timingScope', 'process'))})"
+
+
 def report(args, summaries, host):
     result = {"schemaVersion": 1, "identity": host, "planned": 0 if args.crash_proof or args.replay_bundle else args.scenarios,
               "horizon": args.horizon, "fullAccess": args.full_access, "mode": args.mode, "policy": args.policy,
@@ -552,7 +570,7 @@ def report(args, summaries, host):
     (args.output / "report-agent.json").write_text(json.dumps(agent_report, indent=2))
     (args.output / "report-agent.md").write_text(render_agent_preview(agent_report))
     rows = "".join(f"<tr><td>{html.escape(s['worker'])}</td><td>{s['seed']}</td><td>{html.escape(s['termination'])}</td>"
-                   f"<td>{html.escape(', '.join(s.get('outcomes', [])))}</td><td>{s.get('talents', 0)} / {s.get('equipmentChanges', 0)} / {s.get('upgrades', 0)}</td><td>{s.get('processWallSeconds', s.get('careerBodySeconds', 0)):.2f} ({html.escape(s.get('timingScope', 'process'))})</td></tr>" for s in summaries)
+                   f"<td>{html.escape(', '.join(s.get('outcomes', [])))}</td><td>{s.get('talents', 0)} / {s.get('equipmentChanges', 0)} / {s.get('upgrades', 0)}</td><td>{worker_wall_time(s)}</td></tr>" for s in summaries)
     insights = "".join(f"<li><strong>{html.escape(item['title'])}:</strong> {html.escape(item['observation'])} {html.escape(item['recommendation'])}</li>"
                        for item in agent_report["insights"])
     next_experiments = "".join(f"<li>{html.escape(experiment)}</li>" for experiment in agent_report["nextExperiments"])
@@ -629,17 +647,17 @@ def run_sweep(args):
         for index in range(args.scenarios):
             summaries.append(worker(args, template, f"career-{index:04}", seed=args.seed + index * stride))
     if getattr(args, "coverage_portfolio", False):
-        for mode in ("campaign", "contracts", "labyrinth", "spires"):
-            for policy in ("setupAware-v1", "random-v1"):
-                members = [row for row in summaries if row["worker"].startswith(f"{mode}-")
-                           and (int(row["seed"]) % 2 == 0) == (policy == "random-v1")]
-                cohort = argparse.Namespace(**vars(args))
-                cohort.mode, cohort.policy, cohort.scenarios = mode, policy, len(members)
-                cohort.output = args.output / f"{mode}-{policy}"
-                cohort.output.mkdir()
-                report(cohort, members, host)
+        cohorts = defaultdict(list)
+        for row in summaries:
+            cohorts[row["mode"], row["policy"]].append(row)
+        for (mode, policy), members in cohorts.items():
+            cohort = argparse.Namespace(**vars(args))
+            cohort.mode, cohort.policy, cohort.scenarios = mode, policy, len(members)
+            cohort.output = args.output / f"{mode}-{policy}"
+            cohort.output.mkdir()
+            report(cohort, members, host)
         (args.output / "portfolio.json").write_text(json.dumps(summaries, indent=2))
-        return 0 if len(summaries) == 20 and all(
+        return 0 if len(summaries) == len(COVERAGE_PORTFOLIO) and all(
             row["exitCode"] == 0 and row["termination"] == "completedObjective" for row in summaries
         ) else 1
     report(args, summaries, host)

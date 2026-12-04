@@ -148,7 +148,9 @@ tooling.
 The report generator derives planned, completed, and incomplete counts; career and
 attempt outcomes; retry sequences; reached encounters; turns/actions;
 observed/playable/chosen cards; Gold earned/spent; equipment changes, talents,
-Homestead upgrades; simulated cadence; and process/worker wall time. It also
+Homestead upgrades; simulated cadence; and process/worker wall time. Each batch
+career needs a finite, nonnegative elapsed time. Missing or invalid timings mark
+the career incomplete and are excluded from timing statistics. The generator also
 generates sample-size confidence, economy-coverage warnings, full attempt-trajectory
 comparisons, late-run regression findings, compact failure contexts by encounter and
 enemy, memory-budget findings, baseline effects, and context-aware next-experiment

@@ -91,6 +91,15 @@ class PlaythroughSweepTests(unittest.TestCase):
             self.assertEqual(results[0]['scenarioManifest']['worldSeed'], 101)
             self.assertEqual(results[0]['careerBodySeconds'], 2.5)
             self.assertNotIn('processWallSeconds', results[0])
+            self.assertNotIn('careerBodySeconds', results[-1])
+            elapsed = args.output / 'career-0001/worker-wall-seconds.txt'
+            for text in ('', 'truncated', '-1', 'NaN', 'inf', '0'):
+                with self.subTest(elapsed=text), patch.object(MODULE, 'worker', return_value=dict(exitCode=0, processWallSeconds=12)):
+                    elapsed.write_text(text)
+                    rows = MODULE.batch_workers(args, Path('unused'))
+                    self.assertEqual(rows[0]['exitCode'], 0)
+                    self.assertEqual(rows[1]['exitCode'], 0 if text == '0' else 1)
+                    self.assertEqual(rows[1].get('careerBodySeconds'), 0.0 if text == '0' else None)
             write_json(args.output / 'career-0000/scenario.json', dict(worldSeed=999))
             with patch.object(MODULE, 'worker', return_value=dict(exitCode=0, processWallSeconds=12)):
                 mismatched = MODULE.batch_workers(args, Path('unused'))
@@ -161,8 +170,14 @@ class PlaythroughSweepTests(unittest.TestCase):
                 report = json.loads(report_path.read_text())
                 self.assertEqual(report['planned'], 2 if report['policy'] == 'random-v1' else 3)
                 for row in report['workers']:
+                    self.assertEqual((row['mode'], row['policy']), (report['mode'], report['policy']))
                     self.assertTrue(row['worker'].startswith(report['mode'] + '-'))
                     self.assertEqual(row['seed'] % 2 == 0, report['policy'] == 'random-v1')
+            incomplete = args.output / 'spires-setupAware-v1'
+            analysis = json.loads((incomplete / 'report-agent.json').read_text())
+            timings = analysis['metrics']['workerMetrics']['careerBodySeconds']
+            self.assertEqual((timings['min'], timings['mean']), (1.0, 1.0))
+            self.assertIn('<td>Unavailable</td>', (incomplete / 'report.html').read_text())
 
     def test_worker_configuration_relocates_products_and_passes_request(self):
         with temporary_path() as root:
