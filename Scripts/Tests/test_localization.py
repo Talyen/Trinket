@@ -500,6 +500,29 @@ output.write_text(json.dumps({'translations': results}))
         self.assertEqual(sum('unlocalized literal' in error for error in errors), 3)
         self.assertTrue(any('unknown typed localization resource' in error for error in errors))
 
+    def test_content_labels_and_formatted_titles_use_their_own_typed_lookup(self):
+        from internal.localization_sources import source_errors
+        from internal.localization_resources import content_label_keys
+
+        config = json.loads((self.root / 'Localization/config.json').read_text())
+        self.write('Localization/config.json', dict(config, contentCatalog=self.name))
+        catalog = json.loads((self.root / self.name).read_text())
+        formatted = catalog['strings']['deal.burn']
+        literal = deepcopy(formatted)
+        literal['localizations']['en']['stringUnit']['value'] = '100%%'
+        catalog['strings'] = {'traits.flame.name': literal, 'stage.title': formatted}
+        self.write(self.name, catalog)
+        source = self.root / 'Packages/Example/Sources/Example/Screen.swift'
+        source.write_text('ContentLabel.traits_flame_name.resource\nL10n.stage_title(2)\n')
+        self.assertEqual(source_errors(self.root, check_content=False), [])
+        source.write_text('L10n.traits_flame_name\nContentLabel.stage_title.resource\n')
+        errors = source_errors(self.root, check_content=False)
+        self.assertEqual(sum('unknown typed localization resource' in error for error in errors), 2)
+
+        catalog['strings']['traits.flame.name'] = formatted
+        with self.assertRaisesRegex(ValueError, 'identity-based name'):
+            content_label_keys(catalog)
+
     def test_canonical_content_arguments_cannot_hide_inside_translated_sentences(self):
         from internal.localization_sources import source_errors
         source = self.root / 'Packages/Example/Sources/Example/Screen.swift'

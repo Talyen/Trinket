@@ -3,12 +3,12 @@ import TrinketCore
 
 public extension CombatantTraitDefinition {
     var nameResource: LocalizedStringResource {
-        ContentCopy.traitNameResource(id) ?? ContentCopy.resource(name)
+        ContentLabel(rawValue: "traits.\(id).name")?.resource ?? ContentCopy.resource(name)
     }
 }
 
 public extension TalentNode {
     var nameResource: LocalizedStringResource {
-        ContentCopy.talentNameResource(id) ?? ContentCopy.resource(name)
+        ContentLabel(rawValue: "talents.\(id).name")?.resource ?? ContentCopy.resource(name)
     }
 }

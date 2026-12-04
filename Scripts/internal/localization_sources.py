@@ -241,20 +241,23 @@ def plural_sources(text: str) -> dict[str, str]:
             for form, suffix in [('one', ''), ('other', 's')]}
 
 
-def marked_template(root: Path, text: str) -> tuple[str, list[int]]:
+def keyword_marker(root: Path):
+    """Build the keyword substitution once per catalog snapshot."""
     keyword_source = (root / 'Packages/TrinketCore/Sources/TrinketCore/Keyword.swift').read_text()
     keywords = {term: identifier.lower() for identifier, term in re.findall(r'case (\w+) = "([^"]+)"', keyword_source)[:17]}
     keywords.update({'Burning': 'burn', 'Poisoned': 'poison', 'Bleeding': 'bleed', 'Frozen': 'freeze', 'Stunned': 'stun'})
-    text = numeric_source(text)
-    escaped = text.replace('%', '%%')
-    pattern = r'(?<!\w)(' + '|'.join(re.escape(term) for term in sorted(keywords, key=len, reverse=True)) + r')(?!\w)'
-    escaped = re.sub(pattern, lambda match: f'<keyword id="{keywords[match[0]]}">{match[0]}</keyword>', escaped)
+    terms = '|'.join(map(re.escape, sorted(keywords, key=len, reverse=True)))
+    pattern = re.compile(r'(?<!\w)(' + terms + r')(?!\w)')
+    return lambda text: pattern.sub(lambda match: f'<keyword id="{keywords[match[0]]}">{match[0]}</keyword>', text)
+
+
+def quantity_template(text: str) -> tuple[str, list[int]]:
     numbers = []
     def number(match):
         numbers.append(int(match[0]))
         return f'<value id="quantity_{len(numbers)}">%{len(numbers)}$lld</value>'
     # Identifiers in semantic tags contain digits; only replace text, never markup.
-    pieces = re.split(r'(<[^>]+>)', escaped)
+    pieces = re.split(r'(<[^>]+>)', text)
     escaped = ''.join(piece if piece.startswith('<') else re.sub(r'\d+', number, piece) for piece in pieces)
     return escaped, numbers
 
@@ -263,11 +266,12 @@ def content_catalog(root: Path, previous: dict) -> dict:
     catalog = {'sourceLanguage': 'en', 'version': '1.0', 'strings': {
         key: deepcopy(entry) for key, entry in previous.get('strings', {}).items() if key.startswith('rule.')
     }}
+    mark_keywords = keyword_marker(root)
     for key, source in sorted(content_sources(root).items()):
         from internal.localization import localized
         forms = {}
         for form, text in plural_sources(source['text']).items():
-            template, _ = marked_template(root, text)
+            template, _ = quantity_template(mark_keywords(text.replace('%', '%%')))
             if 'narrative' in source['context']:
                 template = template.replace('{A}', '“%1$@”').replace('{B}', '“%2$@”')
             forms[form] = template
@@ -317,6 +321,7 @@ def canonical_argument_errors(source: str) -> list[tuple[int, str]]:
 
 
 def source_errors(root: Path, *, paths: set[Path] | None = None, check_content: bool = True) -> list[str]:
+    from internal.localization_resources import content_label_keys
     errors = []
     config = json.loads((root / 'Localization/config.json').read_text())
     content_path = config.get('contentCatalog')
@@ -330,7 +335,8 @@ def source_errors(root: Path, *, paths: set[Path] | None = None, check_content: 
         if name.startswith('Localization/'):
             continue
         scope = str(Path(name).parent.parent)
-        owners[scope] = {key.replace('.', '_') for key in catalog['strings']}
+        labels = content_label_keys(catalog) if name == content_path else set()
+        owners[scope] = {('ContentLabel' if key in labels else 'L10n', key.replace('.', '_')) for key in catalog['strings']}
         if name.startswith('Trinket/'):
             owners['Trinket/Features'] = owners[scope]
     for directory in ('Trinket/App', 'Trinket/Features', 'Packages'):
@@ -339,20 +345,21 @@ def source_errors(root: Path, *, paths: set[Path] | None = None, check_content: 
                 continue
             if 'Tests' in path.parts or 'Generated' in path.parts or path.name.endswith('.generated.swift'):
                 continue
+            relative = str(path.relative_to(root))
+            symbols = next((symbols for scope, symbols in owners.items() if relative.startswith(scope + '/')), set())
             source = path.read_text()
-            errors.extend(f'{path.relative_to(root)}:{number}: {message}'
+            errors.extend(f'{relative}:{number}: {message}'
                           for number, message in canonical_argument_errors(source))
             for number, line in enumerate(source.splitlines(), 1):
                 if line.lstrip().startswith('//'):
                     continue
-                relative = str(path.relative_to(root))
-                symbols = next((symbols for scope, symbols in owners.items() if relative.startswith(scope + '/')), None)
-                for symbol in re.findall(r'\bL10n\.(\w+)', line):
-                    if symbols is None or symbol not in symbols:
-                        errors.append(f'{relative}:{number}: unknown typed localization resource L10n.{symbol}')
-                if 'privacy:' in line and 'L10n.' in line:
+                references = re.findall(r'\b(L10n|ContentLabel)\.(\w+)', line)
+                for namespace, symbol in references:
+                    if (namespace, symbol) not in symbols:
+                        errors.append(f'{relative}:{number}: unknown typed localization resource {namespace}.{symbol}')
+                if references and 'privacy:' in line:
                     errors.append(f'{relative}:{number}: OSLog privacy interpolation cannot be localized')
-                if re.search(r'case\s+\w+\s*=.*L10n\.|category:.*L10n\.|accessibilityIdentifier\([^)]*L10n\.', line):
+                if re.search(r'(?:case\s+\w+\s*=.*|category:.*|accessibilityIdentifier\([^)]*)(?:L10n|ContentLabel)\.', line):
                     errors.append(f'{relative}:{number}: localization must not replace raw identities, logging categories, or accessibility selectors')
                 for match in DISPLAY_CALL.finditer(line):
                     if re.search('[A-Za-z]', re.sub(r'\\\([^)]*\)', '', match[2])):

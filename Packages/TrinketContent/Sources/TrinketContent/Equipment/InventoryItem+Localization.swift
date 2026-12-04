@@ -13,7 +13,7 @@ public extension InventoryItem {
 
 public extension ItemBaseType {
     func localizedName(locale: Locale) -> String {
-        guard let resource = ContentCopy.itemNameResource(id) else {
+        guard let resource = ContentLabel(rawValue: "item_bases.\(id).name")?.resource else {
             return ContentCopy.localized(name, locale: locale)
         }
         return LocalizedGameText(resource, locale: locale).text

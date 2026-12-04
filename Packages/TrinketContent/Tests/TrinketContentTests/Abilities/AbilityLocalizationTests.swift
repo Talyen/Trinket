@@ -45,14 +45,8 @@ struct AbilityLocalizationTests {
         let locale = Locale(identifier: "ja")
         let trait = try #require(GameContent.traits.first { $0.id == "bloodletting" })
         let talent = TalentNode(id: "golden_retriever_block_t3_2", name: "Steadfast", keyword: .block, description: "")
-        #expect(LocalizedGameText(trait.nameResource, locale: locale).text == LocalizedGameText(
-            L10n.traits_bloodletting_name,
-            locale: locale,
-        ).text)
-        #expect(LocalizedGameText(talent.nameResource, locale: locale).text == LocalizedGameText(
-            L10n.talents_golden_retriever_block_t3_2_name,
-            locale: locale,
-        ).text)
+        #expect(trait.nameResource.key == "traits.bloodletting.name")
+        #expect(talent.nameResource.key == "talents.golden_retriever_block_t3_2.name")
         #expect(LocalizedGameText(trait.nameResource, locale: locale).text != ContentCopy.localized(trait.name, locale: locale))
         #expect(LocalizedGameText(talent.nameResource, locale: locale).text != ContentCopy.localized(talent.name, locale: locale))
     }
