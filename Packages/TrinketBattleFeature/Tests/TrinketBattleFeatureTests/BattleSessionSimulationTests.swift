@@ -184,7 +184,7 @@ struct BattleSessionSimulationTests {
             let replacementHero = try #require(session.activeBattle?.hero.combatant)
             let replacementCompanion = try #require(session.activeBattle?.companion.combatant)
             let replacement = BattleRunConfigurationTestSupport.make(
-                party: (replacementHero, replacementCompanion, Enemy.fallbackCombatant),
+                party: (replacementHero, replacementCompanion, nil),
             ).configuration
             #expect(session.restart(replacement))
             #expect(session.activeBattle?.id == replacement.id)
