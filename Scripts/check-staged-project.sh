@@ -8,7 +8,7 @@ source Scripts/lib/generated-paths.sh
 # shellcheck source=Scripts/lib/tempdir.sh
 source Scripts/lib/tempdir.sh
 
-project_outputs=()
+project_outputs=("${TRINKET_UI_PLAN_PATHS[@]}")
 while IFS='|' read -r kind path; do
   [[ "$kind" != project ]] || project_outputs+=("$path")
 done < <(trinket_generated_registry_rows Scripts/config/generated-paths.tsv)
@@ -72,9 +72,6 @@ if [[ ! -f "$snapshot/repo/$project" ]]; then
   echo "Project check: regenerate with ./Scripts/generate.sh and stage $project before committing." >&2
   exit 1
 fi
-for plan in Smoke FullUI; do
-  cp "$snapshot/repo/$plan.xctestplan" "$snapshot/$plan.xctestplan"
-done
 cp "$snapshot/repo/$project" "$snapshot/staged-project.pbxproj"
 trinket_generate_project "$ROOT" "$snapshot/repo"
 if ! cmp -s "$snapshot/staged-project.pbxproj" "$snapshot/repo/$project"; then
@@ -82,12 +79,6 @@ if ! cmp -s "$snapshot/staged-project.pbxproj" "$snapshot/repo/$project"; then
   echo "Edit authored inputs, run ./Scripts/generate.sh, and stage $project with its inputs before retrying." >&2
   exit 1
 fi
-for plan in Smoke FullUI; do
-  if ! cmp -s "$snapshot/$plan.xctestplan" "$snapshot/repo/$plan.xctestplan"; then
-    echo "Project check: staged $plan selections do not match the UI-test registry; regenerate and stage the plan." >&2
-    exit 1
-  fi
-done
 generated_status="$(git --work-tree="$snapshot/repo" diff --name-only -- "${project_outputs[@]}")"
 generated_untracked="$(git --work-tree="$snapshot/repo" ls-files --others --exclude-standard -- "${project_outputs[@]}")"
 if [[ -n "$generated_status$generated_untracked" ]]; then

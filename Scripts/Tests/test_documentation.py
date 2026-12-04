@@ -177,6 +177,21 @@ class DocumentationTests(ScriptRegressionTestCase):
             run('check-docs.py', '--paths', 'README.md')
             run('check-docs.py', '--paths', str(plan), status=1, message='blocked plans require reason')
             plan.write_text(original)
+            # Removing the final class from a profile leaves the plan and its settings in place.
+            for name in ('Profiles.xctestplan', 'Soak.xctestplan'):
+                path = root / name
+                stale = json.loads((root / 'FullUI.xctestplan').read_text())
+                stale['configurations'] = [{'name': 'Preserve'}]
+                path.write_text(json.dumps(stale))
+                run('check-docs.py', '--paths', name, status=1, message=f'{name} selectedTests')
+            checker = ROOT / 'Scripts/check-testplan-sync.py'
+            run(checker, '--root', str(root), status=1, message='Soak.xctestplan selectedTests')
+            run(checker, '--root', str(root), '--generate')
+            run(checker, '--root', str(root))
+            for name in ('Profiles.xctestplan', 'Soak.xctestplan'):
+                repaired = json.loads((root / name).read_text())
+                self.assertEqual(repaired['testTargets'][0]['selectedTests'], [])
+                self.assertEqual(repaired['configurations'], [{'name': 'Preserve'}])
             (scripts / "config/ui-tests.tsv").write_text("SHELL=MissingTests")
             run('check-docs.py', '--final', '--paths', 'README.md')
             run('check-docs.py', '--paths', 'Scripts/config/ui-tests.tsv', status=1, message='expected suite|key|class')

@@ -9,6 +9,9 @@
 [[ -n "${_TRINKET_GENERATED_PATHS_SH_LOADED:-}" ]] && return 0
 _TRINKET_GENERATED_PATHS_SH_LOADED=1
 
+# These plans mix authored settings with registry-generated test selections.
+TRINKET_UI_PLAN_PATHS=(Smoke.xctestplan FullUI.xctestplan Profiles.xctestplan Soak.xctestplan)
+
 trinket_generated_registry_rows() {
   local registry="$1" line kind path
   while IFS= read -r line; do

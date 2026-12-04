@@ -148,7 +148,8 @@ def structural_checks(
         if package / "README.md" not in relative and package / "AGENTS.md" not in relative:
             failures.append(f"{package}: package has neither README.md nor AGENTS.md")
 
-    if touches('Smoke.xctestplan', 'FullUI.xctestplan', 'TrinketUITests',
+    ui_plans = [f'{suite}.xctestplan' for suite in _check_testplan_sync.SUITES]
+    if touches(*ui_plans, 'TrinketUITests',
                'Scripts/config/ui-tests.tsv', 'Scripts/check-testplan-sync.py',
                'Scripts/internal/ui_registration.py', '.github/workflows'):
         failures.extend(_check_testplan_sync.testplan_failures())

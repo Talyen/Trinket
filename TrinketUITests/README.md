@@ -17,15 +17,15 @@ for coverage and retirement decisions.
 | Soak | `Soak/`; generated `Soak.xctestplan` | Weekly/manual audio-enabled twenty-Contract career; outside routine FullUI |
 | Support | `Support/` | Shared launch and StoreKit fixtures; shared journeys (`PlayScreen`, `BattleScreen`, `TabBar`, …) |
 
-Author smoke and exhaustive membership once in `Scripts/config/ui-tests.tsv`.
-Each row supplies suite, smoke routing key (empty for other suites), and class.
-Selections follow registry row order. For UI membership changes alone, run
-`python3 Scripts/check-testplan-sync.py --generate`; it updates only `selectedTests`
-in the UI plans, preserving other settings and avoiding content-inventory compilation.
-Full project generation also invokes this generator. Profiles and Soak plans are generated from the FullUI plan settings when first created. CI reads all FullUI classes through `check-testplan-sync.py --classes FullUI` and serial
-smoke filters through `--classes Smoke`; local smoke routing uses the same rows. Add, remove, or move registrations with the source
-class, then regenerate the plans. The checker rejects missing/duplicate classes, duplicate
-routing keys, stale plan selections, and workflows bypassing registry selections.
+### Updating UI test membership
+
+1. Add, remove, or move the test class and its row in [the UI test registry](../Scripts/config/ui-tests.tsv). Each row specifies the suite, the routing key (Smoke only), and the class. Row order sets test selection order.
+2. Run `python3 Scripts/check-testplan-sync.py --generate`. It updates `selectedTests` and preserves each plan’s other settings. A new Profiles or Soak plan inherits the FullUI settings.
+3. Run `python3 Scripts/check-testplan-sync.py` to check Swift declarations, plan selections, and CI filters. Stage the source, registry, and updated plans together.
+
+Full project generation also updates these selections. CI reads the registry with
+`--classes Smoke` and `--classes FullUI`. Local smoke routing uses the same keys.
+
 Focused runs require every requested filter and at least one executed test in the
 result tree. When export stalls, terminal per-test log records provide that proof;
 a suite summary alone does not. Documented individual skips remain visible in results. CI requires a runtime that

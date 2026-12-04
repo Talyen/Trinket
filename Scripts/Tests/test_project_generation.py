@@ -10,6 +10,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from script_test_support import ROOT, ROUTING_MODULES, run_captured
+from internal.ui_registration import SUITES
 
 
 class ProjectGenerationTests(unittest.TestCase):
@@ -78,18 +79,28 @@ printf cached > "$cache"
         return self.run_command('git', *args, expected=expected)
 
     def test_staged_ui_plan_must_match_generated_registry_selection(self):
+        plans = [suite + '.xctestplan' for suite in SUITES]
+        generated = '{"generated": true}\n'
         self.write('Scripts/check-testplan-sync.py',
                    'import sys\nfrom pathlib import Path\n'
                    'root = Path(sys.argv[sys.argv.index("--root") + 1])\n'
-                   '(root / "Smoke.xctestplan").write_text(' + repr('{"generated": true}\n') + ')\n')
+                   f'for name in {plans!r}: (root / name).write_text({generated!r})\n')
         self.git('add', 'Scripts/check-testplan-sync.py')
         index = (self.root / '.git/index').read_bytes()
         result = self.run_command('bash', '.githooks/pre-commit', expected=1)
-        self.assertIn('staged Smoke selections do not match', result.stderr)
         self.assertEqual((self.root / '.git/index').read_bytes(), index)
         self.assertEqual((self.root / 'Smoke.xctestplan').read_text(), '{}\n')
-        self.write('Smoke.xctestplan', '{"generated": true}\n')
-        self.git('add', 'Smoke.xctestplan')
+        self.assertFalse((self.root / 'Soak.xctestplan').exists())
+        for plan in plans:
+            self.assertIn(plan, result.stderr)
+            self.write(plan, generated)
+        drift = self.run_command('bash', '-ec',
+                                 'source Scripts/assert-generated-output.sh; '
+                                 'trinket_set_generated_tracked_paths false true; '
+                                 'trinket_assert_committed_output', expected=1)
+        for plan in plans:
+            self.assertIn(plan, drift.stderr)
+        self.git('add', *plans)
         self.run_command('bash', '.githooks/pre-commit')
 
     def test_real_commit_checks_staged_pair_and_preserves_working_changes(self):

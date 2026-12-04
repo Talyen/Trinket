@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import re
 import sys
@@ -209,17 +208,25 @@ def plan_target(plan: dict) -> dict:
     return targets[0]
 
 
+def plan_selections(root: Path, rows: list[dict]):
+    for suite in SUITES:
+        path = root / f'{suite}.xctestplan'
+        selected = [row['name'] for row in rows if row['suite'] == suite]
+        # An existing plan must also drop the last class removed from its suite.
+        if selected or path.exists():
+            yield path, selected
+
+
 def generate(root: Path, rows: list[dict]) -> None:
     failures = registration_failures(root, rows)
     if failures:
         raise ValueError('; '.join(failures))
     updates = []
-    for suite in dict.fromkeys(row['suite'] for row in rows):
-        path = root / f'{suite}.xctestplan'
-        plan = read_json(path) if path.exists() else copy.deepcopy(read_json(root / 'FullUI.xctestplan'))
-        selected = [row['name'] for row in rows if row['suite'] == suite]
+    for path, selected in plan_selections(root, rows):
+        exists = path.exists()
+        plan = read_json(path if exists else root / 'FullUI.xctestplan')
         target = plan_target(plan)
-        if target.get('selectedTests') == selected:
+        if exists and target.get('selectedTests') == selected:
             continue
         target['selectedTests'] = selected
         updates.append((path, json.dumps(plan, indent=2) + '\n'))
@@ -227,16 +234,15 @@ def generate(root: Path, rows: list[dict]) -> None:
         path.write_text(content)
 
 
-def testplan_failures() -> list[str]:
+def testplan_failures(root: Path = ROOT) -> list[str]:
     try:
-        rows = registrations(ROOT)
-        failures = registration_failures(ROOT, rows)
-        for suite in dict.fromkeys(row['suite'] for row in rows):
-            selections = plan_target(read_json(ROOT / f'{suite}.xctestplan')).get('selectedTests', [])
-            expected = [row['name'] for row in rows if row['suite'] == suite]
-            if selections != expected:
-                failures.append(f'{suite}.xctestplan selectedTests must match {REGISTRY}; run ./Scripts/generate.sh')
-        workflow = (ROOT / '.github/workflows/tests.yml').read_text()
+        rows = registrations(root)
+        failures = registration_failures(root, rows)
+        for path, expected in plan_selections(root, rows):
+            if plan_target(read_json(path)).get('selectedTests') != expected:
+                failures.append(f'{path.name} selectedTests must match {REGISTRY}; '
+                                'run python3 Scripts/check-testplan-sync.py --generate')
+        workflow = (root / '.github/workflows/tests.yml').read_text()
         build = re.search(r'^  build:\n(.*?)(?=^  [\w-]+:|\Z)', workflow, re.M | re.S)
         if not build or '--classes Smoke' not in build[1]:
             failures.append('.github/workflows/tests.yml build must compute registry-selected smoke targets')
@@ -257,7 +263,7 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--generate', action='store_true', help='update only UI test-plan selections')
     mode.add_argument('--classes', choices=SUITES, help='emit class filters for a serial suite')
-    parser.add_argument('--root', type=Path, default=ROOT, help='project root for generation')
+    parser.add_argument('--root', type=Path, default=ROOT, help='project root to check or update')
     args = parser.parse_args()
     try:
         if args.generate or args.classes:
@@ -270,7 +276,7 @@ def main() -> int:
                     raise ValueError('; '.join(failures))
                 print(' '.join(row['name'] for row in rows if row['suite'] == args.classes))
             return 0
-        failures = testplan_failures()
+        failures = testplan_failures(args.root)
         if failures:
             print('Test plan sync checks failed:', file=sys.stderr)
             for failure in failures:
