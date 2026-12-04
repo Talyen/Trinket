@@ -72,10 +72,11 @@ public struct StoredInventoryItem: Codable, Equatable, Sendable {
     /// options and keep the surviving items.
     public func resolved() -> InventoryItem? {
         guard let base = ItemResolution.baseType(matching: baseTypeID, itemID: id) else { return nil }
-        return ItemResolution.removingRetiredAffixes(from: InventoryItem(
+        let item = InventoryItem(
             id: id, templateID: templateID, baseType: base, rarity: rarity, displayName: displayName,
             affixes: affixes.map(\.resolved), isCorrupted: isCorrupted, affixPowers: affixPowers, inscribedAffixIndex: inscribedAffixIndex,
-        ))
+        )
+        return ItemResolution.replacementForRetiredAffixes(in: item) ?? item
     }
 
     public struct StoredAffix: Codable, Equatable, Sendable {

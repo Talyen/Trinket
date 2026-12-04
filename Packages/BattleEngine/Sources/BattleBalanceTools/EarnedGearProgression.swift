@@ -20,6 +20,17 @@ final class EarnedGearProgression {
     let companion: Combatant
     let heroLoadout: AbilityLoadout
     let companionLoadout: AbilityLoadout
+    private var ownership = RewardOwnership()
+    private lazy var partyBias: PartyLootBias = {
+        let roster = PlayerRosterState(
+            activeHeroID: hero.id, activeCompanionID: companion.id,
+            unlockedHeroIDs: [hero.id], unlockedCompanionIDs: [companion.id],
+            abilityLoadouts: [hero.id: heroLoadout, companion.id: companionLoadout],
+            progressions: [:], equipmentLoadouts: [:],
+        )
+        return PartyLootBias(roster: roster)
+    }()
+
     private let worldSeed: UInt64
     private var random: SeededRandomNumberGenerator
     private(set) var inventory: [InventoryItem] = []
@@ -62,19 +73,9 @@ final class EarnedGearProgression {
 
     func awardVictory(step: ModeProgressionStep, encounterLevel: Int) {
         guard claimedSteps.insert(step.id).inserted else { return }
-        let ownership = RewardOwnership(
-            ownedTrinketIDs: Set(inventory.lazy.filter(\.isTrinket).map(\.templateID)),
-            ownedUniqueIDs: Set(inventory.lazy.filter { $0.rarity == .unique }.map(\.templateID)),
-        )
-        let roster = PlayerRosterState(
-            activeHeroID: hero.id, activeCompanionID: companion.id,
-            unlockedHeroIDs: [hero.id], unlockedCompanionIDs: [companion.id],
-            abilityLoadouts: [hero.id: heroLoadout, companion.id: companionLoadout],
-            progressions: [:], equipmentLoadouts: equipment,
-        )
         let context = BattleLootContext(
             worldSeed: worldSeed, ownership: ownership,
-            claimedJourneyRewardStageIDs: claimedJourneyStages, partyBias: PartyLootBias(roster: roster),
+            claimedJourneyRewardStageIDs: claimedJourneyStages, partyBias: partyBias,
         )
         let loot: BattleLootResult
         switch step.mode {
@@ -98,7 +99,15 @@ final class EarnedGearProgression {
                 for: ContractOffer(id: step.id, difficulty: .easy, enemyID: step.enemyID), encounterLevel: encounterLevel,
             )
         }
-        InventoryDuplicatePolicy.appendUniqueItems([loot.item], to: &inventory)
+        let item = loot.item
+        guard !InventoryDuplicatePolicy.containsDuplicate(of: item, in: inventory) else { return }
+        inventory.append(item)
+        if item.isTrinket {
+            ownership.ownedTrinketIDs.insert(item.templateID)
+        }
+        if item.rarity == .unique {
+            ownership.ownedUniqueIDs.insert(item.templateID)
+        }
     }
 
     func matchup(

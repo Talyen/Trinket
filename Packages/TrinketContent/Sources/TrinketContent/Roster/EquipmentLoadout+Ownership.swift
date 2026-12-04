@@ -14,22 +14,14 @@ public extension EquipmentLoadout {
             orderedIDs.insert(combatantID, at: 0)
         }
         var claimedItemIDs = Set<String>()
-        var unique: [String: EquipmentLoadout] = [:]
-        unique.reserveCapacity(loadouts.count)
+        var unique = loadouts
         for combatantID in orderedIDs {
-            guard let loadout = loadouts[combatantID] else { continue }
-            guard !loadout.itemIDsBySlot.isEmpty else {
-                unique[combatantID] = loadout
-                continue
-            }
-            var slots: [ItemSlot: String] = [:]
+            guard let loadout = loadouts[combatantID], !loadout.itemIDsBySlot.isEmpty else { continue }
             for slot in ItemSlot.allCases {
-                guard let itemID = loadout.itemID(for: slot), claimedItemIDs.insert(itemID).inserted else { continue }
-                slots[slot] = itemID
+                if let itemID = loadout.itemID(for: slot), !claimedItemIDs.insert(itemID).inserted {
+                    unique[combatantID]?.itemIDsBySlot[slot] = nil
+                }
             }
-            unique[combatantID] = slots.count == loadout.itemIDsBySlot.count
-                ? loadout
-                : EquipmentLoadout(itemIDsBySlot: slots)
         }
         return unique
     }

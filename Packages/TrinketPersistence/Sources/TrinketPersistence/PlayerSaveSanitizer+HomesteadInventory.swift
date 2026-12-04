@@ -34,11 +34,16 @@ extension PlayerSaveSanitizer {
     }
 
     static func sanitizeInventory(_ inventory: PlayerInventoryState) -> PlayerInventoryState {
-        let uniqueItems = InventoryDuplicatePolicy.deduplicated(inventory.items)
+        var uniqueItems = InventoryDuplicatePolicy.deduplicated(inventory.items)
         if uniqueItems.count != inventory.items.count {
             logger
                 .notice("Sanitized inventory: dropped \(inventory.items.count - uniqueItems.count, privacy: .public) duplicate items")
         }
-        return PlayerInventoryState(items: uniqueItems.map(ItemResolution.removingRetiredAffixes(from:)))
+        for index in uniqueItems.indices {
+            if let replacement = ItemResolution.replacementForRetiredAffixes(in: uniqueItems[index]) {
+                uniqueItems[index] = replacement
+            }
+        }
+        return PlayerInventoryState(items: uniqueItems)
     }
 }

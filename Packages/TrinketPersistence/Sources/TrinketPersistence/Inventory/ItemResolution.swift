@@ -24,9 +24,9 @@ import TrinketCore
 ///   index-aligned with affixes, so keeping stored powers would describe the
 ///   wrong affixes). Offer/cloud codecs otherwise retain stored values.
 enum ItemResolution {
-    static func removingRetiredAffixes(from item: InventoryItem) -> InventoryItem {
+    static func replacementForRetiredAffixes(in item: InventoryItem) -> InventoryItem? {
         let removed = item.affixes.indices.filter { item.affixes[$0].id == "cascading" }
-        guard !removed.isEmpty else { return item }
+        guard !removed.isEmpty else { return nil }
         let removedIndices = Set(removed)
         let inscription = item.inscribedAffixIndex.flatMap { index in
             removedIndices.contains(index) ? nil : index - removed.count(where: { $0 < index })

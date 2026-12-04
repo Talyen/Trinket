@@ -33,12 +33,11 @@ public extension EquipmentLoadout {
                 !claimedItemIDs.contains(itemID),
                 let item = itemsByID[itemID],
                 slot.accepts(item.baseType.slot),
-                sanitized.canEquip(item, in: slot, inventory: equippedItems)
+                sanitized.equipIfAllowed(item, in: slot, inventory: equippedItems)
             else {
                 continue
             }
             claimedItemIDs.insert(itemID)
-            sanitized.equip(item, in: slot, inventory: equippedItems)
         }
 
         return sanitized

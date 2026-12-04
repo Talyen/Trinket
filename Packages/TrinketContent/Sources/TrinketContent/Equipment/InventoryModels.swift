@@ -144,8 +144,11 @@ public struct EquipmentLoadout: Equatable, Hashable, Sendable {
         in slot: ItemSlot? = nil,
         inventory: [InventoryItem],
     ) {
-        let destination = slot ?? item.baseType.defaultEquipmentSlot
-        guard canEquip(item, in: destination, inventory: inventory) else { return }
+        _ = equipIfAllowed(item, in: slot ?? item.baseType.defaultEquipmentSlot, inventory: inventory)
+    }
+
+    mutating func equipIfAllowed(_ item: InventoryItem, in destination: ItemSlot, inventory: [InventoryItem]) -> Bool {
+        guard canEquip(item, in: destination, inventory: inventory) else { return false }
         for occupied in ItemSlot.allCases where occupied != destination {
             if itemIDsBySlot[occupied] == item.id {
                 itemIDsBySlot[occupied] = nil
@@ -155,6 +158,7 @@ public struct EquipmentLoadout: Equatable, Hashable, Sendable {
             clearDisallowedSecondary(primary: item.baseType, inventory: inventory)
         }
         itemIDsBySlot[destination] = item.id
+        return true
     }
 
     /// Restores the weapon-pair invariant after a primary change: an equipped

@@ -26,11 +26,12 @@ public enum SimulationEquipmentPolicy {
         let secondaryIsQuiver = current.itemID(for: .secondaryWeapon).flatMap { id in
             wornItems.first { $0.id == id }
         }?.baseType.isQuiver == true
+        let candidates = inventory.lazy.filter { !worn.contains($0.id) && !reservedItemIDs.contains($0.id) }
+            .sorted { $0.id < $1.id }
+        guard !candidates.isEmpty else { return nil }
         var scorer = Scorer(combatant: combatant, inventory: inventory)
         var best = scorer.score(current)
         var upgrade: Upgrade?
-        let candidates = inventory.lazy.filter { !worn.contains($0.id) && !reservedItemIDs.contains($0.id) }
-            .sorted { $0.id < $1.id }
         for item in candidates {
             for slot in combatant.role.equipmentSlots {
                 var candidate = current
@@ -41,8 +42,7 @@ public enum SimulationEquipmentPolicy {
                 } else {
                     unequipFirst = nil
                 }
-                guard candidate.canEquip(item, in: slot, inventory: wornItems) else { continue }
-                candidate.equip(item, in: slot, inventory: wornItems)
+                guard candidate.equipIfAllowed(item, in: slot, inventory: wornItems) else { continue }
                 candidate = candidate.sanitized(for: combatant, inventory: wornItems + [item])
                 let value = scorer.score(candidate)
                 if value.isImprovement(over: best) {

@@ -46,8 +46,11 @@ public enum ItemRewardGenerator {
         let rarity: Rarity
         switch tier {
         case .unique, .trinket:
+            guard let pool = tier == .unique ? availability.uniques : availability.trinkets else {
+                preconditionFailure("A collectible reward tier requires an eligible item.")
+            }
             return ItemWish.select(
-                from: tier == .unique ? availability.uniques : availability.trinkets,
+                from: pool.items,
                 wishedTemplateID: wishedTemplateID,
                 partyBias: partyBias,
                 using: &randomNumberGenerator,
@@ -75,8 +78,8 @@ public enum ItemRewardGenerator {
 
     private struct RewardAvailability {
         let tiers: Set<ItemDropTier>
-        let trinkets: [InventoryItem]
-        let uniques: [InventoryItem]
+        let trinkets: CollectiblePool?
+        let uniques: CollectiblePool?
         let hasGearPool: Bool
     }
 
@@ -99,33 +102,18 @@ public enum ItemRewardGenerator {
             // gear instead of trapping; the keyword is dropped below.
             available = [.basic, .astral]
         }
-        let trinkets: [InventoryItem] = if !available.contains(.trinket) || eligibleTrinketIDs?.isEmpty == true {
-            []
-        } else if ownedTrinketIDs.isEmpty, reservedTrinketIDs.isEmpty, eligibleTrinketIDs == nil, keywordBias.isEmpty {
-            GameContent.trinketItems
-        } else {
-            GameContent.trinketItems.filter {
-                !ownedTrinketIDs.contains($0.templateID)
-                    && !reservedTrinketIDs.contains($0.templateID)
-                    && (eligibleTrinketIDs?.contains($0.templateID) ?? true)
-                    && (keywordBias.isEmpty || $0.affixes.contains { !$0.keywords.isDisjoint(with: keywordBias) })
-            }
-        }
-        let uniques: [InventoryItem] = if !available.contains(.unique) || eligibleUniqueIDs?.isEmpty == true {
-            []
-        } else if ownedUniqueIDs.isEmpty, eligibleUniqueIDs == nil, keywordBias.isEmpty {
-            GameContent.uniqueItems
-        } else {
-            GameContent.uniqueItems.filter {
-                !ownedUniqueIDs.contains($0.templateID)
-                    && (eligibleUniqueIDs?.contains($0.templateID) ?? true)
-                    && (keywordBias.isEmpty || $0.affixes.contains { !$0.keywords.isDisjoint(with: keywordBias) })
-            }
-        }
-        if trinkets.isEmpty {
+        let trinkets = collectiblePool(
+            GameContent.trinketItems, allowed: available.contains(.trinket), owned: ownedTrinketIDs,
+            reserved: reservedTrinketIDs, eligible: eligibleTrinketIDs, keywordBias: keywordBias,
+        )
+        let uniques = collectiblePool(
+            GameContent.uniqueItems, allowed: available.contains(.unique), owned: ownedUniqueIDs,
+            eligible: eligibleUniqueIDs, keywordBias: keywordBias,
+        )
+        if trinkets == nil {
             available.remove(.trinket)
         }
-        if uniques.isEmpty {
+        if uniques == nil {
             available.remove(.unique)
         }
         let hasGearPool = fallbackBaseType != nil || baseTypes.contains(where: { $0.slot != .trinket })
@@ -141,6 +129,43 @@ public enum ItemRewardGenerator {
             available = [.basic]
         }
         return RewardAvailability(tiers: available, trinkets: trinkets, uniques: uniques, hasGearPool: hasGearPool)
+    }
+
+    private enum CollectiblePool {
+        case catalog([InventoryItem])
+        case filtered(catalog: [InventoryItem], firstMatch: Int, matches: (InventoryItem) -> Bool)
+
+        var items: [InventoryItem] {
+            switch self {
+            case let .catalog(items): return items
+            case let .filtered(catalog, first, matches):
+                var candidates = [catalog[first]]
+                for item in catalog.dropFirst(first + 1) where matches(item) {
+                    candidates.append(item)
+                }
+                return candidates
+            }
+        }
+    }
+
+    /// One match admits the tier. Finish filtering in catalog order only if that tier wins the roll.
+    private static func collectiblePool(
+        _ catalog: @autoclosure () -> [InventoryItem], allowed: Bool, owned: Set<String>,
+        reserved: Set<String> = [], eligible: Set<String>?, keywordBias: Set<Keyword>,
+    ) -> CollectiblePool? {
+        guard allowed, eligible?.isEmpty != true else { return nil }
+        let items = catalog()
+        guard !items.isEmpty else { return nil }
+        if owned.isEmpty, reserved.isEmpty, eligible == nil, keywordBias.isEmpty {
+            return .catalog(items)
+        }
+        func matches(_ item: InventoryItem) -> Bool {
+            !owned.contains(item.templateID) && !reserved.contains(item.templateID)
+                && (eligible?.contains(item.templateID) ?? true)
+                && (keywordBias.isEmpty || item.affixes.contains { !$0.keywords.isDisjoint(with: keywordBias) })
+        }
+        guard let first = items.firstIndex(where: matches) else { return nil }
+        return .filtered(catalog: items, firstMatch: first, matches: matches)
     }
 
     private static func supportsKeyword(

@@ -4,7 +4,7 @@ import TrinketCore
 extension PlayerSaveRoot {
     func repairSlices(for sanitizedSave: PlayerSave, currentSave: PlayerSave? = nil) -> PlayerSaveSlice {
         var slices = PlayerSaveSlice.changed(between: currentSave ?? toPlayerSave(), and: sanitizedSave)
-        for section in PlayerSaveSection.allCases where needsGraphRepair(section, for: sanitizedSave) {
+        for section in PlayerSaveSection.allCases where !slices.contains(section.slice) && needsGraphRepair(section, for: sanitizedSave) {
             slices.insert(section.slice)
         }
         return slices
