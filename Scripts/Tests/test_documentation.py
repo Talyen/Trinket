@@ -152,6 +152,12 @@ class DocumentationTests(ScriptRegressionTestCase):
             (root / 'Docs/Folder/README.md').write_text('# Changed heading\n')
             (root / 'Docs/Incoming.md').write_text('[target](Folder/#old-heading)\n')
             run('check-docs.py', '--paths', 'Docs/Folder/README.md', status=1, message='missing heading')
+            (root / 'Docs/Folder/README.md').unlink()
+            run('check-docs.py', '--paths', 'Docs/Folder/README.md', status=1, message='missing heading target')
+            (root / 'Docs/Incoming.md').write_text('[directory](Folder/)\n')
+            run('check-docs.py', '--paths', 'Docs/Folder/README.md')
+            (root / 'Docs/Folder').rmdir()
+            run('check-docs.py', '--paths', 'Docs/Folder/README.md', status=1, message='missing link target Folder/')
             (root / 'Docs/Incoming.md').unlink()
             guide = root / "Packages/First/Tests/README.md"
             suite = root / "Packages/Second/Tests/SecondTests/Feature.swift"

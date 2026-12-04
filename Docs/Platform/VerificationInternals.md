@@ -427,7 +427,9 @@ Sharing ownership facts does not combine local budgets with hosted qualification
 or relax incomplete-evidence fallbacks.
 
 Local documentation checks select edited files, inbound links to changed or deleted
-targets, and affected structural owners. Checker changes select the full gate.
+targets, and affected structural owners. A directory link with a heading resolves
+against that directory’s `README.md`. A plain directory link only requires the
+directory to exist. Checker changes select the full gate.
 Unscoped/hosted checks retain full link and structural coverage. Local localization
 checks validate changed Swift and affected catalogs plus their consumers; shared
 localization configuration, glossary, review and tool changes retain full coverage.

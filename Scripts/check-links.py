@@ -112,8 +112,20 @@ def markdown_files() -> list[Path]:
     )
 
 
-def local_link_path(source: Path, path: str) -> Path:
-    return ((ROOT / path.lstrip('/')) if path.startswith('/') else (source.parent / path)).resolve()
+def local_links(source: Path):
+    """Resolve local destinations for both inbound selection and validation."""
+    for line_number, target in link_targets(source.read_text(encoding="utf-8").splitlines()):
+        if not target or target.startswith("//") or re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target):
+            continue
+        path_text, _, fragment = target.partition("#")
+        path_text = unquote(path_text.partition("?")[0])
+        if path_text.startswith("/"):
+            destination = ROOT / path_text.lstrip("/")
+        elif path_text:
+            destination = source.parent / path_text
+        else:
+            destination = source
+        yield line_number, path_text, destination.resolve(), unquote(fragment)
 
 
 def broken_links(files: list[Path]) -> list[str]:
@@ -121,52 +133,45 @@ def broken_links(files: list[Path]) -> list[str]:
     slug_cache: dict[Path, set[str]] = {}
     resolved_root = ROOT.resolve()
     for source in files:
-        for line_number, target in link_targets(source.read_text(encoding="utf-8").splitlines()):
-            if not target or target.startswith('//') or re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target):
+        for line_number, path_text, destination, fragment in local_links(source):
+            location = f"{source.relative_to(ROOT)}:{line_number}"
+            if not destination.exists():
+                failures.append(f"{location}: missing link target {path_text}")
                 continue
-            path_text, _, fragment = target.partition("#")
-            path_text = path_text.partition("?")[0]
-            path_text, fragment = unquote(path_text), unquote(fragment)
-            if path_text:
-                resolved = local_link_path(source, path_text)
-                if not resolved.exists():
-                    failures.append(
-                        f"{source.relative_to(ROOT)}:{line_number}: missing link target {path_text}"
-                    )
-                    continue
-            else:
-                resolved = source
             if not fragment:
                 continue
-            if resolved.is_dir():
-                resolved = resolved / "README.md"
-            if resolved.suffix != ".md" or not resolved.is_file():
+            if destination.is_dir():
+                destination = destination / "README.md"
+            if destination.suffix != ".md":
                 continue
-            if resolved not in slug_cache:
-                slug_cache[resolved] = heading_slugs(resolved)
-            slugs = slug_cache[resolved]
-            if fragment not in slugs:
-                destination = resolved.relative_to(resolved_root) if resolved.is_relative_to(resolved_root) else resolved
-                failures.append(
-                    f"{source.relative_to(ROOT)}:{line_number}: missing heading {destination}#{fragment}"
-                )
+            display = destination.relative_to(resolved_root) if destination.is_relative_to(resolved_root) else destination
+            if not destination.is_file():
+                failures.append(f"{location}: missing heading target {display}#{fragment}")
+                continue
+            if destination not in slug_cache:
+                slug_cache[destination] = heading_slugs(destination)
+            if fragment not in slug_cache[destination]:
+                failures.append(f"{location}: missing heading {display}#{fragment}")
     return failures
 
 
 def affected_documents(files: list[Path], paths: set[Path]) -> list[Path]:
     """Check edited documents and inbound links to changed/deleted targets."""
     affected = set(paths)
+    # Git reports individual deleted files, even when their directory disappears.
+    for path in paths:
+        for parent in path.parents:
+            if parent in affected or parent.exists():
+                break
+            affected.add(parent)
+
     selected = []
     for source in files:
         if source.resolve() in affected:
             selected.append(source)
             continue
-        for _, target in link_targets(source.read_text(encoding='utf-8').splitlines()):
-            target = target.partition('#')[0].partition('?')[0]
-            if target and not target.startswith('//') and not re.match(r'[A-Za-z][A-Za-z0-9+.-]*:', target):
-                resolved = local_link_path(source, unquote(target))
-                if (resolved / 'README.md' if resolved.is_dir() else resolved) not in affected:
-                    continue
+        for _, _, destination, _ in local_links(source):
+            if destination in affected or (destination.is_dir() and destination / "README.md" in affected):
                 selected.append(source)
                 break
     return selected
