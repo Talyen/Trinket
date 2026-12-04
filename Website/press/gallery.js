@@ -13,6 +13,7 @@
     stage.classList.toggle("actual-size", actualSize);
     zoomButton.textContent = actualSize ? "Fit to screen" : "Actual size";
     stage.scrollTo(0, 0);
+    if (actualSize) stage.focus({ preventScroll: true });
     touchStart = null;
   }
 

@@ -34,9 +34,11 @@ public struct RosterCombatantDetailView: View {
     public var body: some View {
         let combatant = resolveCombatant()
         if let combatant {
+            let progression = playerSave.roster.progression(for: combatant)
+            let homestead = playerSave.homestead.effects
             CombatantDetailPane(
-                combatant: combatant,
-                progression: playerSave.roster.progression(for: combatant),
+                combatant: CombatantLevelScaler.scale(combatant: combatant, level: progression.level),
+                progression: progression,
                 loadout: playerSave.roster.loadout(for: combatant),
                 equipmentLoadout: playerSave.roster.equipmentLoadout(for: combatant),
                 inventoryItems: playerSave.inventory.items,
@@ -44,6 +46,7 @@ public struct RosterCombatantDetailView: View {
                 allowsEditing: playerSave.roster.isUnlocked(combatant) && playerSave.contentAccess.allowsCombatant(combatant.id),
                 hapticsEnabled: hapticsEnabled,
                 effectsVolume: effectsVolume,
+                additionalModifiers: combatant.role == .hero ? homestead.heroModifiers : homestead.companionModifiers,
                 hidesNavigationBar: hidesNavigationBar,
                 onEdit: { edit in
                     let result = playerSave.performSaveAction(key: "combatant-edit-\(combatant.id)") { _ in

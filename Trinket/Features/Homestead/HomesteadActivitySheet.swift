@@ -49,13 +49,13 @@ struct CrucibleTransmuteView: View {
     @State private var successCount = 0
     @State private var isVisible = false
 
-    private var canApply: Bool {
+    private func canApply(at date: Date) -> Bool {
         ResourceTransmutation.canApply(
             from: selection.source,
             to: selection.destination,
             quantity: selection.quantity,
             homestead: playerSave.homestead,
-            gold: playerSave.roster.gold,
+            gold: playerSave.roster.gold, at: date,
         )
     }
 
@@ -94,16 +94,18 @@ struct CrucibleTransmuteView: View {
                 HomesteadMaterialValue(resource: selection.destination, value: selection.quantity.formatted())
             } header: { Text(L10n.homestead_receive) }
             Section {
-                Button(action: transmute) {
-                    HStack {
-                        if isPending {
-                            ProgressView()
-                        }
-                        Text(L10n.homestead_transmute)
-                    }.frame(maxWidth: .infinity)
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    Button(action: transmute) {
+                        HStack {
+                            if isPending {
+                                ProgressView()
+                            }
+                            Text(L10n.homestead_transmute)
+                        }.frame(maxWidth: .infinity)
+                    }
+                    .disabled(!canApply(at: context.date) || isPending)
+                    .accessibilityIdentifier(AccessibilityID.Homestead.transmute)
                 }
-                .disabled(!canApply || isPending)
-                .accessibilityIdentifier(AccessibilityID.Homestead.transmute)
                 if let received {
                     let name = LocalizedGameText(ContentCopy.resource(received.resource.displayName), locale: locale).text
                     Text(L10n.homestead_received(received.quantity, name))
@@ -126,7 +128,7 @@ struct CrucibleTransmuteView: View {
     }
 
     private func transmute() {
-        guard !isPending, canApply else { return }
+        guard !isPending else { return }
         isPending = true
         received = nil
         let intent = selection

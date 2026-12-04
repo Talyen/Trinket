@@ -171,7 +171,7 @@ public struct MysteryRewardResolver: Sendable {
             replacementExperience: RewardExperiencePolicy.encounterAward(
                 encounterLevel: encounterLevel,
                 hero: inputs.heroProgression, companion: inputs.companionProgression,
-                percent: experiencePercent,
+                percent: SaturatedArithmetic.saturatingAdd(experiencePercent, homesteadEffects.experienceBonusPercent),
             ),
         )
     }

@@ -19,6 +19,7 @@ public struct CombatantDetailPane: View {
     let allowsEditing: Bool
     let hapticsEnabled: Bool
     let effectsVolume: Double
+    var additionalModifiers: [AffixModifier] = []
     var battleHealth: Int?
     var battleMana: Int?
     var battleMaxHealth: Int?
@@ -52,6 +53,7 @@ public struct CombatantDetailPane: View {
             equipmentLoadout: equipmentLoadout,
             inventory: inventoryItems,
             unlockedTalents: unlockedTalents,
+            additionalModifiers: additionalModifiers,
         )
     }
 

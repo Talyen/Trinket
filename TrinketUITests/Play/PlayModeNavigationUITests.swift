@@ -121,10 +121,7 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
         play.openExplore()
         tapButtonAfterScroll(AccessibilityID.Voyage.modeCard)
         assertExists(AccessibilityID.Voyage.screen)
-        let artwork = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH %@", AccessibilityID.Voyage.artwork(""),
-        )).firstMatch
-        tapWhenReady(artwork)
+        tapButtonAfterScroll(AccessibilityID.Voyage.artwork(VoyageDifficulty.hard.rawValue))
         assertExists(AccessibilityID.Voyage.destinationSheet)
         let stage = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND identifier CONTAINS %@",
@@ -138,6 +135,10 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
             format: "identifier ENDSWITH %@", AccessibilityID.CombatantDetail.header(name: ""),
         )).firstMatch
         XCTAssertTrue(detailHeader.waitForExistence(timeout: 12), "The combat stage should open enemy details")
+        let health = any(AccessibilityID.CombatantDetail.healthBar)
+        XCTAssertTrue(health.waitForExistence(timeout: 12))
+        let previewHealth = health.label
+        XCTAssertTrue(previewHealth.contains(where: \.isNumber), "The preview should expose its numeric Health")
         let back = app.buttons.matching(NSPredicate(format: "identifier == %@", "BackButton")).allElementsBoundByIndex.last
         if let back {
             back.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
@@ -155,11 +156,12 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
         } else {
             dismissSheet(AccessibilityID.Voyage.destinationSheet)
         }
-        let embark = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH %@", AccessibilityID.Voyage.action(""),
-        )).firstMatch
-        tapWhenReady(embark)
+        tapButtonAfterScroll(AccessibilityID.Voyage.action(VoyageDifficulty.hard.rawValue))
         assertExists(AccessibilityID.Voyage.artwork(stageID))
+        tapButtonAfterScroll(AccessibilityID.Voyage.artwork(stageID))
+        XCTAssertTrue(health.waitForExistence(timeout: 12))
+        XCTAssertEqual(health.label, previewHealth, "The offer and active Voyage should show the same enemy Health")
+        dismissSheet(AccessibilityID.CombatantDetail.healthBar)
         tapButton(AccessibilityID.Voyage.options)
         tapButton(AccessibilityID.Voyage.abandon)
         tapButton(AccessibilityID.Voyage.confirmAbandon)

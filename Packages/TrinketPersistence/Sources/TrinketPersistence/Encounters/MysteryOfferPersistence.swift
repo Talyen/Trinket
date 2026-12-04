@@ -108,7 +108,10 @@ public enum MysteryOfferPersistence {
         let result = MysteryEffectApplier.apply(
             offer, save: &candidate, at: grantDate,
             goldOverflowExperience: RewardExperiencePolicy.encounterAward(
-                encounterLevel: level, roster: candidate.roster, percent: bonuses.experienceEarnedPercent,
+                encounterLevel: level, roster: candidate.roster,
+                percent: SaturatedArithmetic.saturatingAdd(
+                    bonuses.experienceEarnedPercent, candidate.homestead.effects.experienceBonusPercent,
+                ),
             ),
             allowOwnedItem: true,
         )

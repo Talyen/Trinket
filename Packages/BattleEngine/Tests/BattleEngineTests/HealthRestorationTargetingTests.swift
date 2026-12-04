@@ -115,4 +115,32 @@ struct HealthRestorationTargetingTests {
         _ = battle.resolveTestDamage(2, from: .enemy, to: .hero, options: .effect())
         #expect(battle.health(of: battle.companion) == 7)
     }
+
+    @Test(arguments: [BattleParticipant.hero, .companion], [false, true])
+    func `Resolute heals the lowest living ally when the wearer's Block breaks`(
+        owner: BattleParticipant, partnerDefeated: Bool,
+    ) throws {
+        let affix = try #require(GameContent.itemAffixDefinition(matching: "resolute"))
+        var profile = CombatModifierProfile.zero
+        affix.basic.triggers.apply(to: &profile, abilityName: affix.title)
+        profile.triggers.criticalChanceBonus = -1
+        let partner: BattleParticipant = owner == .hero ? .companion : .hero
+        var state = battle(
+            heroModifiers: owner == .hero ? profile : .zero,
+            companionModifiers: owner == .companion ? profile : .zero,
+            heroHealth: owner == .hero ? 10 : (partnerDefeated ? 0 : 5),
+            companionHealth: owner == .companion ? 10 : (partnerDefeated ? 0 : 5),
+        )
+        DefensePoolEngine.set(1, on: state.roster[owner].combatant, in: &state)
+        let result = state.recordingResult { context in
+            context.resolveTestDamage(1, from: .enemy, to: owner, options: .effect(scaling: .flat))
+        }
+
+        let recipient = partnerDefeated ? owner : partner
+        #expect(state.roster[recipient].currentHealth == (partnerDefeated ? 11 : 6))
+        #expect(result.events.contains {
+            $0.effectKind == .instantHeal && $0.abilityName == "Resolute"
+                && $0.targetID == state.roster[recipient].id
+        })
+    }
 }

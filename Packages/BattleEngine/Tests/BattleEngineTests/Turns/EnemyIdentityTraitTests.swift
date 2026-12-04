@@ -101,12 +101,46 @@ struct EnemyIdentityTraitTests {
             damageComponents: [DamageComponent(1, keyword: .physical), DamageComponent(1, keyword: .physical)],
         )
         // At half Health the first hit crosses the threshold; only the later hit qualifies.
-        context.performTestAction(attack, from: .enemy, to: .hero)
+        let events = context.performTestAction(attack, from: .enemy, to: .hero)
         #expect(context.roster.hero.currentHealth == health - (health == 24 ? 4 : 3))
+        let bonus = events.filter { $0.kind == .abilityDamage && $0.abilityName == "Condemn" }
+        #expect(bonus.count == (health == 24 ? 2 : 1))
+        #expect(bonus.allSatisfy {
+            $0.amount == 1 && $0.keyword == .holy && $0.actorID == context.enemy.id && $0.targetID == context.hero.id
+        })
         var atHalf = try makeBattle("inquisitor")
         atHalf.roster.mutateRuntime(for: atHalf.hero) { $0.currentHealth = 25 }
         atHalf.performTestAction(.slash, from: .enemy, to: .hero)
         #expect(atHalf.roster.hero.currentHealth == 22)
+    }
+
+    @Test func `gathering zeal reports its separate Holy damage`() throws {
+        var context = try makeBattle("zealot")
+        let holy = Ability(id: "holy-hit", name: "Holy Hit", tier: .basic, directDamage: 1, damageKeyword: .holy, criticalChanceBonus: -1)
+        let physical = Ability(id: "physical-hit", name: "Physical Hit", tier: .basic, directDamage: 1, criticalChanceBonus: -1)
+        context.performTestAction(holy, from: .enemy, to: .hero)
+        let before = context.roster.hero.currentHealth
+
+        let events = context.performTestAction(physical, from: .enemy, to: .hero)
+
+        let hit = try #require(events.first { $0.kind == .abilityDamage && $0.abilityName == "Gathering Zeal" })
+        #expect(hit.amount == 1 && hit.keyword == .holy && hit.actorID == context.enemy.id && hit.targetID == context.hero.id)
+        #expect(before - context.roster.hero.currentHealth == events.filter { $0.kind == .abilityDamage }.reduce(0) { $0 + $1.amount })
+    }
+
+    @Test(arguments: [false, true])
+    func `condemn does not report Holy damage when blocked or the primary hit is lethal`(blocked: Bool) throws {
+        var context = try makeBattle("inquisitor")
+        context.roster.hero.currentHealth = blocked ? 24 : 1
+        if blocked {
+            DefensePoolEngine.set(2, on: context.hero, in: &context)
+        }
+        let attack = Ability(id: "strike", name: "Strike", tier: .basic, directDamage: 1, criticalChanceBonus: -1)
+
+        let events = context.performTestAction(attack, from: .enemy, to: .hero)
+
+        #expect(!events.contains { $0.kind == .abilityDamage && $0.abilityName == "Condemn" })
+        #expect(context.roster.hero.currentHealth == (blocked ? 24 : 0))
     }
 
     @Test func `cowardly reduces the whole attack once below half Health`() throws {

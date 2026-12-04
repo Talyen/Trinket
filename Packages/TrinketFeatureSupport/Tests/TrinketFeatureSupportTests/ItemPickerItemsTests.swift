@@ -45,6 +45,18 @@ struct ItemPickerItemsTests {
         #expect(model.matching(ItemPickerFilter(search: "Maul Smoldering")).map(\.id) == [item.id])
     }
 
+    @Test func `equipment is ordered by the displayed names when the language changes`() throws {
+        let items = try ["dagger", "wand"].map { id in
+            let base = try #require(GameContent.itemBaseType(matching: id))
+            return InventoryItem(id: id, baseType: base, rarity: .basic, displayName: base.name, affixes: [])
+        }
+        var model = ItemPickerItems()
+        model.update(inventory: items, loadout: .init(), slot: .weapon, locale: Locale(identifier: "en"))
+        #expect(model.eligible.map(\.id) == ["dagger", "wand"])
+        model.update(inventory: items, loadout: .init(), slot: .weapon, locale: Locale(identifier: "fr"))
+        #expect(model.eligible.map(\.id) == ["wand", "dagger"]) // Baguette, Dague
+    }
+
     @Test func `order is deterministic and stable during visit`() {
         let items = [
             makeItem("z", rarity: .astral), makeItem("b", rarity: .unique),

@@ -135,7 +135,11 @@ package extension CombatTriggerEngine {
         guard actor.role != .enemy, context.health(of: actor) > 0 else { return }
         let triggers = context.modifiers(for: actor.id).triggers
         if triggers.blockBrokenHealFlat > 0 {
-            await emitHeal(.blockBrokenHealFlat, "Resolute", amount: triggers.blockBrokenHealFlat, to: actor, source: actor, in: &context)
+            let recipient = BattleActionContext(actor: actor, in: context).target(.lowestHealthAlly, in: context)
+            await emitHeal(
+                .blockBrokenHealFlat, "Resolute", amount: triggers.blockBrokenHealFlat,
+                to: recipient, source: actor, in: &context,
+            )
         }
         guard context.health(of: actor) > 0, triggers.blockBrokenStunFlat > 0,
               let attackerID, attackerID == context.roster.enemy.id, context.roster.enemy.isAlive else { return }

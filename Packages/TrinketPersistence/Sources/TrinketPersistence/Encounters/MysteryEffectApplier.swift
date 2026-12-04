@@ -88,9 +88,9 @@ public enum MysteryEffectApplier {
         let granted = save.grantGold(amount, at: date)
         result.grantedGold = SaturatedArithmetic.saturatingAdd(result.grantedGold, granted)
         let converted = RewardSettlementPolicy.overflowExperience(
-            fullOverflowExperience, overflow: max(0, amount - granted), gains: nominalGold,
+            fullOverflowExperience, overflow: max(0, nominalGold - granted), gains: nominalGold,
         )
-        let experience = SaturatedArithmetic.saturatingAdd(pinnedExperience, converted)
+        let experience = max(pinnedExperience, converted)
         if experience > 0 {
             apply(.experience(experience), save: &save, result: &result, at: date)
         }

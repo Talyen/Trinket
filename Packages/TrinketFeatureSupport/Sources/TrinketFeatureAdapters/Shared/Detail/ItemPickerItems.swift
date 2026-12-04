@@ -16,7 +16,7 @@ struct ItemPickerItems {
     private var inventory: [InventoryItem] = []
     private var lastLoadout = EquipmentLoadout()
     private var lastSlot: ItemSlot?
-    private var searchText: [String: String] = [:]
+    private var labels: [String: (name: String, searchable: String)] = [:]
     private var searchLocale = Locale.current
     private var order: [String: Int] = [:]
     private(set) var eligible: [InventoryItem] = []
@@ -30,12 +30,13 @@ struct ItemPickerItems {
         }
         if inventoryChanged || localeChanged {
             if localeChanged {
-                searchText.removeAll(keepingCapacity: true)
-            } else if !searchText.isEmpty {
+                labels.removeAll(keepingCapacity: true)
+                order.removeAll(keepingCapacity: true)
+            } else if !labels.isEmpty {
                 let previousItems = Dictionary(uniqueKeysWithValues: self.inventory.lazy.map { ($0.id, $0) })
                 // Keep cached descriptions only while their item and locale are unchanged.
-                searchText = Dictionary(uniqueKeysWithValues: inventory.compactMap { item in
-                    guard previousItems[item.id] == item, let text = searchText[item.id] else { return nil }
+                labels = Dictionary(uniqueKeysWithValues: inventory.compactMap { item in
+                    guard previousItems[item.id] == item, let text = labels[item.id] else { return nil }
                     return (item.id, text)
                 })
             }
@@ -44,13 +45,14 @@ struct ItemPickerItems {
         }
         let candidates = loadout.equippableItems(in: slot, inventory: inventory)
         // Other slots cannot appear in this picker, so defer their localization until eligible.
-        for item in candidates where searchText[item.id] == nil {
-            let fields = [item.localizedDisplayName(locale: locale), item.baseType.localizedName(locale: locale)]
+        for item in candidates where labels[item.id] == nil {
+            let name = item.localizedDisplayName(locale: locale)
+            let fields = [name, item.baseType.localizedName(locale: locale)]
                 + item.displayedAffixes.flatMap {
                     [ContentCopy.localized($0.title, locale: locale), ContentCopy.localized($0.description, locale: locale)]
                 }
                 + item.keywords.map { $0.localizedName(locale: locale) }
-            searchText[item.id] = Self.normalized(fields.joined(separator: " "), locale: locale)
+            labels[item.id] = (name, Self.normalized(fields.joined(separator: " "), locale: locale))
         }
         if order.isEmpty {
             let equippedID = loadout.itemID(for: slot)
@@ -58,14 +60,14 @@ struct ItemPickerItems {
                 if (lhs.id == equippedID) != (rhs.id == equippedID) {
                     return lhs.id == equippedID
                 }
-                return Self.precedes(lhs, rhs)
+                return precedes(lhs, rhs)
             }
             order = Dictionary(uniqueKeysWithValues: sorted.enumerated().lazy.map { ($0.element.id, $0.offset) })
             eligible = sorted
         } else {
             let newItems = candidates.filter { order[$0.id] == nil }
             if !newItems.isEmpty {
-                for item in newItems.sorted(by: Self.precedes) {
+                for item in newItems.sorted(by: precedes) {
                     order[item.id] = order.count
                 }
             }
@@ -78,7 +80,7 @@ struct ItemPickerItems {
             }
         }
         keywords = candidateKeywords.sorted {
-            $0.rawValue.localizedStandardCompare($1.rawValue) == .orderedAscending
+            Self.compare($0.localizedName(locale: locale), $1.localizedName(locale: locale), locale: locale) == .orderedAscending
         }
         lastLoadout = loadout
         lastSlot = slot
@@ -92,7 +94,7 @@ struct ItemPickerItems {
         return eligible.filter { item in
             (filter.rarity == nil || item.rarity == filter.rarity)
                 && (filter.keyword.map { keyword in item.affixes.contains { $0.keywords.contains(keyword) } } ?? true)
-                && words.allSatisfy { searchText[item.id, default: ""].contains($0) }
+                && words.allSatisfy { labels[item.id]?.searchable.contains($0) == true }
         }
     }
 
@@ -108,11 +110,15 @@ struct ItemPickerItems {
         }
     }
 
-    private static func precedes(_ lhs: InventoryItem, _ rhs: InventoryItem) -> Bool {
+    private static func compare(_ lhs: String, _ rhs: String, locale: Locale) -> ComparisonResult {
+        lhs.compare(rhs, options: [.caseInsensitive, .widthInsensitive, .numeric], locale: locale)
+    }
+
+    private func precedes(_ lhs: InventoryItem, _ rhs: InventoryItem) -> Bool {
         if lhs.rarity != rhs.rarity {
-            return rarityRank(lhs.rarity) < rarityRank(rhs.rarity)
+            return Self.rarityRank(lhs.rarity) < Self.rarityRank(rhs.rarity)
         }
-        let nameOrder = lhs.displayName.localizedStandardCompare(rhs.displayName)
+        let nameOrder = Self.compare(labels[lhs.id]?.name ?? lhs.displayName, labels[rhs.id]?.name ?? rhs.displayName, locale: searchLocale)
         return nameOrder == .orderedSame ? lhs.id < rhs.id : nameOrder == .orderedAscending
     }
 }

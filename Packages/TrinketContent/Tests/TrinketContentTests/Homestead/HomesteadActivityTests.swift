@@ -1,8 +1,33 @@
+import Foundation
 import Testing
 import TrinketCore
 @testable import TrinketContent
 
 struct HomesteadActivityTests {
+    @Test func `conversion availability includes Gold produced since the saved cursor`() {
+        let start = Date(timeIntervalSince1970: 1700000000)
+        let homestead = PlayerHomesteadState(
+            resources: [.wood: 20], nodeTiers: [.transmutationCrucible: 1, .wishingWell: 1], lastProductionAt: start,
+        )
+        let gold = GoldBalance.maximum - 2
+        let shortlyAfter = start.addingTimeInterval(1)
+        let afterOneDay = start.addingTimeInterval(PlayerHomesteadState.secondsPerDay + 1)
+        for (date, expected) in [(start, true), (shortlyAfter, true), (afterOneDay, false)] {
+            let preview = ResourceTransmutation.canApply(
+                from: .wood, to: .gold, quantity: 1, homestead: homestead, gold: gold, at: date,
+            )
+            var settled = homestead
+            settled.settleProduction(at: date, gold: gold)
+            var balance = gold
+            let applied = ResourceTransmutation.apply(
+                from: .wood, to: .gold, quantity: 1, homestead: &settled, gold: &balance,
+            )
+            #expect(preview == expected)
+            #expect(applied == expected)
+        }
+        #expect(homestead.pendingProduction.isEmpty)
+    }
+
     @Test(arguments: HomesteadResource.allCases, HomesteadResource.allCases)
     func `conversion conserves each batch including canonical gold`(source: HomesteadResource, destination: HomesteadResource) {
         for quantity in [1, 10] {

@@ -48,7 +48,14 @@ function applyCopy(copy) {
 async function localize() {
   const url = new URL(window.location.href);
   const requested = url.searchParams.get("lang");
+  let preferred;
+  try {
+    preferred = sessionStorage.getItem("trinket-language");
+  } catch {
+    // Localized links still work when the browser disables storage.
+  }
   let language = supportedLanguage(requested ?? "")
+    ?? supportedLanguage(preferred)
     ?? navigator.languages.map(supportedLanguage).find(Boolean) ?? "en";
 
   if (language !== "en") {
@@ -76,6 +83,11 @@ async function localize() {
   }
   selector.value = language;
   selector.addEventListener("change", () => {
+    try {
+      sessionStorage.setItem("trinket-language", selector.value);
+    } catch {
+      // Keep the selection in the URL for this page and its localized links.
+    }
     url.searchParams.set("lang", selector.value);
     window.location.assign(url);
   });

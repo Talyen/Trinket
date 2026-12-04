@@ -176,10 +176,16 @@ struct MysteryEventPinTests {
         }
     }
 
-    @Test func `a pinned split bonus converts only remaining Gold when the wallet fills`() throws {
+    @Test(arguments: [0, 1, 3, 7]) @MainActor
+    func `a pinned split bonus converts cumulative overflow once`(capacityAtClaim: Int) throws {
+        let context = try PersistenceTestContext()
+        let store = try context.makeSaveStore(resetState: true)
         let event = try #require(GameContent.mysteryEvent(matching: "hidden-cache"))
         let stage = try #require(GameContent.stage(id: "chapter-1-stage-4"))
-        var save = SaveTestSupport.makeSave(gold: PlayerRosterState.maxGoldBalance - 1)
+        var save = store.currentSave
+        save.roster.gold = PlayerRosterState.maxGoldBalance - 7
+        save.homestead.pendingProduction = [:]
+        save.homestead.lastProductionAt = .now
         var rng = SeededRandomNumberGenerator(seed: 3)
         let encounter = EncounterIdentity(location: .journey(stageID: stage.id), save: save)
         let offer = try #require(MysteryOfferPersistence.prepare(
@@ -189,16 +195,28 @@ struct MysteryEventPinTests {
             Issue.record("Expected a split Gold and XP offer")
             return
         }
-        save.roster.gold = PlayerRosterState.maxGoldBalance
+        save.roster.gold = PlayerRosterState.maxGoldBalance - capacityAtClaim
         let expectedExperience = RewardExperiencePolicy.sharedAward(
-            SaturatedArithmetic.saturatingAdd(experience, RewardSettlementPolicy.overflowExperience(
-                fullOverflowExperience, overflow: gold, gains: nominalGold,
-            )), roster: save.roster,
+            RewardSettlementPolicy.overflowExperience(
+                fullOverflowExperience, overflow: nominalGold - capacityAtClaim, gains: nominalGold,
+            ), roster: save.roster,
         )
-        let result = MysteryOfferPersistence.claim(offer, encounter: encounter, save: &save)
-        #expect(result.grantedGold == 0)
+        #expect(experience < fullOverflowExperience)
+        #expect(gold == 7)
+        #expect(nominalGold > gold)
+        try store.performFixtureMutation { $0 = save }
+        let reloaded = try context.makeReloadedStore()
+        let beforeHero = reloaded.roster.progression(for: reloaded.roster.activeHero)
+        var result = MysteryEffectResult()
+        #expect(reloaded.persistFixtureBatch(logging: "Claim pinned Mystery offer") { save in
+            result = MysteryOfferPersistence.claim(offer, encounter: encounter, save: &save)
+        })
+        #expect(result.grantedGold == capacityAtClaim)
         #expect(result.heroGrantedExperience == expectedExperience)
         #expect(result.companionGrantedExperience == expectedExperience)
+        let claimed = try context.makeReloadedStore()
+        #expect(claimed.roster.progression(for: claimed.roster.activeHero) == beforeHero.addingExperience(expectedExperience))
+        #expect(claimed.journey.completedStageIDs.contains(stage.id))
     }
 
     @Test func `journey gates corruption altar by chapter number`() {
@@ -285,6 +303,55 @@ struct MysteryEventPinTests {
 }
 
 extension MysteryEventPinTests {
+    @Test(arguments: [false, true]) @MainActor
+    func `Library increases Mystery Gold overflow XP before and after the offer is pinned`(walletFullAtOpening: Bool) throws {
+        let context = try PersistenceTestContext()
+        let store = try context.makeSaveStore(resetState: true)
+        let event = try #require(GameContent.mysteryEvent(matching: "hidden-cache"))
+        let stage = try #require(GameContent.stage(id: "chapter-1-stage-4"))
+        try store.performFixtureMutation {
+            $0.roster.gold = walletFullAtOpening ? PlayerRosterState.maxGoldBalance : 0
+            $0.homestead.nodeTiers[.library] = 4
+            $0.homestead.pendingProduction = [:]
+            $0.homestead.lastProductionAt = .now
+        }
+        let encounter = EncounterIdentity(location: .journey(stageID: stage.id), save: store.currentSave)
+        let encounterLevel = try #require(encounter.encounterLevel(in: store.currentSave))
+        let beforeHero = store.roster.progression(for: store.roster.activeHero)
+        let beforeCompanion = store.roster.progression(for: store.roster.activeCompanion)
+        let expected = RewardExperiencePolicy.encounterAward(
+            encounterLevel: encounterLevel, roster: store.roster, percent: store.homestead.effects.experienceBonusPercent,
+        )
+        #expect(expected > RewardExperiencePolicy.encounterAward(encounterLevel: encounterLevel, roster: store.roster))
+        var rng = SeededRandomNumberGenerator(seed: 3)
+        guard case let .committed(prepared) = store.prepareMysteryEncounter(
+            encounter: encounter, forcedEventID: event.id, using: &rng,
+        ) else {
+            Issue.record("Expected a saved Mystery offer")
+            return
+        }
+        let offer = try #require(prepared.offers.first)
+        if walletFullAtOpening {
+            #expect(offer.bonus == .experience(expected))
+        } else {
+            try store.performFixtureMutation { $0.roster.gold = PlayerRosterState.maxGoldBalance }
+        }
+        let reloaded = try context.makeReloadedStore()
+        let request = MysteryEncounterRequest(encounter: encounter, eventID: event.id, displayedOffers: prepared.offers)
+        guard case let .committed(.reward(result)) = reloaded.resolveMysteryEncounter(
+            request, action: .choice(offer.choiceID), using: &rng,
+        ) else {
+            Issue.record("Expected the pinned Mystery offer to complete")
+            return
+        }
+        #expect(result.heroGrantedExperience == expected)
+        #expect(result.companionGrantedExperience == expected)
+        let claimed = try context.makeReloadedStore()
+        #expect(claimed.roster.progression(for: claimed.roster.activeHero) == beforeHero.addingExperience(expected))
+        #expect(claimed.roster.progression(for: claimed.roster.activeCompanion) == beforeCompanion.addingExperience(expected))
+        #expect(claimed.journey.completedStageIDs.contains(stage.id))
+    }
+
     @Test @MainActor func `Homestead Gold offer survives wallet changes and reload without another choice`() throws {
         let context = try PersistenceTestContext()
         let store = try context.makeSaveStore(resetState: true)

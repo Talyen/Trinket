@@ -1,6 +1,19 @@
+import Foundation
 import TrinketCore
 
 public enum ResourceTransmutation {
+    /// Projects uncollected production at the same date used by the save transaction.
+    public static func canApply(
+        from source: HomesteadResource, to destination: HomesteadResource, quantity: Int,
+        homestead: PlayerHomesteadState, gold: Int, at date: Date,
+    ) -> Bool {
+        var projected = homestead
+        if destination == .gold {
+            projected.settleProduction(at: date, gold: gold)
+        }
+        return canApply(from: source, to: destination, quantity: quantity, homestead: projected, gold: gold)
+    }
+
     public static func canApply(
         from source: HomesteadResource, to destination: HomesteadResource, quantity: Int,
         homestead: PlayerHomesteadState, gold: Int,

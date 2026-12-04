@@ -15,10 +15,6 @@ struct VoyageDestinationSheet: View {
     @State private var requestedEnemy: CombatantCardDetail?
     @State private var inspectedEnemy: CombatantCardDetail?
 
-    private var level: Int {
-        EncounterScaling.voyage(offer.difficulty).resolve(partyAverageLevel: playerSave.roster.activePartyAverageLevel).level
-    }
-
     private var reward: ModifierCaptionPresentation {
         ModifierCaptionPresentation(offer.rewardModifier.resolved(
             ownedTrinketIDs: playerSave.inventory.ownedTrinketIDs,
@@ -64,8 +60,10 @@ struct VoyageDestinationSheet: View {
 
     private func inspect(_ node: VoyageNode) {
         guard let enemy = node.enemyID.flatMap({ GameContent.enemy(matching: $0) }) else { return }
+        let scaling = EncounterScaling.voyage(offer.difficulty).resolve(partyAverageLevel: playerSave.roster.activePartyAverageLevel)
+        let combatant = CombatantLevelScaler.scale(enemy: enemy, level: scaling.level, profile: scaling.profile)
         let modifiers = RewardOwnership(playerSave.inventory).modifiers(ids: node.modifierIDs, enemyIsBoss: node.type == .boss)
-        requestedEnemy = makePlayEnemyDetail(combatant: enemy.combatant, level: level, nodeModifiers: modifiers)
+        requestedEnemy = makePlayEnemyDetail(combatant: combatant, level: scaling.level, nodeModifiers: modifiers)
     }
 
     var body: some View {

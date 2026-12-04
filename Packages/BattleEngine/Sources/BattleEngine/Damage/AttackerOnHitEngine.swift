@@ -128,7 +128,7 @@ enum AttackerOnHitEngine {
               let source = context.roster.combatant(for: sourceID)
         else { return }
         if state.additionalHolyDamage > 0 {
-            _ = await DamagePipeline.resolveNestedDamage(
+            let result = await DamagePipeline.resolveNestedDamage(
                 amount: state.additionalHolyDamage,
                 keyword: .holy,
                 target: state.combatant,
@@ -137,6 +137,18 @@ enum AttackerOnHitEngine {
                 requireSourceAlive: source.combatant,
                 in: &context,
             )
+            if result.healthLost > 0 {
+                let profile = context.modifiers(for: sourceID)
+                let isCondemn = profile.triggers.attackHolyBonusVsBelowHalf > 0
+                context.nextEvent(
+                    kind: .abilityDamage, source: .init(source),
+                    abilityName: profile.triggerAbilityName(
+                        isCondemn ? .attackHolyBonusVsBelowHalf : .holyDamageNextAttackHolyBonus,
+                        fallback: isCondemn ? "Condemn" : "Gathering Zeal",
+                    ),
+                    target: state.combatant, amount: result.healthLost, keyword: .holy, isCritical: result.isCritical,
+                )
+            }
         }
         if state.additionalPhysicalDamage > 0 {
             _ = await DamagePipeline.resolveNestedDamage(
