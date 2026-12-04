@@ -36,6 +36,15 @@ enum LabyrinthFloorTypePlacement {
         let frontierTypes: [LabyrinthNodeType]
     }
 
+    private struct Choice {
+        let type: LabyrinthNodeType
+        let remainingIndex: Int?
+
+        func isAvailable(in state: PlacementState) -> Bool {
+            remainingIndex.map { state.remaining[$0] > 0 } ?? true
+        }
+    }
+
     private struct PlacementFrontier {
         let adjacentOffsets: [Int]
         /// nil marks the room assigned on this step; other offsets retain an earlier room.
@@ -56,53 +65,42 @@ enum LabyrinthFloorTypePlacement {
     }
 
     private struct PlacementSearch {
-        let planned: [LabyrinthNodeType]
-        let kinds: [LabyrinthNodeType]
+        let choices: [[Choice]]
         let frontiers: [PlacementFrontier]
         var memo: [PlacementState: Int] = [:]
 
-        func choices(from state: PlacementState) -> [LabyrinthNodeType] {
-            if state.index == 0 {
-                return [planned[0]]
-            }
-            if state.index == planned.count - 1 {
-                return [planned[planned.count - 1]]
-            }
-            return kinds.indices.compactMap { state.remaining[$0] > 0 ? kinds[$0] : nil }
+        func conflicts(_ type: LabyrinthNodeType, in state: PlacementState) -> Int {
+            frontiers[state.index].adjacentOffsets.count { state.frontierTypes[$0] == type }
         }
 
-        func advance(_ state: PlacementState, type: LabyrinthNodeType) -> (PlacementState, Int) {
+        func advance(_ state: PlacementState, choosing choice: Choice) -> PlacementState {
             let frontier = frontiers[state.index]
-            let conflicts = frontier.adjacentOffsets.count {
-                state.frontierTypes[$0] == type
-            }
             var remaining = state.remaining
-            if state.index > 0, state.index < planned.count - 1,
-               let kind = kinds.firstIndex(of: type) {
-                remaining[kind] -= 1
+            if let index = choice.remainingIndex {
+                remaining[index] -= 1
             }
-            let next = PlacementState(
+            return PlacementState(
                 index: state.index + 1,
                 remaining: remaining,
                 frontierTypes: frontier.nextOffsets.map { offset in
-                    offset.map { state.frontierTypes[$0] } ?? type
+                    offset.map { state.frontierTypes[$0] } ?? choice.type
                 },
             )
-            return (next, conflicts)
         }
 
         mutating func minimumConflicts(from state: PlacementState) -> Int {
-            if state.index == planned.count {
+            if state.index == frontiers.count {
                 return 0
             }
             if let cached = memo[state] {
                 return cached
             }
             var best = Int.max
-            for type in choices(from: state) {
-                let (next, conflicts) = advance(state, type: type)
-                guard conflicts < best else { continue }
-                best = min(best, conflicts + minimumConflicts(from: next))
+            for choice in choices[state.index] where choice.isAvailable(in: state) {
+                let cost = conflicts(choice.type, in: state)
+                guard cost < best else { continue }
+                let next = advance(state, choosing: choice)
+                best = min(best, cost + minimumConflicts(from: next))
                 if best == 0 {
                     break
                 }
@@ -135,7 +133,11 @@ enum LabyrinthFloorTypePlacement {
                 index: index, positions: positions, current: frontiers[index], next: frontiers[index + 1],
             )
         }
-        var search = PlacementSearch(planned: planned, kinds: kinds, frontiers: transitions)
+        let middleChoices = kinds.enumerated().map { Choice(type: $0.element, remainingIndex: $0.offset) }
+        var choices = Array(repeating: middleChoices, count: planned.count)
+        choices[0] = [Choice(type: planned[0], remainingIndex: nil)]
+        choices[planned.count - 1] = [Choice(type: planned[planned.count - 1], remainingIndex: nil)]
+        var search = PlacementSearch(choices: choices, frontiers: transitions)
         var state = PlacementState(
             index: 0, remaining: kinds.map { counts[$0, default: 0] }, frontierTypes: [],
         )
@@ -143,10 +145,12 @@ enum LabyrinthFloorTypePlacement {
         while state.index < planned.count {
             let best = search.minimumConflicts(from: state)
             var optimal: [(type: LabyrinthNodeType, state: PlacementState)] = []
-            for type in search.choices(from: state) {
-                let (next, conflicts) = search.advance(state, type: type)
-                if conflicts + search.minimumConflicts(from: next) == best {
-                    optimal.append((type, next))
+            for choice in choices[state.index] where choice.isAvailable(in: state) {
+                let cost = search.conflicts(choice.type, in: state)
+                guard cost <= best else { continue }
+                let next = search.advance(state, choosing: choice)
+                if cost + search.minimumConflicts(from: next) == best {
+                    optimal.append((choice.type, next))
                 }
             }
             guard let selected = optimal.randomElement(using: &rng) else {

@@ -68,7 +68,7 @@ public enum LabyrinthGenerator {
         guard floorCount > 1 else { return generated }
 
         for floor in 1 ..< floorCount {
-            guard let cluster = generated.clusters.first(where: { $0.depthBand == floor }),
+            guard let cluster = generated.clusters.last, cluster.depthBand == floor,
                   let bossID = cluster.nodeIDs.first(where: { generated.nodes[$0]?.type == .boss }),
                   var boss = generated.nodes[bossID]
             else { break }
