@@ -158,13 +158,13 @@ final class PendingSaveRecovery {
     /// design (no durable primary exists) but report no retry — retries run
     /// only while the app runs and cannot outlive the fallback session.
     func persist(
-        save: PlayerSave, cloudState: Data?, memoryFallback: Bool, labyrinthPayload: Data? = nil,
+        save: () -> PlayerSave, cloudState: Data?, memoryFallback: Bool, labyrinthPayload: Data? = nil,
         outboxRecords: () -> [CloudSaveOutbox.StoredRecord]? = { nil },
         primaryWrite: () throws -> Void,
     ) throws -> Bool {
         let writesRecoveryFirst = memoryFallback || hasPendingSave
         if writesRecoveryFirst {
-            try write(save: save, cloudState: cloudState, outboxRecords: outboxRecords(), labyrinthPayload: labyrinthPayload)
+            try write(save: save(), cloudState: cloudState, outboxRecords: outboxRecords(), labyrinthPayload: labyrinthPayload)
         }
         do {
             try primaryWrite()
@@ -172,7 +172,7 @@ final class PendingSaveRecovery {
             // The first recovery write already accepted this candidate. A second
             // fallible write must not turn durable progress into a refused action.
             if !writesRecoveryFirst {
-                try write(save: save, cloudState: cloudState, outboxRecords: outboxRecords(), labyrinthPayload: labyrinthPayload)
+                try write(save: save(), cloudState: cloudState, outboxRecords: outboxRecords(), labyrinthPayload: labyrinthPayload)
             }
             return true
         }

@@ -146,7 +146,21 @@ class Preparation:
         self.records = {}
         recorded = assets.read_record().get(kind, {}).get('outputs', {})
         shipping = {path: value for path, value in recorded.items() if path.startswith('Trinket/')}
-        self.force = setting('FORCE_ASSET_REENCODE', '0') == '1' or not shipping or shipping != assets.shipping_output_hashes(kind)
+        self.force = setting('FORCE_ASSET_REENCODE', '0') == '1' or not shipping
+        self.damaged_imagesets = set()
+        if not self.force:
+            current = assets.shipping_output_hashes(kind)
+            if kind == 'art':
+                # A changed member (including Contents.json or an unexpected file)
+                # invalidates its whole imageset. Other variants keep their bytes.
+                for path in shipping.keys() | current.keys():
+                    if shipping.get(path) != current.get(path):
+                        self.damaged_imagesets.update(parent for parent in (ROOT / path).parents if parent.suffix == '.imageset')
+            else:
+                self.force = shipping != current
+
+    def source_digest(self, source):
+        return self.snapshot['sources'][source.relative_to(assets.library_root()).as_posix()]
 
     def stale(self, name, digest, profile, outputs):
         self.records[name] = (digest, profile)
@@ -210,12 +224,12 @@ def prepare_art(rows, snapshot):
         want_thumb = str(kind not in full_only).lower()
         profile = f'q{quality}/full{dimension}/thumb{thumb}/thumb:{want_thumb}'
         source = assets.source_path(row['source_path'])
-        source_hash = hashlib.sha256(f'{assets.digest(source)}\t{quality}\t{dimension}\t{thumb}\t{want_thumb}\n'.encode()).hexdigest()
+        source_hash = hashlib.sha256(f'{run.source_digest(source)}\t{quality}\t{dimension}\t{thumb}\t{want_thumb}\n'.encode()).hexdigest()
         variants = [(name, dimension)] + ([(name + '_thumb', thumb)] if kind not in full_only else [])
         outputs = [run.directory / f'{variant}.imageset/{variant}.heic' for variant, _ in variants]
-        if run.stale(name, source_hash, profile, outputs):
-            for variant, size in variants:
-                imageset(run.directory / f'{variant}.imageset', source, size, quality)
+        for output, (_, size) in zip(outputs, variants):
+            if run.stale(name, source_hash, profile, [output]) or output.parent in run.damaged_imagesets:
+                imageset(output.parent, source, size, quality)
         active.update(f'{variant}.imageset' for variant, _ in variants)
         fields = [f'imageName: {swift(name)}']
         if crop == 'aspect':
@@ -261,7 +275,7 @@ def prepare_audio(kind, rows, snapshot, lyrics=None):
         name, identifier = row['asset_name'], swift(row['id'])
         output = run.directory / f'{name}.m4a'
         source = assets.source_path(row['source_path'])
-        if run.stale(name, assets.digest(source), profile, [output]):
+        if run.stale(name, run.source_digest(source), profile, [output]):
             with tempfile.TemporaryDirectory(prefix='.media-', dir=run.directory) as directory:
                 staged = Path(directory) / output.name
                 command('afconvert', str(source), str(staged), '-f', 'm4af', '-d', 'aac', '-b', bitrate, '--soundcheck-generate')

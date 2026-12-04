@@ -21,7 +21,11 @@ public enum SimulationEquipmentPolicy {
     ) -> Upgrade? {
         let current = loadout.sanitized(for: combatant, inventory: inventory)
         let worn = Set(current.itemIDsBySlot.values)
-        var secondaryIsQuiver: Bool?
+        // Compatibility checks only inspect currently worn gear and the proposed item.
+        let wornItems = inventory.filter { worn.contains($0.id) }
+        let secondaryIsQuiver = current.itemID(for: .secondaryWeapon).flatMap { id in
+            wornItems.first { $0.id == id }
+        }?.baseType.isQuiver == true
         var scorer = Scorer(combatant: combatant, inventory: inventory)
         var best = scorer.score(current)
         var upgrade: Upgrade?
@@ -31,24 +35,15 @@ public enum SimulationEquipmentPolicy {
             for slot in combatant.role.equipmentSlots {
                 var candidate = current
                 let unequipFirst: ItemSlot?
-                if slot == .weapon, !item.baseType.isRanged {
-                    if secondaryIsQuiver == nil {
-                        secondaryIsQuiver = current.itemID(for: .secondaryWeapon).flatMap { secondaryID in
-                            inventory.first { $0.id == secondaryID }
-                        }?.baseType.isQuiver == true
-                    }
-                    if secondaryIsQuiver == true {
-                        candidate.unequip(.secondaryWeapon)
-                        unequipFirst = .secondaryWeapon
-                    } else {
-                        unequipFirst = nil
-                    }
+                if slot == .weapon, !item.baseType.isRanged, secondaryIsQuiver {
+                    candidate.unequip(.secondaryWeapon)
+                    unequipFirst = .secondaryWeapon
                 } else {
                     unequipFirst = nil
                 }
-                guard candidate.canEquip(item, in: slot, inventory: inventory) else { continue }
-                candidate.equip(item, in: slot, inventory: inventory)
-                candidate = candidate.sanitized(for: combatant, inventory: inventory)
+                guard candidate.canEquip(item, in: slot, inventory: wornItems) else { continue }
+                candidate.equip(item, in: slot, inventory: wornItems)
+                candidate = candidate.sanitized(for: combatant, inventory: wornItems + [item])
                 let value = scorer.score(candidate)
                 if value.isImprovement(over: best) {
                     best = value

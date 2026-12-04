@@ -9,8 +9,10 @@ extension PlayerSaveStore {
     ) throws -> CloudDeviceState {
         guard isCloudSyncEnabled, cloudDeviceState.activeAccountID != nil,
               !cloudDeviceState.account.resetRequested,
-              cloudDeviceState.account.journal != nil
-              || cloudDeviceState.account.base?.revision.snapshot == CloudSaveSnapshot(snapshot)
+              cloudDeviceState.account.journal != nil || cloudDeviceState.account.base != nil
+        else { return cloudDeviceState }
+        let before = CloudSaveSnapshot(snapshot)
+        guard cloudDeviceState.account.journal != nil || cloudDeviceState.account.base?.revision.snapshot == before
         else { return cloudDeviceState }
         var state = cloudDeviceState
         var positions = state.account.collectionPositions ?? [:]
@@ -18,7 +20,7 @@ extension PlayerSaveStore {
             positions[resource] = max(positions[resource, default: 0], position)
         }
         let actionRecords = try actions.map { actions in
-            try ResolvedSaveAction.records(actions, following: CloudSaveSnapshot(snapshot), positions: &positions)
+            try ResolvedSaveAction.records(actions, following: before, positions: &positions)
         }
         let receipts = try (actions == nil ? suppliedReceipts : nil).map { receipts in
             try receipts.map { receipt in
@@ -35,7 +37,7 @@ extension PlayerSaveStore {
         state.account.collectionPositions = positions.isEmpty ? nil : positions
         let mutation = CloudSaveMutation(
             id: UUID().uuidString, changedSliceMask: slices.rawValue,
-            before: CloudSaveSnapshot(snapshot), after: CloudSaveSnapshot(candidate),
+            before: before, after: CloudSaveSnapshot(candidate),
             economy: receipts == nil && actions == nil ? CloudEconomicAction.record(from: snapshot, to: candidate) : nil,
             receipts: receipts, actions: actionRecords,
             collectionPositions: receipts == nil && actions == nil ? nil : positions,

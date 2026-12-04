@@ -11,24 +11,15 @@ struct LabyrinthFloorMap: View {
     let cluster: LabyrinthCluster
     let snapshot: LabyrinthMapSnapshot
 
-    private var state: PlayerLabyrinthState {
-        snapshot.state
-    }
-
     let selectedNodeID: String?
     let availableWidth: CGFloat
     let viewportWidth: CGFloat?
     let onSelectNode: (String) -> Void
     let onDismissSelection: () -> Void
 
-    private var nodes: [LabyrinthNode] {
-        LabyrinthMapPresentation.floorNodes(for: cluster, in: state)
-    }
-
     var body: some View {
-        let nodes = nodes
+        let nodes = snapshot.floorNodes(for: cluster)
         let layout = LabyrinthFloorLayout(nodes: nodes, availableWidth: availableWidth, viewportWidth: viewportWidth)
-        let reachableNodeIDs = state.reachableNodeIDSet()
 
         ZStack {
             Button(action: onDismissSelection) {
@@ -41,7 +32,7 @@ struct LabyrinthFloorMap: View {
             .accessibilityIdentifier(AccessibilityID.Play.labyrinthDismissSelection)
 
             ForEach(nodes) { node in
-                let visualState = LabyrinthMapPresentation.state(for: node, reachableNodeIDs: reachableNodeIDs)
+                let visualState = LabyrinthMapPresentation.state(for: node, reachableNodeIDs: snapshot.reachableNodeIDs)
                 let type = snapshot.type(for: node)
                 LabyrinthMapNodeSeal(
                     node: node,

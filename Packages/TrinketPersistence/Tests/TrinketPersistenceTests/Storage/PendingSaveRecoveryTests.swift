@@ -456,7 +456,7 @@ extension PendingSaveRecoveryTests {
         candidate.roster.gold = 29
 
         let needsRetry = try recovery.persist(
-            save: candidate, cloudState: metadata, memoryFallback: false, outboxRecords: { records },
+            save: { candidate }, cloudState: metadata, memoryFallback: false, outboxRecords: { records },
             primaryWrite: {
                 // The candidate's sidecar is already durable. A subsequent disk
                 // failure must not make the store compensate or retry its action.
@@ -484,9 +484,10 @@ extension PendingSaveRecoveryTests {
         var primaryWasCalled = false
 
         #expect(throws: PlayerSavePersistenceError.writeFailed) {
-            _ = try recovery.persist(save: candidate, cloudState: nil, memoryFallback: false) {
-                primaryWasCalled = true
-            }
+            _ = try recovery.persist(
+                save: { candidate }, cloudState: nil, memoryFallback: false,
+                primaryWrite: { primaryWasCalled = true },
+            )
         }
         #expect(!primaryWasCalled)
         #expect(try fixture.makeReloadedStore().currentSave == previous)

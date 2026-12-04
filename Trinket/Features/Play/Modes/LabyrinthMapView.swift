@@ -251,6 +251,9 @@ struct LabyrinthMapView: View {
 @MainActor
 struct LabyrinthMapSnapshot {
     let state: PlayerLabyrinthState
+    let reachableNodeIDs: Set<String>
+    private let clusterID: String
+    private let orderedNodes: [LabyrinthNode]
     let events: [String: MysteryEvent]
     private let unlockedHeroIDs: Set<String>
     private let unlockedCompanionIDs: Set<String>
@@ -259,6 +262,9 @@ struct LabyrinthMapSnapshot {
 
     init(preview: LabyrinthMysteryPreview, cluster: LabyrinthCluster) {
         state = preview.labyrinth
+        reachableNodeIDs = preview.labyrinth.reachableNodeIDSet()
+        clusterID = cluster.id
+        orderedNodes = LabyrinthMapPresentation.floorNodes(for: cluster, in: preview.labyrinth)
         unlockedHeroIDs = preview.unlockedHeroIDs
         unlockedCompanionIDs = preview.unlockedCompanionIDs
         worldSeed = preview.worldSeed
@@ -266,6 +272,10 @@ struct LabyrinthMapSnapshot {
         events = preview.events(for: cluster.nodeIDs).filter { nodeID, event in
             preview.labyrinth.nodes[nodeID]?.type != .recruit || !event.isRecruit
         }
+    }
+
+    func floorNodes(for cluster: LabyrinthCluster) -> [LabyrinthNode] {
+        cluster.id == clusterID ? orderedNodes : LabyrinthMapPresentation.floorNodes(for: cluster, in: state)
     }
 
     func recruitArtwork(for node: LabyrinthNode) -> EncounterArtReference? {

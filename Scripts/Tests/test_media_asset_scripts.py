@@ -382,6 +382,27 @@ runpy.run_path(sys.argv[0], run_name='__main__')
                 catalog,
             )
 
+    def test_art_repairs_only_the_damaged_imageset(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root, environment, log = self.make_art_fixture(directory)
+            (root / "ArtManifest/curated-assets.tsv").write_text(
+                "combatant\tknight\thero_knight_card\tRaw Assets/source.jpeg\t0.5\t0.5\n"
+                "ability\tslash\tability_slash\tRaw Assets/source.jpeg\t0.5\t0.5\n"
+            )
+            result = self.run_art_fixture(root, environment)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            thumb = root / "Trinket/Assets.xcassets/ability_slash_thumb.imageset"
+            (thumb / "Contents.json").write_text("{}")
+            (thumb / "unexpected").write_bytes(b"extra")
+            full = root / "Trinket/Assets.xcassets/hero_knight_card.imageset/hero_knight_card.heic"
+            full.unlink()
+            log.write_text("")
+            result = self.run_art_fixture(root, environment)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(sorted(log.read_text().splitlines()), ["ability_slash_thumb.heic:480", "hero_knight_card.heic:1320"])
+            self.assertFalse((thumb / "unexpected").exists())
+            self.assertEqual(json.loads((thumb / "Contents.json").read_text())["images"][0]["filename"], "ability_slash_thumb.heic")
+
     def test_art_rejects_unbacked_ids_and_prunes_orphans(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root, environment, _ = self.make_art_fixture(directory)
