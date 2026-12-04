@@ -13,8 +13,8 @@ public struct PartyLootBias: Equatable, Sendable {
     }
 
     public init(roster: PlayerRosterState) {
-        let hero = Set(roster.activeHero.affinityKeywords)
-        let companion = Set(roster.activeCompanion.affinityKeywords)
+        let hero = Set(roster.activeHeroDefinition.affinityKeywords)
+        let companion = Set(roster.activeCompanionDefinition.affinityKeywords)
         favoredKeywords = hero.union(companion)
         sharedKeywords = hero.intersection(companion)
         heroKeywords = hero

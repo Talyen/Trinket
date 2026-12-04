@@ -2916,8 +2916,13 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         .init(\.onHitGainBlock, .onHitGainBlock, default: 0, merging: .add),
     ]
 
+    private static let schemaIndices = Array(schema.indices)
+    private static let schemaIndexByField = Dictionary(uniqueKeysWithValues: schema.enumerated().map { ($0.element.field, $0.offset) })
+
     private final class Storage {
         var value: Fields
+        // A decoded field outside this list still has its schema default.
+        var decodedIndices: [Int]?
 
         init(_ value: Fields) {
             self.value = value
@@ -2931,6 +2936,8 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         _modify {
             if !isKnownUniquelyReferenced(&storage) {
                 storage = Storage(storage.value)
+            } else {
+                storage.decodedIndices = nil
             }
             yield &storage.value
         }
@@ -2957,7 +2964,10 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
 
     public var populatedFields: [CombatTriggerField] {
         let defaults = Fields()
-        return Self.schema.compactMap { $0.differs(fields, defaults) ? $0.field : nil }
+        return (storage.decodedIndices ?? Self.schemaIndices).compactMap { index in
+            let field = Self.schema[index]
+            return field.differs(fields, defaults) ? field.field : nil
+        }
     }
 
     public mutating func merge(_ other: Self) {
@@ -2967,16 +2977,18 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CombatTriggerField.self)
         var decoded = Fields()
-        for field in Self.schema {
-            try field.decode(values, &decoded)
+        let indices = values.allKeys.compactMap { Self.schemaIndexByField[$0] }.sorted()
+        for index in indices {
+            try Self.schema[index].decode(values, &decoded)
         }
         storage = Storage(decoded)
+        storage.decodedIndices = indices
     }
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CombatTriggerField.self)
-        for field in Self.schema {
-            try field.encode(fields, &container)
+        for index in storage.decodedIndices ?? Self.schemaIndices {
+            try Self.schema[index].encode(fields, &container)
         }
     }
 }

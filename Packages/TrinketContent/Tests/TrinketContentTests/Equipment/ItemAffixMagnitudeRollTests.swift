@@ -5,6 +5,20 @@ import TrinketCore
 @testable import TrinketContent
 
 struct ItemAffixMagnitudeRollTests {
+    @Test(arguments: [0.01, 0.19, 0.20, 1.37, 1e8])
+    func `seeded percentage rolls follow the selectable values and consume the same draw`(magnitude: Double) {
+        let power = ItemAffixPower(description: "Saved power", modifiers: [.leechGainedPercent(magnitude)])
+        let values = ItemAffixMagnitudeRoll.percentValues(around: magnitude)
+        var expectedRNG = SeededRandomNumberGenerator(seed: 27)
+        var actualRNG = expectedRNG
+        for _ in 0 ..< 12 {
+            let expected = values.randomElement(using: &expectedRNG)
+            let rolled = power.rolled(using: &actualRNG)
+            #expect(rolled.modifiers == [.leechGainedPercent(expected ?? magnitude)])
+        }
+        #expect(actualRNG.next() == expectedRNG.next())
+    }
+
     @Test func `Lingering rolls within its authored modifier ranges and retains saved bounds`() throws {
         let lingering = try #require(GameContent.itemAffixDefinition(matching: "lingering"))
         var rng = SeededRandomNumberGenerator(seed: 53)

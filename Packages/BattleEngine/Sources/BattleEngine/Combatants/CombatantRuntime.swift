@@ -147,7 +147,7 @@ public struct CombatantRuntime: Hashable {
         let startingMana = CombatantMaxValues.maxMana(for: combatant, flatBonus: maximumManaBonus)
         let manaCapacity = CombatantMaxValues.maxMana(
             for: combatant, flatBonus: maximumManaBonus,
-            effectBonus: CombatantMaxValues.maximumManaBonus(in: initialActiveEffects),
+            effects: initialActiveEffects,
         )
         currentHealth = min(healthCapacity, max(0, initialHealth ?? healthCapacity))
         currentMana = min(manaCapacity, max(0, initialMana ?? startingMana))
@@ -184,7 +184,7 @@ public struct CombatantRuntime: Hashable {
     public var maxMana: Int {
         CombatantMaxValues.maxMana(
             for: combatant, flatBonus: maximumManaBonus,
-            effectBonus: CombatantMaxValues.maximumManaBonus(in: activeEffects),
+            effects: activeEffects,
         )
     }
 

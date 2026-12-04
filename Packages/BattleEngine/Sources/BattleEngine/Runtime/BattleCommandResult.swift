@@ -30,7 +30,7 @@ final class BattleCommandOutput {
     private(set) var playedCards: [BattleCard] = []
     private(set) var resolvedActions: [BattleResolvedAction] = []
     private var combatantChanges: [BattleCombatantChange] = []
-    private var lastCombatants: [BattleCombatantSnapshot] = []
+    private var lastCombatants: (hero: BattleCombatantSnapshot, companion: BattleCombatantSnapshot, enemy: BattleCombatantSnapshot)?
     private let recordsActions: Bool
     private var cards: [(card: BattleCard, hasAction: Bool)] = []
     private var actions: [BattleResolvedAction] = []
@@ -50,15 +50,19 @@ final class BattleCommandOutput {
 
     func recordCombatants(in state: borrowing BattleState, afterEventID: Int? = nil) {
         guard recordsActions else { return }
-        let current = [
-            BattleCombatantSnapshot(state.roster.hero),
-            BattleCombatantSnapshot(state.roster.companion),
-            BattleCombatantSnapshot(state.roster.enemy),
-        ]
-        if let afterEventID {
-            for (before, after) in zip(lastCombatants, current) where before != after {
+        let current = (
+            hero: BattleCombatantSnapshot(state.roster.hero),
+            companion: BattleCombatantSnapshot(state.roster.companion),
+            enemy: BattleCombatantSnapshot(state.roster.enemy),
+        )
+        if let afterEventID, let previous = lastCombatants {
+            func recordChange(from before: BattleCombatantSnapshot, to after: BattleCombatantSnapshot) {
+                guard before != after else { return }
                 combatantChanges.append(BattleCombatantChange(eventID: afterEventID, before: before, after: after))
             }
+            recordChange(from: previous.hero, to: current.hero)
+            recordChange(from: previous.companion, to: current.companion)
+            recordChange(from: previous.enemy, to: current.enemy)
         }
         lastCombatants = current
     }

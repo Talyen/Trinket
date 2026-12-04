@@ -100,7 +100,7 @@ public extension ItemAffixPower {
                 )
             }
             return value.map(
-                percent: { ItemAffixMagnitudeRoll.percentValues(around: $0).randomElement(using: &randomNumberGenerator) ?? $0 },
+                percent: { ItemAffixMagnitudeRoll.rollPercent(around: $0, using: &randomNumberGenerator) },
                 int: { Int.random(in: ItemAffixMagnitudeRoll.integerRange(around: $0), using: &randomNumberGenerator) },
             )
         }
@@ -209,7 +209,11 @@ public enum ItemAffixMagnitudeRoll: Sendable {
     }
 
     public static func percentValues(around value: Double) -> [Double] {
-        percentPoints(around: value)?.map { Double($0) / 100 } ?? [value]
+        Array(percentChoices(around: value))
+    }
+
+    fileprivate static func rollPercent(around value: Double, using rng: inout some RandomNumberGenerator) -> Double {
+        percentChoices(around: value).randomElement(using: &rng) ?? value
     }
 
     fileprivate static func percentMinimum(around value: Double) -> Double {
@@ -223,9 +227,13 @@ public enum ItemAffixMagnitudeRoll: Sendable {
         return Double(last) / 100
     }
 
-    private static func percentPoints(around value: Double) -> StrideThrough<Int>? {
-        guard let bounds = percentPointBounds(around: value) else { return nil }
-        return stride(from: bounds.start, through: bounds.upper, by: bounds.step)
+    private static func percentChoices(around value: Double) -> some RandomAccessCollection<Double> {
+        let bounds = percentPointBounds(around: value)
+        let lastIndex = bounds.map { ($0.upper - $0.start) / $0.step } ?? 0
+        return (0 ... lastIndex).lazy.map { index in
+            guard let bounds else { return value }
+            return Double(bounds.start + index * bounds.step) / 100
+        }
     }
 
     private static func percentPointBounds(around value: Double) -> (start: Int, upper: Int, step: Int)? {

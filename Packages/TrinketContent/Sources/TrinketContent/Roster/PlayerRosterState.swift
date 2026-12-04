@@ -22,8 +22,8 @@ public struct PlayerRosterState: Equatable, Sendable {
     }
 
     public var activePartyAverageLevel: Int {
-        let heroLevel = max(1, progression(for: activeHero).level)
-        let companionLevel = max(1, progression(for: activeCompanion).level)
+        let heroLevel = max(1, progression(for: activeHeroDefinition).level)
+        let companionLevel = max(1, progression(for: activeCompanionDefinition).level)
         return heroLevel / 2 + companionLevel / 2 + (heroLevel % 2 + companionLevel % 2) / 2
     }
 
@@ -297,22 +297,30 @@ public struct PlayerRosterState: Equatable, Sendable {
     }
 
     public var activeHero: Combatant {
+        configuredCombatant(activeHeroDefinition)
+    }
+
+    var activeHeroDefinition: Combatant {
         activeCombatant(id: activeHeroID, role: .hero, catalog: GameContent.heroes, starterID: Self.starterHeroID)
     }
 
     public var activeCompanion: Combatant {
+        configuredCombatant(activeCompanionDefinition)
+    }
+
+    var activeCompanionDefinition: Combatant {
         activeCombatant(id: activeCompanionID, role: .companion, catalog: GameContent.companions, starterID: Self.starterCompanionID)
     }
 
     private func activeCombatant(id: String, role: Combatant.Role, catalog: [Combatant], starterID: String) -> Combatant {
         if let combatant = GameContent.combatant(matching: id), combatant.role == role, isUnlocked(combatant) {
-            return configuredCombatant(combatant)
+            return combatant
         }
         if let firstUnlocked = catalog.first(where: { isUnlocked($0) }) {
-            return configuredCombatant(firstUnlocked)
+            return firstUnlocked
         }
         if let starter = catalog.first(where: { $0.id == starterID }) ?? catalog.first {
-            return configuredCombatant(starter)
+            return starter
         }
         preconditionFailure("GameContent party catalogs must be non-empty")
     }

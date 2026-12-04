@@ -11,6 +11,10 @@ public struct ThemedGearBuild: Equatable, Hashable, Sendable {
 }
 
 public struct ThemedGearGenerator: Sendable {
+    private static let trinketsByBase = Dictionary(
+        GameContent.trinketItems.lazy.map { ($0.baseType, $0) }, uniquingKeysWith: { first, _ in first },
+    )
+
     public var itemGenerator: ItemGenerator
     public var baseTypes: [ItemBaseType]
 
@@ -34,17 +38,10 @@ public struct ThemedGearGenerator: Sendable {
         using randomNumberGenerator: inout some RandomNumberGenerator,
     ) -> ThemedGearBuild {
         let resolvedBias = keywordBias ?? combatant.keywordProfile
-        var trinketsByBase: [ItemBaseType: InventoryItem] = [:]
-        if baseTypes.contains(where: { $0.slot == .trinket }) {
-            for trinket in GameContent.trinketItems where trinketsByBase[trinket.baseType] == nil {
-                trinketsByBase[trinket.baseType] = trinket
-            }
-        }
         var slots = combatant.role.equipmentSlots
         if singlePiece {
             slots.shuffle(using: &randomNumberGenerator)
         }
-        let trinketBases = Set(trinketsByBase.keys)
         var inventory: [InventoryItem] = []
         var loadout = EquipmentLoadout()
         for slot in slots {
@@ -52,10 +49,10 @@ public struct ThemedGearGenerator: Sendable {
             guard let baseType = bestBaseType(
                 for: slot, itemID: id, keywordBias: resolvedBias,
                 requireBuildAlignment: requireBuildAlignment, loadout: loadout, inventory: inventory,
-                trinketBases: trinketBases,
                 using: &randomNumberGenerator,
             ) else { continue }
-            let item = trinketsByBase[baseType] ?? itemGenerator.generate(
+            let trinket = baseType.slot == .trinket ? Self.trinketsByBase[baseType] : nil
+            let item = trinket ?? itemGenerator.generate(
                 id: id, baseType: baseType, rarity: rarity, fixedAffixCount: fixedAffixCount,
                 keywordBias: resolvedBias, requireBuildAlignment: requireBuildAlignment,
                 using: &randomNumberGenerator,
@@ -69,7 +66,6 @@ public struct ThemedGearGenerator: Sendable {
         return ThemedGearBuild(inventory: inventory, loadout: loadout)
     }
 
-    // swiftlint:disable:next function_parameter_count - gear entry points share the same roll and equipment context
     private func bestBaseType(
         for slot: ItemSlot,
         itemID: String,
@@ -77,7 +73,6 @@ public struct ThemedGearGenerator: Sendable {
         requireBuildAlignment: Bool,
         loadout: EquipmentLoadout,
         inventory: [InventoryItem],
-        trinketBases: Set<ItemBaseType>,
         using randomNumberGenerator: inout some RandomNumberGenerator,
     ) -> ItemBaseType? {
         var candidates: [ItemBaseType] = []
@@ -87,7 +82,7 @@ public struct ThemedGearGenerator: Sendable {
                 continue
             }
             if baseType.slot == .trinket {
-                guard trinketBases.contains(baseType) else { continue }
+                guard Self.trinketsByBase[baseType] != nil else { continue }
                 if requireBuildAlignment {
                     guard GameContent.itemAffixDefinition(matching: baseType.id)?
                         .isAligned(withBuildKeywords: keywordBias) == true else { continue }

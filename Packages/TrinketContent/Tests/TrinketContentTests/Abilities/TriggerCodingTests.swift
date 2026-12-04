@@ -3,6 +3,24 @@ import Testing
 @testable import TrinketContent
 
 struct TriggerCodingTests {
+    @Test func `editing a decoded trigger saves newly populated fields`() throws {
+        let data = Data(#"{"blockPerTurn":2,"goldPerTurn":null,"futureField":9}"#.utf8)
+        let original = try JSONDecoder().decode(CombatTraitTriggers.self, from: data)
+        var edited = original
+        edited.bonusManaOnTurns.append(3)
+        edited.blockPerTurn = 0
+        #expect(original.populatedFields == [.blockPerTurn])
+        #expect(edited.populatedFields == [.bonusManaOnTurns])
+        #expect(try JSONDecoder().decode(CombatTraitTriggers.self, from: JSONEncoder().encode(edited)) == edited)
+
+        var unique = try JSONDecoder().decode(CombatTraitTriggers.self, from: data)
+        unique.merge(CombatTraitTriggers {
+            $0.goldPerTurn = 4
+            $0.bonusManaOnTurns = [2]
+        })
+        #expect(try JSONDecoder().decode(CombatTraitTriggers.self, from: JSONEncoder().encode(unique)) == unique)
+    }
+
     @Test func `legacy flat trigger payloads preserve mixed families across reload`() throws {
         let data = Data(#"{"blockPerTurn":2,"goldDoubledWhileFullHealth":true,"burnProcsBleedChancePercent":0.2,"futureField":9}"#.utf8)
         let expected = CombatTraitTriggers {

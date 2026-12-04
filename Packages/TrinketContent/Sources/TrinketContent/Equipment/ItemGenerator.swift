@@ -121,25 +121,25 @@ public struct ItemGenerator: Sendable {
         guard count > 0, !definitions.isEmpty else { return [] }
         var totalWeight = 0
         let hasPartyBias = !partyBias.isEmpty
-        var pool = definitions.map { definition in
+        var weights = definitions.map { definition in
             let baseWeight = adjustedWeight(for: definition, keywordBias: keywordBias)
             let weight = hasPartyBias && baseWeight > 0 ? baseWeight * partyBias.affixWeight(for: definition.keywords) : baseWeight
             totalWeight += weight
-            return (definition: definition, weight: weight)
+            return weight
         }
         var selected: [ItemAffixDefinition] = []
 
         while selected.count < count, totalWeight > 0 {
             guard let selectedIndex = WeightedLootSelection.index(
-                in: pool, totalWeight: totalWeight, weight: { $0.weight }, using: &randomNumberGenerator,
+                in: weights, totalWeight: totalWeight, weight: { $0 }, using: &randomNumberGenerator,
             ) else {
                 // All remaining weights are zero; return the partial selection
                 // instead of trapping the live reward.
                 break
             }
-            let candidate = pool.remove(at: selectedIndex)
-            totalWeight -= candidate.weight
-            selected.append(candidate.definition)
+            totalWeight -= weights[selectedIndex]
+            weights[selectedIndex] = 0
+            selected.append(definitions[selectedIndex])
         }
 
         return selected
