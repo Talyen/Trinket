@@ -84,6 +84,8 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
     }
 
     func testLabyrinthBossContinueOpensAUsableNextFloor() throws {
+        // The hosted journey has completed both floor selections after the default five-minute allowance.
+        executionTimeAllowance = 420
         launchApp(arguments: TestLaunchArg.replacingBattleTickInterval("0.01", in: TestLaunchArg.allForTab("play"))
             + ["-performance-labyrinth-node", "boss", "-performance-strong-party"])
         play.openExplore()
