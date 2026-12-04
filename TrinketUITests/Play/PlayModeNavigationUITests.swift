@@ -84,25 +84,23 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
     }
 
     func testLabyrinthBossContinueOpensAUsableNextFloor() throws {
-        // The hosted journey has completed both floor selections after the default five-minute allowance.
-        executionTimeAllowance = 420
-        launchApp(arguments: TestLaunchArg.replacingBattleTickInterval("0.01", in: TestLaunchArg.allForTab("play"))
+        launchApp(arguments: TestLaunchArg.replacingBattleTickInterval("0.01", in: TestLaunchArg.allForScreen("labyrinth-map"))
             + ["-performance-labyrinth-node", "boss", "-performance-strong-party"])
-        play.openExplore()
-        tapButtonAfterScroll(AccessibilityID.Play.labyrinthModeCard)
         if button(AccessibilityID.Play.labyrinthEnter).exists {
             tapButton(AccessibilityID.Play.labyrinthEnter)
         }
-        assertExists(AccessibilityID.Play.labyrinthMap)
-        let boss = app.descendants(matching: .any).matching(NSPredicate(
+        let map = app.scrollViews[AccessibilityID.Play.labyrinthMap]
+        assertExists(map)
+        // The boss is at the far end of the seeded floor. Scroll before querying offscreen nodes.
+        map.swipeUp()
+        let boss = map.otherElements.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label == %@",
             AccessibilityID.Play.labyrinthNode(""), "Boss",
         )).firstMatch
         reveal(boss)
+        let nodeID = String(boss.identifier.dropFirst(AccessibilityID.Play.labyrinthNode("").count))
         tapWhenReady(boss)
-        let action = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH %@", AccessibilityID.Play.labyrinthInspectorAction(""))).firstMatch
-        tapWhenReady(action)
+        tapButton(AccessibilityID.Play.labyrinthInspectorAction(nodeID))
         battle.autoBattleToggle.trinketTapWhenReady(timeout: Self.deepLinkTimeout)
         assertExists(AccessibilityID.Battle.victory, timeout: 60)
         tapButtonAfterScroll(AccessibilityID.Battle.continueButton)
