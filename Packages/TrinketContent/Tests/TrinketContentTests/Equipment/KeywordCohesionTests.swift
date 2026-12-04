@@ -3,7 +3,7 @@ import TrinketCore
 @testable import TrinketContent
 
 struct KeywordCohesionTests {
-    @Test func `mechanics name their keywords or general attack scope`() throws {
+    @Test func `mechanics name their keywords or attack scope`() throws {
         var missing: [String] = []
         for ability in AbilityCatalog.all where Keyword.referenced(in: ability.summary).isEmpty {
             missing.append("ability:\(ability.id)")
@@ -23,14 +23,16 @@ struct KeywordCohesionTests {
             }
         }
         for definition in GameContent.itemAffixDefinitions {
-            // Damage-agnostic attack rules do not name a single damage-type keyword.
-            if Keyword.referenced(in: definition.basic.description).isEmpty,
-               !definition.basic.description.lowercased().contains("attack") {
-                missing.append("affix-basic:\(definition.id)")
-            }
-            if Keyword.referenced(in: definition.astral.description).isEmpty,
-               !definition.astral.description.lowercased().contains("attack") {
-                missing.append("affix-astral:\(definition.id)")
+            for rarity in [Rarity.basic, .astral] {
+                let power = definition.power(for: rarity)
+                let label = "affix-\(rarity.rawValue):\(definition.id)"
+                if definition.id == "packhunters_fletching" {
+                    #expect(power.triggers.rangedPartnerAttackBonus > 0, "\(label)")
+                    #expect(power.description.contains("Archery cards"), "\(label)")
+                } else if Keyword.referenced(in: power.description).isEmpty,
+                          !power.description.lowercased().contains("attack") {
+                    missing.append(label)
+                }
             }
         }
         for item in GameContent.uniqueItems {
