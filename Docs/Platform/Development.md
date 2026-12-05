@@ -149,8 +149,9 @@ It refuses unmerged/dirty tasks, locked worktrees, submodules, unsafe registrati
 foreign processes using the checkout, and unavailable process/open-file inventories.
 Integration and cleanup run Git with its monitor and automatic maintenance off.
 Cleanup stops Git's verified monitors for this checkout and waits up to two
-minutes for other Git processes (maintenance, or status polling by an agent app
-working in the checkout) to exit, then repeats the open-file check.
+minutes for Git's own maintenance (`gc`, `repack`, `maintenance run`) to exit,
+then repeats the open-file check. Processes in the command's own process group,
+such as `tail` in `integrate | tail`, do not count as foreign.
 It can run after main advances or while primary files are dirty. A cleanup failure
 does not roll back landing; inspect the reported path and retry cleanup.
 

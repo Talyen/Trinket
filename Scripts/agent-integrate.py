@@ -319,19 +319,20 @@ def stop_checkout_fsmonitor(source: Path, pid: int) -> bool:
 
 
 def foreign_checkout_users(source: Path) -> set[int]:
-    """Processes other than this command's ancestors with files open in the checkout."""
+    """Processes outside this command (its ancestors and process group) using the checkout."""
     try:
-        processes = subprocess.run(['ps', '-axo', 'pid=,ppid='], capture_output=True, text=True, timeout=10)
+        processes = subprocess.run(['ps', '-axo', 'pid=,ppid=,pgid='], capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError) as error:
         raise RuntimeError('Process inventory unavailable; checkout retained') from error
     if processes.returncode:
         raise RuntimeError('Process inventory unavailable; checkout retained')
-    parents = {}
+    parents, groups = {}, {}
     for line in processes.stdout.splitlines():
         fields = line.split()
-        if len(fields) != 2 or not all(field.isdigit() for field in fields):
+        if len(fields) != 3 or not all(field.isdigit() for field in fields):
             raise RuntimeError('Process inventory is incomplete; checkout retained')
         parents[int(fields[0])] = int(fields[1])
+        groups[int(fields[0])] = int(fields[2])
     ancestors = set()
     pid = os.getpid()
     while pid > 0 and pid not in ancestors:
@@ -354,14 +355,18 @@ def foreign_checkout_users(source: Path) -> set[int]:
         if not line.startswith('p') or not line[1:].isdigit():
             raise RuntimeError('Open-file inventory is incomplete; checkout retained')
         users.add(int(line[1:]))
-    return users - ancestors
+    # Pipeline siblings (e.g. `integrate | tail`) share this command's process group.
+    group = groups.get(os.getpid(), 0)
+    return {user for user in users - ancestors if group <= 1 or groups.get(user) != group}
 
 
-# Git processes in a task checkout are short-lived: maintenance started by a
-# landing commit, or status/diff polling by the agent app whose working directory
-# is the checkout. Waiting for them is safe; any other process keeps the checkout.
-GIT_COMMAND = re.compile(r'(?:^|/)git(?:-\S+)?(?:\s|$)')
-GIT_WAIT_SECONDS = 120
+# Git's own background maintenance can start inside a task checkout (for example
+# after a landing commit). It works on the shared object store, so waiting for it
+# is safe; any other process keeps the checkout.
+GIT_MAINTENANCE_COMMAND = re.compile(
+    r'(?:^|/)git(?:-\S+)? (?:maintenance run|gc|repack|pack-objects|prune(?:-packed)?|commit-graph write'
+    r'|multi-pack-index (?:write|repack|expire))(?:\s|$)')
+MAINTENANCE_WAIT_SECONDS = 120
 
 
 def process_command(pid: int) -> str | None:
@@ -371,8 +376,8 @@ def process_command(pid: int) -> str | None:
 
 
 def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True,
-                             wait_seconds: float = GIT_WAIT_SECONDS) -> None:
-    """Allow this command's ancestors and short-lived Git processes; preserve foreign users."""
+                             wait_seconds: float = MAINTENANCE_WAIT_SECONDS) -> None:
+    """Allow this command's own processes and Git's background work; preserve foreign users."""
     deadline = time.monotonic() + wait_seconds
     while True:
         foreign = foreign_checkout_users(source)
@@ -393,7 +398,7 @@ def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True,
             commands = ['unknown']
         # A missing command means the process exited after the open-file inventory.
         if (time.monotonic() < deadline
-                and all(command is None or GIT_COMMAND.search(command) for command in commands)):
+                and all(command is None or GIT_MAINTENANCE_COMMAND.search(command) for command in commands)):
             time.sleep(2)
             continue
         raise RuntimeError(f'Checkout has active processes {sorted(foreign)}; checkout retained')

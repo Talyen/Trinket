@@ -459,7 +459,9 @@ sys.exit(bool(failures))
         module = load_script('agent_integrate_open_files_test', 'agent-integrate.py')
         own = os.getpid()
         parent = os.getppid()
-        processes = subprocess.CompletedProcess([], 0, f'{own} {parent}\n{parent} 0\n', '')
+        group = os.getpgid(0)
+        processes = subprocess.CompletedProcess(
+            [], 0, f'{own} {parent} {group}\n{parent} 0 {group}\n777777 1 {group}\n999999 1 {group + 1}\n', '')
         for opened in (subprocess.CompletedProcess([], 0, 'p999999\n', ''),
                        subprocess.CompletedProcess([], 2, '', 'inspection denied'),
                        subprocess.CompletedProcess([], 1, 'p999999\n', '')):
@@ -475,8 +477,12 @@ sys.exit(bool(failures))
         with mock.patch.object(module.subprocess, 'run', side_effect=[
                 processes, subprocess.CompletedProcess([], 0, f'p{own}\np{parent}\n', '')]):
             module.ensure_checkout_inactive(self.root)
+        # A pipeline sibling such as `integrate | tail` shares this command's process group.
+        with mock.patch.object(module.subprocess, 'run', side_effect=[
+                processes, subprocess.CompletedProcess([], 0, f'p{own}\np777777\n', '')]):
+            module.ensure_checkout_inactive(self.root)
 
-    def test_cleanup_waits_for_short_lived_git_and_stops_every_checkout_monitor(self) -> None:
+    def test_cleanup_waits_for_git_maintenance_and_stops_every_checkout_monitor(self) -> None:
         module = load_script('agent_integrate_background_git_test', 'agent-integrate.py')
         stopped = []
         def stop(_source, pid):
@@ -495,13 +501,6 @@ sys.exit(bool(failures))
              mock.patch.object(module.time, 'sleep'):
             with self.assertRaisesRegex(RuntimeError, 'active processes'):
                 module.ensure_checkout_inactive(self.root, wait_seconds=0)
-        with mock.patch.object(module, 'foreign_checkout_users', side_effect=[{14}, set()]), \
-             mock.patch.object(module, 'stop_checkout_fsmonitor', return_value=False), \
-             mock.patch.object(module, 'process_command', return_value='git --no-optional-locks status --porcelain'), \
-             mock.patch.object(module.time, 'sleep') as sleep:
-            module.ensure_checkout_inactive(self.root)
-        self.assertEqual(sleep.call_count, 1)
-        self.assertIsNone(module.GIT_COMMAND.search('/usr/bin/legit-tool run'))
 
     def test_git_background_work_is_disabled_without_dropping_existing_config(self) -> None:
         module = load_script('agent_integrate_git_config_test', 'agent-integrate.py')
