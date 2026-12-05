@@ -308,7 +308,7 @@ replay the bridge's live items using original timestamps and cached rasters.
 ### Verification gap
 
 Package and UI checks cannot establish visual feel. Use managed interactive
-inspection, including the [native device-interaction skill](../../.agents/skills/device-interaction/SKILL.md)
+inspection, including the [ios-simulator](../../.agents/skills/ios-simulator/SKILL.md) `native` session
 when Computer Use cannot inspect Device Hub. The debug Game Feel preview offers
 fixed busy samples with a held feedback clock for layout inspection; held samples
 do not establish live pacing, physical audio balance, or haptic quality.

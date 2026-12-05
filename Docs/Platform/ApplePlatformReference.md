@@ -159,7 +159,9 @@ Two SwiftUI skills incorporate Apple's Xcode guidance:
 - [swiftui-whats-new-27](../../.agents/skills/swiftui-whats-new-27/SKILL.md): SDK 27
   migration diagnostics, new APIs, and their availability.
 
-The reference snapshot was exported from **Xcode 27.0, build 27A266a**.
+The reference snapshot was exported from **Xcode 27.0, build 27A266a**, and
+compared on 2026-12-05 against Xcode 27.1 (`27A9275`), whose export has no
+content changes for these skills.
 Entrypoints and implementation references
 are adapted for Trinket: local guidance distinguishes useful defaults from hard
 invariants and removes repetitive examples. These are maintained adaptations,
@@ -175,7 +177,7 @@ only the two selected skills while preserving local adaptations, then
 update the snapshot version here; do not export directly over `.agents/skills/`.
 Validate skill frontmatter, local links, and the scoped documentation handoff.
 
-The [device-interaction skill](../../.agents/skills/device-interaction/SKILL.md#apple-source)
+The [ios-device skill](../../.agents/skills/ios-device/SKILL.md#apple-source)
 owns a separate Apple snapshot, tool mapping, and refresh procedure for native
 device inspection. Its export date and repository adaptation are independent of
 the SwiftUI references above.

@@ -98,7 +98,7 @@ otherwise let `--isolate` acquire a slot. Launch-only runs release their lease o
 The controller owns one native Xcode session for its leased simulator and its own
 bridge process. It never closes foreign workspaces or sessions. Physical devices
 and externally owned native sessions use the
-[device-interaction skill](../../.agents/skills/device-interaction/SKILL.md) directly.
+[ios-device skill](../../.agents/skills/ios-device/SKILL.md#native-device-interaction) directly.
 A full pool means another run owns the capacity; host memory pressure may also
 require deferring another inspection or build.
 

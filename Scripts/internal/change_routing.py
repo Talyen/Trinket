@@ -25,10 +25,13 @@ def normalize_paths(paths: list[str], root: Path = ROOT) -> list[str]:
     for raw in paths:
         if not raw or any(char in raw for char in '\n\r\0'):
             raise ValueError('--paths requires non-empty single-line paths')
-        path = (root / raw).resolve()
+        lexical = Path(os.path.normpath(root / raw))
+        # A tracked symlink is one repository entry; resolve its parent, not its target.
+        link = lexical.is_symlink()
+        path = lexical.parent.resolve() / lexical.name if link else lexical.resolve()
         if not path.is_relative_to(root.resolve()):
             raise ValueError(f'--paths must stay within the repository: {raw}')
-        if path.is_dir():
+        if not link and path.is_dir():
             raise ValueError(f'--paths requires individual files, not directories: {raw}')
         normalized.append(path.relative_to(root.resolve()).as_posix())
     return sorted(set(normalized))

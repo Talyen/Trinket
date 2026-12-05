@@ -1,20 +1,23 @@
 ---
 name: ios-device
-description: Build, install, debug, or profile Trinket on a physical iOS device. Use for real iPhone or iPad deployment, hardware diagnostics, and Instruments performance measurements over USB or Wi-Fi.
+description: Build, install, inspect, operate, debug, or profile Trinket on a physical iOS device, including native Xcode device-interaction sessions and Instruments measurements over USB or Wi-Fi. Use for real iPhone or iPad work; simulator work uses ios-simulator.
 ---
 
-# Physical device deployment and profiling
+# Physical device deployment, inspection, and profiling
 
 See [Verification](../../../Docs/Platform/Verification.md#confidence-ladder) for
 local authorization and host admission. Wrap the outer build/install or
 profiling command once with `heavy_lane.py` (nested builds reuse that
 admission), replacing `<thread-id>` with this chat's identifier.
 
+For simulator deployments and inspection, use
+[ios-simulator](../ios-simulator/SKILL.md): its controller owns the native
+session for a leased simulator, so don't open a second one from chat tools.
+
 ## Build and install
 
-Select the physical device explicitly under
-[device-interaction](../device-interaction/SKILL.md#session-ownership), then
-run:
+Select the physical device explicitly under [Session ownership](#session-ownership),
+then run:
 
 ```bash
 python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
@@ -32,6 +35,55 @@ paired with this Mac, with Developer Mode enabled. `DEVELOPMENT_TEAM` in
 app is already installed, you can inspect device evidence first and only rebuild
 when needed.
 
+## Native device interaction
+
+Use Xcode's native device tools when an inspection needs screenshots, the
+accessibility hierarchy, or device input. The
+[input reference](references/apple-device-interaction.md) covers hierarchy
+format and event syntax.
+
+### Session ownership
+
+- **Target explicitly**: select the device by name or identifier, never a
+  default destination. An externally owned simulator session follows the same
+  rule with its exact UDID under
+  [Simulator operations](../../../Docs/Platform/SimulatorOperations.md#inspection-lease-and-capture).
+- **Choose the right session tool**: inspect current tool metadata, then use
+  `DeviceInteractionStartSession` for an already-installed app or
+  `DeviceInteractionStartWorkspaceSession` when a workspace build/install is
+  needed.
+- **Per-run overrides**: for workspace launches, prefer `commandLineArguments`
+  and `environmentVariables` over scheme edits (omit them to keep scheme
+  defaults, or include `$(inherited)` when appending).
+- **Clean up**: end the session with `DeviceInteractionEndSession` before
+  finishing, including on errors, because the native runtime is expensive to
+  leave open.
+
+### Capture and input
+
+Current Xcode exposes `DeviceInteractionSynthesize` (taking
+`interactSessionKey`); check its tool metadata for supported events and
+coordinate constraints.
+
+Capture before acting so you have the current screenshot and hierarchy
+`hitPoint` coordinates, then observe again after input to confirm the result.
+When reporting findings, include the device/build identity, what you exercised,
+and any limits (for example, screenshots verify layout rather than animation
+feel, haptics, or hardware performance). If native tools aren't available, note
+the missing prerequisite.
+
+### Apple source
+
+The input reference is adapted from Apple's Xcode 27.0 export, build `27A266a`,
+obtained on 2026-10-02 with `xcrun agent plugin path --plugin-format codex`,
+and compared on 2026-12-05 against Xcode 27.1 (`27A9275`), whose export is unchanged.
+The original export is retained in Git history at `cef5dd21c` under
+`.agents/skills/device-interaction/references/`. Its subagent-only workflow,
+default-destination selection and non-iOS examples are excluded from the
+operational adaptation. On an Xcode update, export to a temporary location,
+compare relevant event semantics, and refresh this section and the reference
+without replacing Trinket's session safeguards.
+
 ## CPU and hitch profiling
 
 For physical-device CPU and hitch measurements, prefer the repository's
@@ -47,5 +99,3 @@ python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
 See the [physical-device profiling workflow](../../../Docs/Platform/PerformanceInvestigationPlaybook.md#physical-device-profiling-over-wi-fi)
 for installed-app reuse, existing Release builds, symbol preparation, trace
 validation, and connection troubleshooting.
-
-For simulator deployments, use [ios-simulator](../ios-simulator/SKILL.md).

@@ -27,8 +27,8 @@ Once `Inspection ready` prints, send commands to that same terminal's stdin:
   UDID, and capture its screenshot and hierarchy (the controller retains the
   session key).
 - `event <command>\n`: send an Xcode interaction command on that session and
-  capture the result (see [device-interaction](../device-interaction/SKILL.md)
-  and its input reference for syntax).
+  capture the result (see the
+  [input reference](../ios-device/references/apple-device-interaction.md) for syntax).
 - `stop\n`: close the native session and release the lease cleanly.
 
 ## Safeguards and interaction tips

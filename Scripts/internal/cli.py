@@ -233,12 +233,15 @@ def validate_repo_paths(paths: list[str], root: Path = ROOT) -> list[str]:
         candidate = Path(raw)
         if ".." in candidate.parts:
             raise ValueError("--paths requires repository-relative files")
-        resolved = candidate.resolve() if candidate.is_absolute() else (root / candidate).resolve()
+        lexical = candidate if candidate.is_absolute() else root / candidate
+        # A tracked symlink is one repository entry; resolve its parent, not its target.
+        link = lexical.is_symlink()
+        resolved = lexical.parent.resolve() / lexical.name if link else lexical.resolve()
         try:
             resolved.relative_to(resolved_root)
         except ValueError:
             raise ValueError(f"--paths requires individual files inside the repository: {raw}") from None
-        if resolved.is_dir():
+        if not link and resolved.is_dir():
             raise ValueError(f"--paths requires individual files inside the repository: {raw}")
         validated.append(raw)
     return validated
