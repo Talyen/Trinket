@@ -357,13 +357,11 @@ def foreign_checkout_users(source: Path) -> set[int]:
     return users - ancestors
 
 
-# Git's own background maintenance can start inside a task checkout (for example
-# after a landing commit). It works on the shared object store, so waiting for it
-# is safe; any other process keeps the checkout.
-GIT_MAINTENANCE_COMMAND = re.compile(
-    r'(?:^|/)git(?:-\S+)? (?:maintenance run|gc|repack|pack-objects|prune(?:-packed)?|commit-graph write'
-    r'|multi-pack-index (?:write|repack|expire))(?:\s|$)')
-MAINTENANCE_WAIT_SECONDS = 120
+# Git processes in a task checkout are short-lived: maintenance started by a
+# landing commit, or status/diff polling by the agent app whose working directory
+# is the checkout. Waiting for them is safe; any other process keeps the checkout.
+GIT_COMMAND = re.compile(r'(?:^|/)git(?:-\S+)?(?:\s|$)')
+GIT_WAIT_SECONDS = 120
 
 
 def process_command(pid: int) -> str | None:
@@ -373,8 +371,8 @@ def process_command(pid: int) -> str | None:
 
 
 def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True,
-                             wait_seconds: float = MAINTENANCE_WAIT_SECONDS) -> None:
-    """Allow this command's ancestors and Git's own background work; preserve foreign users."""
+                             wait_seconds: float = GIT_WAIT_SECONDS) -> None:
+    """Allow this command's ancestors and short-lived Git processes; preserve foreign users."""
     deadline = time.monotonic() + wait_seconds
     while True:
         foreign = foreign_checkout_users(source)
@@ -395,7 +393,7 @@ def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True,
             commands = ['unknown']
         # A missing command means the process exited after the open-file inventory.
         if (time.monotonic() < deadline
-                and all(command is None or GIT_MAINTENANCE_COMMAND.search(command) for command in commands)):
+                and all(command is None or GIT_COMMAND.search(command) for command in commands)):
             time.sleep(2)
             continue
         raise RuntimeError(f'Checkout has active processes {sorted(foreign)}; checkout retained')
