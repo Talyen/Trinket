@@ -318,8 +318,8 @@ def stop_checkout_fsmonitor(source: Path, pid: int) -> bool:
     return stopped.returncode == 0
 
 
-def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True) -> None:
-    """Allow this command's ancestors, but preserve foreign users of the checkout."""
+def foreign_checkout_users(source: Path) -> set[int]:
+    """Processes other than this command's ancestors with files open in the checkout."""
     try:
         processes = subprocess.run(['ps', '-axo', 'pid=,ppid='], capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError) as error:
@@ -354,15 +354,61 @@ def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True) -> None
         if not line.startswith('p') or not line[1:].isdigit():
             raise RuntimeError('Open-file inventory is incomplete; checkout retained')
         users.add(int(line[1:]))
-    foreign = users - ancestors
-    if foreign:
-        if stop_monitor and len(foreign) == 1:
-            try:
-                if stop_checkout_fsmonitor(source, next(iter(foreign))):
-                    return ensure_checkout_inactive(source, stop_monitor=False)
-            except (OSError, subprocess.SubprocessError):
-                pass
+    return users - ancestors
+
+
+# Git's own background maintenance can start inside a task checkout (for example
+# after a landing commit). It works on the shared object store, so waiting for it
+# is safe; any other process keeps the checkout.
+GIT_MAINTENANCE_COMMAND = re.compile(
+    r'(?:^|/)git(?:-\S+)? (?:maintenance run|gc|repack|pack-objects|prune(?:-packed)?|commit-graph write'
+    r'|multi-pack-index (?:write|repack|expire))(?:\s|$)')
+MAINTENANCE_WAIT_SECONDS = 120
+
+
+def process_command(pid: int) -> str | None:
+    result = subprocess.run(['ps', '-p', str(pid), '-o', 'command='], cwd='/',
+                            capture_output=True, text=True, timeout=10)
+    return (result.stdout.strip() or None) if result.returncode == 0 else None
+
+
+def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True,
+                             wait_seconds: float = MAINTENANCE_WAIT_SECONDS) -> None:
+    """Allow this command's ancestors and Git's own background work; preserve foreign users."""
+    deadline = time.monotonic() + wait_seconds
+    while True:
+        foreign = foreign_checkout_users(source)
+        if not foreign:
+            return
+        if stop_monitor:
+            stopped = False
+            for pid in sorted(foreign):
+                try:
+                    stopped = stop_checkout_fsmonitor(source, pid) or stopped
+                except (OSError, subprocess.SubprocessError):
+                    pass
+            if stopped and time.monotonic() < deadline:
+                continue
+        try:
+            commands = [process_command(pid) for pid in sorted(foreign)]
+        except (OSError, subprocess.SubprocessError):
+            commands = ['unknown']
+        # A missing command means the process exited after the open-file inventory.
+        if (time.monotonic() < deadline
+                and all(command is None or GIT_MAINTENANCE_COMMAND.search(command) for command in commands)):
+            time.sleep(2)
+            continue
         raise RuntimeError(f'Checkout has active processes {sorted(foreign)}; checkout retained')
+
+
+def disable_git_background_work() -> None:
+    """Keep Git from starting monitors or maintenance in checkouts this command may remove."""
+    count = int(os.environ.get('GIT_CONFIG_COUNT') or 0)
+    for key, value in (('core.fsmonitor', 'false'), ('maintenance.auto', 'false'), ('gc.auto', '0')):
+        os.environ[f'GIT_CONFIG_KEY_{count}'] = key
+        os.environ[f'GIT_CONFIG_VALUE_{count}'] = value
+        count += 1
+    os.environ['GIT_CONFIG_COUNT'] = str(count)
 
 
 def record_checkout_state(source: Path, branch: str, head: str, state: str, reason: str) -> None:
@@ -404,6 +450,14 @@ def cleanup(source: Path) -> None:
     """Retry only cleanup, including after main advances beyond the landed task."""
     common, target = checkout_context(source)
     with integration_lock(common):
+        cleanup_locked(source, target)
+
+
+def remove_task_checkout(source: Path) -> None:
+    """Clean up a finished task from the primary checkout, as automatic cleanup would."""
+    common, target = checkout_context(source)
+    with integration_lock(common):
+        automatic_cleanup_guard(source, target)
         cleanup_locked(source, target)
 
 
@@ -709,6 +763,7 @@ def integrate(source: Path, *, reviewed_main: str | None = None, keep_plan: bool
 
 if __name__ == "__main__":
     try:
+        disable_git_background_work()
         source = Path(__file__).resolve().parents[1]
         if sys.argv[1:] == ['--expire-routine-evidence']:
             from internal.diagnostic_retention import archived
@@ -728,6 +783,8 @@ if __name__ == "__main__":
                 print(evidence_directory(source))
         elif sys.argv[1:] == ['--cleanup']:
             cleanup(source)
+        elif sys.argv[1:2] == ['--remove'] and len(sys.argv) == 3:
+            remove_task_checkout(Path(os.path.abspath(sys.argv[2])))
         else:
             import argparse
             parser = argparse.ArgumentParser(description='Land reviewed task work and clean the finished checkout.')

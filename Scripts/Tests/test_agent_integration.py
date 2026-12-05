@@ -464,7 +464,8 @@ sys.exit(bool(failures))
                        subprocess.CompletedProcess([], 2, '', 'inspection denied'),
                        subprocess.CompletedProcess([], 1, 'p999999\n', '')):
             with mock.patch.object(module.subprocess, 'run', side_effect=[processes, opened]), \
-                 mock.patch.object(module, 'stop_checkout_fsmonitor', return_value=False):
+                 mock.patch.object(module, 'stop_checkout_fsmonitor', return_value=False), \
+                 mock.patch.object(module, 'process_command', return_value='/usr/bin/vim notes'):
                 with self.assertRaises(RuntimeError):
                     module.ensure_checkout_inactive(self.root)
         with mock.patch.object(module.subprocess, 'run', side_effect=[
@@ -474,6 +475,60 @@ sys.exit(bool(failures))
         with mock.patch.object(module.subprocess, 'run', side_effect=[
                 processes, subprocess.CompletedProcess([], 0, f'p{own}\np{parent}\n', '')]):
             module.ensure_checkout_inactive(self.root)
+
+    def test_cleanup_waits_for_git_maintenance_and_stops_every_checkout_monitor(self) -> None:
+        module = load_script('agent_integrate_background_git_test', 'agent-integrate.py')
+        stopped = []
+        def stop(_source, pid):
+            stopped.append(pid)
+            return pid in (11, 12)
+        with mock.patch.object(module, 'foreign_checkout_users', side_effect=[{11, 12, 13}, {13}, {13}, set()]), \
+             mock.patch.object(module, 'stop_checkout_fsmonitor', side_effect=stop), \
+             mock.patch.object(module, 'process_command', return_value='/usr/bin/git repack -d -l --geometric=2'), \
+             mock.patch.object(module.time, 'sleep') as sleep:
+            module.ensure_checkout_inactive(self.root)
+        self.assertEqual(stopped[:3], [11, 12, 13])
+        self.assertEqual(sleep.call_count, 2)
+        with mock.patch.object(module, 'foreign_checkout_users', return_value={13}), \
+             mock.patch.object(module, 'stop_checkout_fsmonitor', return_value=False), \
+             mock.patch.object(module, 'process_command', return_value='/usr/bin/git maintenance run --auto'), \
+             mock.patch.object(module.time, 'sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'active processes'):
+                module.ensure_checkout_inactive(self.root, wait_seconds=0)
+
+    def test_git_background_work_is_disabled_without_dropping_existing_config(self) -> None:
+        module = load_script('agent_integrate_git_config_test', 'agent-integrate.py')
+        with mock.patch.dict(os.environ, {'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'user.name',
+                                          'GIT_CONFIG_VALUE_0': 'Fixture'}):
+            module.disable_git_background_work()
+            self.assertEqual(os.environ['GIT_CONFIG_COUNT'], '4')
+            self.assertEqual(os.environ['GIT_CONFIG_KEY_0'], 'user.name')
+            settings = {os.environ[f'GIT_CONFIG_KEY_{i}']: os.environ[f'GIT_CONFIG_VALUE_{i}'] for i in range(1, 4)}
+        self.assertEqual(settings, {'core.fsmonitor': 'false', 'maintenance.auto': 'false', 'gc.auto': '0'})
+
+    def test_primary_remove_preserves_deliverables_then_removes_finished_task(self) -> None:
+        task = self.task('remove-evidence')
+        result = self.helper(task, 'integrate', '--keep-worktree')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        (task / '.DerivedData/Deliverables').mkdir(parents=True, exist_ok=True)
+        (task / '.DerivedData/Deliverables/report.json').write_text('{"ok": true}')
+        result = self.helper(self.root, 'remove', '--task', 'remove-evidence')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertFalse(task.exists())
+        evidence = self.root / '.git/trinket-evidence/codex/remove-evidence'
+        self.assertEqual(next(evidence.glob('*/files/.DerivedData/Deliverables/report.json')).read_text(),
+                         '{"ok": true}')
+        self.git(self.root, 'show-ref', '--verify', 'refs/heads/codex/remove-evidence')
+
+    def test_primary_remove_keeps_unclassified_ignored_work(self) -> None:
+        task = self.task('remove-unfinished')
+        result = self.helper(task, 'integrate', '--keep-worktree')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        (task / 'ignored').write_text('unique unfinished work')
+        result = self.helper(self.root, 'remove', '--task', 'remove-unfinished')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Unclassified ignored file retained', result.stdout + result.stderr)
+        self.assertEqual((task / 'ignored').read_text(), 'unique unfinished work')
 
     def test_automatic_cleanup_accepts_only_verified_tool_duplicates(self) -> None:
         module = load_script('agent_integrate_tool_guard_test', 'agent-integrate.py')

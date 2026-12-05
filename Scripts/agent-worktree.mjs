@@ -107,11 +107,17 @@ try {
         if (!registered || !registered.includes(`branch refs/heads/${branch}`)) throw new Error(`Refusing unregistered or unexpected worktree: ${destination}`);
         if (source === path.resolve(destination)) throw new Error("Run remove from the primary checkout after leaving the task worktree");
         if (git(["status", "--porcelain", "--untracked-files=all"], destination)) throw new Error("Dirty worktree preserved; commit and integrate task work first");
-        if (git(["ls-files", "--others", "--ignored", "--exclude-standard"], destination)) throw new Error("Ignored files preserved; archive needed assets/outputs before cleanup");
         git(["merge-base", "--is-ancestor", branch, "main"], primary);
-        console.log(git(["worktree", "remove", destination], primary));
-        // Retain the merged branch as a recovery pointer; no forced deletion.
-        console.log(`Removed ${destination}; retained ${branch} for recovery.`);
+        if (git(["ls-files", "--others", "--ignored", "--exclude-standard"], destination)) {
+          // Ignored files: use the automatic-cleanup path, which preserves deliverables
+          // as evidence and refuses ignored files it cannot classify.
+          const cleanup = spawnSync("python3", [path.join(source, "Scripts/agent-integrate.py"), "--remove", destination], { cwd: primary, stdio: "inherit" });
+          if (cleanup.status !== 0) throw new Error(`Task checkout retained: ${destination}`);
+        } else {
+          console.log(git(["worktree", "remove", destination], primary));
+          // Retain the merged branch as a recovery pointer; no forced deletion.
+          console.log(`Removed ${destination}; retained ${branch} for recovery.`);
+        }
       }
     }
   }

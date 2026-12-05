@@ -147,8 +147,10 @@ deliverables again and removes only this clean, registered, integrated task work
 including ignored outputs; it retains the branch and never changes primary main.
 It refuses unmerged/dirty tasks, locked worktrees, submodules, unsafe registrations,
 foreign processes using the checkout, and unavailable process/open-file inventories.
-When the only remaining user is Git's verified monitor for this checkout, cleanup
-stops that monitor through Git and repeats the open-file check.
+Integration and cleanup run Git with its monitor and automatic maintenance off.
+Cleanup stops Git's verified monitors for this checkout and waits up to two
+minutes for Git's own maintenance (`gc`, `repack`, `maintenance run`) to exit,
+then repeats the open-file check.
 It can run after main advances or while primary files are dirty. A cleanup failure
 does not roll back landing; inspect the reported path and retry cleanup.
 
@@ -158,8 +160,9 @@ copy. Failed unregistration restores the checkout. `CODEX_WORKTREE_ARCHIVE_ROOT`
 can select another external staging directory; cross-filesystem moves fail without
 deleting the source. `recovery.json` identifies the original checkout, branch and
 commit. Recover tracked work with `git worktree add <path> <branch>`; ignored files
-are permanently deleted by successful cleanup. Legacy `remove --task <slug>` from
-primary remains supported and refuses ignored files as well as dirty/unmerged work.
+are permanently deleted by successful cleanup. `remove --task <slug>` from primary
+refuses dirty/unmerged work. With ignored files present it applies the automatic
+cleanup guard, preserves deliverables, and removes the checkout as `cleanup` does.
 
 ## Local hooks and push discipline
 
