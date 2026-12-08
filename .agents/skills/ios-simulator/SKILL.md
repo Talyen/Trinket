@@ -9,7 +9,7 @@ For interactive inspection, start the managed launcher in a persistent terminal
 and keep its session alive:
 
 ```bash
-python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
+python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
   --owner '<thread-id>' --wait 900 --timeout 300 -- \
   ./Scripts/run-simulator.sh --isolate --inspect
 ```

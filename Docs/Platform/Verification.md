@@ -53,7 +53,7 @@ handoff or another wrapper. Use `--wait 900 --timeout 300` by default. For an
 essential physical-device build or performance investigation, a justified limit up to 900 seconds is allowed;
 investigate a timeout before extending it. Run heavy evidence before acquiring the
 integration lock. The shared host policy at
-`/Users/ryanmcintire/Developer/.coordination/README.md` owns admission and recovery.
+`~/Developer/.coordination/README.md` owns admission and recovery.
 
 Local `build.sh`, compiled `test.sh`, `test-package.sh`, and managed
 `run-simulator.sh --isolate` also automatically enter the helper before allocating
@@ -206,7 +206,7 @@ isolated checkout and managed simulator lease. Set `TRINKET_ALLOW_HEAVY_LOCAL=1`
 only on that command; the flag does not grant broader authorization. For example:
 
 ```sh
-python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
+python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
   --owner "$CODEX_THREAD_ID" --wait 900 --timeout 300 -- \
   env TRINKET_ALLOW_HEAVY_LOCAL=1 TRINKET_ISOLATE=1 \
   TRINKET_PACKAGE_TEST_JOBS=1 TRINKET_SERIAL_TESTS=1 \

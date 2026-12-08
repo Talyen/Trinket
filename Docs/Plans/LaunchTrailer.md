@@ -40,11 +40,11 @@ The packaged Debug build accepts the Spire and two roster IDs through `-boss-cap
 Use the paired physical iPhone and keep the recorder running through the seven app launches. Cut the launches, approval UI and transitions between encounters from the picture.
 
 ~~~sh
-python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
+python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
   --owner "$THREAD_ID" --wait 900 --timeout 900 -- \
   ./Scripts/install-device.sh --device 'Ryan’s iPhone 14 Pro' --no-launch
 
-python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
+python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
   --owner "$THREAD_ID" --wait 900 --timeout 600 -- \
   python3 Scripts/capture-launch-trailer.py --device 'Ryan’s iPhone 14 Pro' \
   --boss-lyrics --output-dir "$TAKE"

@@ -177,10 +177,20 @@ only the two selected skills while preserving local adaptations, then
 update the snapshot version here; do not export directly over `.agents/skills/`.
 Validate skill frontmatter, local links, and the scoped documentation handoff.
 
-The [ios-device skill](../../.agents/skills/ios-device/SKILL.md#apple-source)
-owns a separate Apple snapshot, tool mapping, and refresh procedure for native
-device inspection. Its export date and repository adaptation are independent of
-the SwiftUI references above.
+### ios-device snapshot
+
+The [ios-device skill](../../.agents/skills/ios-device/SKILL.md) carries a separate
+Apple snapshot for native device inspection, independent of the SwiftUI references
+above. Its [input reference](../../.agents/skills/ios-device/references/apple-device-interaction.md)
+is adapted from Apple's Xcode 27.0 export, build `27A266a`, obtained on 2026-10-02
+with `xcrun agent plugin path --plugin-format codex`, and compared on 2026-12-05
+against Xcode 27.1 (`27A9275`), whose export is unchanged. The original export is
+retained in Git history at `cef5dd21c` under
+`.agents/skills/device-interaction/references/`. Its subagent-only workflow,
+default-destination selection and non-iOS examples are excluded from the
+operational adaptation. On an Xcode update, export to a temporary location,
+compare relevant event semantics, and refresh this section and the reference
+without replacing Trinket's session safeguards.
 
 ## Design reference routing
 

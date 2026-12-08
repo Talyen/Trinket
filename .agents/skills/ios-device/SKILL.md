@@ -20,7 +20,7 @@ Select the physical device explicitly under [Session ownership](#session-ownersh
 then run:
 
 ```bash
-python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
+python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
   --owner '<thread-id>' --wait 900 --timeout 300 -- \
   ./Scripts/install-device.sh --device '<name|id>'
 ```
@@ -72,17 +72,8 @@ and any limits (for example, screenshots verify layout rather than animation
 feel, haptics, or hardware performance). If native tools aren't available, note
 the missing prerequisite.
 
-### Apple source
-
-The input reference is adapted from Apple's Xcode 27.0 export, build `27A266a`,
-obtained on 2026-10-02 with `xcrun agent plugin path --plugin-format codex`,
-and compared on 2026-12-05 against Xcode 27.1 (`27A9275`), whose export is unchanged.
-The original export is retained in Git history at `cef5dd21c` under
-`.agents/skills/device-interaction/references/`. Its subagent-only workflow,
-default-destination selection and non-iOS examples are excluded from the
-operational adaptation. On an Xcode update, export to a temporary location,
-compare relevant event semantics, and refresh this section and the reference
-without replacing Trinket's session safeguards.
+The input reference is an adapted Apple Xcode export; its snapshot and refresh
+procedure live in [Apple skill references](../../../Docs/Platform/ApplePlatformReference.md#ios-device-snapshot).
 
 ## CPU and hitch profiling
 
@@ -91,7 +82,7 @@ validated wrapper—manual attachment and device-wide recording have known
 failures on this setup:
 
 ```bash
-python3 /Users/ryanmcintire/Developer/.coordination/heavy_lane.py \
+python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
   --owner '<thread-id>' --wait 900 --timeout 300 -- \
   python3 Scripts/profile-device.py --device '<physical UDID>' --build --duration 30
 ```
