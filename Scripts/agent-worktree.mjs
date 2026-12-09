@@ -85,10 +85,25 @@ try {
           if (maintenance.status !== 0) console.log("Expired evidence cleanup deferred; protected or unprocessed evidence remains.");
           else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim());
         }
+        if (fs.existsSync(retention)) {
+          const maintenance = spawnSync("python3", [retention, "--apply", "--primary", "--retired-releases-only"], { cwd: source, encoding: "utf8", timeout: 20_000 });
+          if (maintenance.status !== 0) console.log("Retired release cleanup deferred; active or protected release state remains.");
+          else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim());
+        }
+        if (fs.existsSync(retention)) {
+          const maintenance = spawnSync("python3", [retention, "--apply", "--primary", "--release-duplicates-only", "--all-release-duplicates"], { cwd: source, encoding: "utf8", timeout: 20_000 });
+          if (maintenance.status !== 0) console.log("Release duplicate cleanup deferred; active or unverified release copies remain.");
+          else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim());
+        }
         const evidence = path.join(source, "Scripts/agent-integrate.py");
         if (fs.existsSync(evidence)) {
           const maintenance = spawnSync("python3", [evidence, "--expire-routine-evidence"], { cwd: source, encoding: "utf8", timeout: 20_000 });
           if (maintenance.status !== 0) console.log("Routine evidence expiry deferred; retained evidence is preserved.");
+          else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim());
+        }
+        if (fs.existsSync(evidence)) {
+          const maintenance = spawnSync("python3", [evidence, "--expire-stale-evidence"], { cwd: source, encoding: "utf8", timeout: 20_000 });
+          if (maintenance.status !== 0) console.log("Stale evidence expiry deferred; retained evidence is preserved.");
           else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim());
         }
         const compaction = path.join(source, "Scripts/compact-evidence.py");

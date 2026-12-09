@@ -129,6 +129,12 @@ active tasks remain. Recognized inactive visual captures expire after 24 hours.
 Producer-sealed generated XCTest/log/build-comparison payloads follow the bounded
 age/size [output policy](../../Scripts/Reference.md#output-retention); compact
 manifests remain after expiry.
+For removed task checkouts (`checkout-state.json` `state: "removed"`), task
+creation also expires superseded earlier snapshots after 24 hours and stale
+snapshots after `TRINKET_EVIDENCE_MAX_AGE_DAYS` (default 14 days), unless
+protected by `.retention-keep` or open files; `checkout-state.json`,
+`preservations.jsonl` and `stale-expiry.jsonl` remain. Task creation also runs
+bounded retired-release and verified release-duplicate cleanup against primary.
 The task report's verification-report paths can therefore expire. Failed
 preservation stops landing or cleanup; raw build logs expire
 separately. Save visual artifacts in Deliverables. For other task-local evidence,

@@ -336,7 +336,7 @@ perform the cleanup. Choose at most one of the following scopes.
 | Scope | What it covers | Options |
 |---|---|---|
 | Default | Disposable output and idle caches in this checkout | `--primary` selects the primary checkout. `--experiments` adds the named CPU optimization, BalanceSweep refactor and Labyrinth host-test builds. `--resources` adds release duplicate checks, which can hash large archives. |
-| `--intermediates-only` | Idle compiler scratch in this checkout | `--products` includes known agent app, package and host products. Use `--primary` for the primary checkout or `--worktrees` to scan registered, unlocked task checkouts. |
+| `--intermediates-only` | Idle compiler scratch in this checkout | `--products` includes known agent app, package, host, `HostedProducts` and `LocalizationCI` caches. Use `--primary` for the primary checkout or `--worktrees` to scan registered, unlocked task checkouts. |
 | `--release-duplicates-only` | Verify up to one backed-up ready or exported release in this checkout | `--all-release-duplicates` verifies all candidates. `--primary` selects the primary checkout. |
 | `--retired-releases-only` | Superseded completed releases of the same app and explicitly abandoned deployments marked `discard_artifacts` in the primary checkout | Retires known archives, IPA exports and compiler scratch from older attempts in the run. Receipts and compact artifact manifests survive. |
 | `--expired-evidence-only` | Recognized local visual captures, inactive snapshot captures, standard `device-*` profile payloads and recognized `.trace` bundles in shared storage | `--evidence-limit N` sets the maximum items per pass (default 32). Custom profile locations remain caller-owned. |

@@ -147,6 +147,64 @@ class AgentIntegrationTests(ScriptRegressionTestCase):
         self.assertTrue(list(evidence.glob('*/files/.DerivedData/Deliverables/Verification/static-' + 'c' * 32 + '.json')))
         self.assertTrue((evidence / 'routine-expiry.jsonl').is_file())
 
+    def test_stale_evidence_expires_superseded_and_old_removed_snapshots(self):
+        module = load_script('agent_integrate_stale_expiry_test', 'agent-integrate.py')
+        now = time.time()
+        head = self.git(self.root, 'rev-parse', 'HEAD')
+        earlier = '0' * 40
+        removed_branch = self.root / '.git/trinket-evidence/codex/removed-task'
+        superseded = removed_branch / (earlier[:12] + '-old00001')
+        latest = removed_branch / (head[:12] + '-new00002')
+        kept_branch = self.root / '.git/trinket-evidence/codex/kept-task'
+        kept_snap = kept_branch / (head[:12] + '-keep0001')
+        retained_branch = self.root / '.git/trinket-evidence/codex/retained-task'
+        retained_snap = retained_branch / (head[:12] + '-ret00001')
+        for snap, branch_name, commit, age in (
+            (superseded, 'codex/removed-task', earlier, 2 * 86400),
+            (latest, 'codex/removed-task', head, 2 * 86400),
+            (kept_snap, 'codex/kept-task', head, 20 * 86400),
+            (retained_snap, 'codex/retained-task', head, 20 * 86400),
+        ):
+            payload = snap / 'files/.DerivedData/Deliverables/custom/capture.bin'
+            payload.parent.mkdir(parents=True)
+            payload.write_bytes(b'data')
+            manifest = snap / 'evidence.json'
+            manifest.write_text(json.dumps({'branch': branch_name, 'preserved_at_commit': commit, 'files': []}))
+            ts = now - age
+            for p in (payload, payload.parent, snap / 'files/.DerivedData/Deliverables', snap / 'files/.DerivedData', snap / 'files', manifest, snap):
+                os.utime(p, (ts, ts))
+        (kept_branch / '.retention-keep').touch()
+        for bdir, bname, state_name, age in (
+            (removed_branch, 'codex/removed-task', 'removed', 2 * 86400),
+            (kept_branch, 'codex/kept-task', 'removed', 20 * 86400),
+            (retained_branch, 'codex/retained-task', 'retained', 20 * 86400),
+        ):
+            st = bdir / 'checkout-state.json'
+            st.write_text(json.dumps({
+                'schema': 1, 'branch': bname, 'head': head, 'state': state_name,
+                'recorded_at': datetime.fromtimestamp(now - age, timezone.utc).isoformat(),
+            }))
+            os.utime(st, (now - age, now - age))
+        real_run = subprocess.run
+        def run(command, *args, **kwargs):
+            if command[0] == 'lsof':
+                return subprocess.CompletedProcess(command, 1, '', '')
+            return real_run(command, *args, **kwargs)
+        with mock.patch.object(module.subprocess, 'run', side_effect=run):
+            # Pass 1 (at 2d): superseded earlier snapshot expires; latest, kept, and retained survive.
+            self.assertEqual(module.expire_stale_evidence(self.root, now=now, max_age_days=14), 1)
+            self.assertFalse(superseded.exists())
+            self.assertTrue(latest.exists())
+            self.assertTrue(kept_snap.exists())
+            self.assertTrue(retained_snap.exists())
+            # Pass 2 (at 20d): latest snapshot on removed branch now expires; kept and retained still survive.
+            self.assertEqual(module.expire_stale_evidence(self.root, now=now + 18 * 86400, max_age_days=14), 1)
+            self.assertFalse(latest.exists())
+            self.assertTrue((removed_branch / 'checkout-state.json').is_file())
+            self.assertTrue((removed_branch / 'stale-expiry.jsonl').is_file())
+            self.assertTrue(kept_snap.exists())
+            self.assertTrue(retained_snap.exists())
+
     def test_evidence_copy_fallback_keeps_independent_bytes(self):
         module = load_script('agent_integrate_copy_test', 'agent-integrate.py')
         source, target = self.root / 'source', self.root / 'copy'

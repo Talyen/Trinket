@@ -77,10 +77,14 @@ def run_cache_roots(root: Path, *, intermediates_only: bool = False, products: b
         if safe_path(path, root) and path.is_dir():
             paths.append(path)
     if products:
-        for relative in ('Build/Products', 'Device/Build/Products'):
+        for relative in ('Build/Products', 'Device/Build/Products', 'LocalizationCI'):
             path = root / '.DerivedData' / relative
             if safe_path(path, root) and path.is_dir():
                 paths.append(path)
+        hosted = root / '.DerivedData/HostedProducts'
+        if safe_path(hosted, root) and hosted.is_dir():
+            paths.extend(path for path in sorted(hosted.iterdir())
+                         if safe_path(path, root) and path.is_dir())
     return paths
 
 
@@ -626,8 +630,14 @@ def expire_paths(paths: list[Path], boundary: Path, *, apply: bool, now: float |
                 else:
                     remove(path)
         if decisions is not None:
-            purpose = ('Rebuildable agent products' if path.name == 'Products'
-                       else 'Compiler intermediates; products, logs, releases and package sources excluded')
+            if path.parent == boundary / '.DerivedData/HostedProducts':
+                purpose = 'Rebuildable hosted CI build products'
+            elif path == boundary / '.DerivedData/LocalizationCI':
+                purpose = 'Rebuildable localization CI scratch'
+            elif path.name == 'Products':
+                purpose = 'Rebuildable agent products'
+            else:
+                purpose = 'Compiler intermediates; products, logs, releases and package sources excluded'
             decisions.append({'path': str(path), 'allocated_bytes': size, 'newest_write': modified,
                               'action': 'removed' if apply else 'eligible',
                               'recovery': 'Regenerate with repository build/test entrypoints and retained Git inputs',

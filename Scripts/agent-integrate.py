@@ -505,6 +505,128 @@ def automatic_cleanup_guard(source: Path, target: Path) -> None:
         raise RuntimeError(f'Unclassified ignored file retained: {name}. Preserve or review it before explicit cleanup')
 
 
+def evidence_max_age_days() -> float:
+    days = float(os.environ.get('TRINKET_EVIDENCE_MAX_AGE_DAYS', '14'))
+    if not 0 < days < float('inf'):
+        raise ValueError('TRINKET_EVIDENCE_MAX_AGE_DAYS must be finite and positive')
+    return days
+
+
+def expire_stale_evidence(source: Path, *, now: float | None = None, max_age_days: float | None = None, limit: int = 32) -> int:
+    """Expire old or superseded snapshots for removed task checkouts, keeping audit metadata."""
+    now = time.time() if now is None else now
+    age_days = evidence_max_age_days() if max_age_days is None else float(max_age_days)
+    if not 0 < age_days < float('inf'):
+        raise ValueError('max_age_days must be finite and positive')
+    common = Path(git(source, 'rev-parse', '--path-format=absolute', '--git-common-dir')).resolve()
+    root = common / 'trinket-evidence' / 'codex'
+    if not root.is_dir() or root.is_symlink() or root.parent.is_symlink():
+        return 0
+    removed = 0
+    def kept(path: Path) -> bool:
+        return path.exists() or path.is_symlink()
+    def snapshot_protected_or_mtime(snapshot: Path) -> tuple[bool, float]:
+        if snapshot.is_symlink() or not snapshot.is_dir():
+            return True, 0.0
+        newest = snapshot.stat().st_mtime
+        if kept(snapshot / '.retention-keep') or kept(snapshot.with_name(snapshot.name + '.retention-keep')):
+            return True, newest
+        for base, dirs, files in os.walk(snapshot, followlinks=False):
+            base_path = Path(base)
+            try:
+                newest = max(newest, base_path.stat().st_mtime)
+            except OSError:
+                return True, newest
+            for name in dirs:
+                child = base_path / name
+                if child.is_symlink() or name == '.retention-keep':
+                    return True, newest
+            for name in files:
+                child = base_path / name
+                if child.is_symlink() or name == '.retention-keep' or name.endswith('.retention-keep'):
+                    return True, newest
+                try:
+                    newest = max(newest, child.stat().st_mtime)
+                except OSError:
+                    return True, newest
+        return False, newest
+    with integration_lock(common):
+        records = git(source, 'worktree', 'list', '--porcelain', '-z').split('\0\0')
+        active = {line[len('branch refs/heads/'):] for record in records for line in record.split('\0')
+                  if line.startswith('branch refs/heads/')}
+        for branch_dir in sorted(root.iterdir()):
+            if removed >= limit:
+                break
+            if branch_dir.is_symlink() or not branch_dir.is_dir() or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,63}', branch_dir.name):
+                continue
+            branch = 'codex/' + branch_dir.name
+            if branch in active or kept(branch_dir / '.retention-keep') or kept(branch_dir.with_name(branch_dir.name + '.retention-keep')):
+                continue
+            state_path = branch_dir / 'checkout-state.json'
+            if state_path.is_symlink() or not state_path.is_file():
+                continue
+            try:
+                state = json.loads(state_path.read_text())
+                recorded = datetime.fromisoformat(state['recorded_at'])
+                head = state['head']
+                if (state.get('schema') != 1 or state.get('state') != 'removed'
+                        or state.get('branch') != branch or recorded.tzinfo is None
+                        or not re.fullmatch(r'[0-9a-f]{40}', head)):
+                    continue
+                recorded_ts = max(recorded.timestamp(), state_path.stat().st_mtime)
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            snapshots = []
+            for manifest in sorted(branch_dir.glob('*/evidence.json')):
+                snapshot = manifest.parent
+                if snapshot.is_symlink() or manifest.is_symlink() or not snapshot.is_dir():
+                    continue
+                try:
+                    saved = json.loads(manifest.read_text())
+                    if saved.get('branch') != branch or not isinstance(saved.get('preserved_at_commit'), str):
+                        continue
+                    snapshots.append((snapshot, manifest, saved['preserved_at_commit'], manifest.stat().st_mtime))
+                except (OSError, ValueError, KeyError, TypeError):
+                    continue
+            if not snapshots:
+                continue
+            head_snapshots = [item for item in snapshots if item[2] == head]
+            latest_head = max(head_snapshots, key=lambda item: (item[3], item[0].name))[0] if head_snapshots else None
+            for snapshot, manifest, _commit, _mtime in snapshots:
+                if removed >= limit:
+                    break
+                protected, newest = snapshot_protected_or_mtime(snapshot)
+                if protected:
+                    continue
+                reason = None
+                if max(recorded_ts, newest) <= now - age_days * 86400:
+                    reason = 'stale'
+                elif latest_head is not None and snapshot != latest_head and newest <= now - 86400:
+                    reason = 'superseded'
+                if reason is None:
+                    continue
+                opened = subprocess.run(['lsof', '-n', '-P', '+D', str(snapshot)], capture_output=True, text=True, timeout=30)
+                if opened.returncode != 1 or opened.stdout.strip() or opened.stderr.strip():
+                    continue
+                journal = branch_dir / 'stale-expiry.jsonl'
+                if journal.is_symlink():
+                    continue
+                with journal.open('a') as stream:
+                    stream.write(json.dumps({'snapshot': snapshot.name, 'reason': reason,
+                                             'retired_at': datetime.fromtimestamp(now, timezone.utc).isoformat()}) + '\n')
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                protected_after, _ = snapshot_protected_or_mtime(snapshot)
+                if protected_after or kept(branch_dir / '.retention-keep'):
+                    continue
+                reopened = subprocess.run(['lsof', '-n', '-P', '+D', str(snapshot)], capture_output=True, text=True, timeout=30)
+                if reopened.returncode != 1 or reopened.stdout.strip() or reopened.stderr.strip():
+                    continue
+                shutil.rmtree(snapshot)
+                removed += 1
+    return removed
+
+
 def expire_routine_evidence(source: Path, *, now: float | None = None) -> int:
     """Expire classified reports only after task cleanup; unknown evidence stays put."""
     now = time.time() if now is None else now
@@ -775,6 +897,9 @@ if __name__ == "__main__":
             from internal.output_retention import expire_managed_results
             diagnostics += expire_managed_results(primary_worktree_root(source), apply=True)
             print(f'Expired {count} routine verification report(s) and {len(diagnostics)} sealed diagnostic bundle(s).')
+        elif sys.argv[1:] == ['--expire-stale-evidence']:
+            count = expire_stale_evidence(source)
+            print(f'Expired {count} stale or superseded evidence snapshot(s).')
         elif sys.argv[1:] == ['--diagnostic-retention-dry-run']:
             from internal.diagnostic_retention import archived
             from internal.output_retention import expire_managed_results

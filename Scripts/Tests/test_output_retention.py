@@ -468,6 +468,26 @@ exit "$2"
             self.clean()
         self.assertTrue(old.exists())
 
+    def test_opt_in_products_expire_hosted_products_and_localization_ci(self):
+        hosted_old = self.output('.DerivedData/HostedProducts/deadbeef/Trinket.app/binary', age=2 * 86400)
+        hosted_recent = self.output('.DerivedData/HostedProducts/cafebabe/Trinket.app/binary', age=3600)
+        hosted_kept = self.output('.DerivedData/HostedProducts/12345678/Trinket.app/binary', age=2 * 86400)
+        loc_old = self.output('.DerivedData/LocalizationCI/cache.dat', age=2 * 86400)
+        (hosted_kept.parents[1] / retention.KEEP).touch()
+        for path in (hosted_old, hosted_kept, loc_old):
+            for parent in path.parents:
+                if parent in (self.root / '.DerivedData/HostedProducts', self.root / '.DerivedData'):
+                    break
+                os.utime(parent, (0, 0))
+        with patch.object(retention, 'process_snapshot', return_value=self.processes), \
+             patch.object(retention.subprocess, 'run', return_value=subprocess.CompletedProcess('lsof', 1, '', '')):
+            self.assertEqual(retention.cleanup(self.root, apply=True, intermediates_only=True,
+                                               products=True, now=self.now, verbose=False)[0], 2)
+        self.assertFalse(hosted_old.exists())
+        self.assertFalse(loc_old.exists())
+        self.assertTrue(hosted_recent.exists())
+        self.assertTrue(hosted_kept.exists())
+
 
 if __name__ == '__main__':
     unittest.main()
