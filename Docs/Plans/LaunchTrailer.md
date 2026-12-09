@@ -108,6 +108,8 @@ The press kit’s 952 × 1920 feature reel runs at 60 fps. Its 17 gameplay shots
 
 **Branded exports.** Run `python3 Scripts/PressKit/brand.py <LaunchMarketing-Nov17> <new-output-directory>` to render both 60 fps web feature reels, their end cards, and all seven boss social cuts. The App Store preview ends on gameplay. To record the real loading screen, use `Scripts/capture-launch-trailer.py --loading-screen --device <iPhone-UDID> --output-dir <fresh-take>` over Wi-Fi.
 
+**New logo renders.** The December 9 render with the new Trinket! logo is in the Release folder `Trinket-New-Logo-Renders-Dec09/`. Its `Trinket-Forge-Golem-Social-Launch.mp4` and `Trinket-Blight-Treant-Social-Launch.mp4` replace the launch-post clips in `LaunchMarketing-Nov17/channel-edits/`, which end on the app icon.
+
 **Review files.** Use the staged 60 fps launch cut for the website. Open `Trinket-Ambush-Launch/Trinket-iPhone-14-Pro-Launch.mp4` in Release deliverables for the Wi-Fi iPhone recording. The November 17 evidence folder retains the original layout, picture windows and English SRT in `channel-edits/countess-launch-card/`. The November 19 extended iPhone take, music alignment and narration are in `channel-edits/countess-ending/`. George retains the 1.25× delivery. On the contract board, end on the Mud Elemental’s amulet reward before the native Back transition begins.
 
 Build 15 is published to the December 21 pre-order. Hold the social cuts
