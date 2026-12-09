@@ -12,7 +12,7 @@ struct LaunchLoadingArtwork: Sendable {
     let greenLeaf: CGImage
 
     static let preparation = Task.detached(priority: .userInitiated) {
-        guard let logo = decode("ambush-logo"),
+        guard let logo = decode("main-menu-logo"),
               let body = decode("slime-body"),
               let leftEye = decode("slime-eye-left"),
               let rightEye = decode("slime-eye-right"),

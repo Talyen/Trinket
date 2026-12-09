@@ -18,7 +18,7 @@ The hops share the bar’s elapsed clock, settle after two seconds and then idle
 Reduced Motion keeps the slime still and hides the leaves. The app decodes the
 bounded 1440-pixel logo and slime layers in `Trinket/LaunchArtwork/` once off
 the main actor, independently of game artwork and readiness gates. The cleaned
-logo master lives in `AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png`.
+logo master lives in `AssetSources/2d Assets/Game Sources/Branding/Trinket-Main-Menu-Logo.png`.
 
 Artwork decoding and battle texture/raster preparation start during the hold.
 `PreparedAppRoot` launches them concurrently after enqueueing audio warmup.

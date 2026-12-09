@@ -67,9 +67,9 @@ struct LaunchWarmupView: View {
     var body: some View {
         GeometryReader { geometry in
             let size = geometry.size
-            // The Ambush canvas has transparent side gutters. Size the visible mark to about 94% of phone width.
+            // The 4:3 logo canvas has transparent side gutters. Size the visible mark to about 92% of phone width.
             let logoWidth = min(size.width * 1.14, size.height * 0.78, 740)
-            let logoHeight = logoWidth * 2 / 3
+            let logoHeight = logoWidth * 3 / 4
             let logoCenter = size.height * 0.39
             let logoBottom = logoCenter + logoHeight / 2
             let barCenter = (logoBottom + size.height + geometry.safeAreaInsets.bottom) / 2
