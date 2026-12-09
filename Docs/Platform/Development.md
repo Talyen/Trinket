@@ -103,6 +103,7 @@ ignored files are classified for safe removal. Use `integrate --keep-worktree` f
 landing or when further work needs the checkout. Completion follows
 [Verification](Verification.md#completion-states).
 Automatic cleanup stops if ignored files are not classified as preserved deliverables,
+script-owned build outputs (other `.DerivedData/` files and `Packages/*/.build/`),
 disposable Python bytecode, or byte-identical tools independently present in primary.
 Review and preserve other ignored files before explicit cleanup.
 

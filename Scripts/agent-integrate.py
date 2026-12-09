@@ -471,6 +471,11 @@ def automatic_cleanup_guard(source: Path, target: Path) -> None:
         path = Path(name)
         if path.is_relative_to(Path('.DerivedData/Deliverables')):
             continue
+        # Script-owned build outputs (Deliverables are preserved before removal).
+        if path.parts[0] == '.DerivedData':
+            continue
+        if len(path.parts) > 2 and path.parts[0] == 'Packages' and path.parts[2] == '.build':
+            continue
         if '__pycache__' in path.parts and path.suffix == '.pyc':
             continue
         if path.is_relative_to(Path('.tools')):

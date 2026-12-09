@@ -606,6 +606,20 @@ sys.exit(bool(failures))
             module.automatic_cleanup_guard(task, self.root)
         self.assertEqual((task / '.tools/tool').read_bytes(), b'unique local content')
 
+    def test_automatic_cleanup_accepts_script_owned_build_outputs(self) -> None:
+        module = load_script('agent_integrate_build_guard_test', 'agent-integrate.py')
+        task = self.create('build-guard')
+        with (task / '.gitignore').open('a') as stream:
+            stream.write('.build/\n')
+        for name in ('.DerivedData/AbilityInventory.stamp', '.DerivedData/runs/agent-1/Build/app.o',
+                     'Packages/TrinketContent/.build/debug.yaml'):
+            (task / name).parent.mkdir(parents=True, exist_ok=True)
+            (task / name).write_text('regenerable')
+        module.automatic_cleanup_guard(task, self.root)
+        (task / 'Packages/TrinketContent/ignored').write_text('unique unfinished work')
+        with self.assertRaisesRegex(RuntimeError, 'Unclassified ignored file retained'):
+            module.automatic_cleanup_guard(task, self.root)
+
     def test_automatic_cleanup_preserves_unclassified_ignored_work(self) -> None:
         task = self.task('ignored-work')
         (task / 'ignored').write_text('unique unfinished work')

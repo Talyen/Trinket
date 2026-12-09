@@ -169,8 +169,9 @@ def register(args):
               "udid": args.udid, "grace": args.grace, "token": uuid.uuid4().hex}
     write_record(path, record)
     with path.with_suffix(".log").open("w") as log:
+        # Start outside the task checkout so the watcher never holds it open against cleanup.
         child = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "watch", str(path), "--token", record["token"]], stdin=subprocess.DEVNULL,
-                                 stdout=log, stderr=log, start_new_session=True)
+                                 stdout=log, stderr=log, start_new_session=True, cwd="/")
     record["guardian"] = child.pid
     record["guardianStarted"] = identity(child.pid)
     if not record["guardianStarted"]:
