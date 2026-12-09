@@ -13,6 +13,9 @@ import time
 import uuid
 from internal.cli import write_json_atomic
 
+# CoreSimulator queries can take 20+ seconds on a busy host; a shorter limit never succeeds.
+SIMCTL_TIMEOUT = 90
+
 
 def identity(pid):
     result = subprocess.run(["ps", "-p", str(pid), "-o", "lstart="], capture_output=True, text=True, check=False, timeout=15)
@@ -99,7 +102,7 @@ def cleanup(record):
         with slot.open("x") as handle:
             handle.write(marker)
         reserved = True
-        result = subprocess.run(["xcrun", "simctl", "list", "devices", "available", "-j"], capture_output=True, text=True, check=True, timeout=15)
+        result = subprocess.run(["xcrun", "simctl", "list", "devices", "available", "-j"], capture_output=True, text=True, check=True, timeout=SIMCTL_TIMEOUT)
         devices = [device for group in json.loads(result.stdout)["devices"].values() for device in group]
         device = next((device for device in devices if device["udid"] == record["udid"]), None)
         if not device or device["name"] != record["name"] or device["state"] == "Shutdown":
@@ -110,10 +113,10 @@ def cleanup(record):
         parents = {row[0] for row in rows if len(row) == 3 and "launchd_sim" in row[2] and f"/Devices/{record['udid']}/" in row[2]}
         if any(len(row) == 3 and row[1] in parents and ("/Agents/xctest" in row[2] or "TrinketUITests-Runner" in row[2]) for row in rows):
             return True
-        subprocess.run(["xcrun", "simctl", "shutdown", record["udid"]], check=True, timeout=30)
-        deadline = time.monotonic() + 30
+        subprocess.run(["xcrun", "simctl", "shutdown", record["udid"]], check=True, timeout=SIMCTL_TIMEOUT)
+        deadline = time.monotonic() + SIMCTL_TIMEOUT
         while True:
-            result = subprocess.run(["xcrun", "simctl", "list", "devices", record["udid"], "-j"], capture_output=True, text=True, check=True, timeout=15)
+            result = subprocess.run(["xcrun", "simctl", "list", "devices", record["udid"], "-j"], capture_output=True, text=True, check=True, timeout=SIMCTL_TIMEOUT)
             devices = [device for group in json.loads(result.stdout)["devices"].values() for device in group]
             if any(device["udid"] == record["udid"] and device["state"] == "Shutdown" for device in devices):
                 break
