@@ -105,5 +105,5 @@ def package(press, master, preview, *, output=None, homepage=None):
 
 if __name__ == "__main__":
     press = Path(sys.argv[1])
-    package(press, ROOT / "AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png",
-            ROOT / "Trinket/LaunchArtwork/ambush-logo.png", homepage=press.parent / "index.html")
+    package(press, ROOT / "AssetSources/2d Assets/Game Sources/Branding/Trinket-Main-Menu-Logo.png",
+            ROOT / "Trinket/LaunchArtwork/main-menu-logo.png", homepage=press.parent / "index.html")

@@ -33,8 +33,8 @@ SITE_INPUTS = (
     "Scripts/PressKit/package_site.py",
     "Scripts/PressKit/site_launch.py",
     "Scripts/Tests/test_press_kit.py",
-    "AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png",
-    "Trinket/LaunchArtwork/ambush-logo.png",
+    "AssetSources/2d Assets/Game Sources/Branding/Trinket-Main-Menu-Logo.png",
+    "Trinket/LaunchArtwork/main-menu-logo.png",
     ".github/workflows/pages.yml",
 )
 

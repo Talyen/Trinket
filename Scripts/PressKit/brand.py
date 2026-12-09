@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 US_RELEASE = date(2026, 12, 21)
 REPO = Path(__file__).resolve().parents[2]
-MASTER = REPO / "AssetSources/2d Assets/Game Sources/Branding/Trinket-Ambush.png"
-LOGO = REPO / "Trinket/LaunchArtwork/ambush-logo.png"
+MASTER = REPO / "AssetSources/2d Assets/Game Sources/Branding/Trinket-Main-Menu-Logo.png"
+LOGO = REPO / "Trinket/LaunchArtwork/main-menu-logo.png"
 REEL = "Trinket-Blood-Countess-Feature-Reel.mp4"
 # The feature masters use AAC-LC, with 1024 samples per packet. Rebuild the
 # packet clock during export to remove gaps without re-encoding the mix.
