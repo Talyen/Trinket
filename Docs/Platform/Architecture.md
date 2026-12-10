@@ -7,7 +7,7 @@ High-level structure for Trinket.
 ```text
 Trinket/                    Thin app target — entry, roots, non-Battle product screens
   App/                      TrinketApp, ContentView, launch/error presentation
-  Features/                 Play, Collection, Homestead, and Options screens
+  Features/                 Play, Collection, Homestead, Options, Onboarding, and Full Game offer screens
   Assets.xcassets           Processed art (HEIC) from ArtManifest
   Media/Music               AAC tracks from MusicManifest
   Media/SFX                 AAC clips from SoundManifest

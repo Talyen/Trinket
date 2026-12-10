@@ -49,12 +49,12 @@ The pipeline writes **HEIC** (HEVC-based) images per manifest row. Which variant
 
 | Kind | Full (`<asset_name>`) | Thumb (`<asset_name>_thumb`) |
 |------|-----------------------|------------------------------|
-| `combatant` | yes (default `1320`) | yes (`thumb_dimension`, default `480`) |
-| `ability`, `item` | yes (default `960`) | yes (`thumb_dimension`, default `480`) |
-| `talent` | yes (default `960`) | yes (`thumb_dimension`, default `480`) |
-| `encounter` | yes (default `1320`) | yes (`thumb_dimension`, default `480`) |
-| `background` | yes (default `1600`) | yes (`thumb_dimension`, default `480`) |
-| `portrait_background` | yes (default `2752`) | yes (default `960`) |
+| `combatant` | yes (default `1320`) | yes (`ART_THUMB_DIMENSION`, default `480`) |
+| `ability`, `item` | yes (default `960`) | yes (`ART_THUMB_DIMENSION`, default `480`) |
+| `talent` | yes (default `960`) | yes (`ART_THUMB_DIMENSION`, default `480`) |
+| `encounter` | yes (default `1320`) | yes (`ART_THUMB_DIMENSION`, default `480`) |
+| `background` | yes (default `1600`) | yes (`ART_THUMB_DIMENSION`, default `480`) |
+| `portrait_background` | yes (default `2752`) | yes (`ART_PORTRAIT_THUMB_DIMENSION`, default `960`) |
 | `resource` | yes (default `256`) | no |
 | `slot_background` | yes (default `720`) | no |
 

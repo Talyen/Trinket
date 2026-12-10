@@ -258,7 +258,7 @@ are implementation references, not an everyday reading requirement.
 | `check-ui-style.py` | Product colors, materials, and chrome routed through `TrinketDesign` |
 | `check-api-bans.sh` | Repository-banned legacy observation/navigation APIs plus XCTest-outside-UITests migration |
 | `check-exclusivity-footguns.sh` | Suspicious `inout` access to stored properties |
-| `check-agent-invariants.sh` | BattleEngine entropy, test `Task.sleep`, persistence `try?`, undocumented concurrency escapes, SwiftLint disables without reasons |
+| `check-agent-invariants.sh` | BattleEngine entropy, test `Task.sleep`, persistence `try?`, undocumented concurrency escapes, launch artwork pin release in `TrinketApp`, SwiftLint disables without reasons, package folders without `Package.swift` or `Sources` |
 | `check-accessibility-ids.py` | Unique `AccessibilityID` constants; UITests must query `AccessibilityID.*` |
 | `check-module-boundaries.sh` | Package layering and imports |
 
