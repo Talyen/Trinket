@@ -606,6 +606,23 @@ sys.exit(bool(failures))
             module.automatic_cleanup_guard(task, self.root)
         self.assertEqual((task / '.tools/tool').read_bytes(), b'unique local content')
 
+    def test_automatic_cleanup_accepts_checksum_verified_pinned_tools(self) -> None:
+        module = load_script('agent_integrate_pinned_tool_test', 'agent-integrate.py')
+        task = self.create('pinned-tools')
+        (task / 'Scripts/tool-versions.env').write_text('XCODEGEN_VERSION=2.46.0\n')
+        checker = task / 'Scripts/ensure-ci-tools.sh'
+        for name in ('.tools/rg', '.tools/.rg.sha256', '.tools/xcodegen', '.tools/xcodegen-2.46.0/bin/xcodegen'):
+            (task / name).parent.mkdir(parents=True, exist_ok=True)
+            (task / name).write_text(f'{task} differs from the primary checkout')
+        write_executable(checker, '#!/bin/sh\nexit 1\n')
+        with self.assertRaisesRegex(RuntimeError, 'Unclassified ignored file retained'):
+            module.automatic_cleanup_guard(task, self.root)
+        write_executable(checker, '#!/bin/sh\nexit 0\n')
+        module.automatic_cleanup_guard(task, self.root)
+        (task / '.tools/notes').write_text('unique unfinished work')
+        with self.assertRaisesRegex(RuntimeError, 'Unclassified ignored file retained'):
+            module.automatic_cleanup_guard(task, self.root)
+
     def test_automatic_cleanup_accepts_script_owned_build_outputs(self) -> None:
         module = load_script('agent_integrate_build_guard_test', 'agent-integrate.py')
         task = self.create('build-guard')

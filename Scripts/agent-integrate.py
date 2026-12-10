@@ -464,9 +464,41 @@ def remove_task_checkout(source: Path) -> None:
         cleanup_locked(source, target)
 
 
+PINNED_TOOL_NAMES = ('swiftformat', 'swiftlint', 'rg', 'xcbeautify', 'xcodegen')
+
+
+def verified_pinned_tool_install(source: Path):
+    """Match .tools files that the checkout's pinned-tool check proves are release downloads.
+
+    Byte comparison with the primary checkout cannot classify these: the XcodeGen
+    wrapper embeds its own checkout path, and Finder flags differ between copies.
+    """
+    tools, checker = source / '.tools', source / 'Scripts/ensure-ci-tools.sh'
+    if tools.is_symlink() or not tools.is_dir() or not checker.is_file():
+        return lambda path: False
+    result = subprocess.run([str(checker), '--check'], cwd=source, capture_output=True, timeout=60)
+    if result.returncode != 0:
+        return lambda path: False
+    files = {Path('.tools') / name for name in PINNED_TOOL_NAMES}
+    files |= {Path('.tools') / f'.{name}.sha256' for name in PINNED_TOOL_NAMES}
+    pins = source / 'Scripts/tool-versions.env'
+    version = re.search(r'^XCODEGEN_VERSION=(\S+)$', pins.read_text(encoding='utf-8'), re.MULTILINE) \
+        if pins.is_file() else None
+    xcodegen = Path('.tools') / f'xcodegen-{version.group(1)}' if version else None
+    def matches(path: Path) -> bool:
+        if not path.is_relative_to(Path('.tools')):
+            return False
+        if any(parent.is_symlink() for parent in (source / path, *(source / path).parents)
+               if parent.is_relative_to(tools)):
+            return False
+        return path in files or (xcodegen is not None and path.is_relative_to(xcodegen))
+    return matches
+
+
 def automatic_cleanup_guard(source: Path, target: Path) -> None:
     """Unknown ignored files may be unfinished work, even in a clean checkout."""
     ignored = git(source, 'ls-files', '--others', '--ignored', '--exclude-standard', '-z')
+    pinned_install = verified_pinned_tool_install(source)
     for name in filter(None, ignored.rstrip('\0').split('\0')):
         path = Path(name)
         if path.is_relative_to(Path('.DerivedData/Deliverables')):
@@ -477,6 +509,8 @@ def automatic_cleanup_guard(source: Path, target: Path) -> None:
         if len(path.parts) > 2 and path.parts[0] == 'Packages' and path.parts[2] == '.build':
             continue
         if '__pycache__' in path.parts and path.suffix == '.pyc':
+            continue
+        if pinned_install(path):
             continue
         if path.is_relative_to(Path('.tools')):
             local, shared = source / path, target / path

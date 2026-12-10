@@ -26,7 +26,8 @@ trinket_generate_project() (
     saved_outputs+=("$relative")
   done
   python3 "$tool_root/Scripts/check-testplan-sync.py" --generate --root "$project_root"
-  "$tool_root/.tools/xcodegen" generate --spec "$project_root/project.yml" \
+  # Resolve through the pinned PATH: a task checkout may share the primary's tools.
+  "$(command -v xcodegen)" generate --spec "$project_root/project.yml" \
     --cache-path "$cache_dir/cache"
   # The pinned XcodeGen silently drops `storeKitConfiguration`, which would
   # leave the app and UI tests without the test store. Pin the authored paths

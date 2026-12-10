@@ -283,6 +283,21 @@ if [[ "$mode" == check ]]; then
   exit $?
 fi
 
+# A linked task checkout without its own tools reuses the primary checkout's
+# install when it matches this branch's pins. pinned_tool_path already falls
+# back to it, and a private copy would block automatic worktree cleanup.
+primary_root="$(git -C "$ROOT" worktree list --porcelain 2>/dev/null | awk '/^worktree /{print substr($0, 10); exit}' || true)"
+if [[ -n "$primary_root" && -d "$primary_root" && ! -e "$TOOLS_DIR" ]] \
+  && [[ "$(cd "$primary_root" && pwd -P)" != "$(cd "$ROOT" && pwd -P)" ]]; then
+  local_tools_dir="$TOOLS_DIR"
+  TOOLS_DIR="$primary_root/.tools"
+  if check_tools >/dev/null 2>&1; then
+    echo "CI tools ready: pinned tools shared from $TOOLS_DIR"
+    exit 0
+  fi
+  TOOLS_DIR="$local_tools_dir"
+fi
+
 mkdir -p "$TOOLS_DIR"
 
 install_swiftformat

@@ -31,7 +31,10 @@ Use `--base <ref>` at creation only for a user-specified alternative. Reuse only
 this chat's suitable checkout; existing branches/directories are preserved.
 Installed tools resolve from the task checkout, then primary checkout, then PATH;
 version/checksum pins still apply. No PATH setup is needed. Missing tools use
-`./Scripts/ensure-ci-tools.sh`; lookup never installs implicitly. Build products
+`./Scripts/ensure-ci-tools.sh`; lookup never installs implicitly. In a task checkout
+without its own `.tools/`, it reuses the primary's install when that matches the
+branch pins and installs locally otherwise. Automatic cleanup removes a local install
+that passes `ensure-ci-tools.sh --check`. Build products
 and generated resources stay checkout-local. Simulator leases remain shared
 across isolated checkouts.
 
