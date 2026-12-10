@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-01
+updated: 2026-12-09
 expires: 2027-01-20
 ---
 
@@ -389,7 +389,7 @@ using the comparable no-spend periods described below.
 | Traffic | How to identify installs | How to identify Full Game purchases |
 | --- | --- | --- |
 | Apple Ads | Apple Ads first-time tap-through downloads by campaign, ad group, ad variation, and keyword where shown. Use the dedicated custom page in App Store Connect for store conversion. | Filter detailed Apple purchase rows by the paid page title and download cohort where available. Purchases with missing page attribution and default-ad fallback stay unallocated to the paid cohort. |
-| Off-store paid | Filter App Store Connect by the Apple campaign token for Reddit, Meta, TikTok, YouTube, or PixelPicked. Report each platform's outbound clicks separately from store downloads. | Filter detailed purchase rows by the same paid campaign token. Both variants share one token in each pilot, so use ad-level platform reports for creative delivery and clicks. |
+| Off-store paid | Filter App Store Connect by the Apple campaign token for Reddit, Meta, TikTok, YouTube, or PixelPicked. Report each platform's outbound clicks separately from store downloads. | Filter detailed purchase rows by the same paid campaign token. Use separate tokens for the two TikTok tests. When variants share a token, use ad-level platform reports for creative delivery and clicks. |
 | Organic referrals and store discovery | Filter tagged press, creators, community, and social separately. Use App Store Browse and available referral dimensions for untagged discovery. App Store Search can include paid and organic downloads. | Read tagged revenue by organic campaign and other revenue by available source. Keep untagged search or missing attribution in the mixed or unallocated totals. |
 
 ### Apple Ads pilot
@@ -533,7 +533,7 @@ Keep any campaign with an unmet gate on hold.
 | Reddit | $25 total | Standard Traffic, U.S. iOS and the r/iosgaming audience, with expansion off. Community targeting follows those users across Reddit. This single community is a narrow fit check. Consider more relevant communities in a later run if delivery is too small. Check the 3:4 feed crop and room for daily overdelivery. The current editor has both tagged ads. Rebuild from the private `Reddit-Campaign-Recovery.md` if the Safari draft is lost. [Reddit audiences](https://business.reddithelp.com/s/article/reddit-audiences) · [Campaign setup](https://business.reddithelp.com/articles/Knowledge/Set-up-a-Reddit-Ads-Campaign) |
 | YouTube | $20 total | After advertiser verification and billing checks, assess a tagged YouTube Shorts-only Demand Gen traffic test with iOS phones/tablets. Verify the subtype offers the required destination, targeting, accepted cost controls and reporting in this account. If it does not fit the cap, hold it. [Channel controls](https://support.google.com/google-ads/answer/15973205?hl=en) · [Device and campaign setup](https://support.google.com/google-ads/answer/13695389?hl=en) |
 | Facebook and Instagram | $25 total | Both tagged Traffic ads are in draft. Start with Facebook and Instagram iOS placements and read delivery by placement. The saved ad set uses landing page views. Check that the chosen goal registers usable traffic to the App Store, and read outbound clicks alongside Apple results. [Meta Traffic](https://business-auth.facebook.com/business/ads/ad-objectives/traffic) |
-| TikTok | $42 proposed | The tagged Traffic draft is saved. TikTok and TikTok Ad Network are both selected. If the account's contract and billing blockers clear through self-serve, set TikTok-only placement before building the final ad group or rebuild if required. Verify the lifetime minimum and end time. [TikTok placements](https://ads.tiktok.com/resources/help/article/eligible-placements) · [TikTok budgets](https://ads.tiktok.com/resources/help/article/about-daily-budgets?lang=en) |
+| TikTok | $280 total testing ceiling | Start with two separate $60 lifetime tests and hold $160 for follow-ups. The unpublished U.S. iOS Traffic draft contains both new-logo clips. Stage one clip per ad group with its own Apple campaign link, and verify billing, eligible placements, and the lifetime cap before each test. [TikTok test sequence](#tiktok-test-sequence) |
 | AppLovin | Hold | In-game inventory can reach players at scale. AppLovin requires a mobile measurement partner and recommends at least 15–20 events a day across the campaign for stable optimization. Revisit after measured proceeds per download and a budget that can support the intended event. [Required measurement](https://support.applovin.com/en/growth/promoting-your-apps/track-and-optimize/set-up-mmp-tracking) · [Volume guidance](https://support.applovin.com/en/growth/promoting-your-apps/track-and-optimize/scale-your-campaign) |
 
 Use Apple's first-party reporting for these pilots. Revisit privacy-preserving
@@ -551,6 +551,39 @@ no-spend weekdays, keeping major creative or listing changes out of the
 window, and logging simultaneous press, featuring, and release effects.
 Record ratings and reviews as separate outcomes. Use the same **$1 in net
 Full Game proceeds per $1 spent** threshold across platforms.
+
+#### TikTok test sequence
+
+Start after the live U.S. listing, Full Game purchase and restore, and
+App Store attribution pass the early launch checks. Confirm that account
+billing and any agreement requirements are clear. Get approval for each
+run before activating it.
+
+1. Run **Wizard and Frost Whelp** alone for three days with a **$60
+   ad-group lifetime cap**. Keep the second ad group off.
+2. Run **The Blood Countess** alone in a comparable three-day window
+   with its own **$60 ad-group lifetime cap**. Keep U.S. iOS targeting,
+   placements, ad copy, and the App Store product page the same. Keep
+   automatic creative additions and video changes off. Record launch,
+   press, or featuring differences that could affect either window.
+3. Compare cost per outbound click, attributed first-time downloads, and
+   Full Game net proceeds as they mature. Give each clip its own Apple
+   campaign token and verify both links in the native store. Treat small
+   samples as directional and record suppressed metrics as unavailable.
+   Review the results before approving any of the **$160** held for
+   follow-ups. Count the first $120 against the shared $150 follow-up pool.
+   Any further spend must fit the remaining shared pool or the approved
+   reserve, within the $750 overall launch ceiling.
+   [Apple campaign links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
+
+TikTok calculates the ad-group lifetime minimum from $20 per scheduled
+day and can spend unevenly within a window. Verify the $60 cap and exact
+start and end times for both three-day ad groups in Ads Manager. The
+current draft uses a $20 daily budget and keeps both clips in one ad.
+Set up the separate capped ad groups before publishing. Keep delivery
+off if the account does not accept the planned cap.
+[TikTok lifetime budgets](https://ads.tiktok.com/resources/help/article/about-lifetime-budgets?lang=en-GB)
+· [TikTok placements](https://ads.tiktok.com/resources/help/article/eligible-placements)
 
 ## Progress and handoff
 
