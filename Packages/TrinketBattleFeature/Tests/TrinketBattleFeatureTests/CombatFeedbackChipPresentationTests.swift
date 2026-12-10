@@ -29,28 +29,17 @@ struct CombatFeedbackChipPresentationTests {
         #expect(system.image !== rebuilt.image)
     }
 
-    @Test func `cleanse uses cleanse leading icon`() {
+    @Test(arguments: [Keyword.cleanse, .purge])
+    func `keyword removal leads with its own icon`(removal: Keyword) {
+        let word: CombatFeedbackChipWord = removal == .cleanse ? .cleanse(.poison) : .purge(.poison)
         let presentation = CombatFeedbackChipPresentation.resolve(
-            label: .word(.cleanse(.poison)),
+            label: .word(word),
             keyword: .poison,
             visualRole: .keyword,
             feedbackClass: .buff,
         )
 
-        #expect(presentation.leadingStyle == .keyword(.cleanse))
-        #expect(presentation.trailingStyle == .keyword(.poison))
-        #expect(presentation.text == nil)
-    }
-
-    @Test func `purge uses purge leading icon`() {
-        let presentation = CombatFeedbackChipPresentation.resolve(
-            label: .word(.purge(.poison)),
-            keyword: .poison,
-            visualRole: .keyword,
-            feedbackClass: .buff,
-        )
-
-        #expect(presentation.leadingStyle == .keyword(.purge))
+        #expect(presentation.leadingStyle == .keyword(removal))
         #expect(presentation.trailingStyle == .keyword(.poison))
         #expect(presentation.text == nil)
     }

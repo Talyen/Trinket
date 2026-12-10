@@ -19,9 +19,18 @@ struct ArtworkViewportPrewarmTests {
         #expect(names == ["new-thumb14", "new-thumb13", "new-thumb1", "new-thumb0"])
     }
 
-    @Test(arguments: [Set<String>(), Set(["missing"])])
-    func `no matching visible IDs prefetches initial window`(visibleIDs: Set<String>) {
-        let items = (0 ..< 20).map { ViewportItem(id: "\($0)", thumbnail: "thumb\($0)") }
+    @Test(arguments: [
+        (20, Set<String>(), Array(0 ..< 18)),
+        (20, Set(["missing"]), Array(0 ..< 18)),
+        (20, Set(["3", "4", "5"]), Array(0 ... 14)),
+        (10, Set(["8", "9"]), Array(5 ... 9)),
+    ])
+    func `window spans visible rows plus prefetch rows and clamps to the collection`(
+        itemCount: Int,
+        visibleIDs: Set<String>,
+        expectedIndices: [Int],
+    ) {
+        let items = (0 ..< itemCount).map { ViewportItem(id: "\($0)", thumbnail: "thumb\($0)") }
         let names = ArtworkViewportPrewarm.windowNames(
             orderedItems: items,
             visibleIDs: visibleIDs,
@@ -29,31 +38,7 @@ struct ArtworkViewportPrewarmTests {
             prefetchRows: 3,
             estimatedColumns: 3,
         )
-        #expect(names == (0 ..< 18).map { "thumb\($0)" })
-    }
-
-    @Test func `visible window includes visible plus three rows ahead`() {
-        let items = (0 ..< 20).map { ViewportItem(id: "\($0)", thumbnail: "thumb\($0)") }
-        let names = ArtworkViewportPrewarm.windowNames(
-            orderedItems: items,
-            visibleIDs: ["3", "4", "5"],
-            thumbnailName: { $0.thumbnail },
-            prefetchRows: 3,
-            estimatedColumns: 3,
-        )
-        #expect(names == (0 ... 14).map { "thumb\($0)" })
-    }
-
-    @Test func `window clamps at end of collection`() {
-        let items = (0 ..< 10).map { ViewportItem(id: "\($0)", thumbnail: "thumb\($0)") }
-        let names = ArtworkViewportPrewarm.windowNames(
-            orderedItems: items,
-            visibleIDs: ["8", "9"],
-            thumbnailName: { $0.thumbnail },
-            prefetchRows: 3,
-            estimatedColumns: 3,
-        )
-        #expect(names == (5 ... 9).map { "thumb\($0)" })
+        #expect(names == expectedIndices.map { "thumb\($0)" })
     }
 
     @Test func `deduplicates thumbnail names`() {

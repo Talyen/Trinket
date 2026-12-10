@@ -106,50 +106,27 @@ struct CombatBuildResolverTests {
         #expect(build.modifiers.damageDealtBonus[.physical] == .max)
     }
 
-    @Test func `ranged damage dealt bonus requires equipped ranged weapon`() throws {
+    @Test(arguments: [3, -3])
+    func `ranged damage dealt modifier requires equipped ranged weapon`(amount: Int) throws {
         let rangedWeapon = try ItemFixtures.makeBareItem("shortbow")
         let meleeWeapon = try ItemFixtures.makeBareItem("longsword")
         let hero = CombatantFixtures.passiveHero()
 
-        let rangedBonus = [AffixModifier.rangedDamageDealt(3)]
+        let rangedModifier = [AffixModifier.rangedDamageDealt(amount)]
 
         let rangedBuild = CombatBuildResolver.build(
             combatant: hero,
             equipmentLoadout: EquipmentLoadout(itemIDsBySlot: [.weapon: rangedWeapon.id]),
             inventory: [rangedWeapon],
-            additionalModifiers: rangedBonus,
+            additionalModifiers: rangedModifier,
         )
-        #expect(rangedBuild.modifiers.damageDealtBonus[.physical] == 3)
+        #expect(rangedBuild.modifiers.damageDealtBonus[.physical] == amount)
 
         let meleeBuild = CombatBuildResolver.build(
             combatant: hero,
             equipmentLoadout: EquipmentLoadout(itemIDsBySlot: [.weapon: meleeWeapon.id]),
             inventory: [meleeWeapon],
-            additionalModifiers: rangedBonus,
-        )
-        #expect(meleeBuild.modifiers.damageDealtBonus[.physical] == nil)
-    }
-
-    @Test func `ranged damage penalty applies only with equipped ranged weapon`() throws {
-        let rangedWeapon = try ItemFixtures.makeBareItem("shortbow")
-        let meleeWeapon = try ItemFixtures.makeBareItem("longsword")
-        let hero = CombatantFixtures.passiveHero()
-
-        let rangedPenalty = [AffixModifier.rangedDamageDealt(-3)]
-
-        let rangedBuild = CombatBuildResolver.build(
-            combatant: hero,
-            equipmentLoadout: EquipmentLoadout(itemIDsBySlot: [.weapon: rangedWeapon.id]),
-            inventory: [rangedWeapon],
-            additionalModifiers: rangedPenalty,
-        )
-        #expect(rangedBuild.modifiers.damageDealtBonus[.physical] == -3)
-
-        let meleeBuild = CombatBuildResolver.build(
-            combatant: hero,
-            equipmentLoadout: EquipmentLoadout(itemIDsBySlot: [.weapon: meleeWeapon.id]),
-            inventory: [meleeWeapon],
-            additionalModifiers: rangedPenalty,
+            additionalModifiers: rangedModifier,
         )
         #expect(meleeBuild.modifiers.damageDealtBonus[.physical] == nil)
     }

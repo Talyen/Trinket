@@ -82,28 +82,19 @@ struct ItemCorruptionTests {
         }
     }
 
-    @Test func `added affix becomes the corruption mark`() throws {
+    @Test(arguments: [
+        (CorruptionEffectKind.addAffix, UInt64(5), 3),
+        (CorruptionEffectKind.replaceAffix, UInt64(11), 2),
+    ])
+    func `new affix becomes the corruption mark`(kind: CorruptionEffectKind, seed: UInt64, affixCount: Int) throws {
         let item = try makeItem(baseID: "longsword", rarity: .basic, affixCount: 2)
-        var rng = SeededRandomNumberGenerator(seed: 5)
+        var rng = SeededRandomNumberGenerator(seed: seed)
 
-        let result = try #require(ItemCorruption.apply(kinds: [.addAffix], to: item, using: &rng))
+        let result = try #require(ItemCorruption.apply(kinds: [kind], to: item, using: &rng))
 
         let originalIDs = Set(item.affixes.map(\.id))
         let marked = result.item.affixes.filter(\.isCorrupted)
-        #expect(result.item.affixes.count == 3)
-        #expect(marked.count == 1)
-        #expect(marked.allSatisfy { !originalIDs.contains($0.id) })
-    }
-
-    @Test func `replaced affix becomes the corruption mark`() throws {
-        let item = try makeItem(baseID: "longsword", rarity: .basic, affixCount: 2)
-        var rng = SeededRandomNumberGenerator(seed: 11)
-
-        let result = try #require(ItemCorruption.apply(kinds: [.replaceAffix], to: item, using: &rng))
-
-        let originalIDs = Set(item.affixes.map(\.id))
-        let marked = result.item.affixes.filter(\.isCorrupted)
-        #expect(result.item.affixes.count == 2)
+        #expect(result.item.affixes.count == affixCount)
         #expect(marked.count == 1)
         #expect(marked.allSatisfy { !originalIDs.contains($0.id) })
     }

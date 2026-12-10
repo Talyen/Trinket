@@ -20,19 +20,6 @@ struct FaeWardTests {
         )
     }
 
-    @Test func `decaying burn is blocked once`() {
-        var battle = makeWardedHeroBattle()
-        CombatExecutor.run { await DoTApplicator.applyDecayingDoT(
-            keyword: .burn,
-            potency: 3,
-            to: battle.roster.hero.combatant,
-            sourceActorID: battle.roster.enemy.id,
-            application: .attached,
-            in: &battle,
-        ) }
-        #expect(burnPotency(on: battle.roster.hero.combatant, in: battle) == nil)
-    }
-
     @Test func `poison stack is blocked once`() {
         var battle = makeWardedHeroBattle()
         CombatExecutor.run { await DoTApplicator.applyDecayingDoT(

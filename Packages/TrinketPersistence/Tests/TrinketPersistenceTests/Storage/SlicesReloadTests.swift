@@ -57,54 +57,21 @@ struct SlicesReloadTests {
         #expect(reloaded.roster.abilityLoadouts["knight"]?.basic == .block)
     }
 
-    @Test @MainActor func `Library Owl Block migrates to Ray of Frost through cloud and disk reload`() throws {
+    @Test(arguments: RetiredLoadoutMigration.allCases)
+    @MainActor private func `retired loadout migrates through cloud and disk reload`(
+        migration: RetiredLoadoutMigration,
+    ) throws {
         let context = try PersistenceTestContext()
         var save = PlayerSave.testSeed
-        save.roster.abilityLoadouts["library_owl"] = AbilityLoadout(basic: .block, skill: .cleanse, ultimate: .sunburst)
-        save.roster.abilityLoadouts["knight"] = AbilityLoadout(basic: .block, skill: .sunder, ultimate: .earthquake)
-        let expected = AbilityLoadout(basic: .rayOfFrost, skill: .cleanse, ultimate: .sunburst)
+        save.roster.abilityLoadouts[migration.combatantID] = migration.retired
+        save.roster.abilityLoadouts[migration.controlID] = migration.control
         let cloud = StoredRosterSnapshot(save.roster).restored()
-        #expect(cloud.abilityLoadouts["library_owl"] == expected)
-        #expect(cloud.abilityLoadouts["knight"]?.basic == .block)
         let store = try context.seedAndReload(save)
-        #expect(store.roster.abilityLoadouts["library_owl"] == expected)
         let reloaded = try context.makeReloadedStore()
-        #expect(reloaded.roster.abilityLoadouts["library_owl"] == expected)
-        #expect(reloaded.roster.abilityLoadouts["knight"]?.basic == .block)
-    }
-
-    @Test @MainActor func `Alchemist Mana Potion migrates to Cinderbloom through cloud and disk reload`() throws {
-        let context = try PersistenceTestContext()
-        var save = PlayerSave.testSeed
-        save.roster.abilityLoadouts["alchemist"] = AbilityLoadout(basic: .kindling, skill: .manaPotion, ultimate: .combustion)
-        save.roster.abilityLoadouts["pixie"] = AbilityLoadout(basic: .pixieDust, skill: .manaPotion, ultimate: .sunburst)
-        let expected = AbilityLoadout(basic: .kindling, skill: .cinderbloom, ultimate: .combustion)
-        let cloud = StoredRosterSnapshot(save.roster).restored()
-        #expect(cloud.abilityLoadouts["alchemist"] == expected)
-        #expect(cloud.abilityLoadouts["pixie"]?.skill == .manaPotion)
-        let store = try context.seedAndReload(save)
-        #expect(store.roster.abilityLoadouts["alchemist"] == expected)
-        #expect(store.roster.abilityLoadouts["pixie"]?.skill == .manaPotion)
-        let reloaded = try context.makeReloadedStore()
-        #expect(reloaded.roster.abilityLoadouts["alchemist"] == expected)
-        #expect(reloaded.roster.abilityLoadouts["pixie"]?.skill == .manaPotion)
-    }
-
-    @Test @MainActor func `Pixie Heal migrates to Cinderbloom through cloud and disk reload`() throws {
-        let context = try PersistenceTestContext()
-        var save = PlayerSave.testSeed
-        save.roster.abilityLoadouts["pixie"] = AbilityLoadout(basic: .apple, skill: .heal, ultimate: .panaceaPotion)
-        save.roster.abilityLoadouts["druid"] = AbilityLoadout(basic: .maul, skill: .heal, ultimate: .earthquake)
-        let expected = AbilityLoadout(basic: .apple, skill: .cinderbloom, ultimate: .panaceaPotion)
-        let cloud = StoredRosterSnapshot(save.roster).restored()
-        #expect(cloud.abilityLoadouts["pixie"] == expected)
-        #expect(cloud.abilityLoadouts["druid"]?.skill == .heal)
-        let store = try context.seedAndReload(save)
-        #expect(store.roster.abilityLoadouts["pixie"] == expected)
-        #expect(store.roster.abilityLoadouts["druid"]?.skill == .heal)
-        let reloaded = try context.makeReloadedStore()
-        #expect(reloaded.roster.abilityLoadouts["pixie"] == expected)
-        #expect(reloaded.roster.abilityLoadouts["druid"]?.skill == .heal)
+        for loadouts in [cloud.abilityLoadouts, store.roster.abilityLoadouts, reloaded.roster.abilityLoadouts] {
+            #expect(loadouts[migration.combatantID] == migration.migrated)
+            #expect(migration.controlSlot(loadouts[migration.controlID]) == migration.controlSlot(migration.control))
+        }
     }
 
     @Test @MainActor func `sanitize clamps survive reload`() throws {
@@ -191,4 +158,46 @@ struct SlicesReloadTests {
         try #expect(reloaded.roster.progression(for: reloaded.roster.activeHero).currentXP == clearedXP)
         try #expect(clearedXP > 0)
     }
+}
+
+/// A retired ability that must migrate in both the cloud snapshot and the disk
+/// store, beside a control combatant whose same legacy ability stays legal.
+private struct RetiredLoadoutMigration: Sendable, CustomTestStringConvertible {
+    let combatantID: String
+    let retired: AbilityLoadout
+    let migrated: AbilityLoadout
+    let controlID: String
+    let control: AbilityLoadout
+    let controlSlot: @Sendable (AbilityLoadout?) -> Ability?
+
+    var testDescription: String {
+        combatantID
+    }
+
+    static let allCases = [
+        Self(
+            combatantID: "library_owl",
+            retired: AbilityLoadout(basic: .block, skill: .cleanse, ultimate: .sunburst),
+            migrated: AbilityLoadout(basic: .rayOfFrost, skill: .cleanse, ultimate: .sunburst),
+            controlID: "knight",
+            control: AbilityLoadout(basic: .block, skill: .sunder, ultimate: .earthquake),
+            controlSlot: { $0?.basic },
+        ),
+        Self(
+            combatantID: "alchemist",
+            retired: AbilityLoadout(basic: .kindling, skill: .manaPotion, ultimate: .combustion),
+            migrated: AbilityLoadout(basic: .kindling, skill: .cinderbloom, ultimate: .combustion),
+            controlID: "pixie",
+            control: AbilityLoadout(basic: .pixieDust, skill: .manaPotion, ultimate: .sunburst),
+            controlSlot: { $0?.skill },
+        ),
+        Self(
+            combatantID: "pixie",
+            retired: AbilityLoadout(basic: .apple, skill: .heal, ultimate: .panaceaPotion),
+            migrated: AbilityLoadout(basic: .apple, skill: .cinderbloom, ultimate: .panaceaPotion),
+            controlID: "druid",
+            control: AbilityLoadout(basic: .maul, skill: .heal, ultimate: .earthquake),
+            controlSlot: { $0?.skill },
+        ),
+    ]
 }

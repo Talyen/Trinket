@@ -20,17 +20,10 @@ struct CloudTransportErrorMappingTests {
         #expect(!CloudKitSaveTransport.isConflict(CKError(.unknownItem)))
     }
 
-    @Test func `nested partial conflict is a conflict`() {
+    @Test(arguments: [(CKError.Code.serverRecordChanged, true), (.networkFailure, false)])
+    func `partial failure maps by its nested error`(inner: CKError.Code, isConflict: Bool) {
         let recordID = CKRecord.ID(recordName: "head")
-        let inner = CKError(.serverRecordChanged)
-        let outer = CKError(.partialFailure, userInfo: [CKPartialErrorsByItemIDKey: [recordID: inner]])
-        #expect(CloudKitSaveTransport.isConflict(outer))
-    }
-
-    @Test func `nested partial non-conflict is not a conflict`() {
-        let recordID = CKRecord.ID(recordName: "head")
-        let inner = CKError(.networkFailure)
-        let outer = CKError(.partialFailure, userInfo: [CKPartialErrorsByItemIDKey: [recordID: inner]])
-        #expect(!CloudKitSaveTransport.isConflict(outer))
+        let outer = CKError(.partialFailure, userInfo: [CKPartialErrorsByItemIDKey: [recordID: CKError(inner)]])
+        #expect(CloudKitSaveTransport.isConflict(outer) == isConflict)
     }
 }
