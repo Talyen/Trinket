@@ -357,9 +357,9 @@ returns it with the existing hand motion.
 Playable hand cards use a steady border with an animated visibility transition;
 becoming playable or dismissing card detail does not pulse the border.
 
-Hand cards remain fully opaque whenever visible, including opening and subsequent
-draws. Deal motion uses offset and scale without an opacity transition. Battle
-entry and exit switch visibility immediately, and the battlefield uses an identity
+Hand cards use offset and scale without individual opacity transitions, including
+opening and subsequent draws. Only the entire prepared overlay fades in on entry.
+Exit is immediate, and the battlefield uses an identity
 transition for outcome changes. Fully hidden prewarmed surfaces remain mounted;
 played-card cast and dissolve effects retain their own presentation.
 

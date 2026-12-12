@@ -175,8 +175,9 @@ the existing battle-active environment is true; its artwork, content, and scroll
 state remain mounted. This prevents the retained title leaking into native audits.
 Keep opacity at one for the immediate return
 from battle; do not unmount the stack or add battle observation to its destinations.
-The retained battle overlay root owns stable navigation geometry. Battle visibility
-switches immediately without fading its hand. When Retry or Battle Again replaces
+The retained battle overlay root owns stable navigation geometry. Fade in only the
+matching prepared battle at the overlay boundary. Reduce Motion and exits
+switch immediately. When Retry or Battle Again replaces
 an active run, retain the captured outgoing display, without interaction, until
 the replacement artwork is ready; do not expose the browsing stack during that
 asynchronous preparation. Publish the new display and its identity together.

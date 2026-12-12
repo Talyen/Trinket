@@ -188,13 +188,13 @@ independent of global drop bonuses.
 Crafting consumes materials, never another item, and does not automatically equip
 its result. Existing artwork supplies recipes and results.
 
-Selecting a standard recipe navigates inside the same sheet to its compact
-working detent, with artwork/name, material cost, and Forge button.
-The prepared thumbnail appears while the full artwork finishes preparing; artwork
-readiness does not delay the Forge button.
-Standard previews return to that working detent even after browsing at large
-height; focused previews use the expanded sheet. Artwork and costs stay grouped
-at the top if the preview is expanded manually. Returning to the grid restores its chosen browsing height.
+The recipe grid starts at the working height and can expand to large.
+Standard and focused recipes push inside the same sheet at its current height.
+Back keeps that height. Direct focused links start expanded, and research,
+enemy detail and forged results expand the sheet. The preview keeps artwork
+and name at the top with material cost and action docked below.
+The prepared thumbnail appears while the full artwork finishes preparing.
+Artwork readiness does not delay the Forge button.
 Forge scroll views use the native soft top scroll-edge effect. Recipe selection
 never zooms an artwork into a different layout. The preview has no predicted
 rarity, powers, or explanatory copy.

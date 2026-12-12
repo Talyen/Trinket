@@ -17,21 +17,23 @@ struct PlayBattleOverlay: View {
     @Environment(PlaySession.self) private var play
     @Environment(BattleSession.self) private var battle
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var stageMessage: StageMapMessage?
     @State private var preparedOverlayID: UUID?
+    @State private var presentedOverlayID: UUID?
     @State private var preparedBattleView: BattleView?
 
     var body: some View {
         let configuration = battle.overlayBattleConfiguration
         let isActive = battle.activeBattle != nil
+        let isReady = isActive && preparedBattleView != nil && preparedOverlayID == configuration?.id
+        // Only a previously visible battle can cover a retry while its replacement loads.
+        let isShowing = isReady || (isActive && presentedOverlayID != nil && presentedOverlayID == preparedOverlayID)
         NavigationStack {
             Group {
                 if let preparedBattleView {
                     preparedBattleView
-                        .trinketPresentationVisibility(
-                            isActive && preparedOverlayID == configuration?.id,
-                            opacity: 1,
-                        )
+                        .trinketPresentationVisibility(isReady, opacity: 1)
                         .id(preparedOverlayID)
                 } else {
                     Color.clear
@@ -43,11 +45,21 @@ struct PlayBattleOverlay: View {
             .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
             .toolbarVisibility(isActive ? .visible : .hidden, for: .navigationBar)
         }
-        .trinketPresentationVisibility(
-            isActive && preparedOverlayID == configuration?.id,
-            opacity: isActive && preparedBattleView != nil ? 1 : 0,
-        )
+        .trinketPresentationVisibility(isReady, opacity: 1)
         .animation(nil, value: battle.activeBattle?.id)
+        .animation(isShowing && !reduceMotion ? TrinketMotion.Screen.crossfade : nil) { content in
+            content.opacity(isShowing ? 1 : 0)
+        }
+        .onChange(of: isReady ? preparedOverlayID : nil, initial: true) { _, readyID in
+            if let readyID {
+                presentedOverlayID = readyID
+            }
+        }
+        .onChange(of: isActive) { _, active in
+            if !active {
+                presentedOverlayID = nil
+            }
+        }
         .task(id: battlePresentationTaskKey) {
             let key = battlePresentationTaskKey
             await battle.prepareBattlePresentationAssets(displayScale: displayScale)

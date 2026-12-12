@@ -11,8 +11,7 @@ struct BlacksmithForgeView: View {
     @Environment(\.locale) private var locale
     @Namespace private var resultNamespace
     @State private var path: [BlacksmithForgeRoute] = []
-    @State private var browsingDetent: PresentationDetent = .medium
-    @State private var detent: PresentationDetent = .medium
+    @State private var detent: PresentationDetent = Self.workDetent
     @State private var focusedIDs: [String]?
     @State private var visibleIDs: Set<String> = []
 
@@ -64,24 +63,16 @@ struct BlacksmithForgeView: View {
                 }
         }
         .tint(TrinketDesign.Colors.accent)
-        .presentationDetents([.medium, Self.workDetent, .large], selection: $detent)
+        .presentationDetents([Self.workDetent, .large], selection: $detent)
         .presentationDragIndicator(.visible)
         .trinketSheetSurface()
         .onChange(of: path) { _, path in
-            withAnimation {
-                switch path.last {
-                case nil:
-                    detent = browsingDetent
-                case let .recipe(recipe):
-                    detent = recipe.researchID == nil ? Self.workDetent : .large
-                case .project, .enemy, .result:
-                    detent = .large
-                }
-            }
-        }
-        .onChange(of: detent) { _, detent in
-            if path.isEmpty {
-                browsingDetent = detent
+            // Keep the player's sheet height through the native recipe push and pop.
+            switch path.last {
+            case nil, .recipe:
+                break
+            case .project, .enemy, .result:
+                withAnimation { detent = .large }
             }
         }
         .onAppear {
@@ -101,7 +92,7 @@ struct BlacksmithForgeView: View {
                 }
                 LazyVGrid(columns: TrinketDesign.Layout.collectionGridItems, spacing: TrinketDesign.Spacing.large) {
                     ForEach(recipes.filter { $0.researchID == nil }) { recipe in
-                        Button { withAnimation { path.append(.recipe(recipe)) } } label: {
+                        NavigationLink(value: BlacksmithForgeRoute.recipe(recipe)) {
                             BlacksmithBaseCard(recipe: recipe, thumbnail: true)
                         }
                         .trinketArtworkCardButtonStyle()
@@ -114,7 +105,7 @@ struct BlacksmithForgeView: View {
                 if recipes.contains(where: { $0.researchID != nil }) {
                     Text(L10n.library_focused_recipes).trinketTypography(.sectionTitle)
                     ForEach(focusedRecipes) { recipe in
-                        Button { navigate(.recipe(recipe)) } label: {
+                        NavigationLink(value: BlacksmithForgeRoute.recipe(recipe)) {
                             HStack(spacing: TrinketDesign.Spacing.medium) {
                                 LibraryRecipeArtwork(recipe: recipe).frame(width: 54)
                                 VStack(alignment: .leading, spacing: TrinketDesign.Spacing.small) {
