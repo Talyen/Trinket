@@ -12,18 +12,21 @@ struct BlacksmithForgePreview: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.playSFX) private var playSFX
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var revealCount = 0
+    @State private var successCount = 0
     @State private var result: InventoryItem?
     @State private var displayedItem: InventoryItem?
     @State private var artworkLease: PreparedArtworkLease?
     @State private var previewArtworkLease: PreparedArtworkLease?
     @State private var isPending = false
     @State private var isVisible = false
-    @State private var hasOpenedResult = false
+    @State private var suppressReveal = false
     @State private var forgeErrorTrigger = 0
 
     let recipe: BlacksmithRecipe
     let resultNamespace: Namespace.ID
-    let onOpenResult: (InventoryItem, Bool) -> Void
+    let onOpenResult: (InventoryItem, PreparedArtworkLease) -> Void
     var onViewResearch: ((String) -> Void)?
     var readOnly = false
     var onOpenWorkshop: (() -> Void)?
@@ -67,12 +70,7 @@ struct BlacksmithForgePreview: View {
         .toolbar(.hidden, for: .tabBar)
         .task(id: recipe.id) { await preparePreviewArtwork() }
         .task(id: result?.id) { await prepareArtwork() }
-        .onChange(of: displayedItem?.id) { _, _ in
-            guard let displayedItem, !hasOpenedResult else { return }
-            hasOpenedResult = true
-            guard isVisible, scenePhase == .active else { return }
-            onOpenResult(displayedItem, true)
-        }
+        .trinketSensoryFeedback(.success, trigger: successCount, enabled: options.hapticsEnabled)
         .onAppear { isVisible = true }
         .onDisappear {
             isVisible = false
@@ -92,8 +90,8 @@ struct BlacksmithForgePreview: View {
 
     private var previewCard: some View {
         Button {
-            if let displayedItem {
-                onOpenResult(displayedItem, false)
+            if let displayedItem, let artworkLease {
+                onOpenResult(displayedItem, artworkLease)
             }
         } label: {
             ProductCardShell {
@@ -120,7 +118,8 @@ struct BlacksmithForgePreview: View {
             }
         }
         .trinketArtworkCardButtonStyle()
-        .disabled(displayedItem == nil)
+        .disabled(displayedItem == nil || !suppressReveal)
+        .modifier(ForgeReveal(item: result, trigger: revealCount))
         .accessibilityLabel(
             displayedItem?.localizedDisplayName(locale: locale)
                 ?? LibraryCopy.recipe(recipe, locale: locale),
@@ -130,7 +129,7 @@ struct BlacksmithForgePreview: View {
 
     private var controls: some View {
         VStack(alignment: .leading, spacing: TrinketDesign.Spacing.medium) {
-            if displayedItem != nil {
+            if displayedItem != nil, suppressReveal {
                 Label(String(localized: L10n.ui_blacksmithforgepreview_added_to_inventory_52337), systemImage: "checkmark.circle.fill")
                     .trinketTypography(.rowTitle)
                     .foregroundStyle(TrinketDesign.Colors.accent)
@@ -187,7 +186,7 @@ struct BlacksmithForgePreview: View {
 
     private func forge() {
         guard !isPending, result == nil else { return }
-        hasOpenedResult = false
+        suppressReveal = false
         isPending = true
         Task {
             let outcome = await playerSave.craftEquipmentItem(recipeID: recipe.id)
@@ -203,17 +202,38 @@ struct BlacksmithForgePreview: View {
 
     private func suppressAutomaticReveal() {
         if isPending || result != nil {
-            hasOpenedResult = true
+            suppressReveal = true
         }
     }
 
     private func prepareArtwork() async {
-        let references = [recipe.forgeArtwork, result?.artReference].compactMap(\.self)
+        guard let result, displayedItem == nil else { return }
+        let references = [recipe.forgeArtwork, result.artReference].compactMap(\.self)
         let names = references.flatMap { [$0.imageName, $0.thumbnailImageName].compactMap(\.self) }
         let prepared = await PreparedArtworkLease(names: names)
         guard !Task.isCancelled else { return }
         artworkLease = prepared
+        if canReveal, !reduceMotion {
+            revealCount += 1
+            try? await Task.sleep(for: .seconds(ForgeReveal.compress))
+        }
+        guard !Task.isCancelled else { return }
         displayedItem = result
+        guard canReveal else {
+            suppressReveal = true
+            return
+        }
+        playSFX(SFXID.itemForge, options.effectsVolume)
+        successCount += 1
+        if !reduceMotion {
+            try? await Task.sleep(for: .seconds(ForgeReveal.settle))
+        }
+        guard !Task.isCancelled, canReveal else { return }
+        onOpenResult(result, prepared)
+    }
+
+    private var canReveal: Bool {
+        isVisible && scenePhase == .active && !suppressReveal
     }
 
     private func preparePreviewArtwork() async {
@@ -224,15 +244,47 @@ struct BlacksmithForgePreview: View {
     }
 }
 
-struct BlacksmithForgedItemView: View {
-    @Environment(OptionsStore.self) private var options
-    @Environment(\.playSFX) private var playSFX
-    @Environment(\.scenePhase) private var scenePhase
-    @State private var successCount = 0
-    @State private var hasAppeared = false
+private struct ForgeReveal: ViewModifier {
+    static let compress = 0.15
+    static let settle = 0.20
 
+    let item: InventoryItem?
+    let trigger: Int
+
+    private var glow: Color {
+        switch item?.rarity {
+        case .astral: TrinketDesign.Colors.arcane
+        case .unique: TrinketDesign.Colors.warning
+        case .basic, nil: TrinketDesign.Colors.accent.opacity(0.5)
+        }
+    }
+
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: Pose(), trigger: trigger) { card, pose in
+            card
+                .scaleEffect(pose.scale)
+                .shadow(color: glow.opacity(pose.light), radius: 12)
+        } keyframes: { _ in
+            KeyframeTrack(\.scale) {
+                CubicKeyframe(0.96, duration: Self.compress)
+                SpringKeyframe(1, duration: Self.settle, spring: .bouncy(duration: Self.settle))
+            }
+            KeyframeTrack(\.light) {
+                CubicKeyframe(0.9, duration: Self.compress)
+                CubicKeyframe(0, duration: Self.settle)
+            }
+        }
+    }
+
+    private struct Pose {
+        var scale: CGFloat = 1
+        var light = 0.0
+    }
+}
+
+struct BlacksmithForgedItemView: View {
+    @Environment(\.dismiss) private var dismiss
     let item: InventoryItem
-    let celebrates: Bool
 
     var body: some View {
         ItemDetailView(
@@ -240,16 +292,14 @@ struct BlacksmithForgedItemView: View {
             heroNote: String(localized: L10n.ui_blacksmithforgepreview_added_to_inventory_52337),
             heroNoteAccessibilityID: AccessibilityID.Homestead.forgeAdded,
         )
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(AccessibilityID.Homestead.forgeDetail)
-        .trinketSensoryFeedback(.success, trigger: successCount, enabled: options.hapticsEnabled)
-        .onAppear {
-            guard !hasAppeared else { return }
-            hasAppeared = true
-            if celebrates, scenePhase == .active {
-                playSFX(SFXID.itemForge, options.effectsVolume)
-                successCount += 1
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button { dismiss() } label: {
+                    Label(String(localized: L10n.ui_homesteaddetailviews_back_76900), systemImage: "chevron.left")
+                }
             }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(AccessibilityID.Homestead.forgeDetail)
     }
 }

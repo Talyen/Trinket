@@ -190,8 +190,8 @@ its result. Existing artwork supplies recipes and results.
 
 The recipe grid starts at the working height and can expand to large.
 Standard and focused recipes push inside the same sheet at its current height.
-Back keeps that height. Direct focused links start expanded, and research,
-enemy detail and forged results expand the sheet. The preview keeps artwork
+Back keeps that height. Direct focused links start expanded. Research and
+enemy detail expand the sheet. The preview keeps artwork
 and name at the top with material cost and action docked below.
 The prepared thumbnail appears while the full artwork finishes preparing.
 Artwork readiness does not delay the Forge button.
@@ -199,15 +199,16 @@ Forge scroll views use the native soft top scroll-edge effect. Recipe selection
 never zooms an artwork into a different layout. The preview has no predicted
 rarity, powers, or explanatory copy.
 
-After commitment and artwork preparation, the result replaces the source artwork
-in place, without removing or sliding the card. A native source-linked zoom opens
-the actual Item detail in the same navigation stack while the sheet expands to
-large. **Added to Inventory** appears below the item name on the hero art; one success
-haptic accompanies the first visible reveal.
-Back returns to the saved result card, which can reopen details without another
-craft or success haptic. Swiping down returns to the workshop. Interrupted or
-backgrounded preparation retains the item without launching a late detail view;
-the saved result card retains Done for this recovery path.
+After commitment and artwork preparation, the card compresses for 150 ms
+and springs back over 200 ms with a rarity-colored glow. Astral and Unique
+items have a stronger glow. The actual artwork, forge sound and one success
+haptic arrive together at the turn of the spring. Reduce Motion skips the
+keyframes and their delays.
+A native source-linked zoom opens Item detail in its own large sheet with
+**Added to Inventory** below the name. The crafting sheet retains its height.
+Back and swipe-down return directly to the recipe grid. Interrupted preparation
+or reveal retains the saved item without a late presentation or repeated feedback.
+The completed card can open the item manually or return via Done.
 
 Persistence resolves the recipe, workshop tier, research unlock and current balances
 before spending. Spending and inventory insertion commit atomically before success

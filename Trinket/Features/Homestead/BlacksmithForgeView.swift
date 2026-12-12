@@ -10,6 +10,7 @@ struct BlacksmithForgeView: View {
     @Environment(PlayerSaveStore.self) private var playerSave
     @Environment(\.locale) private var locale
     @Namespace private var resultNamespace
+    @State private var forgedItem: ForgeResult?
     @State private var path: [BlacksmithForgeRoute] = []
     @State private var detent: PresentationDetent = Self.workDetent
     @State private var focusedIDs: [String]?
@@ -43,8 +44,8 @@ struct BlacksmithForgeView: View {
                 .navigationDestination(for: BlacksmithForgeRoute.self) { route in
                     switch route {
                     case let .recipe(recipe):
-                        BlacksmithForgePreview(recipe: recipe, resultNamespace: resultNamespace, onOpenResult: { item, celebrates in
-                            withAnimation { path.append(.result(recipeID: recipe.id, item: item, celebrates: celebrates)) }
+                        BlacksmithForgePreview(recipe: recipe, resultNamespace: resultNamespace, onOpenResult: { item, lease in
+                            forgedItem = ForgeResult(item: item, recipeID: recipe.id, artwork: lease)
                         }, onViewResearch: { id in navigate(.project(id)) })
                     case let .project(id):
                         if let project = ResearchProject.matching(id) {
@@ -56,9 +57,6 @@ struct BlacksmithForgeView: View {
                         if playerSave.library.hasEncountered(detail.id) {
                             LibraryEnemyDetailContent(detail: detail)
                         }
-                    case let .result(recipeID, item, celebrates):
-                        BlacksmithForgedItemView(item: item, celebrates: celebrates)
-                            .navigationTransition(.zoom(sourceID: recipeID, in: resultNamespace))
                     }
                 }
         }
@@ -66,12 +64,25 @@ struct BlacksmithForgeView: View {
         .presentationDetents([Self.workDetent, .large], selection: $detent)
         .presentationDragIndicator(.visible)
         .trinketSheetSurface()
+        .sheet(item: $forgedItem, onDismiss: returnToRecipes) { result in
+            NavigationStack {
+                BlacksmithForgedItemView(item: result.item)
+            }
+            .trinketDetailSheet()
+            .navigationTransition(.zoom(sourceID: result.recipeID, in: resultNamespace))
+            .task {
+                // Keep the revealed card mounted through the zoom, then uncover the grid on Back.
+                try? await Task.sleep(for: TrinketDetailSheetMetrics.presentationSettleDuration)
+                guard !Task.isCancelled, forgedItem?.id == result.id else { return }
+                returnToRecipes()
+            }
+        }
         .onChange(of: path) { _, path in
             // Keep the player's sheet height through the native recipe push and pop.
             switch path.last {
             case nil, .recipe:
                 break
-            case .project, .enemy, .result:
+            case .project, .enemy:
                 withAnimation { detent = .large }
             }
         }
@@ -84,6 +95,13 @@ struct BlacksmithForgeView: View {
         .accessibilityIdentifier(AccessibilityID.Homestead.forgeSheet)
     }
 
+    private func returnToRecipes() {
+        guard !path.isEmpty else { return }
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { path.removeAll() }
+    }
+
     private var recipeGrid: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: TrinketDesign.Spacing.large) {
@@ -94,6 +112,7 @@ struct BlacksmithForgeView: View {
                     ForEach(recipes.filter { $0.researchID == nil }) { recipe in
                         NavigationLink(value: BlacksmithForgeRoute.recipe(recipe)) {
                             BlacksmithBaseCard(recipe: recipe, thumbnail: true)
+                                .matchedTransitionSource(id: path.isEmpty ? recipe.id : "grid-\(recipe.id)", in: resultNamespace)
                         }
                         .trinketArtworkCardButtonStyle()
                         .accessibilityLabel(recipe.baseType.localizedName(locale: locale))
@@ -108,6 +127,7 @@ struct BlacksmithForgeView: View {
                         NavigationLink(value: BlacksmithForgeRoute.recipe(recipe)) {
                             HStack(spacing: TrinketDesign.Spacing.medium) {
                                 LibraryRecipeArtwork(recipe: recipe).frame(width: 54)
+                                    .matchedTransitionSource(id: path.isEmpty ? recipe.id : "grid-\(recipe.id)", in: resultNamespace)
                                 VStack(alignment: .leading, spacing: TrinketDesign.Spacing.small) {
                                     Text(LibraryCopy.recipe(recipe, locale: locale)).foregroundStyle(.primary)
                                     if !playerSave.library.progress.unlockedRecipeIDs.contains(recipe.id), let id = recipe.researchID {
@@ -197,11 +217,20 @@ struct BlacksmithAnvilIcon: Shape {
     }
 }
 
+private struct ForgeResult: Identifiable {
+    let item: InventoryItem
+    let recipeID: String
+    // Keep the prepared art pinned after the preview leaves the stack.
+    let artwork: PreparedArtworkLease
+    var id: String {
+        item.id
+    }
+}
+
 private enum BlacksmithForgeRoute: Hashable {
     case recipe(BlacksmithRecipe)
     case project(String)
     case enemy(CombatantCardDetail)
-    case result(recipeID: String, item: InventoryItem, celebrates: Bool)
 }
 
 struct HomesteadCraftEntry: View {
