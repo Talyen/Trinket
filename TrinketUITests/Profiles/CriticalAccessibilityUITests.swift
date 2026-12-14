@@ -110,11 +110,15 @@ final class CriticalAccessibilityUITests: FullGameStoreKitUITestCase {
         accessibility.tap()
         let motionCell = settings.cells["MOTION_TITLE"].firstMatch
         let motion = motionCell.exists ? motionCell : settings.cells.containing(.staticText, identifier: "Motion").firstMatch
-        // Settings exposes a nested label button that can ignore taps at large text sizes.
-        // Activate the row and verify navigation before retrying that same row once.
-        for _ in 0 ..< 2 {
+        for attempt in 0 ..< 2 {
             try revealSettingsElement(motion, scrolling: settingsContent())
-            motion.tap()
+            if attempt == 0 {
+                motion.tap()
+            } else {
+                // At large text sizes the nested label can absorb the default tap.
+                // Retry on the row background between the label and disclosure arrow.
+                motion.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.5)).tap()
+            }
             if reduceMotionSwitch.trinketWaitForExistence(timeout: TrinketUITestCase.defaultTimeout) {
                 break
             }

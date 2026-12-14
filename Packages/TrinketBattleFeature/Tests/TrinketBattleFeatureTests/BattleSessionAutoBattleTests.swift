@@ -134,8 +134,10 @@ extension BattleSessionAutoBattleTests {
         defer { session.endBattle() }
         let casts = BattleCastPresentationState()
         defer { casts.reset() }
-        // Keep wall-clock expiration outside the synthetic pacing window.
-        let start = Date.now.addingTimeInterval(10)
+        // Both driver waits can outlast the real stuck-cast timer on a busy runner.
+        // Keep cleanup outside the test window so only the synthetic clock opens the gate.
+        casts.stuckResetDelayOverride = 120
+        let start = Date.now
         let card = try #require(session.hand.first)
         casts.append(CardActivationRequest.restingRequest(
             for: card, index: 0, cardCount: session.hand.count,

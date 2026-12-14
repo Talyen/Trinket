@@ -126,7 +126,7 @@ enum TestLaunchArg {
 class TrinketUITestCase: XCTestCase {
     static let defaultTimeout: TimeInterval = 12
     static let deepLinkTimeout: TimeInterval = 15
-    static let launchWarmupTimeout: TimeInterval = 60
+    static let launchPreparationTimeout: TimeInterval = 120
 
     // swiftlint:disable:next implicitly_unwrapped_optional - XCTest installs the app before each test
     private(set) var app: XCUIApplication!
@@ -312,15 +312,19 @@ class TrinketUITestCase: XCTestCase {
             failurePhase = "interaction"
             phaseStartedAt = .now
         }
+        // Share the launch budget so slow simulator snapshots during warmup can
+        // use time that would otherwise be reserved for the first button.
+        let deadline = ProcessInfo.processInfo.systemUptime + Self.launchPreparationTimeout
         let warmup = app.otherElements
             .matching(identifier: AccessibilityID.Screen.launchWarmup)
             .firstMatch
         XCTAssertTrue(
-            warmup.waitForNonExistence(timeout: Self.launchWarmupTimeout),
+            warmup.waitForNonExistence(timeout: Self.launchPreparationTimeout),
             "Launch artwork preparation did not finish",
         )
+        let remaining = max(0, deadline - ProcessInfo.processInfo.systemUptime)
         XCTAssertTrue(
-            app.buttons.firstMatch.trinketWaitForExistence(timeout: Self.launchWarmupTimeout),
+            app.buttons.firstMatch.trinketWaitForExistence(timeout: min(60, remaining)),
             "Launch must expose an interactive surface after artwork preparation",
         )
     }
