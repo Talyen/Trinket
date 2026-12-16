@@ -1,7 +1,6 @@
 import Observation
 import SwiftUI
 import TrinketContent
-import TrinketDesignSystem
 import TrinketFeatureAdapters
 import TrinketFeatureContracts
 import TrinketFeatureSupport
@@ -19,13 +18,10 @@ private struct FullGameOfferHost: ViewModifier {
         @Bindable var presentation = presentation
         return content
             .environment(\.requestFullGameOffer, presentation.requestAction)
-            .sheet(item: $presentation.offer, onDismiss: presentation.releaseArtwork) { offer in
+            .fullScreenCover(item: $presentation.offer, onDismiss: presentation.releaseArtwork) { offer in
                 NavigationStack {
                     FullGameOfferView(artwork: offer.artwork)
                 }
-                .trinketSheetSurface()
-                .presentationDetents([.large])
-                .presentationDragIndicator(.visible)
             }
             .onDisappear {
                 presentation.disappeared()

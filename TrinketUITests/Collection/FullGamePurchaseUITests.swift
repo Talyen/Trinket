@@ -13,7 +13,7 @@ final class FullGamePurchaseUITests: FullGameStoreKitUITestCase {
         play.openCampaign(number: 4)
         let unlock = AccessibilityID.Play.stageAction(chapter: 4, stage: 1)
         tapButtonAfterScroll(unlock)
-        dismissSheet(AccessibilityID.FullGame.offer)
+        closeFullGameOffer()
         assertExists(unlock)
 
         tabBar.select(.options)
@@ -142,7 +142,7 @@ final class FullGamePurchaseUITests: FullGameStoreKitUITestCase {
         waitUntil("The app must receive the pending purchase result", timeout: 60) {
             (try? self.coverageReport()["fullGameOutcome"] as? String) == "pendingApproval"
         }
-        dismissSheet(AccessibilityID.FullGame.offer)
+        closeFullGameOffer()
         assertFullGameAccess(false)
         return pending
     }

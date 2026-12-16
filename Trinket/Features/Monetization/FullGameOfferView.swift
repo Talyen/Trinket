@@ -10,47 +10,53 @@ struct FullGameOfferView: View {
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(FullGameStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @ScaledMetric(relativeTo: .title2) private var benefitIconSize: CGFloat = 24
+    @ScaledMetric(relativeTo: .subheadline) private var columnWidth: CGFloat = 88
+    @ScaledMetric(relativeTo: .subheadline) private var benefitIconSize: CGFloat = 26
+    @State private var benefitsHeight: CGFloat = 0
 
-    @ScaledMetric(relativeTo: .largeTitle) private var minimumHeroHeight: CGFloat = 220
-
-    private let contentWidth: CGFloat = 520
     let artwork: FullGameOfferArtwork?
 
     var body: some View {
-        VStack(spacing: 0) {
-            GeometryReader { geometry in
-                ScrollView {
-                    FullGameOfferContentLayout(
-                        viewportHeight: geometry.size.height,
-                        minimumHeroHeight: minimumHeroHeight,
-                    ) {
-                        GeometryReader { hero in
-                            DetailHeroHeader(
-                                eyebrow: String(localized: L10n.ui_fullgameofferview_full_game_497de),
-                                title: String(localized: L10n.ui_fullgameofferview_keep_exploring_2c443),
-                                titleAccessibilityIdentifier: AccessibilityID.FullGame.hero,
-                                baseHeight: hero.size.height,
-                                horizontalPadding: max(0, (hero.size.width - contentWidth) / 2) + TrinketDesign.Layout.contentMargin,
-                                titleScale: 40.0 / 34,
-                                eyebrowScale: 15.0 / 12,
-                            ) {
-                                artwork
-                            }
-                        }
+        ZStack(alignment: .bottom) {
+            artwork
+                .ignoresSafeArea()
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: TrinketDesign.Spacing.large) {
+                    ScrollView {
                         benefits
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { benefitsHeight = $0 }
                     }
-                    .frame(maxWidth: .infinity)
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(minHeight: 88, idealHeight: 88, maxHeight: max(88, benefitsHeight))
+                    purchaseArea
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .clipped()
+                // When even the footer would be clipped, let the whole offer scroll.
+                ScrollView {
+                    VStack(spacing: TrinketDesign.Spacing.large) {
+                        benefits
+                        purchaseArea
+                    }
+                }
             }
-            purchaseArea
+            .padding(TrinketDesign.Spacing.large)
+            .frame(maxWidth: 520)
+            .trinketMaterial(.frostedPanel, cornerRadius: TrinketDesign.Corners.card)
+            .padding(.horizontal, TrinketDesign.Spacing.medium)
+            .padding(.vertical, TrinketDesign.Spacing.small)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         .trinketScreenBackground()
-        .ignoresSafeArea(edges: .top)
-        .trinketSoftTopScrollEdge(isHidden: true)
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button { dismiss() } label: {
+                    Label(String(localized: L10n.ui_fullgameofferview_close_7d9eb), systemImage: "xmark")
+                }
+                .labelStyle(.iconOnly)
+                .accessibilityIdentifier(AccessibilityID.FullGame.close)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AccessibilityID.FullGame.offer)
         .task { await store.loadProduct() }
@@ -62,39 +68,57 @@ struct FullGameOfferView: View {
     }
 
     private var benefits: some View {
-        ViewThatFits(in: .horizontal) {
-            benefitRows(size: 28)
-            benefitRows(size: 26)
-            benefitRows(size: 24)
+        VStack(spacing: TrinketDesign.Spacing.large) {
+            Text(L10n.ui_fullgameofferview_keep_exploring_2c443)
+                .trinketTypography(.sectionTitle)
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier(AccessibilityID.FullGame.hero)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: TrinketDesign.Spacing.small) {
+                    benefitItems(compact: true)
+                }
+                VStack(alignment: .leading, spacing: TrinketDesign.Spacing.medium) {
+                    benefitItems(compact: false)
+                }
+            }
         }
-        .padding(TrinketDesign.Layout.contentMargin)
-        .frame(maxWidth: contentWidth, alignment: .leading)
         .frame(maxWidth: .infinity)
     }
 
-    private func benefitRows(size: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: TrinketDesign.Spacing.medium) {
-            benefit(Text(L10n.ui_fullgameofferview_all_chapters_modes_bbd59), icon: .system("map.fill"), size: size)
-            benefit(Text(L10n.ui_fullgameofferview_every_hero_companion_4d884), icon: .system("person.2.fill"), size: size)
-            benefit(Text(L10n.ui_fullgameofferview_includes_all_future_content_7311b), icon: .system("sparkles"), size: size)
+    @ViewBuilder
+    private func benefitItems(compact: Bool) -> some View {
+        benefit(Text(L10n.ui_fullgameofferview_all_chapters_modes_bbd59), icon: .system("map.fill"), compact: compact)
+        if compact {
+            Divider()
         }
+        benefit(Text(L10n.ui_fullgameofferview_every_hero_companion_4d884), icon: .system("person.2.fill"), compact: compact)
+        if compact {
+            Divider()
+        }
+        benefit(Text(L10n.ui_fullgameofferview_includes_all_future_content_7311b), icon: .system("sparkles"), compact: compact)
     }
 
-    private func benefit(_ title: Text, icon: GameIcon, size: CGFloat) -> some View {
-        let iconSize = benefitIconSize * size / 24
-        return HStack(spacing: TrinketDesign.Spacing.medium) {
+    private func benefit(_ title: Text, icon: GameIcon, compact: Bool) -> some View {
+        let layout = compact
+            ? AnyLayout(VStackLayout(spacing: TrinketDesign.Spacing.small))
+            : AnyLayout(HStackLayout(spacing: TrinketDesign.Spacing.medium))
+        return layout {
             GameIconImage(icon)
-                .trinketTypography(.sectionTitle, scale: size / 22)
-                .imageScale(.small)
+                .trinketTypography(.sectionTitle)
                 .foregroundStyle(TrinketDesign.Colors.accent)
-                .frame(width: iconSize, height: iconSize)
+                .frame(width: benefitIconSize, height: benefitIconSize)
                 .accessibilityHidden(true)
             title
-                .trinketTypography(.sectionTitle, scale: size / 22)
-                .fontWeight(.regular)
-                .foregroundStyle(.primary)
+                .trinketTypography(compact ? .cardLabel : .body)
+                .multilineTextAlignment(compact ? .center : .leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(
+            minWidth: compact ? columnWidth : nil,
+            idealWidth: compact ? columnWidth : nil,
+            maxWidth: compact ? .infinity : nil,
+        )
     }
 
     private var purchaseArea: some View {
@@ -125,11 +149,6 @@ struct FullGameOfferView: View {
             FullGameOutcomeMessage(outcome: store.outcome)
             purchaseSupport
         }
-        .padding(.horizontal, TrinketDesign.Layout.contentMargin)
-        .padding(.vertical, TrinketDesign.Spacing.medium)
-        .frame(maxWidth: contentWidth)
-        .frame(maxWidth: .infinity)
-        .trinketScreenBackground()
     }
 
     private var purchaseSupport: some View {
@@ -214,27 +233,6 @@ private struct FullGameSupportLayout: Layout {
                 y += size.height + TrinketDesign.Spacing.small
             }
         }
-    }
-}
-
-private struct FullGameOfferContentLayout: Layout {
-    let viewportHeight: CGFloat
-    let minimumHeroHeight: CGFloat
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
-        let width = proposal.width ?? 0
-        let benefits = subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil))
-        return CGSize(width: width, height: max(viewportHeight, minimumHeroHeight + benefits.height))
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
-        let benefits = subviews[1].sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
-        let heroHeight = bounds.height - benefits.height
-        subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: heroHeight))
-        subviews[1].place(
-            at: CGPoint(x: bounds.minX, y: bounds.minY + heroHeight),
-            proposal: ProposedViewSize(width: bounds.width, height: benefits.height),
-        )
     }
 }
 

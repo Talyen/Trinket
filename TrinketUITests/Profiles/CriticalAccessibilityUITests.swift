@@ -228,7 +228,7 @@ final class CriticalAccessibilityUITests: FullGameStoreKitUITestCase {
         assertPurchaseProductLoaded()
         try auditProductAccessibility(screen: "purchase-entry")
         retainScreenshot(named: "purchase-entry")
-        dismissSheet(AccessibilityID.FullGame.offer)
+        closeFullGameOffer()
     }
 
     func testRewardClaimRemainsReachableAndReturnsUnderRequestedSettings() throws {

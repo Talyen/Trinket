@@ -137,7 +137,7 @@ unreadable vertical icon. Do not recreate system menus, popovers or StoreKit chr
 | Homestead overview/gallery | Extended scenic header with safe-area wallet, Collect and bounded category cards; adaptive safe-width project grid |
 | Homestead buildings | Full scenery; safe-area identity and bounded scrolling controls/benefits in `HomesteadNodeDetailView` |
 | Forge, wallet and improvement sheets | Sheet-local safe-area content; reserved cost/action docks and native detents in Forge and Homestead sheet owners |
-| Full Game offer | Extended promotional header, safe-area benefits and purchase dock, native StoreKit presentation in `FullGameOfferView` |
+| Full Game offer | Full-screen artwork, safe-area frosted offer panel, native StoreKit presentation in `FullGameOfferView` |
 | Options and combat log | Native safe-area Form/List content and continuous backgrounds; developer previews follow their owning screen's policy |
 
 This applies to native iPad and ordinary iPhone layouts too. Changes in bar placement,

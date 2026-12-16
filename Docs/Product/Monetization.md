@@ -33,41 +33,27 @@ recruitment and floor progression remain separate from purchase access.
 
 ## Offer
 
-Use a native art-led full-screen modal: the **Keep Exploring** heading overlays the
-bottom-left of the triggering chapter, Spire, Labyrinth mode, hero, or companion
-artwork, with a **FULL GAME** eyebrow. Use the current mountain artwork for Options
-and when contextual artwork is unavailable. Prepare and pin the selected artwork
-before presenting the offer, then release it on dismissal. Size the artwork to
-fill the space remaining above the benefits and anchored footer. Retain a scaled
-minimum artwork height when content needs to scroll. Use the artwork manifest's
-curated focal point to position the
-aspect-fill crop using the prepared image's actual proportions. Preserve complete
-heads, faces, and recognizable features, allowing lower-body cropping. Review
-premium character crops with the heading, fade, display cutout, and sheet grabber
-visible. Scale the shared screen-display heading to 40 points and the eyebrow to
-15 points. Three icon rows use gold icons and regular-weight section-title text
-in the primary color. Scale the text and icons together to the largest size of
-28, 26, or 24 points that fits every benefit label on one line. Give each icon
-the same scaled square slot, align the text column, and use equal gaps between rows.
+Present the offer in a native full-screen cover with a leading Close (X) toolbar
+button. Fill the background with the triggering chapter, Spire, Labyrinth mode,
+hero, or companion artwork. Use the mountain artwork for Options and as a fallback.
+Prepare and pin the selected artwork before presentation and release it on dismissal.
+Use the manifest focal point and prepared image proportions for the aspect-fill
+crop. Check faces and recognizable features against the display cutout and panel.
+
+Center a compact frosted panel at the bottom inside the safe area, up to 520 points
+wide. Place **Keep Exploring** above three equal columns with gold SF Symbols.
+Switch to rows when the scaled columns no longer fit.
 
 - All chapters & modes
 - All heroes & companions
 - All future content
 
-Allow natural wrapping at the smallest size when labels need more room, including
-at enlarged text sizes. Center the benefits and purchase controls in the same column,
-capped at 520 points including content margins. Keep the artwork full width.
-The artwork absorbs spare vertical space instead of leaving a gap before the
-footer; on short screens or with enlarged text, scroll the artwork and benefits
-while keeping the purchase footer anchored. The anchored primary button is **Unlock Full Game · {localized price}**;
-use section-title text and keep its complete localized label and price visible,
-wrapping when needed. Use secondary-body text for the support links and Family Sharing.
-All offer typography preserves Dynamic Type scaling.
-**Restore Purchases · Privacy** and a small muted **Family Sharing** label sit
-centered beneath the purchase button in the anchored footer. Restore and Privacy
-stack when they cannot fit side by side; keep the footer controls reachable at
-enlarged text sizes. Dismiss through the native sheet grabber or
-swipe; omit the close button. No fixed content counts or named chapter claims,
+Keep the **Unlock Full Game · {localized price}** action and support controls
+anchored while benefits scroll. Allow the whole panel to scroll if the controls
+would otherwise be clipped. Use Dynamic Type and wrap labels and prices in full.
+Center **Restore Purchases** and **Privacy** below the button, stacking when
+necessary, followed by a muted **Family Sharing** label.
+No fixed content counts or named chapter claims,
 additional one-time/subscription reassurance line, or secondary free-play CTA.
 
 The offer opens from deliberate actions at premium campaign, Spire, Labyrinth,

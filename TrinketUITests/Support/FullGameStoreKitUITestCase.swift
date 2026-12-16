@@ -39,6 +39,11 @@ class FullGameStoreKitUITestCase: TrinketUITestCase {
         openOptionsOffer()
     }
 
+    func closeFullGameOffer() {
+        tapButton(AccessibilityID.FullGame.close)
+        assertDoesNotExist(AccessibilityID.FullGame.offer)
+    }
+
     func openOptionsOffer() {
         tapButtonAfterScroll(AccessibilityID.FullGame.options)
         assertPurchaseProductLoaded()
@@ -56,7 +61,7 @@ class FullGameStoreKitUITestCase: TrinketUITestCase {
                 while let element = pending.popLast() {
                     pending.append(contentsOf: element.children)
                     guard element.identifier == AccessibilityID.FullGame.offer else { continue }
-                    // SwiftUI may retain a dismissed sheet below the window in AX.
+                    // SwiftUI may retain a dismissed cover below the window in AX.
                     let visible = element.frame.intersection(window.frame)
                     if !visible.isNull, visible.width > 0, visible.height > 0 {
                         return false
