@@ -14,7 +14,7 @@ from uuid import uuid4
 
 
 APP_ID = "6811284921"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 STORE = "us"
 # Apple's U.S. storefront lists the pre-order release at this instant.
 RELEASE = datetime(2026, 12, 21, 8, tzinfo=timezone.utc)

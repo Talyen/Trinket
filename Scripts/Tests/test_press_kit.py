@@ -133,7 +133,7 @@ class LaunchSwitchTests(unittest.TestCase):
             ("missing purchase indicator", PRODUCT, offer(purchases=False), metadata, "skip"),
             ("other storefront", PRODUCT.replace("/us/", "/jp/"), offer(), metadata, "skip"),
             ("missing version", PRODUCT, offer(), '{"results":[]}', "skip"),
-            ("old version", PRODUCT, offer(), metadata.replace(VERSION, "1.0.0"), "skip"),
+            ("old version", PRODUCT, offer(), metadata.replace(VERSION, "1.1.0"), "skip"),
             ("malformed version results", PRODUCT, offer(), '{"results":null}', "skip"),
             ("live", PRODUCT, offer(), metadata, "released"),
         )

@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-06
-updated: 2026-12-01
+updated: 2026-12-20
 expires: 2026-12-31
 ---
 
@@ -262,6 +262,10 @@ waived preservation of their personal beta save.
   Fourteen sampled public listings still offered pre-order. Private readbacks
   are under `~/.local/share/trinket/launch-reporting/2026-12-01-build-15/`.
   [Apple’s version-update procedure](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/publish-for-pre-order/#version-updates-during-pre-order)
+- [x] On December 20, App Store Connect showed iOS **1.2.0 (19)** ready
+  for pre-order distribution. The U.S. lookup returned 1.2.0. All 173
+  enabled storefronts retained December 21 and Full Game was approved.
+  [Hosted release verification](https://github.com/Talyen/Trinket/actions/runs/49013709791)
 - [ ] Before the owner’s trip, assign coverage for the first international and
   U.S. checks and support through December 23. Name who can hold promotion
   and who can take an App Store Connect action if a critical issue surfaces.
@@ -271,7 +275,7 @@ waived preservation of their personal beta save.
   Apple’s U.S. storefront shows the free download for 1.1.0. Pages publishes the
   badges, copy, trailer, fact sheet and downloads together.
   [Release automation](LaunchMarketing.md#launch-day-and-the-first-month)
-- [ ] At go-live, confirm a fresh public App Store install of build 15, the
+- [ ] At go-live, confirm a fresh public App Store install of build 19, the
   opening battle, a live Full Game purchase and restore, and the support link.
   Check downloads and the Full Game offer in the U.S. and selected international
   storefronts before directing traffic there. Pause promotion for blocked

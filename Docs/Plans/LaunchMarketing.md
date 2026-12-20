@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-09
+updated: 2026-12-20
 expires: 2027-01-20
 ---
 
@@ -26,10 +26,8 @@ release work.
 ## Launch calendar
 
 **Monday, December 21, 2026** is the scheduled launch date in all 173
-App Store storefronts. On December 1 the owner approved publishing iOS
-**1.1.0 (15)** to the existing pre-order. Apple confirmed build 15 is
-Pre-Order Ready for Sale and all 173 storefronts retained their date and
-Full Game availability. Local go-live times vary.
+App Store storefronts. The December 20 App Store Connect check confirmed
+**1.2.0 (19)** for launch. Local go-live times vary.
 [Store verification and release checks](AppStoreLaunch.md#5-complete-the-app-store-launch)
 
 | Date | Work |
@@ -117,7 +115,7 @@ Hold the bounced SNAPP Attack route until a current editorial contact is verifie
 
 | Checked | TestFlight group | Enrolled | Change from pre-send baseline | Link capacity | Active press build |
 | --- | --- | ---: | ---: | ---: | --- |
-| December 1 | Press Preview | 0 | 0 | 50 | Build 13, expires February 11, 2027 |
+| December 20 | Press Preview | 0 | 0 | 50 | Build 13, expires February 11, 2027 |
 
 Read Press Preview enrollment in App Store Connect. Log each check date and
 the change since the last check. The batches share an invite, so signups are
@@ -176,14 +174,14 @@ For launch outreach, verify downloads in the recipient’s storefront first.
   Gmail searches and press reply snippets. Use the current outreach tracker
   to choose follow-ups.
 - [ ] **Agents · refresh the launch rehearsal.** Update the private
-  launch checker to expect build 15 and distinguish storefront propagation
+  launch checker to expect build 19 and distinguish storefront propagation
   from purchase verification. Update the worksheet to record actual spend
   and extend collection to day 7, 14 and 30. Rehearse with the current
   press kit, including all seven boss tracks and both packaged downloads.
 - [x] **Agents · automate the website and press switch.** The Pages
   workflow checks the U.S. storefront every 15 minutes December 21–23, with
   daily retries through January. Once Apple shows a free download with
-  in-app purchases and reports version 1.1.0, one deploy switches both
+  in-app purchases and reports version 1.2.0, one deploy switches both
   pages, share descriptions, badges, the captioned trailer, the fact sheet
   and both ZIPs. Pending or failed checks leave the previous site serving.
   The deployed status file keeps later builds on the released site state.
@@ -233,8 +231,8 @@ For launch outreach, verify downloads in the recipient’s storefront first.
   [App preview vs screenshots](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/096be046-6cae-414b-9c6a-4e14eb1b65a8)
 - [ ] **Agents · read the randomized storefront test.** Record eligible
   unique impressions, conversions, estimated lift and confidence. Apple
-  includes pre-orders in its conversion metric. Log the December 1 switch to
-  build 15 and the change from pre-orders to live downloads. Compare the
+  includes pre-orders in its conversion metric. Log the December 1 switch to build 15, the later update to
+  build 19 and the change from pre-orders to live downloads. Compare the
   periods separately where data permits. Keep the underlying assets stable.
   Wait for at least 90% confidence and a meaningful lift before applying a winner. A test that
   collects too little data can end inconclusive. Product Page Optimization
@@ -600,7 +598,7 @@ here. Keep access codes, credentials, and private recipient details out of Git.
 | Prelaunch press kit | Public and checked on iPhone | Nov 19, retained Release folder `Trinket-Ambush-Launch/Press`. A full ZIP and an image-only ZIP accompany the press page. The public edition is live on [the press page](https://trinketrpg.com/press/) with silent creator footage, seven screenshots, original artwork, a fact sheet and offline downloads. The narrated trailer played in Safari on the iPhone 14 Pro. Anonymous requests retrieved all 26 linked assets. The downloaded press ZIP (27 entries) and image ZIP (11 entries) passed integrity checks. The developer cleared the Blood Countess soundtrack for press publication, download and editorial use. The full edition adds the 93-second narrated trailer and English captions. |
 | Reporting access | Ongoing analytics enabled Nov 19 | Apple accepted the request. The download and purchase report catalogs are readable. Both had zero delivered instances before launch. Sales and Trends accepted the vendor number and returned its no-sales response for November 12 and 17. Verify the first delivered report after sales begin. The first-month reporting rehearsal is `LaunchReadiness-Nov19/Reporting.md` in the private Google Drive November App Store and launch reviews archive. |
 | Global launch date | Confirmed by owner | December 21, 2026 in the U.S. and 172 eligible additional storefronts. The prelaunch film and press fact sheet carry the date. |
-| Launch candidate and pre-order | Build 15 published to pre-order December 1 | App Store Connect confirmed 1.1.0 (15) was Pre-Order Ready for Sale. All 173 scheduled dates and Full Game configurations and prices matched the pre-release snapshot. All 14 sampled public listings still showed pre-order. [Release evidence and live checks](AppStoreLaunch.md#5-complete-the-app-store-launch) |
+| Launch candidate and pre-order | Build 19 verified December 20 | App Store Connect confirmed 1.2.0 (19) and 173 scheduled storefronts. [Release evidence and live checks](AppStoreLaunch.md#5-complete-the-app-store-launch) |
 | Press access | Build 13 attached December 1 | Fifty slots, zero enrolled, expires February 11, 2027. Build 15 is eligible for external beta submission if a priority reviewer requests advance access. |
 | Featuring nomination | Submitted November 19, updated November 21 | Apple confirmed nomination `9a7f1d2d-b137-40ca-af15-432c455ae3ab` stayed submitted with the December 21 date, 173 storefronts, a gameplay-led pitch, the press kit, trailer, still and App Store link. |
 | First-week reporting | Reporting access verified before launch | The active Analytics request and four standard report catalogs were readable on November 21 with no daily instances. The Sales and Trends check returned explicit no sales for November 17. Capture the available pre-spend snapshot at the early launch check and backfill once reports arrive. Keep the D+7 snapshot as a reporting checkpoint. |
