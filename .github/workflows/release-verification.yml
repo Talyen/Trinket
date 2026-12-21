@@ -24,7 +24,7 @@ jobs:
   products:
     name: Check for an incoming smoke build
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 14
     continue-on-error: true
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5

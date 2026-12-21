@@ -28,11 +28,17 @@ class CIEffortTests(unittest.TestCase):
                 REUSE.time, 'sleep') as sleep:
             REUSE.wait_for_build('repo', 'sha', 'main')
             sleep.assert_called_once_with(20)
-        with patch.object(REUSE, 'source_runs', return_value=[dict(run, status='queued')]), patch.object(
-                REUSE, 'api', return_value=[{'jobs': []}]), patch.object(REUSE.time, 'sleep') as sleep, patch.object(
-                REUSE.time, 'monotonic', side_effect=[0, 0, 0, 60, 60]):
+        pending = dict(run, status='pending')
+        with patch.object(REUSE, 'source_runs', return_value=[pending]), patch.object(
+                REUSE, 'api', side_effect=[[{'jobs': []}], [pending], [{'jobs': [done]}]]), patch.object(
+                REUSE.time, 'sleep') as sleep:
             REUSE.wait_for_build('repo', 'sha', 'main')
-            sleep.assert_called_once_with(15)
+            sleep.assert_called_once_with(30)
+        with patch.object(REUSE, 'source_runs', return_value=[run]), patch.object(
+                REUSE, 'api', return_value=[{'jobs': [dict(job, status='queued')]}]), patch.object(
+                REUSE.time, 'sleep') as sleep, patch.object(REUSE.time, 'monotonic', side_effect=[0, 0, 720]):
+            REUSE.wait_for_build('repo', 'sha', 'main')
+            sleep.assert_called_once_with(30)
         for jobs in ([done], [dict(job, status='completed')]):
             with patch.object(REUSE, 'source_runs', return_value=[run]), patch.object(
                     REUSE, 'api', return_value=[{'jobs': jobs}]), patch.object(REUSE.time, 'sleep') as sleep:

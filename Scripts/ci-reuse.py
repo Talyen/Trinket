@@ -204,20 +204,23 @@ def wait_for_build(repository: str, sha: str, branch: str) -> None:
     """Wait only for an exact push already producing products, never its tests."""
     try:
         runs = [run for run in source_runs(repository, sha, branch)
-                if run.get('event') == 'push' and run.get('status') in ('in_progress', 'queued')]
+                if run.get('event') == 'push' and run.get('status') in ('in_progress', 'queued', 'pending')]
         if not runs:
             return
         endpoint = f"repos/{repository}/actions/runs/{runs[0]['id']}/jobs?per_page=100"
         started = time.monotonic()
-        while time.monotonic() - started < 360:
+        # Superseding a push can leave this workflow pending with no jobs
+        # until the previous Mac runners have finished shutting down.
+        while time.monotonic() - started < 720:
             builds = [job for page in api(endpoint) for job in page.get('jobs', [])
                       if job.get('name') == 'tests / Build and smoke UI' and job.get('head_sha') == sha]
-            # A path filter can still be scheduling the job. Give it a short
-            # head start without tying release verification to the runner queue.
             if not builds or (len(builds) == 1 and builds[0].get('status') == 'queued'):
-                if time.monotonic() - started >= 60:
-                    return
-                time.sleep(15)
+                if not builds:
+                    current = api(f"repos/{repository}/actions/runs/{runs[0]['id']}")
+                    if not current or current[0].get('status') == 'completed':
+                        return
+                print('Waiting for the matching push to start its smoke build.', flush=True)
+                time.sleep(30)
                 continue
             if len(builds) != 1 or builds[0].get('status') != 'in_progress':
                 return
