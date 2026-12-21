@@ -18,6 +18,27 @@ from internal import cli
 
 
 class CIEffortTests(unittest.TestCase):
+    def test_release_wait_ends_when_build_step_finishes_before_smoke(self):
+        run = dict(id=7, event='push', status='in_progress')
+        step = dict(name='Restore warm cache and build', status='in_progress')
+        job = dict(name='tests / Build and smoke UI', head_sha='sha', status='in_progress', steps=[step])
+        done = dict(job, steps=[dict(step, status='completed')])
+        with patch.object(REUSE, 'source_runs', return_value=[run]), patch.object(
+                REUSE, 'api', side_effect=[[{'jobs': [job]}], [{'jobs': [done]}]]), patch.object(
+                REUSE.time, 'sleep') as sleep:
+            REUSE.wait_for_build('repo', 'sha', 'main')
+            sleep.assert_called_once_with(20)
+        with patch.object(REUSE, 'source_runs', return_value=[dict(run, status='queued')]), patch.object(
+                REUSE, 'api', return_value=[{'jobs': []}]), patch.object(REUSE.time, 'sleep') as sleep, patch.object(
+                REUSE.time, 'monotonic', side_effect=[0, 0, 0, 60, 60]):
+            REUSE.wait_for_build('repo', 'sha', 'main')
+            sleep.assert_called_once_with(15)
+        for jobs in ([done], [dict(job, status='completed')]):
+            with patch.object(REUSE, 'source_runs', return_value=[run]), patch.object(
+                    REUSE, 'api', return_value=[{'jobs': jobs}]), patch.object(REUSE.time, 'sleep') as sleep:
+                REUSE.wait_for_build('repo', 'sha', 'main')
+                sleep.assert_not_called()
+
     def test_retry_discovery_covers_the_registered_ui_suites(self):
         from internal.ui_registration import registrations
         suites = [row['name'] for row in registrations(ROOT) if row['suite'] in {'Smoke', 'FullUI'}]

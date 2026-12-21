@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 
 from internal.cli import load_sibling
 
@@ -199,12 +200,49 @@ def find_proof(repository: str, sha: str, branch: str, run_id: str, products_onl
     return fallback
 
 
+def wait_for_build(repository: str, sha: str, branch: str) -> None:
+    """Wait only for an exact push already producing products, never its tests."""
+    try:
+        runs = [run for run in source_runs(repository, sha, branch)
+                if run.get('event') == 'push' and run.get('status') in ('in_progress', 'queued')]
+        if not runs:
+            return
+        endpoint = f"repos/{repository}/actions/runs/{runs[0]['id']}/jobs?per_page=100"
+        started = time.monotonic()
+        while time.monotonic() - started < 360:
+            builds = [job for page in api(endpoint) for job in page.get('jobs', [])
+                      if job.get('name') == 'tests / Build and smoke UI' and job.get('head_sha') == sha]
+            # A path filter can still be scheduling the job. Give it a short
+            # head start without tying release verification to the runner queue.
+            if not builds or (len(builds) == 1 and builds[0].get('status') == 'queued'):
+                if time.monotonic() - started >= 60:
+                    return
+                time.sleep(15)
+                continue
+            if len(builds) != 1 or builds[0].get('status') != 'in_progress':
+                return
+            steps = [step for step in builds[0].get('steps', [])
+                     if step.get('name') == 'Restore warm cache and build']
+            if len(steps) != 1 or steps[0].get('status') == 'completed':
+                return
+            print('Waiting for the matching smoke build to publish products.', flush=True)
+            time.sleep(20)
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError) as error:
+        print(f'Build progress unavailable, using ordinary product lookup: {error}')
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--products-only', action='store_true', help='Transfer products without certifying standard checks')
+    parser.add_argument('--wait-for-build', action='store_true', help='Wait briefly on Linux before Mac product lookup')
     args = parser.parse_args()
     # A comparison workflow may explicitly check out an older requested commit.
     source_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    if args.wait_for_build:
+        if not args.products_only:
+            parser.error('--wait-for-build requires --products-only')
+        wait_for_build(os.environ['GITHUB_REPOSITORY'], source_sha, os.environ['GITHUB_REF_NAME'])
+        return
     result = find_proof(os.environ["GITHUB_REPOSITORY"], source_sha,
                         os.environ["GITHUB_REF_NAME"], os.environ["GITHUB_RUN_ID"], args.products_only)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:

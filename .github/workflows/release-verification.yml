@@ -21,7 +21,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  products:
+    name: Check for an incoming smoke build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          ref: ${{ inputs.commit }}
+          sparse-checkout: Scripts
+      - name: Give a matching build time to publish before allocating a Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/ci-reuse.py --products-only --wait-for-build
   qualified:
+    needs: products
+    # This optimization cannot certify or block the release. The Mac checks
+    # the archive independently and builds locally on a miss.
+    if: ${{ !cancelled() }}
     name: Qualified release journeys
     runs-on: xcode-27
     timeout-minutes: 75

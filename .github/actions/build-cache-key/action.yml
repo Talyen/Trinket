@@ -39,8 +39,12 @@ runs:
         # The committed receipt binds prepared asset bytes and selection/settings.
         # AssetSources masters are omitted from sparse build jobs and build-cache keys.
         toolchain="$(printf 'Xcode %s\nBuild version %s\n' "${XCODE_VERSION:?setup-trinket must select Xcode}" "${XCODE_BUILD:?setup-trinket must select Xcode}" | shasum -a 256 | awk '{print $1}')"
-        nonsource="${{ runner.os }}-${{ runner.arch }}-${toolchain}-${{ hashFiles('Scripts/tool-versions.env', 'project.yml', '*.xctestplan') }}"
-        full="${{ hashFiles('StoreKit/**', 'Trinket/**', 'TrinketUITests/**', 'Packages/**', 'ContentManifest/**', 'Localization/**', 'ArtManifest/**', 'MusicManifest/**', 'SoundManifest/**', 'Packages/TrinketContent/Sources/TrinketContent/Generated/PreparedAssets.generated.json', 'Scripts/**', 'project.yml', '*.xctestplan') }}"
+        # Version bumps still change the exact key. Keep compatible compiler
+        # intermediates available to Xcode for an incremental rebuild.
+        set -euo pipefail
+        config="$(sed -E '/^    (MARKETING_VERSION|CURRENT_PROJECT_VERSION): /d' project.yml | shasum -a 256 | cut -d ' ' -f1)"
+        nonsource="${{ runner.os }}-${{ runner.arch }}-${toolchain}-${{ hashFiles('Scripts/tool-versions.env', '*.xctestplan') }}-${config}"
+        full="${{ hashFiles('StoreKit/**', 'Trinket/**', 'TrinketUITests/**', 'Packages/**', 'ContentManifest/**', 'Localization/**', 'ArtManifest/**', 'MusicManifest/**', 'SoundManifest/**', 'Packages/TrinketContent/Sources/TrinketContent/Generated/PreparedAssets.generated.json', 'Scripts/**', '!Scripts/**/__pycache__/**', '!Scripts/**/*.pyc', 'project.yml', '*.xctestplan') }}"
         echo "cache-key=build-v2-${nonsource}-${full}" >> "$GITHUB_OUTPUT"
         echo "cache-restore-prefix=build-v2-${nonsource}-" >> "$GITHUB_OUTPUT"
         echo "artifact-name=${{ inputs.artifact-prefix }}build-derived-data-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"

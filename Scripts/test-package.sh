@@ -206,6 +206,15 @@ phase_started="$(python3 Scripts/phase-timing.py begin)"
 trinket_run_env_init
 python3 Scripts/phase-timing.py end environment "$phase_started" package-runner
 
+# Xcode may omit the run file. In that case keep the ordinary incremental
+# test action. The no-build path below also enforces the package input stamp.
+if [[ "${TRINKET_STATE_CONTRACT_STATUS:-}" == 0 && "$ACTION" == test &&
+      "$SUITE_FILTER_MODE" == skip-suite && "$TEST_SUITE" == FullGameStoreTests &&
+      "${PACKAGES[0]}" == TrinketAppState ]] &&
+   compgen -G "$(package_derived_data_path TrinketAppState)/Build/Products/*.xctestrun" >/dev/null; then
+  ACTION=test-without-building
+fi
+
 # shellcheck source=ensure-simulator.sh
 source "$SCRIPT_DIR/ensure-simulator.sh"
 trinket_sim_slot_ensure

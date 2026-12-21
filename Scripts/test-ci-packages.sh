@@ -51,6 +51,7 @@ fi
 if [[ "$state" == true ]]; then
   ios_status=0
   ./Scripts/test-package.sh --only-suite FullGameStoreTests TrinketAppState || ios_status=$?
+  state_contract_status=$ios_status
   if (( status == 0 )); then status=$ios_status; fi
 fi
 if (( ${#regular_ios[@]} )); then
@@ -60,7 +61,10 @@ if (( ${#regular_ios[@]} )); then
 fi
 if [[ "$state" == true ]]; then
   ios_status=0
-  ./Scripts/test-package.sh --skip-suite FullGameStoreTests TrinketAppState || ios_status=$?
+  # Keep both test processes isolated. Reuse only successful products from
+  # this dispatch. A failed first suite still gets full second-suite evidence.
+  TRINKET_STATE_CONTRACT_STATUS="$state_contract_status" \
+    ./Scripts/test-package.sh --skip-suite FullGameStoreTests TrinketAppState || ios_status=$?
   if (( status == 0 )); then status=$ios_status; fi
 fi
 exit "$status"

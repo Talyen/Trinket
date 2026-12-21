@@ -95,6 +95,7 @@ runs:
       run: ./Scripts/prune-derived-data-cache.sh
 
     - name: Record compiler input timestamps for the next candidate
+      if: inputs.save-cache == 'true' && steps.restore.outputs.cache-hit != 'true'
       shell: bash
       run: python3 Scripts/build-source-times.py record
 

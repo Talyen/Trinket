@@ -152,6 +152,7 @@ def run(command: list[str], environment: dict[str, str], phase: str = 'command-p
         transcript.close()
         preparation_report(command, results, env, 127, time.monotonic() - started, str(error), phase)
         return 127
+    next_progress = started + 90
     offset = 0
     decoder = codecs.getincrementaldecoder('utf-8')(errors='replace')
 
@@ -200,6 +201,11 @@ def run(command: list[str], environment: dict[str, str], phase: str = 'command-p
         while True:
             forward_output()
             available = remaining(environment, time.time())
+            now = time.monotonic()
+            if available is not None and now >= next_progress:
+                print(f'[CI] {phase} still running after {int(now - started)}s, '
+                      f'{int(available)}s before diagnostics, {offset} bytes of output.', flush=True)
+                next_progress = now + 90
             try:
                 status = process.wait(timeout=min(0.25, available) if available is not None else 0.25)
                 break

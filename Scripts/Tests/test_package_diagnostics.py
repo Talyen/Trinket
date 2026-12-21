@@ -112,7 +112,7 @@ class PackageDiagnosticsTests(ScriptRegressionTestCase):
             )
             (scripts / "ensure-simulator.sh").write_text('trinket_sim_slot_ensure() { :; }\n')
             (scripts / "build-freshness.sh").write_text(
-                'TRINKET_TEST_PACKAGES=(TrinketCore BattleEngine)\n'
+                'TRINKET_TEST_PACKAGES=(TrinketCore BattleEngine TrinketAppState)\n'
                 'prepare_generated_inputs() { :; }\n'
                 'package_test_scheme() { echo "$1"; }\n'
                 'package_derived_data_path() { echo "$PWD/dd/$1"; }\n'
@@ -195,6 +195,23 @@ class PackageDiagnosticsTests(ScriptRegressionTestCase):
             self.assertNotEqual(missing.returncode, 0)
             self.assertIn('Built products for TrinketCore are missing', missing.stderr)
             self.assertFalse((root / 'results/TrinketCore-current.args').exists())
+
+            products = root / 'dd/TrinketAppState/Build/Products'
+            products.mkdir(parents=True)
+            for status, present, action in [('0', False, 'test'), ('65', True, 'test'),
+                                            ('0', True, 'test-without-building')]:
+                if present:
+                    (products / 'fixture.xctestrun').touch()
+                result = run_captured(
+                    ['bash', str(scripts / 'test-package.sh'), '--destination', 'id=fixture',
+                     '--skip-suite', 'FullGameStoreTests', 'TrinketAppState'],
+                    env={**os.environ, 'FIXTURE_STATUS': '65', 'GITHUB_ACTIONS': 'true',
+                         'TRINKET_STATE_CONTRACT_STATUS': status},
+                )
+                self.assertEqual(result.returncode, 65, result.stdout + result.stderr)
+                args = (root / 'results/TrinketAppState-current.args').read_text().splitlines()
+                self.assertIn(action, args)
+                self.assertIn('-skip-testing:TrinketAppStateTests/FullGameStoreTests', args)
 
             for mode in ("only-suite", "skip-suite"):
                 with self.subTest(mode=mode):

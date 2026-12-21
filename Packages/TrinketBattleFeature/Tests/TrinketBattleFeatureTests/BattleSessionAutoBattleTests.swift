@@ -67,6 +67,8 @@ extension BattleSessionAutoBattleTests {
         var played = false
         var finished = false
         session.isAutoBattleEnabled = true
+        // Let the observing task run while the driver waits on the main actor.
+        session.autoBattleRetryDelay = .milliseconds(5)
         let driver = Task { @MainActor in
             await session.driveAutoBattle(
                 input: input,
@@ -148,6 +150,7 @@ extension BattleSessionAutoBattleTests {
         var gateChecked = false
         var didCommit = false
         session.isAutoBattleEnabled = true
+        session.autoBattleRetryDelay = .milliseconds(5)
         let driver = Task { @MainActor in
             await session.driveAutoBattle(
                 input: BattleViewInput(session: session, presentation: session.presentation),
@@ -164,10 +167,10 @@ extension BattleSessionAutoBattleTests {
             )
         }
         defer { driver.cancel() }
-        #expect(try await BattleSessionTestSupport.waitUntil { gateChecked })
+        try #require(try await BattleSessionTestSupport.waitUntil { gateChecked })
         #expect(!didCommit)
         clock = start.addingTimeInterval(BattleMotion.autoBattleCardInterval + 0.01)
-        #expect(try await BattleSessionTestSupport.waitUntil { didCommit })
+        try #require(try await BattleSessionTestSupport.waitUntil { didCommit })
         await driver.value
         #expect(casts.request != nil)
     }
@@ -216,6 +219,7 @@ struct BattleSessionAutoBattleTests {
         var playedDuringInteraction = false
         var didPlay = false
         session.isAutoBattleEnabled = true
+        session.autoBattleRetryDelay = .milliseconds(5)
         let driver = Task { @MainActor in
             await session.driveAutoBattle(
                 input: BattleViewInput(session: session, presentation: session.presentation),
@@ -237,10 +241,10 @@ struct BattleSessionAutoBattleTests {
             )
         }
         defer { driver.cancel() }
-        #expect(try await BattleSessionTestSupport.waitUntil { castChecks >= 2 || didPlay })
+        try #require(try await BattleSessionTestSupport.waitUntil { castChecks >= 2 || didPlay })
         #expect(!didPlay)
         isInteracting = false
-        #expect(try await BattleSessionTestSupport.waitUntil { didPlay })
+        try #require(try await BattleSessionTestSupport.waitUntil { didPlay })
         await driver.value
         #expect(!playedDuringInteraction)
     }
@@ -335,15 +339,21 @@ struct BattleSessionAutoBattleTests {
 
     @Test func `auto battle does not play while ability overlay is open after cast wait`() async throws {
         let session = BattleSessionTestSupport.makeConfiguredSession()
+        defer { session.endBattle() }
         var remainingCastBlocks = 2
+        var castCleared = false
         var playedCardIDs: [Int] = []
 
         session.isAutoBattleEnabled = true
+        session.autoBattleRetryDelay = .milliseconds(5)
         let driver = Task { @MainActor in
             await session.driveAutoBattle(
                 input: BattleViewInput(session: session, presentation: session.presentation),
                 isCardCastPacingBlocked: {
-                    guard remainingCastBlocks > 0 else { return false }
+                    guard remainingCastBlocks > 0 else {
+                        castCleared = true
+                        return false
+                    }
                     remainingCastBlocks -= 1
                     session.overlayAbilityDetail = .slash
                     return true
@@ -358,24 +368,27 @@ struct BattleSessionAutoBattleTests {
                 },
             )
         }
+        defer { driver.cancel() }
 
-        #expect(try await BattleSessionTestSupport.waitUntil {
-            remainingCastBlocks == 0 && session.overlayAbilityDetail != nil
+        try #require(try await BattleSessionTestSupport.waitUntil {
+            castCleared && session.overlayAbilityDetail != nil
         })
         #expect(playedCardIDs.isEmpty)
 
         session.overlayAbilityDetail = nil
-        #expect(try await BattleSessionTestSupport.waitUntil { !playedCardIDs.isEmpty })
+        try #require(try await BattleSessionTestSupport.waitUntil { !playedCardIDs.isEmpty })
         _ = await driver.result
     }
 
     @Test func `auto battle does not play during sustained manual interaction`() async throws {
         let session = BattleSessionTestSupport.makeConfiguredSession()
+        defer { session.endBattle() }
         var interacting = true
         var interactionChecks = 0
         var playedCardIDs: [Int] = []
 
         session.isAutoBattleEnabled = true
+        session.autoBattleRetryDelay = .milliseconds(5)
         let driver = Task { @MainActor in
             await session.driveAutoBattle(
                 input: BattleViewInput(session: session, presentation: session.presentation),
@@ -393,12 +406,13 @@ struct BattleSessionAutoBattleTests {
                 },
             )
         }
+        defer { driver.cancel() }
 
-        #expect(try await BattleSessionTestSupport.waitUntil { interactionChecks > 0 })
+        try #require(try await BattleSessionTestSupport.waitUntil { interactionChecks > 0 })
         #expect(playedCardIDs.isEmpty)
 
         interacting = false
-        #expect(try await BattleSessionTestSupport.waitUntil { !playedCardIDs.isEmpty })
+        try #require(try await BattleSessionTestSupport.waitUntil { !playedCardIDs.isEmpty })
         _ = await driver.result
     }
 
@@ -487,8 +501,10 @@ struct BattleSessionAutoBattleTests {
         _ = session.playCard(cardID: ultimate.id, at: now)
         #expect(session.canEndTurn)
 
+        defer { session.endBattle() }
         var playedAfterUltimate = 0
         session.isAutoBattleEnabled = true
+        session.autoBattleRetryDelay = .milliseconds(5)
         let driver = Task { @MainActor in
             await session.driveAutoBattle(
                 input: BattleViewInput(session: session, presentation: session.presentation),
@@ -503,8 +519,9 @@ struct BattleSessionAutoBattleTests {
                 },
             )
         }
+        defer { driver.cancel() }
 
-        #expect(try await BattleSessionTestSupport.waitUntil(timeout: .milliseconds(300)) {
+        try #require(try await BattleSessionTestSupport.waitUntil(timeout: .milliseconds(300)) {
             playedAfterUltimate > 0
         })
         _ = await driver.result

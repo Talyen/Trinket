@@ -19,13 +19,15 @@ def run(command, scope, environment, requires_simulator=False):
                    environment.get('TRINKET_DIAGNOSTICS_SESSION_ID') or 'capability-' + uuid.uuid4().hex}
     results = Path(environment.get('RESULTS_DIR', '.DerivedData/TestResults')).resolve()
     derived = Path(environment.get('DERIVED_DATA_PATH', '.DerivedData')).resolve()
-    before = {path: path.stat().st_mtime_ns for root in (results, derived) for path in root.rglob('*-invocation.json')}
+    # The default results directory already lives under DerivedData.
+    roots = (derived,) if results.is_relative_to(derived) else (results, derived)
+    before = {path: path.stat().st_mtime_ns for root in roots for path in root.rglob('*-invocation.json')}
     coverage_root = Path(environment.get('DERIVED_DATA_PATH', '.DerivedData')) / 'CICoverage'
     prior_coverage = set(coverage_root.glob('*.json'))
     unavailable = requires_simulator and environment.get('TRINKET_CI_SIMULATOR_AVAILABLE') == 'false'
-    status = 78 if unavailable else BUDGET.run(command, environment)
+    status = 78 if unavailable else BUDGET.run(command, environment, phase=scope)
     gap = ('No installed working simulator was prepared.' if unavailable else
-           unavailable_failure(results, before, (derived,)) if status else None)
+           unavailable_failure(roots[0], before, roots[1:]) if status else None)
     child_gaps = [json.loads(path.read_text()) for path in coverage_root.glob('*.json') if path not in prior_coverage]
     partial = any(item.get('status') in ('unavailable', 'partial') for item in child_gaps)
     outcome = 'unavailable' if gap else 'failed' if status else 'partial' if partial else 'passed'

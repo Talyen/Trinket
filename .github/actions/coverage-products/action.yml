@@ -29,6 +29,7 @@ runs:
       if: steps.download.outcome != 'success'
       uses: ./.github/actions/restore-and-build
       with:
-        build-command: ./Scripts/build-for-testing.sh --app-only
-        prune: 'true'
-        save-cache: 'true'
+        build-command: python3 Scripts/ci-run-budget.py --phase app-build -- ./Scripts/build-for-testing.sh --app-only
+        prune: 'false'
+        # Smoke owns the app cache. A fallback consumer must not evict package caches.
+        save-cache: 'false'
