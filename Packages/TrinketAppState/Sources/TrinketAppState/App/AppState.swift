@@ -113,6 +113,8 @@ public final class AppState {
             rememberAutoBattlePreference: {
                 options.rememberAutoBattlePreference
             },
+            fastAutoBattle: { options.fastAutoBattle },
+            setFastAutoBattle: { options.fastAutoBattle = $0 },
             autoBattleEnabled: {
                 options.autoBattleEnabled
             },

@@ -23,6 +23,8 @@ public struct BattlePresentationDependencies {
     public let warmSFX: ([String], Int) -> Void
     public let hapticsEnabled: () -> Bool
     public let rememberAutoBattlePreference: () -> Bool
+    public let fastAutoBattle: () -> Bool
+    public let setFastAutoBattle: (Bool) -> Void
     public let autoBattleEnabled: () -> Bool
     public let setAutoBattleEnabled: (Bool) -> Void
 
@@ -43,6 +45,8 @@ public struct BattlePresentationDependencies {
         warmSFX: @escaping ([String], Int) -> Void,
         hapticsEnabled: @escaping () -> Bool,
         rememberAutoBattlePreference: @escaping () -> Bool = { false },
+        fastAutoBattle: @escaping () -> Bool = { false },
+        setFastAutoBattle: @escaping (Bool) -> Void = { _ in },
         autoBattleEnabled: @escaping () -> Bool = { false },
         setAutoBattleEnabled: @escaping (Bool) -> Void = { _ in },
     ) {
@@ -53,6 +57,8 @@ public struct BattlePresentationDependencies {
         self.warmSFX = warmSFX
         self.hapticsEnabled = hapticsEnabled
         self.rememberAutoBattlePreference = rememberAutoBattlePreference
+        self.fastAutoBattle = fastAutoBattle
+        self.setFastAutoBattle = setFastAutoBattle
         self.autoBattleEnabled = autoBattleEnabled
         self.setAutoBattleEnabled = setAutoBattleEnabled
     }

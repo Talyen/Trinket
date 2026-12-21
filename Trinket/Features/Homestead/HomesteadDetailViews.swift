@@ -263,10 +263,7 @@ struct HomesteadNodeDetailView: View {
                         .trinketTypography(.sectionTitle)
                         .frame(width: 36, height: 36)
                     VStack(alignment: .leading, spacing: TrinketDesign.Spacing.small) {
-                        Text(status
-                            .currentTier == 0 ? String(localized: L10n.ui_homesteaddetailviews_build_bdd25) :
-                            String(localized: L10n.ui_homesteaddetailviews_upgrade_7ec02))
-                            .trinketTypography(.rowTitle)
+                        HomesteadUpgradeLabel(status: status)
                         tierProgress
                     }
                     Spacer()
@@ -427,5 +424,24 @@ private struct HomesteadNodePanel: ViewModifier {
 private extension View {
     func homesteadNodePanel() -> some View {
         modifier(HomesteadNodePanel())
+    }
+}
+
+private struct HomesteadUpgradeLabel: View {
+    let status: HomesteadProjectStatus
+
+    var body: some View {
+        HStack(spacing: TrinketDesign.Spacing.small) {
+            Text(status
+                .currentTier == 0 ? String(localized: L10n.ui_homesteaddetailviews_build_bdd25) :
+                String(localized: L10n.ui_homesteaddetailviews_upgrade_7ec02))
+                .trinketTypography(.rowTitle)
+            if status.canBuildOrUpgrade {
+                Circle()
+                    .fill(TrinketDesign.Colors.accentEmphasized)
+                    .frame(width: 8, height: 8)
+                    .accessibilityHidden(true)
+            }
+        }
     }
 }

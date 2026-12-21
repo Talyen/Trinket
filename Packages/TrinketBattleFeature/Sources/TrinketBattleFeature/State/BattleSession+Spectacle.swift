@@ -230,9 +230,9 @@ extension BattleSession {
         deliveredClaimedVictoryConfigurationID = nil
         installSimulationPresentation()
         resetPresentation(resetSpectacleState: false)
-        let preferred = Self.preferredAutoBattleEnabled(from: dependencies)
-        if isAutoBattleEnabled != preferred {
-            isAutoBattleEnabled = preferred
+        let preferred = Self.preferredAutoBattleMode(from: dependencies)
+        if autoBattleMode != preferred {
+            autoBattleMode = preferred
         }
         beginOpeningHandDeal(for: configuration.id)
     }

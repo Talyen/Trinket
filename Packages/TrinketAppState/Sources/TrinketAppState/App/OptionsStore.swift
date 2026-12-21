@@ -44,7 +44,16 @@ public final class OptionsStore {
     }
 
     public var autoBattleEnabled: Bool {
-        didSet { defaults.set(autoBattleEnabled, forKey: Self.autoBattleEnabledKey) }
+        didSet {
+            defaults.set(autoBattleEnabled, forKey: Self.autoBattleEnabledKey)
+            if !autoBattleEnabled {
+                fastAutoBattle = false
+            }
+        }
+    }
+
+    var fastAutoBattle: Bool {
+        didSet { defaults.set(fastAutoBattle, forKey: Self.fastAutoBattleKey) }
     }
 
     static let musicVolumeKey = "options.musicVolume"
@@ -52,6 +61,7 @@ public final class OptionsStore {
     static let bossLyricsEnabledKey = "options.bossLyricsEnabled"
     static let hapticsEnabledKey = "options.hapticsEnabled"
     static let rememberAutoBattlePreferenceKey = "options.rememberAutoBattlePreference"
+    private static let fastAutoBattleKey = "options.fastAutoBattle"
     static let autoBattleEnabledKey = "options.autoBattleEnabled"
     private static let legacyAutoBattleEnabledKey = "battle.autoBattleEnabled"
 
@@ -62,6 +72,7 @@ public final class OptionsStore {
         defaults.removeObject(forKey: hapticsEnabledKey)
         defaults.removeObject(forKey: rememberAutoBattlePreferenceKey)
         defaults.removeObject(forKey: autoBattleEnabledKey)
+        defaults.removeObject(forKey: fastAutoBattleKey)
         defaults.removeObject(forKey: legacyAutoBattleEnabledKey)
     }
 
@@ -78,6 +89,7 @@ public final class OptionsStore {
         bossLyricsEnabled = Self.readBool(from: defaults, key: Self.bossLyricsEnabledKey, default: true)
         hapticsEnabled = Self.readBool(from: defaults, key: Self.hapticsEnabledKey, default: Self.defaultHapticsEnabled)
         rememberAutoBattlePreference = rememberAutoValue
+        fastAutoBattle = autoBattleValue && defaults.bool(forKey: Self.fastAutoBattleKey)
         autoBattleEnabled = autoBattleValue
 
         // Migrate the old key and clear stale remembered state without rewriting unchanged defaults.

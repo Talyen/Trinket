@@ -171,7 +171,6 @@ public struct BattleView: View {
             .accessibilityIdentifier(AccessibilityID.Battle.retreat)
         } label: {
             Image(systemName: "ellipsis")
-                .frame(minWidth: 44, minHeight: 44)
                 .accessibilityLabel(Text(L10n.ui_battleview_battle_actions_310a4))
         }
 

@@ -172,6 +172,23 @@ extension BattleSessionAutoBattleTests {
         #expect(casts.request != nil)
     }
 
+    @Test func `fast Auto halves only its own departure and pacing interval`() {
+        let casts = BattleCastPresentationState()
+        defer { casts.reset() }
+        let start = Date.now
+        var request = CardActivationRequest(
+            startedAt: start, artworkName: nil, center: .zero, size: .zero,
+            rotation: 0, verticalTilt: 0, scale: 1, keywords: [.physical],
+        )
+        let halfway = start.addingTimeInterval(0.5)
+        #expect(request.progress(at: halfway) == 0.5)
+        request.isFastAutoPlay = true
+        casts.append(request)
+        #expect(request.progress(at: halfway) == 1)
+        #expect(casts.blocksAutoBattle(at: start.addingTimeInterval(0.49)))
+        #expect(!casts.blocksAutoBattle(at: halfway))
+    }
+
     @Test func `suspending a cast preserves its remaining autoplay pacing wait`() {
         let casts = BattleCastPresentationState()
         defer { casts.reset() }
@@ -515,6 +532,20 @@ struct BattleSessionAutoBattleTests {
         #expect(probe.persistedValues.isEmpty)
     }
 
+    @Test func `cycling Auto remembers fast mode and then turns off`() {
+        let probe = AutoBattleProbe(remember: true, stored: false)
+        let environment = autoBattleEnvironment(probe: probe)
+        let session = BattleSessionTestSupport.makeConfiguredSession(presentationEnvironment: environment)
+        defer { session.endBattle() }
+        session.autoBattleMode = session.autoBattleMode.next
+        #expect(session.autoBattleMode == .normal)
+        session.autoBattleMode = session.autoBattleMode.next
+        #expect(BattleSession.preferredAutoBattleMode(from: environment) == .fast)
+        session.autoBattleMode = session.autoBattleMode.next
+        #expect(!session.isAutoBattleEnabled)
+        #expect(BattleSession.preferredAutoBattleMode(from: environment) == .off)
+    }
+
     @Test func `auto battle restores and persists when remember is on`() {
         let probe = AutoBattleProbe(remember: true, stored: true)
         let session = BattleSessionTestSupport.makeConfiguredSession(
@@ -543,6 +574,7 @@ struct BattleSessionAutoBattleTests {
 @MainActor
 private final class AutoBattleProbe {
     var remember: Bool
+    var fast = false
     var stored: Bool
     var persistedValues: [Bool] = []
 
@@ -559,6 +591,8 @@ private func autoBattleEnvironment(probe: AutoBattleProbe) -> BattlePresentation
         warmSFX: { _, _ in },
         hapticsEnabled: { false },
         rememberAutoBattlePreference: { probe.remember },
+        fastAutoBattle: { probe.fast },
+        setFastAutoBattle: { probe.fast = $0 },
         autoBattleEnabled: { probe.stored },
         setAutoBattleEnabled: { value in
             probe.stored = value

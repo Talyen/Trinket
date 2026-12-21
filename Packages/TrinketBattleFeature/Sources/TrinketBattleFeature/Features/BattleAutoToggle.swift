@@ -3,22 +3,36 @@ import TrinketDesignSystem
 import TrinketFeatureSupport
 
 struct BattleAutoToggle: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let battleSession: BattleSession
     let input: BattleViewInput
 
     var body: some View {
-        Toggle(isOn: Binding(
-            get: { battleSession.isAutoBattleEnabled },
-            set: { enabled in input.perform { $0.isAutoBattleEnabled = enabled } },
-        )) {
-            Label(
-                String(localized: L10n.ui_battleautotoggle_auto_02862),
-                systemImage: "arrow.trianglehead.2.clockwise.rotate.90",
-            )
+        let mode = battleSession.autoBattleMode
+        Button {
+            input.perform { $0.autoBattleMode = $0.autoBattleMode.next }
+        } label: {
+            Image(systemName: "arrow.trianglehead.2.clockwise.rotate.90")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 32, height: 32)
+                .symbolEffect(.rotate, options: .speed(mode == .fast ? 1.5 : 0.75), isActive: mode != .off && !reduceMotion)
+                .overlay {
+                    if mode != .off {
+                        Text(verbatim: mode == .fast ? "2×" : "1×")
+                            .trinketTypography(.badge)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
+                            .frame(width: 17)
+                            .monospacedDigit()
+                    }
+                }
+                .foregroundStyle(mode == .off ? TrinketDesign.Colors.accent : TrinketDesign.Colors.accentEmphasized)
+                .accessibilityHidden(true)
         }
-        // UIStyleCheck: allow - Native Toggle button semantics provide the toolbar's standard on/off control.
-        .toggleStyle(.button)
-        .tint(TrinketDesign.Colors.accent)
+        .accessibilityLabel(Text(L10n.ui_battleautotoggle_auto_02862))
+        .accessibilityValue(Text(verbatim: mode == .off ? "" : (mode == .fast ? "2×" : "1×")))
+        .accessibilityAddTraits(mode == .off ? [] : .isSelected)
         .accessibilityIdentifier(AccessibilityID.Battle.autoBattleToggle)
     }
 }

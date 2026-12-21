@@ -34,6 +34,7 @@ gallery artwork coloring without replaying the detail celebration.
 Building details use full-screen portrait artwork, the building name, and native
 gold Back/Resources toolbar controls matching the gallery. A separate Build/Upgrade
 section pairs each building's catalog icon with the action and tier segments.
+A small gold dot beside Build or Upgrade marks an affordable next tier on the detail screen only.
 Completed buildings retain a noninteractive full tier bar.
 Building details and their nested activities hide the tab bar. Resources opens a compact expandable
 wallet sheet with a Close control.

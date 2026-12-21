@@ -16,9 +16,8 @@ final class BattleCastPresentationState {
 
     func blocksAutoBattle(at date: Date) -> Bool {
         requests.contains { request in
-            let pacingEnd = request.startedAt.addingTimeInterval(BattleMotion.autoBattleCardInterval)
             let completion = request.completionDate(scheduledCast: playback?.handDeparture(id: request.id))
-            return (request.pausedAt ?? date) < max(pacingEnd, completion)
+            return (request.pausedAt ?? date) < completion
         }
     }
 
@@ -100,6 +99,16 @@ struct CardActivationRequest: Equatable, Identifiable {
     var startedAt: Date
     var pausedAt: Date?
     var isVisible = true
+    var isFastAutoPlay = false
+
+    private var playbackRate: Double {
+        isFastAutoPlay ? 2 : 1
+    }
+
+    func progress(at date: Date) -> CGFloat {
+        cardActivationProgress(elapsed: date.timeIntervalSince(startedAt) * playbackRate)
+    }
+
     let artworkName: String?
     let center: CGPoint
     let size: CGSize
@@ -111,7 +120,7 @@ struct CardActivationRequest: Equatable, Identifiable {
 
     func completionDate(scheduledCast: BattleRecordedCardCast?) -> Date {
         guard let scheduledCast else {
-            return startedAt.addingTimeInterval(BattleMotion.cardActivationDuration)
+            return startedAt.addingTimeInterval(BattleMotion.cardActivationDuration / playbackRate)
         }
         // A shortened dissolve must not release autoplay's cadence early.
         return max(scheduledCast.departureEndAt, startedAt.addingTimeInterval(BattleMotion.autoBattleCardInterval))
@@ -238,7 +247,7 @@ struct CardCastEffectsLayer: View {
         TimelineView(.animation(paused: request.pausedAt != nil)) { timeline in
             let date = request.pausedAt ?? timeline.date
             let progress = scheduledCast?.departureProgress(at: date)
-                ?? cardActivationProgress(elapsed: date.timeIntervalSince(request.startedAt))
+                ?? request.progress(at: date)
             cast(request, progress: progress)
                 .opacity(request.isVisible ? 1 : 0)
         }

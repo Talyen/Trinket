@@ -7,6 +7,18 @@ import TrinketDesignSystem
 import TrinketFeatureContracts
 import TrinketFeatureSupport
 
+enum AutoBattleMode {
+    case off, normal, fast
+
+    var next: Self {
+        switch self {
+        case .off: .normal
+        case .normal: .fast
+        case .fast: .off
+        }
+    }
+}
+
 enum BattleCardPlayResolution: Equatable {
     case rejected
     case committed
@@ -79,14 +91,24 @@ public final class BattleSession: BattleRuntime {
     @ObservationIgnored
     let dependencies: BattlePresentationDependencies
     public var isAutoBattleEnabled: Bool {
+        get { autoBattleMode != .off }
+        set {
+            if newValue != isAutoBattleEnabled {
+                autoBattleMode = newValue ? .normal : .off
+            }
+        }
+    }
+
+    var autoBattleMode: AutoBattleMode {
         didSet {
-            guard oldValue != isAutoBattleEnabled else { return }
+            guard oldValue != autoBattleMode else { return }
             if isAutoBattleEnabled {
                 isShowingAutoBattlePauseNotice = false
             }
             guard !isShowingAutoBattlePauseNotice else { return }
             guard dependencies.rememberAutoBattlePreference() else { return }
             dependencies.setAutoBattleEnabled(isAutoBattleEnabled)
+            dependencies.setFastAutoBattle(autoBattleMode == .fast)
         }
     }
 
@@ -201,16 +223,16 @@ public final class BattleSession: BattleRuntime {
         self.outcomePresentationDelayOverride = outcomePresentationDelayOverride.map { .seconds($0) }
         self.partyCelebrateDelayOverride = partyCelebrateDelayOverride.map { .seconds($0) }
         dependencies = presentationEnvironment
-        isAutoBattleEnabled = Self.preferredAutoBattleEnabled(
+        autoBattleMode = Self.preferredAutoBattleMode(
             from: presentationEnvironment,
         )
     }
 
-    static func preferredAutoBattleEnabled(
+    static func preferredAutoBattleMode(
         from dependencies: BattlePresentationDependencies,
-    ) -> Bool {
-        dependencies.rememberAutoBattlePreference()
-            && dependencies.autoBattleEnabled()
+    ) -> AutoBattleMode {
+        guard dependencies.rememberAutoBattlePreference(), dependencies.autoBattleEnabled() else { return .off }
+        return dependencies.fastAutoBattle() ? .fast : .normal
     }
 
     var retreatProgress: BattleDefeatProgress?

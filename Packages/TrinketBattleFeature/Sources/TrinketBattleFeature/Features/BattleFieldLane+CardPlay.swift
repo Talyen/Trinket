@@ -12,8 +12,9 @@ extension BattleFieldLane {
 
     func playAutoBattleCard(_ card: BattleCard, handFrame: CGRect) -> Bool {
         guard input.isCurrent, !Task.isCancelled, battleSession.isAutoBattleEnabled,
-              let request = activationRequest(for: card, handFrame: handFrame)
+              var request = activationRequest(for: card, handFrame: handFrame)
         else { return false }
+        request.isFastAutoPlay = battleSession.autoBattleMode == .fast
         input.perform { $0.beginCardCue(card, mode: .pressPreview) }
         let didPlay = playCard(card, request: request, isAutomatic: true)
         if !didPlay {

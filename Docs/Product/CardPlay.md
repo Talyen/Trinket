@@ -40,9 +40,11 @@ card requires a fresh tap; one gesture cannot play it twice.
 
 Decorative cards never intercept touches or affect gameplay.
 
-With the autoplay toggle enabled, cards use the same release geometry, rise,
-dissolve, and particle timing as an ordinary tap. Autoplay waits for the one-second
-card departure before choosing the next card. Equal-scored choices rotate through
+The Auto button cycles from off to 1× to 2× and back to off. Remember Auto-Battle
+retains the chosen speed across battles when enabled. Auto uses ordinary tap
+geometry and waits for the card departure before choosing again. At 1× it takes
+one second. At 2× the next Auto departure takes half a second. A speed change
+leaves in-flight and manual cards alone. Equal-scored choices rotate through
 the hand; stronger and battle-finishing choices keep priority. Autoplay pauses for
 manual interaction and waits for the current cast. Manual cards remain playable
 during Auto Battle casts.
