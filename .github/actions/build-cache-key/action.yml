@@ -15,8 +15,11 @@ inputs:
 
 outputs:
   cache-key:
-    description: Exact build cache key (build-v2-<nonsource>-<full>)
+    description: Exact build cache key (build-v2-<nonsource>-<full>-<week>)
     value: ${{ steps.export.outputs.cache-key }}
+  cache-week:
+    description: UTC week suffix for limiting compatible compiler cache writes
+    value: ${{ steps.export.outputs.cache-week }}
   cache-restore-prefix:
     description: Prefix restore-keys for same-nonsource incremental rebuilds
     value: ${{ steps.export.outputs.cache-restore-prefix }}
@@ -45,6 +48,10 @@ runs:
         config="$(sed -E '/^    (MARKETING_VERSION|CURRENT_PROJECT_VERSION): /d' project.yml | shasum -a 256 | cut -d ' ' -f1)"
         nonsource="${{ runner.os }}-${{ runner.arch }}-${toolchain}-${{ hashFiles('Scripts/tool-versions.env', '*.xctestplan') }}-${config}"
         full="${{ hashFiles('StoreKit/**', 'Trinket/**', 'TrinketUITests/**', 'Packages/**', 'ContentManifest/**', 'Localization/**', 'ArtManifest/**', 'MusicManifest/**', 'SoundManifest/**', 'Packages/TrinketContent/Sources/TrinketContent/Generated/PreparedAssets.generated.json', 'Scripts/**', '!Scripts/**/__pycache__/**', '!Scripts/**/*.pyc', 'project.yml', '*.xctestplan') }}"
-        echo "cache-key=build-v2-${nonsource}-${full}" >> "$GITHUB_OUTPUT"
+        # Retain the cross-week restore prefix. The first successful writer
+        # refreshes the baseline, while all consumers still run the compiler.
+        week="$(date -u +w%G%V)"
+        echo "cache-week=-${week}" >> "$GITHUB_OUTPUT"
+        echo "cache-key=build-v2-${nonsource}-${full}-${week}" >> "$GITHUB_OUTPUT"
         echo "cache-restore-prefix=build-v2-${nonsource}-" >> "$GITHUB_OUTPUT"
         echo "artifact-name=${{ inputs.artifact-prefix }}build-derived-data-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"

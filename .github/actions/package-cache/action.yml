@@ -17,6 +17,9 @@ outputs:
   cache-key:
     description: Exact package build key
     value: ${{ steps.key.outputs.cache-key }}
+  refresh-cache:
+    description: No compatible compiler cache from this UTC week
+    value: ${{ !endsWith(steps.restore.outputs.cache-matched-key, steps.inputs.outputs.cache-week) }}
   cache-hit:
     description: Exact cache hit
     value: ${{ steps.restore.outputs.cache-hit }}

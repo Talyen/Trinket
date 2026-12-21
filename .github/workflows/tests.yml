@@ -244,7 +244,7 @@ jobs:
           TRINKET_XCODE_WALL_TIMEOUT_SECONDS: '1800'
         run: python3 Scripts/ci-run-budget.py -- ./Scripts/build.sh --release-device --quiet
       - name: Record Release compiler input timestamps
-        if: success() && steps.release-cache.outputs.cache-hit != 'true'
+        if: success() && !endsWith(steps.release-cache.outputs.cache-matched-key, steps.release-key.outputs.cache-week)
         run: python3 Scripts/build-source-times.py record
       - name: Inventory unsigned Release resources
         run: python3 Scripts/report-build-size.py --app .DerivedData/release-device/Build/Products/Release-iphoneos/Trinket.app --output .DerivedData/BuildSize --source-commit "$GITHUB_SHA"
@@ -256,10 +256,10 @@ jobs:
           retention-days: 14
           if-no-files-found: error
       - name: Prune incremental device Release state
-        if: success() && steps.release-cache.outputs.cache-hit != 'true'
+        if: success() && !endsWith(steps.release-cache.outputs.cache-matched-key, steps.release-key.outputs.cache-week)
         run: ./Scripts/prune-derived-data-cache.sh --ci .DerivedData/release-device
       - name: Save incremental device Release state
-        if: success() && steps.release-cache.outputs.cache-hit != 'true'
+        if: success() && !endsWith(steps.release-cache.outputs.cache-matched-key, steps.release-key.outputs.cache-week)
         # Optional compiler state must leave time for the job to report its result.
         timeout-minutes: 2
         continue-on-error: true
@@ -357,13 +357,13 @@ jobs:
           if-no-files-found: error
 
       - name: Record package compiler input timestamps
-        if: success() && steps.package-cache.outputs.cache-hit != 'true'
+        if: success() && steps.package-cache.outputs.refresh-cache == 'true'
         run: python3 Scripts/build-source-times.py record
       - name: Prune package build state
-        if: success() && steps.package-cache.outputs.cache-hit != 'true'
+        if: success() && steps.package-cache.outputs.refresh-cache == 'true'
         run: ./Scripts/prune-derived-data-cache.sh --ci
       - name: Save package build state
-        if: success() && steps.package-cache.outputs.cache-hit != 'true'
+        if: success() && steps.package-cache.outputs.refresh-cache == 'true'
         # Optional compiler state must leave time for the job to report its result.
         timeout-minutes: 2
         continue-on-error: true
@@ -503,7 +503,7 @@ jobs:
         if: always()
         run: ./Scripts/ci-diagnostics.sh --cleanup .DerivedData/TestResults
       - name: Save native compiler state
-        if: success() && steps.package-cache.outputs.cache-hit != 'true'
+        if: success() && steps.package-cache.outputs.refresh-cache == 'true'
         # Optional compiler state must leave time for the job to report its result.
         timeout-minutes: 2
         continue-on-error: true

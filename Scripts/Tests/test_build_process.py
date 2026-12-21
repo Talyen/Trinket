@@ -103,6 +103,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
             'touch_build_stamp() { echo unexpected-stamp; exit 91; }\n'
         )
         (scripts / "xcode-runner.sh").write_text(
+            'xcode_runner_write_manifest() { echo "$3" > preflight-status; }\n'
             'xcode_runner_prepare() { XCODE_RUNNER_INVOCATION_ID=fixture; XCODE_RUNNER_LOG_PATH="$PWD/compiler.log"; '
             'XCODE_RUNNER_REPORT_PREFIX="$PWD/report"; XCODE_RUNNER_RESULT_BUNDLE_PATH="$PWD/result.xcresult"; }\n'
             'xcode_runner_run() { while [[ "$1" != -- ]]; do shift; done; shift; '
@@ -175,11 +176,11 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
                 stream.write('build_stamp_path() { echo "$PWD/prior.stamp"; }\n')
             (scripts / "ensure-simulator.sh").write_text(
                 'trinket_sim_slot_ensure() { :; }\n'
-                'ensure_test_simulator_logged() { SIMULATOR_DESTINATION=id=fixture; }\n'
+                'ensure_test_simulator_logged() { touch booted; SIMULATOR_DESTINATION=id=fixture; }\n'
             )
             (scripts / "lib/test-helpers.sh").write_text(
                 'trinket_add_ui_method_timeouts() { :; }\n'
-                'trinket_assert_no_build_is_fresh() { :; }\n'
+                'trinket_assert_no_build_is_fresh() { return "${FRESHNESS_STATUS:-0}"; }\n'
                 'trinket_assert_targeted_tests_executed() { :; }\ntrinket_record_timing() { :; }\n'
             )
             runner = scripts / "xcode-runner.sh"
@@ -187,7 +188,12 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
                 'xcode_runner_run() { printf "%s" "${TEST_RUNNER_TRINKET_UI_SUCCESS_SCREENSHOTS:-}" > "$PWD/screenshots";'))
             env = {**os.environ, "TRINKET_ALLOW_HEAVY_LOCAL": "1", "TRINKET_ISOLATE": "1",
                    "TRINKET_UI_SUCCESS_SCREENSHOTS": "1", "PATH": f"{root}:{os.environ['PATH']}"}
-            run_captured([str(scripts / "test.sh"), "smoke", "--no-build", "SmokeShellTests"], env=env, expected=0)
+            command = [str(scripts / "test.sh"), "smoke", "--no-build", "SmokeShellTests"]
+            run_captured(command, env={**env, "FRESHNESS_STATUS": "3"}, expected=3)
+            self.assertEqual((root / "preflight-status").read_text().strip(), "3")
+            self.assertFalse((root / "booted").exists())
+            run_captured(command, env=env, expected=0)
+            self.assertTrue((root / "booted").exists())
             args = (root / "arguments").read_text().splitlines()
             self.assertEqual(args[:2], ["xcodebuild", "test-without-building"])
             self.assertEqual((root / "screenshots").read_text(), "1")

@@ -220,7 +220,6 @@ if [[ "$MODE" == "smoke" ]]; then
   else
     echo "Running UI smoke suite via Smoke test plan..."
   fi
-  prepare_serial_test_sim
 elif [[ "$MODE" == "performance" ]]; then
   TEST_TARGET_FLAG=(-testPlan BattlePerformance)
   if [[ ${#TARGETS[@]} -eq 0 ]]; then
@@ -247,7 +246,6 @@ elif [[ "$MODE" == "performance" ]]; then
   else
     echo "Running the dedicated app performance scenario matrix..."
   fi
-  prepare_serial_test_sim
 elif [[ "$MODE" == "ui" ]]; then
   ui_plan="${TRINKET_UI_PLAN:-FullUI}"
   case "$ui_plan" in FullUI|Profiles|Soak) ;; *) echo "Unsupported UI plan: $ui_plan" >&2; exit 2 ;; esac
@@ -259,12 +257,8 @@ elif [[ "$MODE" == "ui" ]]; then
     echo "Running only UI tests (TrinketUITests)..."
     TEST_TARGET_FLAG=(-testPlan "$ui_plan" -only-testing:TrinketUITests)
   fi
-  prepare_serial_test_sim
 fi
 
-trinket_run_env_install_self_clean
-
-mkdir -p "$RESULTS_DIR"
 ACTION="test"
 RUN_FINGERPRINT="$MODE"
 if [[ ${#TARGETS[@]} -gt 0 ]]; then
@@ -315,6 +309,11 @@ if [[ "$NO_BUILD" == "true" ]]; then
   fi
   ACTION="test-without-building"
 fi
+
+# Check the binary and create the invocation record before paying for a
+# simulator boot. A stale --no-build invocation never needs a guest.
+prepare_serial_test_sim
+trinket_run_env_install_self_clean
 
 TEST_WALL_SECONDS=0
 SECONDS=0

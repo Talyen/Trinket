@@ -5,6 +5,10 @@ func trinketWaitUntil(timeout: TimeInterval, condition: @escaping () -> Bool) ->
     if condition() {
         return true
     }
+    return trinketWaitForPredicate(timeout: timeout, condition: condition)
+}
+
+private func trinketWaitForPredicate(timeout: TimeInterval, condition: @escaping () -> Bool) -> Bool {
     let expectation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in condition() }, object: nil)
     return XCTWaiter.wait(for: [expectation], timeout: timeout) == .completed
 }
@@ -175,10 +179,9 @@ class TrinketUITestCase: XCTestCase {
         var recordedIssue = issue
         if issue.isFailure, !hasCapturedFailureScreenshot, let app {
             hasCapturedFailureScreenshot = true
-            let snapshotTimeout = issue.type == .system && issue.compactDescription.contains(
-                "Failed to get matching snapshots: Timed out while evaluating UI query.",
-            )
-            if snapshotTimeout, failurePhase == "launch-preparation" {
+            let snapshotTimeout = issue.compactDescription.contains("Timed out while evaluating UI query.")
+            if issue.type == .system, failurePhase == "launch-preparation",
+               issue.compactDescription.contains("Failed to get matching snapshots: Timed out while evaluating UI query.") {
                 recordedIssue.compactDescription = "[Trinket launch snapshot timeout] \(issue.compactDescription)"
             }
             let context = XCTAttachment(
@@ -423,12 +426,14 @@ class TrinketUITestCase: XCTestCase {
             } else {
                 let grabber = app.buttons["Sheet Grabber"].firstMatch
                 // A top-edge grabber can open Notification Center instead of moving the sheet.
-                let minimumStartY = app.frame.minY + app.frame.height * 0.09
-                let bar = app.navigationBars.allElementsBoundByIndex.last { $0.isHittable && $0.frame.midY >= minimumStartY }
-                let start = (grabber.exists && grabber.isHittable && grabber.frame.midY >= minimumStartY
-                    ? grabber.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)) : nil)
-                    ?? bar?.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-                    ?? sheetDismissDragStart
+                let bounds = app.frame
+                let minimumStartY = bounds.minY + bounds.height * 0.09
+                let handle: XCUIElement? = if grabber.exists, grabber.isHittable, grabber.frame.midY >= minimumStartY {
+                    grabber
+                } else {
+                    app.navigationBars.allElementsBoundByIndex.last { $0.isHittable && $0.frame.midY >= minimumStartY }
+                }
+                let start = handle?.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)) ?? sheetDismissDragStart
                 let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95))
                 start.press(forDuration: 0.1, thenDragTo: end)
             }
@@ -487,22 +492,15 @@ extension XCUIElement {
                 return element.isHittable
             }
         }
-        guard trinketWaitUntil(timeout: timeout, condition: { isReady(self) }) else {
-            XCTFail("Control not ready before the interaction deadline (exists: \(exists))", file: file, line: line)
-            return
-        }
-        // Animations can flip hittability between predicate fulfillment and
-        // tap ("Activation point invalid"); re-validate once without growing
-        // the happy-path budget, settling briefly only on a detected race.
-        let bounds = frame
-        if bounds.isEmpty || !bounds.minX.isFinite || !bounds.minY.isFinite
-            || !bounds.maxX.isFinite || !bounds.maxY.isFinite || !isHittable {
+        // Tap immediately after a fresh readiness check. Only the asynchronous
+        // predicate path crosses a wait where an animation can move the target.
+        if !isReady(self) {
+            guard trinketWaitForPredicate(timeout: timeout, condition: { isReady(self) }) else {
+                XCTFail("Control not ready before the interaction deadline", file: file, line: line)
+                return
+            }
             guard trinketWaitUntil(timeout: 2, condition: { isReady(self) }) else {
-                XCTFail(
-                    "Control '\(identifier)' not stable: exists=\(exists), enabled=\(isEnabled), hittable=\(isHittable), frame=\(frame)",
-                    file: file,
-                    line: line,
-                )
+                XCTFail("Control moved after becoming ready", file: file, line: line)
                 return
             }
         }

@@ -283,6 +283,11 @@ schemes and localization-region/StoreKit resources;
 changed inputs keep fresh timestamps. Assess cache value using restore, build
 and save durations together.
 
+Each compatible app, device or package cache is refreshed on the first successful
+build that lacks a match from the current UTC week. Older weeks can still seed
+an incremental build. A same-week prefix hit suppresses duplicate cache writes.
+Every restore still runs the build and the usual product validation.
+
 CI package caches restore/save only each shard's declared tenants under
 `.DerivedData/host/<package>` or `.DerivedData/packages/<package>`, plus compiler
 input timestamps; dependencies build inside that owner. Native-only lanes omit

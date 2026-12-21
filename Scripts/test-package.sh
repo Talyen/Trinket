@@ -210,9 +210,7 @@ python3 Scripts/phase-timing.py end environment "$phase_started" package-runner
 source "$SCRIPT_DIR/ensure-simulator.sh"
 trinket_sim_slot_ensure
 
-# build-for-testing compiles against a generic simulator destination, so no
-# concrete simulator is needed and none should be booted for it.
-if [[ "$ACTION" != "build-for-testing" ]]; then
+prepare_package_simulator() {
   if [[ -z "$DESTINATION" ]]; then
     if [[ "${TRINKET_ISOLATE:-}" != "1" ]]; then
       trinket_shared_sim_lease_acquire
@@ -226,9 +224,8 @@ if [[ "$ACTION" != "build-for-testing" ]]; then
   if [[ "$DID_ENSURE_SIMULATOR" == "true" ]]; then
     trinket_run_env_install_self_clean
   fi
-fi
-
-if [[ "$ACTION" != "build-for-testing" ]]; then trinket_track_test_guests; fi
+  trinket_track_test_guests
+}
 
 mkdir -p "$RESULTS_DIR"
 if [[ "$ACTION" != "test-without-building" ]]; then
@@ -299,6 +296,9 @@ run_one_package() {
       return "$freshness_status"
     fi
   fi
+
+  # Validate reusable products before boot. Generic builds never need a guest.
+  if [[ "$ACTION" != "build-for-testing" ]]; then prepare_package_simulator; fi
 
   if [[ "$defer_output" == "false" ]]; then
     if [[ "$ACTION" == "build-for-testing" ]]; then
@@ -405,6 +405,9 @@ if [[ ${#PACKAGES[@]} -eq 1 ]]; then
   run_one_package "${PACKAGES[0]}" false
   exit $?
 fi
+
+# The parent owns the shared destination and passes it to each worker.
+if [[ "$ACTION" != "build-for-testing" ]]; then prepare_package_simulator; fi
 
 # Multi-package: parallelize across per-package DerivedData tenants.
 cpu_count="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"

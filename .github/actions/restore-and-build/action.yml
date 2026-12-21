@@ -15,7 +15,7 @@ inputs:
     required: false
     default: './Scripts/build-for-testing.sh'
   save-cache:
-    description: Save warm cache when restore was not an exact hit (true/false)
+    description: Refresh warm cache when this week has no compatible baseline (true/false)
     required: false
     default: 'false'
   prune:
@@ -95,12 +95,12 @@ runs:
       run: ./Scripts/prune-derived-data-cache.sh
 
     - name: Record compiler input timestamps for the next candidate
-      if: inputs.save-cache == 'true' && steps.restore.outputs.cache-hit != 'true'
+      if: inputs.save-cache == 'true' && !endsWith(steps.restore.outputs.cache-matched-key, steps.ids.outputs.cache-week)
       shell: bash
       run: python3 Scripts/build-source-times.py record
 
     - name: Save warm build cache
-      if: inputs.save-cache == 'true' && steps.restore.outputs.cache-hit != 'true'
+      if: inputs.save-cache == 'true' && !endsWith(steps.restore.outputs.cache-matched-key, steps.ids.outputs.cache-week)
       uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
       with:
         path: .DerivedData
