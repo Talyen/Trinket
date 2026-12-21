@@ -30,6 +30,9 @@ trinket_simulator_is_shared_name() {
 }
 
 trinket_watch_agent_simulator() {
+  # Disposable jobs already own the guest until VM teardown. A detached
+  # watcher can race the next invocation or wait on a stalled simctl at exit.
+  trinket_disposable_ci_guest_lifecycle && return 0
   [[ "${TRINKET_ISOLATE:-}" == "1" && -n "${TRINKET_SIM_SLOT_PATH:-}" && -n "${TRINKET_SIM_SLOT_OWNER_PID:-}" && -n "${SIMULATOR_UDID:-}" ]] || return 0
   python3 "$(trinket_run_env_repo_root)/Scripts/agent-sim-lifetime.py" register \
     --slot "$TRINKET_SIM_SLOT_PATH" --owner "${TRINKET_SIM_SLOT_OWNER_PID%%:*}" --udid "$SIMULATOR_UDID" \

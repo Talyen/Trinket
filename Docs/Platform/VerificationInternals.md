@@ -65,9 +65,13 @@ XCTest still checks the actual guest build. Explicit re-preparation, changed
 identities, missing leases and local runs retain full validation.
 Hosted test workloads on disposable GitHub runners use VM disposal for guest
 lifetime instead of shared-Mac process inventory, orphan cleanup, preview cleanup
-and output-age housekeeping. Those global scans can stall on a booted test VM. The shortcut
-requires both the hosted-runner identity and workload opt-in; local and self-hosted
-ownership checks remain active. A proven pre-test process-inventory timeout in
+and output-age housekeeping. They skip the detached local simulator watcher.
+Hosted package jobs compile one generic simulator package at a time with two
+build workers before boot. They run the stamped products without rebuilding,
+disable parallel simulator destinations and retain separate purchase and
+remaining State test invocations. The disposable runner shortcut
+requires both the hosted-runner identity and workload opt-in. Local and
+self-hosted ownership checks remain active. A proven pre-test process-inventory timeout in
 other environments stops the affected scope with a capability gap.
 `ci-test-capability.py` preserves failures and records proven simulator infrastructure
 as unavailable coverage. Assertions, compiler failures and unknown errors remain

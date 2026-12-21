@@ -39,6 +39,16 @@ if (( ${#ios[@]} )) && [[ "${GITHUB_ACTIONS:-}" == true && "${TRINKET_CI_SIMULAT
   python3 Scripts/ci-test-capability.py --scope "ios-packages:${ios[*]}" --unavailable 'No compatible installed iOS simulator was prepared.'
   exit "$status"
 fi
+# Compile for a generic destination before booting a simulator. Limit peak
+# memory by preparing one package at a time on disposable GitHub Macs.
+test_args=()
+if [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_ENVIRONMENT:-}" == github-hosted &&
+      "${TRINKET_CI_DISPOSABLE_GUESTS:-}" == 1 ]] && (( ${#ios[@]} )); then
+  for package in "${ios[@]}"; do
+    ./Scripts/test-package.sh --build-for-testing "$package" || exit $?
+  done
+  test_args=(--no-build)
+fi
 # Purchase cancellation contracts have a deliberate one-minute limit. Run them
 # separately from heavy MainActor save/career tests, retaining both disjoint sets.
 regular_ios=()
@@ -50,21 +60,17 @@ if (( ${#ios[@]} )); then
 fi
 if [[ "$state" == true ]]; then
   ios_status=0
-  ./Scripts/test-package.sh --only-suite FullGameStoreTests TrinketAppState || ios_status=$?
-  state_contract_status=$ios_status
+  ./Scripts/test-package.sh ${test_args[@]+"${test_args[@]}"} --only-suite FullGameStoreTests TrinketAppState || ios_status=$?
   if (( status == 0 )); then status=$ios_status; fi
 fi
 if (( ${#regular_ios[@]} )); then
   ios_status=0
-  ./Scripts/test-package.sh "${regular_ios[@]}" || ios_status=$?
+  ./Scripts/test-package.sh ${test_args[@]+"${test_args[@]}"} "${regular_ios[@]}" || ios_status=$?
   if (( status == 0 )); then status=$ios_status; fi
 fi
 if [[ "$state" == true ]]; then
   ios_status=0
-  # Keep both test processes isolated. Reuse only successful products from
-  # this dispatch. A failed first suite still gets full second-suite evidence.
-  TRINKET_STATE_CONTRACT_STATUS="$state_contract_status" \
-    ./Scripts/test-package.sh --skip-suite FullGameStoreTests TrinketAppState || ios_status=$?
+  ./Scripts/test-package.sh ${test_args[@]+"${test_args[@]}"} --skip-suite FullGameStoreTests TrinketAppState || ios_status=$?
   if (( status == 0 )); then status=$ios_status; fi
 fi
 exit "$status"

@@ -206,15 +206,6 @@ phase_started="$(python3 Scripts/phase-timing.py begin)"
 trinket_run_env_init
 python3 Scripts/phase-timing.py end environment "$phase_started" package-runner
 
-# Xcode may omit the run file. In that case keep the ordinary incremental
-# test action. The no-build path below also enforces the package input stamp.
-if [[ "${TRINKET_STATE_CONTRACT_STATUS:-}" == 0 && "$ACTION" == test &&
-      "$SUITE_FILTER_MODE" == skip-suite && "$TEST_SUITE" == FullGameStoreTests &&
-      "${PACKAGES[0]}" == TrinketAppState ]] &&
-   compgen -G "$(package_derived_data_path TrinketAppState)/Build/Products/*.xctestrun" >/dev/null; then
-  ACTION=test-without-building
-fi
-
 # shellcheck source=ensure-simulator.sh
 source "$SCRIPT_DIR/ensure-simulator.sh"
 trinket_sim_slot_ensure
@@ -347,9 +338,9 @@ run_one_package() {
     if [[ "$RUN_UNTIL_FAILURE" == "true" ]]; then
       xcodebuild_args+=(-run-tests-until-failure)
     fi
-    # Opt-in serial execution for diagnosing stack-pressure crashes on small
-    # worker-thread stacks; parallel remains the default.
-    if [[ "${TRINKET_SERIAL_TESTS:-0}" == "1" ]]; then
+    # Keep the disposable runner on one simulator. Shared Macs retain the
+    # diagnostic serial override for stack-pressure investigations.
+    if [[ "${TRINKET_SERIAL_TESTS:-0}" == "1" ]] || trinket_disposable_ci_guest_lifecycle; then
       xcodebuild_args+=(-parallel-testing-enabled NO)
     fi
   fi
@@ -357,6 +348,9 @@ run_one_package() {
   xcodebuild_args+=(-configuration Debug)
   if (( ${#TRINKET_LOCAL_SIMULATOR_ARCHITECTURE_ARGS[@]} )); then
     xcodebuild_args+=("${TRINKET_LOCAL_SIMULATOR_ARCHITECTURE_ARGS[@]}")
+  fi
+  if [[ "$ACTION" == "build-for-testing" ]] && trinket_disposable_ci_guest_lifecycle; then
+    xcodebuild_args+=(-jobs 2)
   fi
   # Test filters only apply to test / test-without-building.
   if [[ "$ACTION" != "build-for-testing" && ${#package_test_filters[@]} -gt 0 ]]; then

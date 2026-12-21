@@ -28,6 +28,12 @@ class CISessionScriptTests(ScriptRegressionTestCase):
         script = r'''source "$1/Scripts/run-env.sh"
 TRINKET_SIM_SLOT_PATH="$LEASE"
 SIMULATOR_UDID=owned
+TRINKET_ISOLATE=1
+TRINKET_SIM_SLOT_OWNER_PID=$$
+SIMULATOR_NAME="Trinket Agent 1"
+python3() { echo watcher >> "$CALLS"; }
+trinket_watch_agent_simulator
+unset -f python3
 printf '%s fixture\n' "$$" > "$LEASE"
 trinket_dir_lock_acquire() { :; }
 trinket_dir_lock_release() { :; }
@@ -42,9 +48,9 @@ trinket_derived_data_age_prune() { echo outputs >> "$CALLS"; }
 trinket_run_env_self_clean_hygiene
 '''
         for hosted, runner, enabled, expected in [('true', 'github-hosted', '1', []),
-                                                ('true', 'self-hosted', '1', ['tracked', 'cleaned', 'previews', 'warm', 'outputs']),
-                                                ('false', 'github-hosted', '1', ['tracked', 'cleaned', 'previews', 'warm', 'outputs']),
-                                                ('true', 'github-hosted', '0', ['tracked', 'cleaned', 'previews', 'warm', 'outputs'])]:
+                                                ('true', 'self-hosted', '1', ['watcher', 'tracked', 'cleaned', 'previews', 'warm', 'outputs']),
+                                                ('false', 'github-hosted', '1', ['watcher', 'tracked', 'cleaned', 'previews', 'warm', 'outputs']),
+                                                ('true', 'github-hosted', '0', ['watcher', 'tracked', 'cleaned', 'previews', 'warm', 'outputs'])]:
             with self.subTest(hosted=hosted, runner=runner, enabled=enabled), temporary_path() as root:
                 calls = root / 'calls'
                 calls.touch()

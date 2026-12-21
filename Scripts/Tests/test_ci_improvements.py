@@ -468,7 +468,7 @@ class CIImprovementsTests(unittest.TestCase):
     def test_push_native_routing_keeps_manual_ios_comparators(self):
         # Exercise dispatcher defaults independently of the runner's selected backend.
         routing_env = {key: value for key, value in os.environ.items()
-                       if key not in {'TRINKET_CI_NATIVE_PACKAGES', 'TRINKET_CI_NATIVE_LOGIC',
+                       if key not in {'TRINKET_CI_DISPOSABLE_GUESTS', 'TRINKET_CI_NATIVE_PACKAGES', 'TRINKET_CI_NATIVE_LOGIC',
                                       'TRINKET_CI_SIMULATOR_AVAILABLE', 'TRINKET_CI_ADAPTIVE',
                                       'NATIVE_STATUS', 'IOS_STATUS'}}
         with temporary_path() as root:
@@ -484,6 +484,18 @@ class CIImprovementsTests(unittest.TestCase):
             state = 'ios:--skip-suite FullGameStoreTests TrinketAppState'
             all_ios = [contracts, 'ios:BattleEngine TrinketCore TrinketPersistence', state]
             mixed = ['native:BattleEngine TrinketCore', contracts, 'ios:TrinketPersistence', state]
+            hosted = {**routing_env, 'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+                      'RUNNER_ENVIRONMENT': 'github-hosted', 'TRINKET_CI_DISPOSABLE_GUESTS': '1'}
+            dispatch = ['bash', 'Scripts/test-ci-packages.sh', *packages]
+            built = ['native:BattleEngine TrinketCore', 'ios:--build-for-testing TrinketPersistence',
+                     'ios:--build-for-testing TrinketAppState']
+            result = run_captured(dispatch, cwd=root, env=hosted, expected=0)
+            self.assertEqual(result.stdout.splitlines(), built + [
+                'ios:--no-build --only-suite FullGameStoreTests TrinketAppState',
+                'ios:--no-build TrinketPersistence',
+                'ios:--no-build --skip-suite FullGameStoreTests TrinketAppState'])
+            failed = run_captured(dispatch, cwd=root, env={**hosted, 'IOS_STATUS': '65'}, expected=65)
+            self.assertEqual(failed.stdout.splitlines(), built[:2])
             for event, expected in [('push', mixed),
                                     ('workflow_dispatch', all_ios)]:
                 result = run_captured(['bash', 'Scripts/test-ci-packages.sh', *packages], cwd=root, env={**routing_env, 'GITHUB_EVENT_NAME': event}, expected=0)
