@@ -213,6 +213,11 @@ avoiding startup starvation. Failed/skipped logic keeps conservative admission b
 still runs remaining coverage; its failure independently fails `CI OK`.
 Qualification/latest retain the complete iOS matrices. Retune with whole-run timing.
 
+The Xcode watchdog keeps the wall deadline active through result export. Only
+a full build or test action marker starts the shorter idle cutoff. Suite summaries
+and test observer messages can precede result export by minutes. Package tests
+disable unused code coverage instrumentation and retain test results and timings.
+
 Package jobs compile/test in separate cache tenants. Core, Persistence, AppState,
 FeatureSupport and BattleFeature retain independent failure/retry boundaries;
 packages do not download app products. AppState separates purchase contracts from

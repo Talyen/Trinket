@@ -79,6 +79,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
                             self.assertEqual(tenant, str(root / "dd/packages/TrinketCore"))
                             self.assertIn(f"SYMROOT={tenant}/Build/Products", args)
                             self.assertIn(f"OBJROOT={tenant}/Build/Intermediates.noindex", args)
+                            self.assertEqual(args[args.index("-enableCodeCoverage") + 1], "NO")
                             self.assertIn("-parallelizeTargets", args)
                             self.assertIn("-disableAutomaticPackageResolution", args)
                         self.assertEqual(args[:2], ["xcodebuild", "build-for-testing"])

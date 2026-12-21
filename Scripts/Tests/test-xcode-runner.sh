@@ -16,7 +16,7 @@ python3 - "$TMP_DIR/large-terminal.log" <<'PY'
 from pathlib import Path
 import sys
 
-Path(sys.argv[1]).write_text("Test Suite 'All tests' passed\n" + "test progress\n" * 100000)
+Path(sys.argv[1]).write_text("** TEST SUCCEEDED **\n" + "test progress\n" * 100000)
 PY
 xcode_runner_log_has_terminal_marker "$TMP_DIR/large-terminal.log"
 # The production scanner revisits a bounded overlap after each read. A small
@@ -24,19 +24,18 @@ xcode_runner_log_has_terminal_marker "$TMP_DIR/large-terminal.log"
 python3 - "$TMP_DIR/split-terminal.log" <<'PY_SPLIT'
 from pathlib import Path
 import sys
-Path(sys.argv[1]).write_text("compiling...\n" * 1000 + "Test Suite 'Selected ")
+Path(sys.argv[1]).write_text("compiling...\n" * 1000 + "** TEST SUCC")
 PY_SPLIT
 split_offset="$(xcode_runner_log_byte_size "$TMP_DIR/split-terminal.log")"
 if xcode_runner_scan_terminal_marker_from "$TMP_DIR/split-terminal.log" 0; then
   echo "Partial terminal marker incorrectly accepted" >&2
   exit 1
 fi
-printf "tests' passed.\nExecuted 1 test, with 0 failures\n" >> "$TMP_DIR/split-terminal.log"
+printf "EEDED **\n" >> "$TMP_DIR/split-terminal.log"
 xcode_runner_scan_terminal_marker_from "$TMP_DIR/split-terminal.log" "$split_offset"
 
-# Keep the long finalization-grace regression without twelve seconds of real
-# waiting. Only the clock/process observation is simulated; the watchdog loop
-# must let an action finalize beyond the former ten-second idle cutoff.
+# Replay a quiet result-bundle export longer than the post-action idle limit.
+# Only clock and process observation are simulated.
 bash -eu -c '
   source "$1/Scripts/lib/xcode-watchdog.sh"
   unset TRINKET_XCODE_IDLE_TIMEOUT_SECONDS TRINKET_CI_DEADLINE_EPOCH
@@ -50,7 +49,8 @@ bash -eu -c '
       exit 1
     fi
     printf "Test Suite '\''Selected tests'\'' passed.\nExecuted 1 test, with 0 failures\n" > "$finalization_log"
-    (( SECONDS < 12 ))
+    printf "✔ Test run with 243 tests in 38 suites passed after 15.639 seconds.\nTesting started completed.\n" >> "$finalization_log"
+    (( SECONDS < 90 ))
   }
   xcode_runner_execute_watched "$finalization_log" "" true
   [[ "$XCODE_RUNNER_COMPLETION_SOURCE" == process-exit ]]
@@ -305,9 +305,11 @@ run_watchdog_case() (
       expected=124
       completion=watchdog-timeout ;;
     selected|zero|zero-options|swift-summary)
+      export TRINKET_XCODE_WALL_TIMEOUT_SECONDS=3
       expected=124
       completion=watchdog-timeout ;;
-    failure|late-failure) expected=65 ;;
+    failure) export TRINKET_XCODE_WALL_TIMEOUT_SECONDS=3; expected=65 ;;
+    late-failure) expected=65 ;;
     silent|verbose-silent|growing)
       export TRINKET_XCODE_WALL_TIMEOUT_SECONDS=2
       export TRINKET_XCODE_IDLE_TIMEOUT_SECONDS=0

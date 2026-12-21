@@ -328,7 +328,9 @@ run_one_package() {
     scheme_destination='generic/platform=iOS Simulator'
   fi
   trinket_set_package_scheme_args "$scheme" iphonesimulator "$scheme_destination" "$package_dd"
-  xcodebuild_args=(xcodebuild "$ACTION" "${TRINKET_PACKAGE_SCHEME_ARGS[@]}")
+  # Generated package schemes otherwise instrument every dependency and
+  # merge unused coverage profiles during result-bundle finalization.
+  xcodebuild_args=(xcodebuild "$ACTION" "${TRINKET_PACKAGE_SCHEME_ARGS[@]}" -enableCodeCoverage NO)
   if [[ "$ACTION" != "build-for-testing" ]]; then
     # Result bundles back test timing and failure diagnostics.
     xcodebuild_args+=(-resultBundlePath "$result_bundle")

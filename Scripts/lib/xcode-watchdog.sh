@@ -45,11 +45,11 @@ xcode_runner_scan_progress_marker_from() {
   local log_file="$1"
   local offset="$2"
   [[ -f "$log_file" ]] || return 1
-  # Revisit split markers, preserving their order: an empty XCTest summary
-  # often precedes the actual Swift Testing run in the same invocation.
+  # XCTest and Swift Testing summaries precede result-bundle finalization.
+  # Only the full xcodebuild action can start the post-completion idle cutoff.
   if (( offset > 256 )); then offset=$((offset - 256)); else offset=0; fi
   tail -c +"$((offset + 1))" "$log_file" 2>/dev/null | awk '
-    /Test Suite \047(Selected tests|All tests)\047 (passed|failed)|\*\* (TEST|BUILD) (SUCCEEDED|FAILED) \*\*|Testing started completed|✘ Test run with |✔ Test run with / { state = "terminal" }
+    /^\*\* (TEST|BUILD) (SUCCEEDED|FAILED) \*\*/ { state = "terminal" }
     /◇ Test run started|Test Suite \047(Selected tests|All tests)\047 started/ { state = "active" }
     END { if (state != "") print state; else exit 1 }
   '
@@ -149,10 +149,18 @@ xcode_runner_execute_watched() {
   started_at=$SECONDS
   last_growth=$SECONDS
   last_size="$(xcode_runner_log_byte_size "$log_file")"
-  local scanned_offset=0
+  local scanned_offset=0 last_sample=$started_at
 
   while kill -0 "$cmd_pid" 2>/dev/null; do
     sleep 1
+    if (( wall > 0 && SECONDS - started_at >= wall )); then
+      kill_reason="wall-clock ${wall}s"
+      break
+    fi
+    # Do not fork a pipeline per second just to parse compiler output.
+    # Check the wall deadline every tick, and sample only when idle matters.
+    if (( idle == 0 || (idle >= 10 && SECONDS - last_sample < 5) )); then continue; fi
+    last_sample=$SECONDS
     size="$(xcode_runner_log_byte_size "$log_file")"
     if (( size > last_size )); then
       last_size=$size
@@ -170,10 +178,6 @@ xcode_runner_execute_watched() {
       esac
     fi
     scanned_offset=$size
-    if (( wall > 0 && SECONDS - started_at >= wall )); then
-      kill_reason="wall-clock ${wall}s"
-      break
-    fi
     if [[ "$saw_terminal" == "true" ]] && (( idle > 0 && SECONDS - last_growth >= idle )); then
       kill_reason="idle log ${idle}s after terminal marker"
       break
