@@ -260,6 +260,9 @@ jobs:
         run: ./Scripts/prune-derived-data-cache.sh --ci .DerivedData/release-device
       - name: Save incremental device Release state
         if: success() && steps.release-cache.outputs.cache-hit != 'true'
+        # Optional compiler state must leave time for the job to report its result.
+        timeout-minutes: 2
+        continue-on-error: true
         uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
         with:
           path: |
@@ -361,6 +364,9 @@ jobs:
         run: ./Scripts/prune-derived-data-cache.sh --ci
       - name: Save package build state
         if: success() && steps.package-cache.outputs.cache-hit != 'true'
+        # Optional compiler state must leave time for the job to report its result.
+        timeout-minutes: 2
+        continue-on-error: true
         uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
         with:
           path: ${{ steps.package-cache.outputs.cache-path }}
@@ -498,6 +504,9 @@ jobs:
         run: ./Scripts/ci-diagnostics.sh --cleanup .DerivedData/TestResults
       - name: Save native compiler state
         if: success() && steps.package-cache.outputs.cache-hit != 'true'
+        # Optional compiler state must leave time for the job to report its result.
+        timeout-minutes: 2
+        continue-on-error: true
         uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
         with:
           path: ${{ steps.package-cache.outputs.cache-path }}
