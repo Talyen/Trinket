@@ -13,7 +13,7 @@ import subprocess
 import time
 
 from internal.cli import ROOT, legacy_runtime_owner, primary_worktree_root, write_json_atomic
-from internal.output_retention import process_snapshot, safe_path
+from internal.output_retention import safe_path
 
 LABEL = 'com.trinket.simulator-idle'
 UI_EXECUTABLE = re.compile(r'^(.+/(DeviceHub|Simulator)\.app/Contents/MacOS/\2)(?:\s|$)')
@@ -48,13 +48,32 @@ def ui_processes(processes):
             if UI_EXECUTABLE.match(identity[1])}
 
 
-def observe(root, ignored_slot=None):
+def process_snapshot():
+    # Retention only checks its caller. Idle detection needs guest and tooling
+    # lifetimes, but never needs unrelated process arguments.
+    output = command('/usr/bin/env', 'LC_ALL=C', '/bin/ps', '-axo', 'pid=,lstart=,comm=')
+    result = {}
+    for line in output.splitlines():
+        fields = line.split(None, 6)
+        if len(fields) != 7 or not fields[0].isdigit():
+            raise ValueError('Unknown process identity; preserve simulators')
+        executable = fields[6]
+        if (UI_EXECUTABLE.match(executable) or BUSY.search(executable) or 'XCPreviewAgent' in executable
+                or Path(executable).name in ('launchd_sim', 'lldb', 'debugserver')):
+            result[int(fields[0])] = (' '.join(fields[1:6]), executable)
+    if not output:
+        raise ValueError('Process inventory unavailable')
+    return result
+
+
+def observe(root, ignored_slot=None, *, agent_slot=None):
     processes = process_snapshot()
     ui = ui_processes(processes)
-    guests = {pid: identity for pid, identity in processes.items() if identity[1].startswith('launchd_sim ')}
+    guests = {pid: identity for pid, identity in processes.items() if Path(identity[1]).name == 'launchd_sim'}
     session = [[pid, value[0]] for pid, value in sorted({**ui, **guests}.items())]
     reason = ''
-    if any(BUSY.search(value[1]) or 'XCPreviewAgent' in value[1] for value in processes.values()):
+    if any(BUSY.search(value[1]) or 'XCPreviewAgent' in value[1]
+           or Path(value[1]).name in ('lldb', 'debugserver') for value in processes.values()):
         reason = 'build, test, or device command active'
     if legacy_runtime_owner(root, ('.active-sim', '.active-ui', '.simulator-cleanup.lock')) is not None:
         reason = 'legacy simulator ownership preserved'
@@ -62,7 +81,9 @@ def observe(root, ignored_slot=None):
         reason = 'simulator hygiene in progress'
     for directory in (root / '.DerivedData/.active-sim', root / '.DerivedData/.active-ui'):
         for path in [*directory.glob('*.slot'), *directory.glob('*.lifetime.json')]:
-            if path != ignored_slot:
+            if agent_slot and directory.name == '.active-ui' and str(path) == os.environ.get('TRINKET_UI_SLOT_PATH'):
+                continue
+            if path not in (ignored_slot, agent_slot):
                 reason = 'simulator or inspection reservation preserved'
     if foreground() in FRONT_IDS:
         reason = 'device UI or Xcode in foreground'
@@ -119,6 +140,82 @@ def shutdown(root, udid):
                    cwd=root, check=True, timeout=60)
     if not any(device['udid'] == udid and device['state'] == 'Shutdown' for device in devices()):
         raise ValueError('Simulator shutdown not confirmed; retain device UI')
+
+
+def idle_for_handoff(snapshot, seconds):
+    if snapshot['reason'] or snapshot['input_idle'] < seconds or not snapshot['guests']:
+        return False
+    # A recently booted guest can be running unattended work on an idle Mac.
+    return all(time.time() - time.mktime(time.strptime(start, '%a %b %d %H:%M:%S %Y')) >= seconds
+               for start, _ in snapshot['guests'].values())
+
+
+def agent_handoff(root, slot, target, idle_seconds):
+    inventory = devices()
+    if sum(device['name'] == target for device in inventory) > 1:
+        raise ValueError('Ambiguous agent device name')
+    others = [device for device in inventory if device['state'] != 'Shutdown' and device['name'] != target]
+    if not inventory:
+        raise ValueError('Missing simulator inventory')
+    if not others:
+        return True
+    if len(others) != 1:
+        return False
+    other = others[0]
+    # Preserve custom project simulators, test clones, paired watches and devices in transition.
+    model = other.get('deviceTypeIdentifier', '').rsplit('.', 1)[-1]
+    stock_phone_or_tablet = (
+        model.startswith(('iPhone-', 'iPad-'))
+        and re.sub('[^a-z0-9]', '', model.lower()) == re.sub('[^a-z0-9]', '', other['name'].lower())
+    )
+    if other['state'] != 'Booted' or not (stock_phone_or_tablet or other['name'] == 'Trinket Run'):
+        return False
+    # Device Hub and Xcode bridges can stay open without an interaction session.
+    # Preserve an actual reservation for this device, even from another checkout.
+    if not re.fullmatch(r'[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}', other['udid']):
+        return False
+    reservation = root / '.DerivedData/InspectionSessions' / (other['udid'] + '.json')
+    if reservation.exists():
+        return False
+    current = observe(root, agent_slot=slot)
+    if not idle_for_handoff(current, idle_seconds):
+        return False
+    with reserve(root) as reserved:
+        if not reserved or not slot.is_file():
+            return False
+        if [d for d in devices() if d['state'] != 'Shutdown' and d['name'] != target] != [other]:
+            return False
+        latest = observe(root, reserved, agent_slot=slot)
+        if reservation.exists() or current['session'] != latest['session'] or not idle_for_handoff(latest, idle_seconds):
+            return False
+        print(f"Requesting graceful shutdown of idle {other['name']} ({other['udid']}).", flush=True)
+        command('/usr/bin/xcrun', 'simctl', 'shutdown', other['udid'])
+    # Require a fresh inventory before permitting a new boot.
+    return False
+
+
+def wait_for_agent(root, target, idle_seconds):
+    match = re.fullmatch(r'Trinket Agent ([1-9][0-9]*)', target)
+    if not match:
+        raise ValueError('Expected a leased agent simulator')
+    slot = root / '.DerivedData/.active-sim' / (match[1] + '.slot')
+    if str(slot) != os.environ.get('TRINKET_SIM_SLOT_PATH') or not safe_path(slot, root):
+        raise ValueError('Missing managed agent lease')
+    owner = os.environ.get('TRINKET_SIM_SLOT_OWNER_PID', '').split(':')[0]
+    deadline = time.monotonic() + 120
+    announced = False
+    while True:
+        if not owner.isdigit() or int(owner) <= 0 or not slot.read_text().startswith(owner + ' '):
+            raise ValueError('Agent lease changed')
+        os.kill(int(owner), 0)
+        if agent_handoff(root, slot, target, idle_seconds):
+            return
+        if not announced:
+            print('Waiting for the other simulator to finish. Active or uncertain sessions are preserved.', flush=True)
+            announced = True
+        if time.monotonic() >= deadline:
+            raise SystemExit('Another simulator is still busy. Retry after its session ends.')
+        time.sleep(5)
 
 
 def quit_ui(pid, executable):
@@ -219,6 +316,7 @@ def install(root, idle_seconds, uninstall=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--before-agent', metavar='NAME', help='wait for a single-simulator handoff on this Mac')
     mode.add_argument('--check', action='store_true', help='read-only current eligibility')
     mode.add_argument('--apply', action='store_true', help='record activity and perform eligible cleanup')
     mode.add_argument('--install', action='store_true', help='enable once-per-minute cleanup at login')
@@ -229,6 +327,11 @@ def main():
     if not 1 <= args.idle_seconds <= 86400:
         parser.error('idle-seconds must be between 1 and 86400')
     root = primary_worktree_root(ROOT)
+    if args.before_agent:
+        if command('git', 'config', '--local', '--bool', 'trinket.singleSimulator') != 'true':
+            raise SystemExit('Single-simulator handoff is not enabled for this clone.')
+        wait_for_agent(root, args.before_agent, args.idle_seconds)
+        return
     if args.install or args.uninstall:
         install(root, args.idle_seconds, args.uninstall)
         print('Idle cleanup disabled.' if args.uninstall else f'Idle cleanup enabled after {args.idle_seconds} seconds.')

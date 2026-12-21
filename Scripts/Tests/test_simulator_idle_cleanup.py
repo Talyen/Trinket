@@ -135,6 +135,40 @@ class SimulatorIdleCleanupTests(unittest.TestCase):
                 with patch.object(MODULE, 'process_snapshot', return_value={**self.ui, 40: ('start', command)}):
                     self.assertIn('test', MODULE.observe(self.root)['reason'])
 
+    def test_guest_and_activity_inventory_uses_executables_without_process_arguments(self):
+        listing = ("41 Mon Dec 21 09:00:00 2026 /runtime/launchd_sim\n"
+                   "42 Mon Dec 21 09:00:00 2026 /Developer/usr/bin/xcodebuild\n"
+                   "43 Mon Dec 21 09:00:00 2026 /usr/bin/unrelated")
+        with patch.object(MODULE, 'command', return_value=listing) as ps:
+            self.assertEqual(set(MODULE.process_snapshot()), {41, 42})
+            self.assertEqual(ps.call_args.args[-1], 'pid=,lstart=,comm=')
+
+    def test_agent_waits_for_activity_and_verifies_idle_personal_device_shutdown(self):
+        slot = self.root / '.DerivedData/.active-sim/1.slot'
+        slot.parent.mkdir(parents=True)
+        slot.write_text('123 agent')
+        device = dict(self.human, name='iPhone 17 Pro', udid='12345678-1234-1234-1234-123456789012',
+                      deviceTypeIdentifier='com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro')
+        target = dict(self.human, name='Trinket Agent 1', state='Shutdown', udid='owned')
+        idle = dict(self.snapshot, guests={13: ('Mon Jan 1 00:00:00 2024', 'launchd_sim')})
+        for latest in (dict(idle, input_idle=3), dict(idle, reason='active test'), dict(idle, session=[]),
+                       dict(idle, guests={}), idle):
+            with patch.object(MODULE, 'devices', return_value=[device, target]), \
+                 patch.object(MODULE, 'observe', side_effect=[idle, latest]), patch.object(MODULE, 'command') as run:
+                self.assertFalse(MODULE.agent_handoff(self.root, slot, target['name'], 600))
+                if latest == idle:
+                    run.assert_called_once_with('/usr/bin/xcrun', 'simctl', 'shutdown', device['udid'])
+                else:
+                    run.assert_not_called()
+        with patch.object(MODULE, 'devices', return_value=[target, dict(device, state='Shutdown')]):
+            self.assertTrue(MODULE.agent_handoff(self.root, slot, target['name'], 600))
+
+    def test_agent_never_reclaims_other_projects_or_transitioning_devices(self):
+        for other in (dict(self.human, name='Other Agent'), dict(self.human, state='Booting')):
+            with patch.object(MODULE, 'devices', return_value=[other]), patch.object(MODULE, 'command') as run:
+                self.assertFalse(MODULE.agent_handoff(self.root, None, 'Trinket Agent 1', 600))
+                run.assert_not_called()
+
     def test_input_and_device_inventory_fail_closed(self):
         with patch.object(MODULE, 'command', return_value='{}'):
             with self.assertRaises(ValueError):

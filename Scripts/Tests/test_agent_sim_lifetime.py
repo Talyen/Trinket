@@ -184,7 +184,8 @@ else:
         self.slot.write_text(f"{os.getpid()} parent-run\n")
         environment.update({"TRINKET_ISOLATE": "1", "TRINKET_SIM_SLOT_PATH": str(self.slot),
                             "TRINKET_SIM_SLOT_OWNER_PID": f"{os.getpid()}:0", "SIMULATOR_UDID": "agent-device",
-                            "SIMULATOR_NAME": "Trinket Agent 1", "TRINKET_AGENT_SIM_IDLE_SECONDS": "0"})
+                            "SIMULATOR_NAME": "Trinket Agent 1", "CI": "false", "GITHUB_ACTIONS": "false"})
+        environment.pop("TRINKET_AGENT_SIM_IDLE_SECONDS", None)
         subprocess.run(["bash", "-c", 'set -euo pipefail; '
                         'source "$1/Scripts/lib/simctl.sh"; '
                         'trinket_run_env_repo_root() { printf "%s" "$TRINKET_REPO_ROOT"; }; trinket_watch_agent_simulator',
@@ -195,6 +196,7 @@ else:
         record = json.loads(record_file.read_text())
         try:
             self.assertEqual(record["owner"], os.getpid())
+            self.assertEqual(record["grace"], 0)
             self.assertFalse(state.exists(), "Child exit shut down the parent's active device")
             self.slot.unlink()
             # Allow detached interpreter startup and stub command launches on a busy host.

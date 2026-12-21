@@ -134,15 +134,39 @@ trinket_build_lease_acquire() {
   trinket_dir_lock_chain_trap "$cleanup"
 }
 
+trinket_single_simulator() {
+  [[ "${GITHUB_ACTIONS:-}" != true && "${CI:-}" != true ]] &&
+    [[ "$(git -C "$(trinket_run_env_repo_root)" config --local --bool trinket.singleSimulator 2>/dev/null)" == true ]]
+}
+
 trinket_sim_slot_acquire() {
   local active_dir="${TRINKET_SIM_ACTIVE_DIR:-$(trinket_run_env_simulator_state_root)/.active-sim}"
   local lock="$active_dir/.sim-lifecycle.lock" result=0 owner_pid="${BASHPID:-}"
   [[ -n "$owner_pid" ]] || owner_pid="$(exec /bin/sh -c 'echo "$PPID"')"
   mkdir -p "$active_dir"
-  trinket_dir_lock_acquire "$lock" 10 || return 1
-  trinket_sim_slot_acquire_locked || result=$?
-  trinket_dir_lock_release "$lock" "$owner_pid"
-  return "$result"
+  local single=false deadline=$((SECONDS + 120)) announced=false
+  if trinket_single_simulator; then
+    single=true
+    TRINKET_MAX_AGENT_SIMS=1
+  fi
+  # Release the lifecycle lock while waiting so the current owner can finish
+  # and the lifetime watcher can either retire the device or yield it to us.
+  while true; do
+    trinket_dir_lock_acquire "$lock" 10 || return 1
+    result=0
+    trinket_sim_slot_acquire_locked "$single" || result=$?
+    trinket_dir_lock_release "$lock" "$owner_pid"
+    if [[ "$result" != 75 ]]; then return "$result"; fi
+    if (( SECONDS >= deadline )); then
+      echo "Simulator still in use after 120 seconds. Retry after its owner finishes." >&2
+      return 75
+    fi
+    if [[ "$announced" == false ]]; then
+      echo "Waiting for the current Trinket simulator owner to finish..." >&2
+      announced=true
+    fi
+    sleep 2
+  done
 }
 
 trinket_sim_slot_acquire_locked() {
@@ -160,6 +184,11 @@ trinket_sim_slot_acquire_locked() {
     return 0
   fi
 
+  if [[ "${1:-}" == true ]]; then
+    for slot_path in "$active_dir"/*.slot; do
+      [[ ! -e "$slot_path" ]] || return 75
+    done
+  fi
   for (( n = 1; n <= max; n++ )); do
     slot_path="$active_dir/$n.slot"
     if [[ -e "$slot_path" ]]; then
@@ -213,6 +242,15 @@ trinket_shared_sim_lease_acquire_locked() {
   scope="$(trinket_resource_scope "${BASHPID:-$$}" 2>/dev/null || true)"
   mkdir -p "$active_dir"
   trinket_sim_slot_reap
+  if trinket_single_simulator; then
+    local agent_path
+    for agent_path in "$active_dir"/[0-9]*.slot; do
+      if [[ -e "$agent_path" ]]; then
+        echo "Trinket Agent is using the simulator. Retry after the current session finishes." >&2
+        return 1
+      fi
+    done
+  fi
   if [[ -e "$path" ]]; then
     echo "Trinket Run is busy: shared simulator lease held by another run." >&2
     echo "Options: wait for the active run to finish, or use --isolate for an agent-slot run. Linked worktrees share this lease." >&2

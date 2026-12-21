@@ -103,6 +103,19 @@ class InspectionTests(unittest.TestCase):
                 close.assert_called_once()
             session.directory.rename(self.root / f'closed-{index}')
 
+    def test_relaunch_reuses_installed_app_and_lease_and_replaces_arguments(self):
+        session = self.session()
+        session.launch_args = ['-appearance', 'dark', '-development-unlocked']
+        commands = io.StringIO('relaunch\nrelaunch -store-name "test save" -launch-screen battle\nrelaunch\nstop\n')
+        with patch('internal.inspection.Inspection', return_value=session), patch('sys.stdin', commands), \
+             patch('internal.inspection.subprocess.run') as run, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(['device', 'name', str(self.app), 'rev', 'ui']), 0)
+        prefix = ['xcrun', 'simctl', 'launch', '--terminate-running-process', 'owned-device',
+                  'fixture.trinket', '--', '-appearance', 'dark']
+        changed = prefix + ['-store-name', 'test save', '-launch-screen', 'battle']
+        self.assertEqual([call.args[0] for call in run.call_args_list],
+                         [prefix + ['-development-unlocked'], changed, changed])
+
     def test_bridge_validates_tool_metadata_before_dispatch(self):
         bridge = Bridge.__new__(Bridge)
         bridge.tools = [{'name': 'DeviceInteractionSynthesize', 'inputSchema': {

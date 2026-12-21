@@ -211,11 +211,29 @@ run_case '
     exit 1
   fi
   # Dead pid should be reaped
-  printf "1 dead %s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRINKET_SIM_ACTIVE_DIR/dead.slot"
+  printf "99999999 dead %s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRINKET_SIM_ACTIVE_DIR/dead.slot"
   trinket_sim_slot_reap
   [[ ! -e "$TRINKET_SIM_ACTIVE_DIR/dead.slot" ]]
   trinket_sim_slot_release
   rm -f "$TRINKET_SIM_ACTIVE_DIR/2.slot"
+'
+
+# --- local single-device handoff waits outside the lock and reuses the slot ---
+run_case '
+  export TRINKET_ISOLATE=1 TRINKET_MAX_AGENT_SIMS=2
+  trinket_single_simulator() { return 0; }
+  export TRINKET_SIM_ACTIVE_DIR="$1/.DerivedData/agent-handoff"
+  mkdir -p "$TRINKET_SIM_ACTIVE_DIR"
+  printf "%s previous\n" "$$" > "$TRINKET_SIM_ACTIVE_DIR/1.slot"
+  sleep() {
+    [[ ! -e "$TRINKET_SIM_ACTIVE_DIR/.sim-lifecycle.lock" ]]
+    rm -f "$TRINKET_SIM_ACTIVE_DIR/1.slot"
+    sleep() { exit 88; }
+  }
+  trinket_run_env_init
+  [[ "$TRINKET_AGENT_SLOT" == 1 && "$TRINKET_MAX_AGENT_SIMS" == 1 ]]
+  if trinket_shared_sim_lease_acquire; then exit 1; fi
+  trinket_sim_slot_release
 '
 
 # --- UI slot fail-fast ---
@@ -235,7 +253,7 @@ run_case '
     exit 1
   fi
   # Dead pid should be reaped
-  printf "1 dead %s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRINKET_UI_ACTIVE_DIR/dead.slot"
+  printf "99999999 dead %s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRINKET_UI_ACTIVE_DIR/dead.slot"
   trinket_ui_slot_reap
   [[ ! -e "$TRINKET_UI_ACTIVE_DIR/dead.slot" ]]
   rm -f "$TRINKET_UI_ACTIVE_DIR/one.slot" "$TRINKET_UI_ACTIVE_DIR/two.slot"

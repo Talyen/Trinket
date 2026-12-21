@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import plistlib
 import select
+import shlex
 import shutil
 import signal
 import subprocess
@@ -98,12 +99,13 @@ class Bridge:
 
 
 class Inspection:
-    def __init__(self, udid, name, app, revision, ui):
+    def __init__(self, udid, name, app, revision, ui, *launch_args):
         self.udid, self.name, self.app, self.revision, self.ui = udid, name, Path(app), revision, ui
         with (self.app / 'Info.plist').open('rb') as stream:
             self.product = plistlib.load(stream)
         self.directory = Path('.DerivedData/Deliverables/Inspection')
         self.directory.mkdir(parents=True, exist_ok=True)
+        self.launch_args = list(launch_args)
         self.bridge = None
         self.key = None
         self.native_attempted = False
@@ -117,7 +119,15 @@ class Inspection:
             'bundle_id': self.product['CFBundleIdentifier'], 'device_ui': self.ui,
             'capture': 'simctl screenshot', 'native': 'active' if self.key else 'lazy; type native to discover Xcode capabilities',
             'computer_use': 'available through the chat when exposed; confirm the selected device',
-            'commands': ['status', 'capture', 'native', 'event <documented Xcode interaction command>', 'stop']}), flush=True)
+            'commands': ['status', 'capture', 'relaunch [app arguments]', 'native', 'event <documented Xcode interaction command>', 'stop']}), flush=True)
+
+    def relaunch(self, arguments):
+        # Only app arguments are replaceable. Keep the installed product and device fixed.
+        args = ['-appearance', 'dark', *shlex.split(arguments)] if arguments else self.launch_args
+        subprocess.run(['xcrun', 'simctl', 'launch', '--terminate-running-process', self.udid,
+                        self.product['CFBundleIdentifier'], '--', *args], check=True, timeout=60)
+        self.launch_args = args
+        print(f'Relaunched on {self.name} using the installed build.', flush=True)
 
     def save(self, native=None):
         directory = Path(tempfile.mkdtemp(prefix='capture.', dir=self.directory))
@@ -213,9 +223,11 @@ def main(argv=None):
             try:
                 if command == 'capture': session.save()
                 elif command == 'status': session.status()
+                elif command == 'relaunch' or command.startswith('relaunch '):
+                    session.relaunch(command.partition(' ')[2])
                 elif command == 'native': session.native()
                 elif command.startswith('event '): session.native(command[6:])
-                else: print('Commands: status, capture, native, event <Xcode command>, stop', flush=True)
+                else: print('Commands: status, capture, relaunch [app arguments], native, event <Xcode command>, stop', flush=True)
             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
                 message = f'Capture failed for leased simulator {session.udid}; inspection remains active' if command == 'capture' else 'Inspection command failed'
                 print(f'{message}: {error}', file=sys.stderr, flush=True)

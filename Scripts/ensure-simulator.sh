@@ -308,6 +308,11 @@ ensure_test_simulator() {
     fi
   fi
   local owned_name="${TRINKET_SIMULATOR_NAME:-Trinket Run}"
+  # A busy device is an admission decision, never a boot failure. Keep this
+  # outside the erase/recreate loop, including for forced recovery.
+  if [[ "${TRINKET_ISOLATE:-}" == 1 ]] && trinket_single_simulator; then
+    python3 "$(trinket_run_env_repo_root)/Scripts/simulator-idle-cleanup.py" --before-agent "$owned_name" || return 75
+  fi
   local prepared_identity="" reuse_prepared=false
   prepared_identity="$(trinket_ci_prepared_simulator_identity)" || prepared_identity=""
   if [[ -z "$force" && -n "$prepared_identity" && "${TRINKET_CI_PREPARED_SIMULATOR_IDENTITY:-}" == "$prepared_identity" ]]; then

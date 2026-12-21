@@ -231,7 +231,7 @@ if [[ "$INSPECT" == "1" ]]; then
     "$TRINKET_SIMULATOR_NAME" "$SIMULATOR_UDID" "$BUNDLE_ID" "$APP_PATH"
   echo "Device UI: $SIMULATOR_APP_NAME ($SIMULATOR_APP_PATH)"
   echo "Lease held by this process. Use native Xcode device tools when available, otherwise Computer Use."
-  echo "Commands: status, capture, native, event <Xcode command>, stop. This terminal owns native session cleanup."
+  echo "Commands: status, capture, relaunch [app arguments], native, event <Xcode command>, stop. This terminal owns native session cleanup."
   # Waiting on the controller lets Bash handle cancellation immediately. It closes
   # its native session before the EXIT trap releases the simulator lease.
   trinket_inspection_cancel() {
@@ -247,7 +247,7 @@ if [[ "$INSPECT" == "1" ]]; then
   trap 'trinket_inspection_cancel 130' INT
   trap 'trinket_inspection_cancel 143' TERM
   python3 -c 'from Scripts.internal.inspection import main; raise SystemExit(main())' \
-    "$SIMULATOR_UDID" "$TRINKET_SIMULATOR_NAME" "$APP_PATH" "$INSPECTION_REVISION" "$SIMULATOR_APP_PATH" <&0 &
+    "$SIMULATOR_UDID" "$TRINKET_SIMULATOR_NAME" "$APP_PATH" "$INSPECTION_REVISION" "$SIMULATOR_APP_PATH" "${LAUNCH_ARGS[@]}" <&0 &
   INSPECTION_PID=$!
   wait "$INSPECTION_PID"
   echo "Inspection finished; releasing this process's lease."

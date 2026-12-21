@@ -30,7 +30,7 @@ script versions block new claims until their owning runs finish.
 Agent simulator launches automatically record
 their lease owner and device identity, including launches from nested commands.
 A detached watcher waits for lease release or owner exit (OS notifications on
-macOS), then allows 60 seconds for warm reuse.
+macOS), then immediately starts cleanup on local machines. CI keeps a 60-second grace period.
 It reserves the slot before shutting down the exact still-unleased agent device;
 new leases, renamed human devices and foreign XCTest guests are preserved. Busy
 lifecycle locks retry; a replacement registration supersedes the old watcher.
@@ -54,6 +54,25 @@ Stale lock recovery is serialized by an adjacent `.reclaim` directory in
 [`Scripts/lib/lock.sh`](../../Scripts/lib/lock.sh). Missing or malformed cleanup
 lock owners also remain reserved. Interrupted recovery leaves its claim in place;
 inspect the claim's `pid` and confirm recovery has stopped before removing it manually.
+
+### Single simulator on a shared Mac
+
+Enable with `git config --local trinket.singleSimulator true` in a trusted clone.
+Linked worktrees share this setting. Disable with
+`git config --local --unset trinket.singleSimulator`. CI ignores it.
+
+Local agents wait up to 120 seconds for a busy slot, then retry on a later run.
+Before boot, they wait up to 120 seconds for another simulator in the default
+device set to close. They can request a graceful shutdown of a single idle
+Trinket Run or standard iPhone/iPad simulator. This requires ten minutes of Mac
+input inactivity and guest uptime, with Xcode and simulator windows in the
+background, no detected builds, debugging, tests or conflicting leases, and a
+fresh activity check. Ambiguous ownership, transitions, custom device names
+and multiple other devices block the new boot. A wait timeout never triggers
+erase or recovery. The human launcher also respects active agent slots.
+
+This coordinates Trinket commands. A separate project or an Xcode window can
+still boot another device independently. The setting runs no background service.
 
 ### Optional human-session idle cleanup
 
@@ -94,6 +113,12 @@ confirm exit before considering that lease released. Never run another simulator
 job against the inspection slot. A booted device or printed UDID does not prove
 a live lease. Explicit `--agent N` is valid only under an existing parent lease;
 otherwise let `--isolate` acquire a slot. Launch-only runs release their lease on exit.
+
+Reuse the same inspection for multiple captures of a build. Navigate in the app
+or enter `relaunch` to restart with the last arguments. For a different launch
+state, `relaunch -launch-screen battle` replaces the prior arguments, including
+development save flags. The controller targets the same bundle and leased device
+without rebuilding or installing again. Source changes require a new build.
 
 The controller owns one native Xcode session for its leased simulator and its own
 bridge process. It never closes foreign workspaces or sessions. Physical devices

@@ -191,7 +191,8 @@ def main():
     launch.add_argument("--owner", type=int, required=True)
     launch.add_argument("--udid", required=True)
     launch.add_argument("--name", required=True)
-    launch.add_argument("--grace", type=int, default=60)
+    default_grace = 60 if os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("CI") == "true" else 0
+    launch.add_argument("--grace", type=int, default=os.environ.get("TRINKET_AGENT_SIM_IDLE_SECONDS") or default_grace)
     monitor = sub.add_parser("watch")
     monitor.add_argument("record", type=Path)
     monitor.add_argument("--token", required=True)

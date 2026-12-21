@@ -23,6 +23,12 @@ Once `Inspection ready` prints, send commands to that same terminal's stdin:
 
 - `status\n`: device/build target and available inspection routes.
 - `capture\n`: screenshot plus product metadata saved in Deliverables.
+- `relaunch\n`: restart the installed app with its last arguments in this same session.
+  Prefer navigation for additional screenshots, then `relaunch -launch-screen battle\n`
+  or `relaunch -seed-test-progress -reset-state -disable-cloud-sync -selectedTab homestead\n`
+  for a different launch state. Arguments replace the previous list, including
+  `-development-unlocked`. Repeat any required save isolation flags. Relaunch
+  neither rebuilds nor reinstalls. Rebuild after source changes.
 - `native\n`: discover Xcode tools, start one native session for the leased
   UDID, and capture its screenshot and hierarchy (the controller retains the
   session key).
