@@ -1,3 +1,5 @@
-Discover 11 new equipment types, 7 new trinkets, and 15 new Unique items.
+Tap Auto Battle once to play at normal speed, again for 2× speed, and a third time to take over. Turn on Remember Auto-Battle Preference in Options to keep your preferred speed between battles.
 
-Packhunter’s Fletching now boosts Archery cards played by either ally. With the Arcane affix, your Stuns restore Mana to the ally missing the most. This update also fixes issues with combat previews, healing, and rewards.
+In the Homestead, look for a gold dot beside Build or Upgrade when you have enough resources.
+
+The Full Game purchase screen has a new look with full-screen artwork.

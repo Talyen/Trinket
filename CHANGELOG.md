@@ -5,6 +5,17 @@ All notable changes to Trinket are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-21
+
+### Added
+
+- Cycle Auto Battle through off, 1× and 2×. Remember the selected speed when the existing preference is enabled.
+- Mark affordable Build and Upgrade actions with a gold dot inside each Homestead building.
+
+### Changed
+
+- Present the Full Game offer over full-screen artwork with a compact frosted panel.
+
 ## [1.2.0] - 2026-12-04
 
 
