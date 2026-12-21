@@ -172,22 +172,6 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
         assertDoesNotExist(AccessibilityID.Voyage.options)
     }
 
-    func testVoyageEmbarkAndAbandonReturnsToOffers() {
-        launchApp(arguments: TestLaunchArg.allForTab("play"))
-        play.openExplore()
-        tapButtonAfterScroll(AccessibilityID.Voyage.modeCard)
-        assertExists(AccessibilityID.Voyage.screen)
-        let embark = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH %@", AccessibilityID.Voyage.action(""),
-        )).firstMatch
-        tapWhenReady(embark)
-        tapButton(AccessibilityID.Voyage.options)
-        tapButton(AccessibilityID.Voyage.abandon)
-        tapButton(AccessibilityID.Voyage.confirmAbandon)
-        assertExists(AccessibilityID.Voyage.refresh)
-        assertDoesNotExist(AccessibilityID.Voyage.options)
-    }
-
     func testLockedSpireFloorStaysInertAndUnlockedFloorStartsBattle() {
         launchApp(arguments: TestLaunchArg.allForTab("play"))
         play.openExplore()
