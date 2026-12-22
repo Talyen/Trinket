@@ -1,0 +1,43 @@
+name: Runner compatibility study
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/flexible-ci]
+    paths: [.github/workflows/runner-study.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - name: Record runner and compiler
+        run: |
+          uname -m
+          swift --version
+          if [[ "$RUNNER_OS" == macOS ]]; then xcodebuild -version; fi
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Packages/TrinketCore
+            Packages/TrinketContent
+            Packages/BattleEngine
+      - name: Check package compatibility
+        run: |
+          set -euo pipefail
+          for package in TrinketCore TrinketContent BattleEngine; do
+            swift test --jobs 2 --package-path "Packages/$package" --filter "^${package}Tests[.]" >"$RUNNER_TEMP/$package.log" 2>&1 || {
+              grep 'error:' "$RUNNER_TEMP/$package.log" | sort -u | head -40 || true
+              tail -8 "$RUNNER_TEMP/$package.log"
+              exit 1
+            }
+            tail -4 "$RUNNER_TEMP/$package.log"
+          done
