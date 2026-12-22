@@ -21,6 +21,7 @@ Xcode project generated from `project.yml`; [toolchain ladder](Scripts/Reference
 - **Artwork budgets**: Preserve launch/imminent artwork pins and first-screen prepared artwork; do not replace them with on-demand `Image(name)` or lower [artwork budgets](Docs/Platform/PerformanceInvestigationPlaybook.md) without product approval.
 - **Data compatibility**: Preserve or migrate saves, serialized identifiers, manifests, and live schemas unless the consumer window is proven closed or a break is approved.
 - **Localization**: Player-facing text changes must complete [localization](Docs/Platform/Localization.md#agent-workflow) in the same task via `python3 Scripts/localization.py run` (every configured language plus an independent AI review; never copy English or fabricate review records).
+- **Visual revisions**: Inspect supplied screenshots or annotations directly. Preserve unmarked details on targeted edits. When captures are available, compare the same device size, locale and game state. Call out any timing or interaction claims that still need a live check. The static-first rules above still apply.
 - **Test restraint**: Add tests only for consequential gaps in existing protection ([Testing](Docs/Platform/Testing.md#coverage-decision-new-and-changed-behavior)); verification does not require new test code.
 
 ## Scope and communication
