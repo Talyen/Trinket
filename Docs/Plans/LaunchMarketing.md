@@ -2,21 +2,23 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-20
+updated: 2026-12-22
 expires: 2027-01-20
 ---
 
 # Trinket launch marketing
 
-Launch Trinket for iPhone and iPad in 173 App Store storefronts with a free
-download and a one-time **Full Game** unlock (US$4.99 in the U.S.). Lead with
-Apple editorial and targeted mobile game coverage. Start one capped paid
-pilot shortly after launch when the storefront, purchase flow, attribution
-setup, and spend approval are in place.
+Trinket launched December 21 for iPhone and iPad with a free download
+and a one-time **Full Game** unlock (US$4.99 in the U.S.). The next
+organic test pairs short gameplay clips with targeted creator outreach.
+Keep warm press opportunities and Apple editorial in the mix. The paid
+launch tests are underway. Treat the original pilot budgets and sequencing
+below as historical proposals. Use current account settings and the
+owner's campaign decisions for live limits. No new spending is implied.
 
 Agents prepare assets, research recipients, draft outreach, verify the
 storefront, and report results. The owner reviews the creative and outreach
-in one batch, authorizes pre-order publication, and approves paid spend
+in one batch, authorizes distribution, and approves paid spend
 if the evidence supports it. Group any required account or billing setup
 with the relevant decision. The [standing workflow](../../AGENTS.md#workspace-and-workflow),
 [shipping checklist](../Platform/Release.md#shipping), and
@@ -280,11 +282,13 @@ For launch outreach, verify downloads in the recipient’s storefront first.
   or social) to pool small sources. Existing pre-order posts can continue
   to use the ordinary link. Keep links reserved for paid campaigns in the
   private register below.
-- [ ] **Agents · PixelPicked Launch Week.** Once Trinket can be downloaded
-  from the App Store, set its PixelPicked development stage to **Released**,
-  then submit the free Launch Week request if a slot was unavailable before
-  release. Record the assigned campaign dates and log any overlap with ads.
-  [Trinket listing](https://pixelpicked.com/game/QfxT1zEfOye/trinket) · [Launch Week](https://pixelpicked.com/features/launch-campaign)
+- [ ] **Agents · coverage windows.** Check the December 25 Playtest Board
+  newsletter for publication. The [listing](https://playtestboard.com/iphone-deckbuilder-games/trinket-6811284921/)
+  is separate evidence. [PixelPicked](https://pixelpicked.com/game/QfxT1zEfOye/trinket)
+  is booked December 26 at 4 PM through January 2 at 4 PM Pacific.
+  Verify voting is open before sharing. Avoid duplicate submissions.
+  Flag these windows alongside ads when reviewing discovery.
+
 - [ ] **Agents · pre-spend snapshot and follow-up.** Record the available
   pre-spend store data and the exact time of first paid delivery. If the
   first snapshot is short or reports are still catching up, record the
@@ -316,22 +320,16 @@ For launch outreach, verify downloads in the recipient’s storefront first.
 
 ## Paid test and budget
 
-### When to start
+### Current decision
 
-- [ ] **Agents and owner · early launch check.** Review the first pilot at
-  the first clean post-launch check. This can be in the first day or two
-  if the correct U.S. build is downloadable, a fresh Full Game purchase
-  and restore work, and there is no unresolved issue that blocks players
-  from installing, playing, or purchasing. Verify the intended destination
-  on iPhone, the ad account's readiness, the reporting path, and the
-  campaign cap and end time. Capture the latest available pre-spend
-  snapshot and obtain spend approval. Reporting latency can be backfilled
-  during the pilot. Verify attributed results before a repeat or increase.
-- [ ] **Owner · choose the ready pilot.** Apple Ads remains the first
-  choice once the dedicated page is approved and can be selected. If
-  review is still pending and an approved tagged traffic test is ready,
-  that test can run first. Keep to one paid pilot at a time and record press,
-  featuring, and other campaigns that overlap its dates.
+The owner confirmed U.S. production checks December 21. The December 22
+morning snapshot includes TikTok, Google and Reddit spend and Apple Ads
+impressions. The first Apple reports lack attributable campaign revenue.
+Keep existing experiments separate from the organic test. Reconcile
+completed days, campaign edits and owner purchases before assessing returns.
+Defer sponsored creator buys until comparable cohorts support the price.
+Consult the private December 22 launch reporting folder for the baseline,
+campaign changes and measurement instructions before changing any setup.
 
 ### Store page and measurement
 
@@ -460,22 +458,33 @@ test cost and record production time separately.
 
 ### Organic creative tests
 
-Use existing footage to test the message before committing more spend. Change
-one thing at a time. Hold the call to action, posting format, and placement
-steady where possible, and keep the [early pilot checks](#when-to-start) in force.
+Keep the seven launch-week boss posts separate. Use the private
+`~/.local/share/trinket/creator-discovery/2026-12-22/` review package
+for the January clips, creator screening, drafts and results log.
+The [Steam publisher's advice](https://x.com/KirillOresxma1/status/2135370129277948123)
+suggests testing short videos and playable access. Judge them against
+Trinket's own iOS results.
 
-- Compare a 12–20 second shared-hand tactics clip against a boss clip of
-  similar length. Freeze on two viable plays, show the hero and companion
-  choices, then reveal the payoff. Compare qualified store traffic across
-  repeated posts.
-- Try an annotated screenshot about one design decision in a community
-  showcase that permits self-promotion. Record clicks and attributable
-  first-time downloads alongside the clips.
-- Use actual search terms and localized gallery results to choose the next
-  message or storefront. Compare proceeds per download and volume before
-  proposing a paid expansion there.
-- When a major update or timed challenge gives players a reason to return,
-  measure any App Store In-App Event separately from the paid pilot.
+- Start with creators who show iPhone games, card combat and offline picks.
+  Check the linked example, public submission rules, local availability and
+  sent history before approval. Offer a specific free encounter and the
+  [silent footage](https://trinketrpg.com/press/video/Trinket-creator-footage.mp4).
+  Review responses and coverage after the first group before expanding.
+  Keep paid offers separate. Limit community work to relevant openings.
+- Rotate shared-hand decisions, the free offer and boss encounters on
+  Shorts, Reels and TikTok where eligible. Keep the full frame, lyrics,
+  original sound and store ending. Compare within each platform at the
+  same age. Recheck the strongest hook using the same clip with only the
+  caption changed. Log qualified clicks, first downloads, unlocks and
+  proceeds. Pooled creator and organic tags support group comparisons only.
+- At the December 28, January 4 and January 20 reviews, check available
+  retention and [opt-in sessions](https://developer.apple.com/documentation/analytics-reports/app-sessions).
+  Divide total seconds by sessions for the mean. Aggregates cannot establish
+  median playtime or chapter progression. Ask where players stopped, what
+  they expected next and whether they understood the unlock. Investigate
+  repeated friction before scaling. Keep suppressed data unknown.
+- Use actual search terms and localized gallery results to choose the
+  next message or storefront. Measure any future In-App Event separately.
 
 ### Advertiser credits
 
@@ -601,13 +610,13 @@ here. Keep access codes, credentials, and private recipient details out of Git.
 | Launch candidate and pre-order | Build 19 verified December 20 | App Store Connect confirmed 1.2.0 (19) and 173 scheduled storefronts. [Release evidence and live checks](AppStoreLaunch.md#5-complete-the-app-store-launch) |
 | Press access | Build 13 attached December 1 | Fifty slots, zero enrolled, expires February 11, 2027. Build 15 is eligible for external beta submission if a priority reviewer requests advance access. |
 | Featuring nomination | Submitted November 19, updated November 21 | Apple confirmed nomination `9a7f1d2d-b137-40ca-af15-432c455ae3ab` stayed submitted with the December 21 date, 173 storefronts, a gameplay-led pitch, the press kit, trailer, still and App Store link. |
-| First-week reporting | Reporting access verified before launch | The active Analytics request and four standard report catalogs were readable on November 21 with no daily instances. The Sales and Trends check returned explicit no sales for November 17. Capture the available pre-spend snapshot at the early launch check and backfill once reports arrive. Keep the D+7 snapshot as a reporting checkpoint. |
+| First-week reporting | Early reports available | December 22 snapshot covers December 20–21. Separate preorders and the owner purchase. Review again December 28. |
 | Editorial review | Shared-hand opener selected | The preceding editorial drafts are in the retained Release folder `LaunchPitch-Nov20/`. The press page and offline downloads share one set of captions and release facts. The owner accepted the existing trailer. The second editorial pass covers press copy, outreach and image assets. |
 | Press outreach | Initial batches and later pitches sent | Reconcile later Gmail sends and replies in the [press outreach tracker](#press-outreach-tracker) before choosing follow-ups. |
 | Launch-day rehearsal | Refresh pending | The automated Pages deploy packages both site states. Refresh the private launch checker and first-month reporting rehearsal. |
-| Verified public launch | Pending | Verify U.S. and prioritized international downloads and Full Game offers. |
+| Verified public launch | U.S. verified | December 21 production checks. U.S. lookup returned 1.2.1 December 22. Recheck local offers before pitching. |
 | Day 7, 14, and 30 sales and conversion snapshots | Pending | |
-| Paid pilot decision and result | Pending | |
+| Paid pilot decision and result | In progress | |
 | Repeat and reserve decisions | Pending | |
 | Localized gallery and polish decision | January review | Approved gallery is staged. Prioritize against live player feedback and conversion. |
 
