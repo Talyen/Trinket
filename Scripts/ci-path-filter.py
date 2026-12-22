@@ -208,7 +208,8 @@ SHARDS = {
 # Only routine verification uses a shared native host. Qualification needs
 # individual iOS comparison artifacts for Engine and Core.
 VERIFIED_SHARDS = {"Logic": SHARDS["Engine"] + SHARDS["Core"],
-                   **{name: packages for name, packages in SHARDS.items() if name not in ("Engine", "Core")}}
+                   "Content": SHARDS["Content"] + SHARDS["Support"],
+                   **{name: SHARDS[name] for name in ("Persistence", "State", "Battle")}}
 
 
 # Reviewed static layouts keep Tests private and shared support under Sources.
@@ -238,6 +239,10 @@ def affected_packages(paths: list[str], load_dependencies: Callable[[], dict[str
             continue
         if path.startswith("TrinketUITests/") or path.endswith(".xctestplan"):
             continue
+        # App Swift sources import the packages, never the reverse. The app
+        # build and Smoke remain required. Manifests and shared inputs stay broad.
+        if path.startswith("Trinket/") and path.endswith(".swift"):
+            continue
         if path.startswith("Packages/"):
             parts = path.split("/")
             if len(parts) < 3 or parts[1] not in owners or parts[-1] == "Package.swift":
@@ -261,12 +266,13 @@ def affected_packages(paths: list[str], load_dependencies: Callable[[], dict[str
         changed_sources = expanded
 
 
-def package_matrix(selected: set[str]) -> dict:
-    members = [package for packages in SHARDS.values() for package in packages]
+def package_matrix(selected: set[str], *, staged: bool = False) -> dict:
+    shards = VERIFIED_SHARDS if staged else SHARDS
+    members = [package for packages in shards.values() for package in packages]
     if len(members) != len(set(members)) or set(members) != all_packages():
         raise ValueError("CI shards must cover the configured test packages exactly once")
     entries = [{"name": name, "packages": " ".join(p for p in packages if p in selected)}
-               for name, packages in SHARDS.items() if any(p in selected for p in packages)]
+               for name, packages in shards.items() if any(p in selected for p in packages)]
     # GitHub validates matrices even for skipped jobs; keep an inert nonempty
     # matrix while the independent units output prevents its execution.
     return {"include": entries or [{"name": "Engine", "packages": "BattleEngine"}]}
@@ -278,7 +284,7 @@ def package_stages(selected: set[str]) -> dict:
     # GitHub validates even disabled matrices, so retain a nonempty placeholder.
     row = {"name": "Logic", "packages": " ".join(native) or "BattleEngine"}
     return {"logic": {"enabled": bool(native), "matrix": {"include": [row]}},
-            "remaining": {"enabled": bool(remaining), "matrix": package_matrix(remaining)}}
+            "remaining": {"enabled": bool(remaining), "matrix": package_matrix(remaining, staged=True)}}
 
 
 def dependency_graph(repo: str, sha: str, token: str) -> dict[str, set[str]]:

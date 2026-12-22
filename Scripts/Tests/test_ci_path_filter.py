@@ -36,6 +36,11 @@ class CIPathFilterTests(unittest.TestCase):
                 row = stages['logic']['matrix']['include'][0]
                 self.assertEqual(row['name'], 'Logic')
                 self.assertEqual(set(row['packages'].split()), selected & {'BattleEngine', 'TrinketCore'})
+            if selected == self.filter.all_packages():
+                rows = stages['remaining']['matrix']['include']
+                self.assertEqual(len(rows), 4)
+                self.assertEqual({row['name']: row['packages'].split() for row in rows},
+                                 {k: v for k, v in self.filter.VERIFIED_SHARDS.items() if k != 'Logic'})
             admitted = []
             for stage in stages.values():
                 # Disabled stages retain only an inert GitHub matrix placeholder.
@@ -108,6 +113,9 @@ class CIPathFilterTests(unittest.TestCase):
         }
         def select(paths, dependencies):
             return self.filter.affected_packages(paths, lambda: dependencies)
+        self.assertEqual(select(['Trinket/App/TrinketApp.swift'], graph), set())
+        self.assertEqual(select(['Trinket/App/TrinketApp.swift', 'Packages/TrinketPersistence/Sources/Store.swift'],
+                                graph), {'TrinketPersistence', 'TrinketAppState'})
         self.assertEqual(select(['TrinketUITests/Example.swift'], graph), set())
         self.assertEqual(select(['Packages/TrinketPersistence/Sources/Store.swift'], graph),
                          {'TrinketPersistence', 'TrinketAppState'})

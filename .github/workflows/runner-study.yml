@@ -27,10 +27,15 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            Scripts
             Packages/TrinketCore
             Packages/TrinketContent
             Packages/BattleEngine
+      - name: Run isolated Core suites
+        if: runner.os == 'Linux'
+        run: python3 Scripts/ci-portable-core.py
       - name: Check package compatibility
+        if: always() && !cancelled()
         run: |
           set -euo pipefail
           for package in TrinketCore TrinketContent BattleEngine; do
