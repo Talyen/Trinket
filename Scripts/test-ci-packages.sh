@@ -33,7 +33,11 @@ if (( $# == 0 )); then echo "Expected package scope." >&2; exit 2; fi
 # Keep the first failure while allowing each selected backend to finish.
 status=0
 if (( ${#native[@]} )); then
-  ./Scripts/test-package-host.sh "${native[@]}" || status=$?
+  for package in "${native[@]}"; do
+    native_status=0
+    ./Scripts/test-package-host.sh "$package" || native_status=$?
+    if (( status == 0 )); then status=$native_status; fi
+  done
 fi
 if (( ${#ios[@]} )) && [[ "${GITHUB_ACTIONS:-}" == true && "${TRINKET_CI_SIMULATOR_AVAILABLE:-}" == false ]]; then
   python3 Scripts/ci-test-capability.py --scope "ios-packages:${ios[*]}" --unavailable 'No compatible installed iOS simulator was prepared.'

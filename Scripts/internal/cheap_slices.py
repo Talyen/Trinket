@@ -11,7 +11,7 @@ import sys
 
 
 def selected_slices(root: Path, environment: Mapping[str, str], *,
-                    style_checked: bool) -> Iterator[tuple[int, list[str], list[str]]]:
+                    style_checked: bool, platform: str = 'all') -> Iterator[tuple[int, list[str], list[str]]]:
     """Yield registry ordinal, command arguments and local input patterns in order."""
     config = root / (environment.get('TRINKET_CHEAP_SLICES_CONFIG') or 'Scripts/config/cheap-slices.txt')
     count = 0
@@ -21,6 +21,8 @@ def selected_slices(root: Path, environment: Mapping[str, str], *,
             continue
         count += 1
         flags = metadata.split()
+        if platform != 'all' and (platform == 'linux') != ('portable' in flags):
+            continue
         if style_checked and 'skip-when-style-checked' in flags:
             continue
         lexer = shlex.shlex(command, posix=True, punctuation_chars=';&|<>')
@@ -38,9 +40,10 @@ def selected_slices(root: Path, environment: Mapping[str, str], *,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--style-checked', action='store_true')
+    parser.add_argument('--platform', choices=('all', 'linux', 'macos'), default='all')
     args = parser.parse_args()
     try:
-        checks = list(selected_slices(Path.cwd(), os.environ, style_checked=args.style_checked))
+        checks = list(selected_slices(Path.cwd(), os.environ, style_checked=args.style_checked, platform=args.platform))
         if not checks:
             raise ValueError('No full-tree checks selected from the cheap-slice registry.')
         for _, argv, _ in checks:

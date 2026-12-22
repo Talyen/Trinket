@@ -12,7 +12,7 @@ import time
 
 from internal.cli import load_sibling
 
-SHARDS = load_sibling('reuse_package_scopes', 'ci-path-filter.py').SHARDS
+SHARDS = load_sibling('reuse_package_scopes', 'ci-path-filter.py').VERIFIED_SHARDS
 
 
 def api(endpoint: str) -> list[dict]:
@@ -129,7 +129,7 @@ def proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, branch: 
         if not screenshot_failure or not only_advisory_ui_failed(jobs):
             return None
     successful = {job.get("name"): job for job in jobs if job.get("conclusion") == "success"}
-    required = {"tests / CI OK", "tests / gate / Generate and style"}
+    required = {"tests / CI OK", "tests / gate / Generate and style", "tests / gate / Portable checks"}
     required.update(f"tests / Unit tests ({shard})" for shard in SHARDS)
     if "tests / Build and smoke UI" not in successful:
         required.update(("tests / Build for testing", "tests / Smoke UI"))

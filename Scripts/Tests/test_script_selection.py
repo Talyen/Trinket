@@ -18,7 +18,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 from script_test_support import ROOT, ROUTING_MODULES, run_captured, temporary_path, write_executable
-from script_test_selection import INTENTIONALLY_UNMAPPED, regression_routes, select_tests
+from script_test_selection import INTENTIONALLY_UNMAPPED, partition, regression_routes, select_tests
 
 
 def script_leaves() -> set[str]:
@@ -37,6 +37,14 @@ def script_leaves() -> set[str]:
 
 
 class ScriptSelectionTests(unittest.TestCase):
+    def test_hosted_suites_are_disjoint_and_complete(self):
+        suites = select_tests([])
+        linux = set(partition(suites, 'linux'))
+        mac = set(partition(suites, 'macos'))
+        self.assertTrue(linux and mac)
+        self.assertEqual(linux | mac, set(suites))
+        self.assertFalse(linux & mac)
+
     def test_every_regression_suite_has_an_owner(self) -> None:
         registered = set().union(*regression_routes().values())
         self.assertEqual(registered, set(select_tests([])))

@@ -483,11 +483,11 @@ class CIImprovementsTests(unittest.TestCase):
             contracts = 'ios:--only-suite FullGameStoreTests TrinketAppState'
             state = 'ios:--skip-suite FullGameStoreTests TrinketAppState'
             all_ios = [contracts, 'ios:BattleEngine TrinketCore TrinketPersistence', state]
-            mixed = ['native:BattleEngine TrinketCore', contracts, 'ios:TrinketPersistence', state]
+            mixed = ['native:BattleEngine', 'native:TrinketCore', contracts, 'ios:TrinketPersistence', state]
             hosted = {**routing_env, 'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
                       'RUNNER_ENVIRONMENT': 'github-hosted', 'TRINKET_CI_DISPOSABLE_GUESTS': '1'}
             dispatch = ['bash', 'Scripts/test-ci-packages.sh', *packages]
-            built = ['native:BattleEngine TrinketCore', 'ios:--build-for-testing TrinketPersistence',
+            built = ['native:BattleEngine', 'native:TrinketCore', 'ios:--build-for-testing TrinketPersistence',
                      'ios:--build-for-testing TrinketAppState']
             result = run_captured(dispatch, cwd=root, env=hosted, expected=0)
             self.assertEqual(result.stdout.splitlines(), built + [
@@ -495,7 +495,7 @@ class CIImprovementsTests(unittest.TestCase):
                 'ios:--no-build TrinketPersistence',
                 'ios:--no-build --skip-suite FullGameStoreTests TrinketAppState'])
             failed = run_captured(dispatch, cwd=root, env={**hosted, 'IOS_STATUS': '65'}, expected=65)
-            self.assertEqual(failed.stdout.splitlines(), built[:2])
+            self.assertEqual(failed.stdout.splitlines(), built[:3])
             for event, expected in [('push', mixed),
                                     ('workflow_dispatch', all_ios)]:
                 result = run_captured(['bash', 'Scripts/test-ci-packages.sh', *packages], cwd=root, env={**routing_env, 'GITHUB_EVENT_NAME': event}, expected=0)

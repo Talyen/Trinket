@@ -208,17 +208,26 @@ Smoke and FullUI without moving the transferred products into a new build root.
 ### Runner admission and package isolation
 
 [Hosted workflows](../../.github/workflows/tests.yml) own admission limits and job
-membership. Verified runs stage short logic jobs before widening package concurrency,
-avoiding startup starvation. Failed/skipped logic keeps conservative admission but
-still runs remaining coverage; its failure independently fails `CI OK`.
-Qualification/latest retain the complete iOS matrices. Retune with whole-run timing.
+membership. Ordinary verification shares one Mac for the selected Engine and
+Core suites, with separate results. The simulator matrix admits three jobs at a
+time independently of the Logic job. Both feed `CI OK`. Explicit qualification
+retains separate iOS comparators. The Linux half of the required gate checks
+localization and runs portable Python suites. Local gates still run both halves.
+
+[Allocation recovery](../../.github/workflows/retry-unassigned.yml) uses a standard
+Linux runner on failed main pushes. It rechecks the branch head and run attempt
+after 90 seconds on attempt one or four minutes on attempt two. Only a cancelled
+Xcode job with no runner, no steps and GitHub's allocation annotation qualifies.
+Multiple jobs can retry together when the only other failure is the aggregate
+report. With mixed failures it targets one unassigned job. Test failures, job
+timeouts and superseded pushes never trigger a retry of the failed test.
 
 The Xcode watchdog keeps the wall deadline active through result export. Only
 a full build or test action marker starts the shorter idle cutoff. Suite summaries
 and test observer messages can precede result export by minutes. Package tests
 disable unused code coverage instrumentation and retain test results and timings.
 
-Package jobs compile/test in separate cache tenants. Core, Persistence, AppState,
+Package jobs compile/test in separate cache tenants. Persistence, AppState,
 FeatureSupport and BattleFeature retain independent failure/retry boundaries;
 packages do not download app products. AppState separates purchase contracts from
 MainActor-heavy save/career work so that work cannot consume the purchase suite's

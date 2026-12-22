@@ -61,6 +61,10 @@ if (( ${#requested_paths[@]} > 0 )); then
 fi
 
 selection_args=()
+if [[ "${TRINKET_GATE_PLATFORM:-}" == macos ]]; then
+  selection_args=(--platform macos)
+  unset TRINKET_GATE_PLATFORM
+fi
 if (( ${#requested_paths[@]} > 0 )); then
   selection_args=(--paths "${requested_paths[@]}")
 fi

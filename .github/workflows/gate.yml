@@ -63,6 +63,7 @@ jobs:
         env:
           RESULTS_DIR: ${{ github.workspace }}/.DerivedData/TestResults
           TRINKET_CLEANUP_TEST_ARTIFACTS: 0
+          TRINKET_GATE_PLATFORM: macos
         run: |
           set -euo pipefail
           mkdir -p "$RESULTS_DIR"
@@ -78,3 +79,33 @@ jobs:
           path: .DerivedData/GateResults-artifact/
           retention-days: 14
           if-no-files-found: ignore
+
+  portable:
+    name: Portable checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+          # Keep the Swift sources and catalogs without fetching prepared artwork.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Scripts/
+            /Localization/
+            /ContentManifest/
+            *.swift
+            *.xcstrings
+      - name: Check localization against committed sources
+        run: python3 Scripts/internal/cheap_slices.py --platform linux
+      - name: Run portable script regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          suites="$(python3 Scripts/script_test_selection.py --platform linux)"
+          status=0
+          while IFS= read -r path; do
+            suite="${path##*/}"
+            python3 Scripts/script_test_execution.py "${suite%.py}" || status=1
+          done <<< "$suites"
+          exit "$status"

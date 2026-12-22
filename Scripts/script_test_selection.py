@@ -106,12 +106,30 @@ def select_tests(paths: list[str], root: Path = ROOT) -> list[str]:
     return sorted(selected)
 
 
+# Pure Python suites run on the Linux half of the hosted gate. Newly added
+# suites stay on the Mac until their portability has been checked.
+PORTABLE = frozenset(f'Scripts/Tests/test_{name}.py' for name in (
+    'codegen_abilities', 'codegen_common', 'codegen_homestead', 'codegen_stages',
+    'codegen_talents', 'codegen_triggers', 'localization', 'localization_content_inventory',
+    'ci_retry',
+))
+
+
+def partition(suites: list[str], platform: str) -> list[str]:
+    if platform == 'all':
+        return suites
+    if missing := PORTABLE.difference(suites):
+        raise ValueError(f'Missing portable suites: {sorted(missing)}')
+    return [path for path in suites if (path in PORTABLE) == (platform == 'linux')]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paths", nargs="+", default=[])
+    parser.add_argument('--platform', choices=('all', 'macos', 'linux'), default='all')
     args = parser.parse_args()
     try:
-        print("\n".join(select_tests(args.paths)))
+        print("\n".join(partition(select_tests(args.paths), args.platform)))
     except ValueError as error:
         parser.error(str(error))
 

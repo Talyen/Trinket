@@ -112,7 +112,7 @@ class CIEffortTests(unittest.TestCase):
 
     def proof_fixture(self):
         run = dict(id=10, head_sha='abc', head_branch='main', event='push', status='completed', conclusion='success')
-        names = ['tests / CI OK', 'tests / gate / Generate and style', 'tests / Build and smoke UI']
+        names = ['tests / CI OK', 'tests / gate / Generate and style', 'tests / gate / Portable checks', 'tests / Build and smoke UI']
         jobs = [dict(name=name, conclusion='success') for name in names]
         jobs[-1].update(run_attempt=1, head_sha='abc', steps=[dict(name='Restore warm cache and build', conclusion='success'),
                                                           dict(name='Record completed Smoke execution', conclusion='success')])

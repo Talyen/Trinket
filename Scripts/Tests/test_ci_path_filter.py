@@ -31,6 +31,11 @@ class CIPathFilterTests(unittest.TestCase):
                 self.filter.write_output(True, False, False, packages=selected)
             fields = dict(line.split('=', 1) for line in output.getvalue().splitlines())
             stages = json.loads(fields['unit-stages'])
+            self.assertEqual(len(stages['logic']['matrix']['include']), 1)
+            if stages['logic']['enabled']:
+                row = stages['logic']['matrix']['include'][0]
+                self.assertEqual(row['name'], 'Logic')
+                self.assertEqual(set(row['packages'].split()), selected & {'BattleEngine', 'TrinketCore'})
             admitted = []
             for stage in stages.values():
                 # Disabled stages retain only an inert GitHub matrix placeholder.

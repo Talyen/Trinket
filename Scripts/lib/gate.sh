@@ -28,7 +28,7 @@ trinket_run_full_gate() {
   ./Scripts/test-scripts.sh
 
   trinket_log_section "Cheap slices"
-  python3 Scripts/internal/cheap_slices.py --style-checked
+  python3 Scripts/internal/cheap_slices.py --style-checked --platform "${TRINKET_GATE_PLATFORM:-all}"
 
   trinket_log_section "Gate checks passed"
 }

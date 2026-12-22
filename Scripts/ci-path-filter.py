@@ -205,6 +205,12 @@ SHARDS = {
     "Battle": ["TrinketBattleFeature"],
 }
 
+# Only routine verification uses a shared native host. Qualification needs
+# individual iOS comparison artifacts for Engine and Core.
+VERIFIED_SHARDS = {"Logic": SHARDS["Engine"] + SHARDS["Core"],
+                   **{name: packages for name, packages in SHARDS.items() if name not in ("Engine", "Core")}}
+
+
 # Reviewed static layouts keep Tests private and shared support under Sources.
 # Update only after reviewing target/input ownership; never refresh automatically.
 REVIEWED_MANIFESTS = {
@@ -267,12 +273,12 @@ def package_matrix(selected: set[str]) -> dict:
 
 
 def package_stages(selected: set[str]) -> dict:
-    # Short verified logic jobs admit the heavier simulator fan-out after the
-    # initial app/build jobs have had room to acquire runners.
-    logic = selected & {package for name in ("Engine", "Core") for package in SHARDS[name]}
-    remaining = selected - logic
-    return {name: {"enabled": bool(packages), "matrix": package_matrix(packages)}
-            for name, packages in (("logic", logic), ("remaining", remaining))}
+    native = [package for package in VERIFIED_SHARDS["Logic"] if package in selected]
+    remaining = selected.difference(native)
+    # GitHub validates even disabled matrices, so retain a nonempty placeholder.
+    row = {"name": "Logic", "packages": " ".join(native) or "BattleEngine"}
+    return {"logic": {"enabled": bool(native), "matrix": {"include": [row]}},
+            "remaining": {"enabled": bool(remaining), "matrix": package_matrix(remaining)}}
 
 
 def dependency_graph(repo: str, sha: str, token: str) -> dict[str, set[str]]:
