@@ -32,6 +32,7 @@ struct BattleCombatantPane: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isDecorativeMotionActive) private var isVisible
+    @Environment(\.locale) private var locale
     let combatant: Combatant
     let presentation: BattlePresentationState
     let health: Int
@@ -70,6 +71,8 @@ struct BattleCombatantPane: View {
         .trinketArtworkCardButtonStyle()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .trinketPresentationVisibility(!isDefeated, opacity: 1)
+        .gameAccessibilityLabel(combatant.name)
+        .accessibilityValue(Text(verbatim: resourceSummary))
         .accessibilityIdentifier(AccessibilityID.CombatantDetail.battleCard(name: combatant.name))
     }
 
@@ -153,6 +156,12 @@ struct BattleCombatantPane: View {
                         .accessibilityHidden(true)
                 }
             }
+    }
+
+    private var resourceSummary: String {
+        let healthText = "\(Keyword.health.localizedName(locale: locale)) \(health)/\(maxHealth)"
+        guard hasMana else { return healthText }
+        return "\(healthText), \(Keyword.mana.localizedName(locale: locale)) \(mana)/\(maxMana)"
     }
 
     private var resourceBars: some View {

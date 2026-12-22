@@ -15,6 +15,7 @@ extension BattleSession {
         requiresLift: Bool = false,
         isAutomatic: Bool = false,
         departureID: UUID? = nil,
+        onResolved: ([ActionEvent]) -> Void = { _ in },
     ) -> BattleCardPlayResolution {
         if commandState.phase == .outcome {
             guard canInteractWithHand, presentation.consumeFinishingCard(id: cardID) else { return .rejected }
@@ -62,6 +63,7 @@ extension BattleSession {
                 preparedWindUpEndsAt: preparedCue?.windUpEndsAt(releasedAt: date),
                 handDeparture: handDeparture, showCardResultsImmediately: !isAutomatic,
             )
+            onResolved(resolution.events)
             return .committed
         } catch {
             if let card = engineState?.hand.card(id: cardID) {

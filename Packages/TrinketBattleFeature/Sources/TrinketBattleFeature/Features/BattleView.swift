@@ -260,6 +260,8 @@ public struct BattleView: View {
 }
 
 struct BattleFieldLane: View {
+    @Environment(\.accessibilityVoiceOverEnabled) var voiceOverEnabled
+    @Environment(\.locale) var locale
     let configuration: BattleRunConfiguration
     let presentationContext: BattlePresentationContext
     let battleSession: BattleSession

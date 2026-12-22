@@ -191,6 +191,8 @@ struct StarterRouletteScreen: View {
             },
         )
         .trinketArtworkCardButtonStyle()
+        .gameAccessibilityLabel(combatant.name)
+        .accessibilityAddTraits(isCentered ? .isSelected : [])
         .scrollTransition(.interactive, axis: .horizontal) { content, transitionPhase in
             let distance = min(abs(transitionPhase.value), 1)
             return content

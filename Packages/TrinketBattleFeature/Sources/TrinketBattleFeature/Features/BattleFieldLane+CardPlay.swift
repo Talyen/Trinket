@@ -1,3 +1,4 @@
+import Accessibility
 import BattleEngine
 import SwiftUI
 
@@ -24,7 +25,18 @@ extension BattleFieldLane {
     }
 
     func playCard(_ card: BattleCard, request: CardActivationRequest, isAutomatic: Bool = false) -> Bool {
-        let outcome = input.perform { $0.playCard(cardID: card.id, isAutomatic: isAutomatic) }
+        let outcome = input.perform { session in
+            session.playCard(cardID: card.id, isAutomatic: isAutomatic) { events in
+                guard !isAutomatic, voiceOverEnabled, input.isCurrent else { return }
+                let summary = BattleLogProjection.entries(from: events)
+                    .map { $0.localizedText(locale: locale) }
+                    .filter { !$0.isEmpty }
+                    .joined(separator: "\n")
+                if !summary.isEmpty {
+                    AccessibilityNotification.Announcement(summary).post()
+                }
+            }
+        }
         guard outcome == .committed else { return false }
         castPresentation.append(request, playback: presentation.cardPlayback)
         return true
