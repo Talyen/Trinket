@@ -8,8 +8,7 @@ import tempfile
 from internal.cli import load_sibling
 
 CORE = Path(__file__).resolve().parents[1] / 'Packages/TrinketCore'
-SUITES = ('BattleGoldFlow', 'CombatantProgression', 'EnemyPowerCurve', 'ExperienceScaling',
-          'ItemSlot', 'MainActorCleanup', 'SaturatedArithmetic', 'SeededRandomNumberGenerator')
+SUITES = load_sibling('ci_owners', 'ci-path-filter.py').PORTABLE_CORE
 SOURCES = SUITES + ('CombatRounding', 'GoldBalance', 'ProgressionEnums', 'Collection+Safe', 'HomesteadTypes')
 
 

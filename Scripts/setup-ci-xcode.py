@@ -67,11 +67,13 @@ def select_xcode(installations: list[tuple[Path, str, str]], channel: str,
             raise RuntimeError(f"Candidate Xcode build {requested_build} is not installed; "
                                f"available: {[(version, build) for _, version, build in installations]}")
         return matches[0]
-    if channel == "verified":
+    if channel in ("verified", "release"):
         for identity in qualified_builds(approved):
             matches = [item for item in installations if item[1:] == identity]
             if matches:
                 return matches[0]
+        if channel == "release":
+            raise RuntimeError("No qualified release Xcode is installed")
         # Runner rollouts must not require a source change before CI can compile.
         # Prefer an installed release build over a newer beta when the preference is absent.
         releases = [item for item in installations if item[2][-1:].isdigit()]
@@ -145,7 +147,7 @@ def ensure_metal(environment: dict[str, str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--channel", choices=("verified", "latest"), default="verified")
+    parser.add_argument("--channel", choices=("verified", "release", "latest"), default="verified")
     parser.add_argument("--metal", action="store_true")
     parser.add_argument("--build", default="", help="Exact candidate product build; requires --channel latest")
     args = parser.parse_args()

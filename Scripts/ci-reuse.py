@@ -25,7 +25,7 @@ def api(endpoint: str) -> list[dict]:
 
 def matches_source(run: dict, sha: str, branch: str) -> bool:
     verified_event = run.get('event') == 'push' or (
-        run.get('event') == 'workflow_dispatch' and run.get('display_title') == 'Trinket CI (verified)')
+        run.get('event') == 'workflow_dispatch' and run.get('display_title') in ('Trinket CI (verified)', 'Trinket CI (release)'))
     return verified_event and run.get('head_sha') == sha and run.get('head_branch') == branch
 
 
@@ -120,6 +120,25 @@ def product_proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, 
             'run-id': str(run['id']), 'build-artifact': name}
 
 
+def complete_packages(successful: dict) -> bool:
+    """Require a complete, executed package and gate portfolio for this revision."""
+    required = {"tests / CI OK", "tests / gate / Generate and style", "tests / gate / Portable checks"}
+    required.update(f"tests / Unit tests ({shard})" for shard in SHARDS)
+    if "tests / Build and smoke UI" not in successful:
+        required.update(("tests / Build for testing", "tests / Smoke UI"))
+    if not required.issubset(successful):
+        return False
+    for shard, packages in SHARDS.items():
+        steps = successful[f"tests / Unit tests ({shard})"].get("steps", [])
+        scope = f"Test packages ({' '.join(packages)})"
+        if not isinstance(steps, list) or not all(any(
+            isinstance(step, dict) and step.get("name") == scope and step.get("conclusion") == "success"
+            for step in steps
+        ) for scope in (scope, 'Record completed package execution')):
+            return False
+    return True
+
+
 def proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, branch: str,
           *, history: list[dict] | None = None, screenshot_failure: bool = False) -> dict[str, str] | None:
     if not matches_source(run, sha, branch) or not completed_run(run):
@@ -129,20 +148,8 @@ def proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, branch: 
         if not screenshot_failure or not only_advisory_ui_failed(jobs):
             return None
     successful = {job.get("name"): job for job in jobs if job.get("conclusion") == "success"}
-    required = {"tests / CI OK", "tests / gate / Generate and style", "tests / gate / Portable checks"}
-    required.update(f"tests / Unit tests ({shard})" for shard in SHARDS)
-    if "tests / Build and smoke UI" not in successful:
-        required.update(("tests / Build for testing", "tests / Smoke UI"))
-    if not required.issubset(successful):
+    if not complete_packages(successful):
         return None
-    for shard, packages in SHARDS.items():
-        steps = successful[f"tests / Unit tests ({shard})"].get("steps", [])
-        scope = f"Test packages ({' '.join(packages)})"
-        if not isinstance(steps, list) or not all(any(
-            isinstance(step, dict) and step.get("name") == scope and step.get("conclusion") == "success"
-            for step in steps
-        ) for scope in (scope, 'Record completed package execution')):
-            return None
     # A skipped build/unit suite cannot prove product verification. A missing or
     # expired artifact also forces the ordinary build+smoke path, not a false pass.
     build = successful.get('tests / Build and smoke UI') or successful.get('tests / Build for testing')

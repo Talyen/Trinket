@@ -1,5 +1,5 @@
 name: Trinket CI
-run-name: ${{ inputs.scope == 'qualification' && 'Native qualification' || 'Trinket CI' }} (${{ github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }})
+run-name: ${{ inputs.scope == 'qualification' && 'Native qualification' || 'Trinket CI' }} (${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }})
 
 on:
   push:
@@ -29,6 +29,7 @@ on:
         default: standard
         options:
           - standard
+          - release
           - exhaustive
           - exhaustive-pilot
           - qualification
@@ -51,9 +52,9 @@ jobs:
   tests:
     uses: ./.github/workflows/tests.yml
     with:
-      xcode-channel: ${{ github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }}
+      xcode-channel: ${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }}
       xcode-build: ${{ inputs.xcode-build || '' }}
-      force-full: ${{ inputs.scope == 'exhaustive-pilot' }}
+      force-full: ${{ inputs.scope == 'release' || inputs.scope == 'exhaustive-pilot' }}
       qualify-native: ${{ inputs.scope == 'qualification' }}
       # Nightly runs compare native and simulator execution on the same revision.
       native-logic: ${{ github.event_name != 'schedule' && inputs.scope != 'qualification' }}

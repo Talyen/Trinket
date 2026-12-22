@@ -107,6 +107,13 @@ def beta_ci_status(repository, commit, branch):
     result['smoke'] = build.get('conclusion') == 'success' and all(any(
         step.get('name') == name and step.get('conclusion') == 'success'
         for step in build.get('steps', [])) for name in ('Run smoke on the build runner', 'Record completed Smoke execution'))
+    successful = {name: job for name, job in latest.items() if job.get('conclusion') == 'success'}
+    complete = result['smoke'] and (result.get('standard_passed') or REUSE.complete_packages(successful))
+    if run.get('display_title') == 'Trinket CI (release)':
+        if not complete or not {'tests / Device Release compilation', 'tests / Prepared asset integrity'} <= successful.keys():
+            raise ValueError('Release CI lacks completed package, gate, device or Smoke evidence.')
+    elif not complete:
+        result['needs_full_ci'] = True
     return result
 
 
@@ -159,6 +166,7 @@ def wait_for_beta_ci(commit, cache=None):
     repository = github_repository()
     branch = origin_default_branch()
     deadline = time.monotonic() + int(os.environ.get('TRINKET_CI_WAIT_SECONDS', '1800'))
+    dispatched = False
     while True:
         status = beta_ci_status(repository, commit, branch)
         if status['status'] == 'completed':
@@ -167,9 +175,18 @@ def wait_for_beta_ci(commit, cache=None):
                     for selector in status.get('failed_cases', []):
                         cache.failed(f'ui:{selector}')
                 raise ValueError(f'Exact-commit CI {status.get("run_id")} failed: {status.get("conclusion")}')
-            label = 'Standard CI passed; screenshot assessment failed' if status.get('standard_passed') else 'Green CI'
-            print(f'{label}: https://github.com/{repository}/actions/runs/{status["run_id"]}', flush=True)
-            return status
+            if not status.get('needs_full_ci'):
+                label = 'Standard CI passed; screenshot assessment failed' if status.get('standard_passed') else 'Green CI'
+                print(f'{label}: https://github.com/{repository}/actions/runs/{status["run_id"]}', flush=True)
+                return status
+            if not dispatched:
+                tip = REUSE.api(f'repos/{repository}/git/ref/heads/{branch}')[0]['object']['sha']
+                if tip != commit:
+                    raise ValueError('Cannot dispatch full verification for a superseded branch head.')
+                capture('gh', 'workflow', 'run', 'ci.yml', '--repo', repository, '--ref', branch,
+                        '-f', 'scope=release')
+                dispatched = True
+            status['status'] = 'awaiting full release checks'
         if time.monotonic() >= deadline:
             raise ValueError('Exact-commit CI is not green yet; resume this retained deployment after CI completes.')
         print(f'Waiting for exact-commit CI ({status["status"]}); signed artifacts remain retained.', flush=True)

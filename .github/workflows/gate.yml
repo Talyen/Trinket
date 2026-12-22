@@ -3,6 +3,9 @@ name: Gate
 on:
   workflow_call:
     inputs:
+      portable-core:
+        type: boolean
+        default: false
       xcode-build:
         description: Exact candidate product build for latest validation
         type: string
@@ -92,6 +95,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /Scripts/
+            /Packages/TrinketCore/
             /Localization/
             /ContentManifest/
             *.swift
@@ -109,3 +113,6 @@ jobs:
             python3 Scripts/script_test_execution.py "${suite%.py}" || status=1
           done <<< "$suites"
           exit "$status"
+      - name: Verify portable Core functions
+        if: inputs.portable-core
+        run: python3 Scripts/ci-portable-core.py

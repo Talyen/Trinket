@@ -49,6 +49,13 @@ class CIPathFilterTests(unittest.TestCase):
             self.assertEqual(set(admitted), selected)
             self.assertEqual(len(admitted), len(selected))
 
+    def test_portable_transfer_rejects_mixed_or_unknown_inputs(self):
+        path = 'Packages/TrinketCore/Tests/TrinketCoreTests/EnemyPowerCurveTests.swift'
+        self.assertTrue(self.filter.portable_tests_only([path, 'Docs/README.md']))
+        for other in ('Packages/TrinketCore/Sources/TrinketCore/EnemyPowerCurve.swift',
+                      path.replace('EnemyPowerCurve', 'LocalizedGameText'), 'Scripts/test.sh'):
+            self.assertFalse(self.filter.portable_tests_only([path, other]))
+
     def test_shards_cannot_omit_or_duplicate_a_configured_package(self) -> None:
         for shards in ({"Engine": ["BattleEngine"]},
                        {**self.filter.SHARDS, "Duplicate": ["BattleEngine"]}):

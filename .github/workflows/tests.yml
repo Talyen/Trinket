@@ -80,6 +80,7 @@ jobs:
     if: ${{ !inputs.qualify-native && needs.reuse.outputs.standard != 'true' && (github.event_name == 'workflow_dispatch' || needs.changes.outputs.code == 'true' || needs.changes.outputs.infra == 'true') }}
     uses: ./.github/workflows/gate.yml
     with:
+      portable-core: ${{ needs.changes.outputs.portable-core == 'true' }}
       xcode-channel: ${{ inputs.xcode-channel }}
       xcode-build: ${{ inputs.xcode-build }}
 
@@ -646,9 +647,11 @@ jobs:
       - name: Report required checks separately from advisory coverage
         env:
           JOB_RESULTS: ${{ toJSON(needs) }}
+          RELEASE: ${{ inputs.xcode-channel == 'release' }}
           REQUIRE_PARITY: ${{ github.event_name != 'push' && !inputs.native-logic && needs.unit.result != 'skipped' }}
         run: |
           required=()
+          if [[ "$RELEASE" == true ]]; then required+=(changes reuse gate assets-gate build release-device logic unit); fi
           if [[ "$REQUIRE_PARITY" == true ]]; then required+=(native-parity); fi
           python3 Scripts/report-ci-status.py --title 'Required CI checks' --require "${required[@]}"
 

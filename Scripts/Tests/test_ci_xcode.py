@@ -45,6 +45,9 @@ class CIXcodeTests(unittest.TestCase):
         self.assertEqual(SETUP.select_xcode([previous, preferred], 'verified', pin), preferred)
         self.assertEqual(SETUP.select_xcode([previous, unqualified], 'latest', pin), unqualified)
         self.assertEqual(SETUP.select_xcode([unqualified], 'verified', pin), unqualified)
+        self.assertEqual(SETUP.select_xcode([previous, preferred], 'release', pin), preferred)
+        with self.assertRaisesRegex(RuntimeError, 'qualified release'):
+            SETUP.select_xcode([unqualified], 'release', pin)
         fallback = (preferred[0], '27.2', preferred[2])
         self.assertEqual(SETUP.select_xcode([fallback], 'verified', pin), fallback)
         with self.assertRaisesRegex(RuntimeError, 'No readable Xcode'):

@@ -6,6 +6,9 @@ on:
       units:
         description: Whether affected package suites need execution
         value: ${{ jobs.changes.outputs.units }}
+      portable-core:
+        description: Run platform-independent Core functions on Linux
+        value: ${{ jobs.changes.outputs.portable-core }}
       unit-matrix:
         description: Affected packages grouped by their existing shard owners
         value: ${{ jobs.changes.outputs.unit-matrix }}
@@ -32,6 +35,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       units: ${{ steps.filter.outputs.units }}
+      portable-core: ${{ steps.filter.outputs.portable-core }}
       unit-matrix: ${{ steps.filter.outputs.unit-matrix }}
       unit-stages: ${{ steps.filter.outputs.unit-stages }}
       code: ${{ steps.filter.outputs.code }}
