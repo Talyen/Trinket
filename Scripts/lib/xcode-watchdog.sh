@@ -32,11 +32,6 @@ xcode_runner_log_byte_size() {
   fi
 }
 
-xcode_runner_log_has_terminal_marker() {
-  local log_file="$1"
-  xcode_runner_scan_terminal_marker_from "$log_file" 0
-}
-
 xcode_runner_scan_terminal_marker_from() {
   [[ "$(xcode_runner_scan_progress_marker_from "$1" "$2")" == terminal ]]
 }

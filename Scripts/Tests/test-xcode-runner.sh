@@ -18,7 +18,7 @@ import sys
 
 Path(sys.argv[1]).write_text("** TEST SUCCEEDED **\n" + "test progress\n" * 100000)
 PY
-xcode_runner_log_has_terminal_marker "$TMP_DIR/large-terminal.log"
+xcode_runner_scan_terminal_marker_from "$TMP_DIR/large-terminal.log" 0
 # The production scanner revisits a bounded overlap after each read. A small
 # split log never crosses that offset and cannot protect against lost markers.
 python3 - "$TMP_DIR/split-terminal.log" <<'PY_SPLIT'

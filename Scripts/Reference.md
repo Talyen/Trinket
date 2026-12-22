@@ -17,7 +17,7 @@ wrappers are for diagnostics/tooling, subject to [execution limits](../Docs/Plat
 | `node Scripts/agent-worktree.mjs integrate` | Land under the shared lock and clean the finished checkout; `--keep-worktree` retains it for ongoing work. [Review and recovery](../Docs/Platform/Development.md#isolated-chat-workflow) own preconditions |
 | `node Scripts/agent-worktree.mjs cleanup` | Remove a previously retained integrated checkout or retry incomplete cleanup. [Evidence and cleanup](../Docs/Platform/Development.md#evidence-and-cleanup) explains what is preserved |
 | `node Scripts/agent-worktree.mjs evidence [path...]` | Preserve task-local evidence, or print its durable directory |
-| `node Scripts/agent-worktree.mjs remove --task <slug>` | Legacy removal from primary; refuses dirty/unmerged tasks and ignored files |
+| `node Scripts/agent-worktree.mjs remove --task <slug>` | Remove another integrated checkout from primary; refuses dirty/unmerged tasks. With ignored files present it follows the `cleanup` safeguards |
 | `./Scripts/new-plan.sh <PlanName>` | Scaffold an execution plan under [Plans](../Docs/Plans/README.md) |
 | `./Scripts/ensure-ci-tools.sh` | Install pinned tools |
 | `./Scripts/update-tools.sh --apply` | Update tool pins and installation; omit `--apply` for a report |
@@ -50,8 +50,11 @@ arguments after `--` reach the app. Native input/capture follows the
 ### Optional retrieval
 
 Use `rg`, file reads and Git diffs. The briefing is the sole required retrieval
-command. Legacy helpers remain available through their own help. Caller hints are
-lexical, not resolved Swift call graphs; concern indexes are navigation, not coverage proof.
+command. `agent-diff.py --summary` condenses generated-output diffs. Legacy helpers
+`agent-search.py`, `agent-read.py` and `agent-investigate.py` remain available
+through their own help, and `agent-context.sh` is an alias for `agent-brief.py`.
+Caller hints are lexical, not resolved Swift call graphs; concern indexes are
+navigation, not coverage proof.
 
 ### Localization
 

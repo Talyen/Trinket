@@ -1,5 +1,4 @@
 .DerivedData/
-.DerivedData-stable/
 DerivedData/
 build/
 xcuserdata/
@@ -10,13 +9,7 @@ xcuserdata/
 *.dSYM.zip
 *.dSYM
 .build/
-timeline.xctimeline
-playground.xcworkspace
-Carthage/Build/
 fastlane/report.xml
-fastlane/Preview.html
-fastlane/screenshots/**/*.png
-fastlane/test_output
 .DS_Store
 ._*
 .swiftpm/
