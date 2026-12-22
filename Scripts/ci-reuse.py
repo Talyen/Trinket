@@ -122,9 +122,9 @@ def product_proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, 
 
 def complete_packages(successful: dict) -> bool:
     """Require a complete, executed package and gate portfolio for this revision."""
-    required = {"tests / CI OK", "tests / gate / Generate and style", "tests / gate / Portable checks"}
+    required = {"tests / CI OK", "tests / gate / Generate and style", "tests / gate / Portable checks",
+                "tests / Build and smoke UI"}
     required.update(f"tests / Unit tests ({shard})" for shard in SHARDS)
-    required.add("tests / Build and smoke UI")
     if not required.issubset(successful):
         return False
     # A fallback image can provide developer feedback. Only a qualified

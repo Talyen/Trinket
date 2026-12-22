@@ -56,6 +56,21 @@ class CIPathFilterTests(unittest.TestCase):
                       path.replace('EnemyPowerCurve', 'LocalizedGameText'), 'Scripts/test.sh'):
             self.assertFalse(self.filter.portable_tests_only([path, other]))
 
+    def test_portable_transfer_requires_reviewed_inputs_and_enables_linux_gate(self):
+        environment = {'BEFORE': 'before', 'SHA': 'after', 'GITHUB_REPOSITORY': 'fixture/repo', 'GH_TOKEN': 'fixture'}
+        paths = ['Packages/TrinketCore/Tests/TrinketCoreTests/EnemyPowerCurveTests.swift']
+        owners = self.filter.all_packages()
+        for graph in ({name: set() for name in owners}, {}):
+            with patch.dict(os.environ, environment, clear=True), \
+                 patch.object(self.filter, 'compare_filenames', return_value=paths), \
+                 patch.object(self.filter, 'dependency_graph', return_value=graph), \
+                 patch('sys.stdout', new=io.StringIO()) as output:
+                self.filter.main()
+            fields = dict(line.split('=', 1) for line in output.getvalue().splitlines() if '=' in line)
+            self.assertEqual(fields['portable-core'], 'true')
+            self.assertEqual(fields['code'], 'true')
+            self.assertEqual(fields['units'], 'false' if graph else 'true')
+
     def test_shards_cannot_omit_or_duplicate_a_configured_package(self) -> None:
         for shards in ({"Engine": ["BattleEngine"]},
                        {**self.filter.SHARDS, "Duplicate": ["BattleEngine"]}):

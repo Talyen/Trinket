@@ -6,14 +6,14 @@ when changing or diagnosing the verification machinery.
 
 ## Native pure-logic qualification
 
-Ordinary push, manual and nightly CI run portable `BattleEngine`, `TrinketCore`
+Ordinary pushes and standard manual CI run portable `BattleEngine`, `TrinketCore`
 and `TrinketContent` tests natively. Known compiler entries may retain a smaller
 native set; newly installed compilers use the portable default. Persistence and
 State verify saves and AppState on available iOS simulators, and Smoke exercises
 the app. Native execution must complete every discovered function and parameterized
 case without skips or issues. DesignSystem color and contrast checks stay on iOS.
 
-The explicit `qualification` diagnostic retains the iOS/native comparison.
+Nightly CI and the explicit `qualification` diagnostic compare iOS and native execution.
 Native comparators run in separate 25-minute hosted jobs,
 with three minutes reserved for diagnostics. The iOS lane transfers compact
 successful execution proof bound to repository, commit, run, attempt, package and
@@ -87,7 +87,7 @@ Routine XCTest teardown releases its app proxy; the next `launch()` replaces the
 existing app; managed host cleanup still owns remaining XCTest guests. Explicit lifecycle
 termination tests retain their shutdown actions. Functional runtime downloads are capped at ten minutes;
 selected-runtime dyld cache preparation has a separate five-minute limit.
-State and Persistence package shards allow 35 minutes for cold iOS builds.
+Content allows 40 minutes for its shared suites. State and Persistence allow 35 minutes.
 The Battle shard and exact-build UI diagnostics allow 30 minutes, and other
 package shards allow 25. Each keeps the three-minute diagnostic reserve.
 
@@ -169,7 +169,14 @@ changelog tool can validate the gate without downloading the omitted raw asset
 blobs. A stalled HTTPS fetch returns control to checkout's retry logic.
 Product archives use fast gzip compression; the test transfer retains its existing
 product and build-stamp validation before reuse.
+App-only Swift edits require generation, build and Smoke without rebuilding package test targets.
 Pushes select owning packages for edits confined to their `Tests/` directories.
+When only the portable Core test files change, the Linux gate runs those suites
+instead of requesting a Logic Mac. [The portable runner](../../Scripts/ci-portable-core.py)
+copies the unmodified manifest, sources, resources and tests into a temporary package,
+then checks Swift Testing events against independent discovery. Apple localization and
+main-thread tests remain in the full Core suite. Core production changes keep Apple
+execution and also run portable checks for early feedback.
 Source and shared test-support edits also select transitive dependents. Shared build
 inputs, package-manifest changes, unknown ownership, and missing dependency evidence
 select the full portfolio. Narrow selection requires all manifests to match the
@@ -209,7 +216,8 @@ Smoke and FullUI without moving the transferred products into a new build root.
 
 [Hosted workflows](../../.github/workflows/tests.yml) own admission limits and job
 membership. Ordinary verification shares one Mac for the selected Engine and
-Core suites, with separate results. The simulator matrix admits three jobs at a
+Core suites, with separate results. Content, DesignSystem and FeatureSupport
+share one job. The simulator matrix admits three jobs at a
 time independently of the Logic job. Both feed `CI OK`. Explicit qualification
 retains separate iOS comparators. The Linux half of the required gate checks
 localization and runs portable Python suites. Local gates still run both halves.
@@ -228,7 +236,7 @@ and test observer messages can precede result export by minutes. Package tests
 disable unused code coverage instrumentation and retain test results and timings.
 
 Package jobs compile/test in separate cache tenants. Persistence, AppState,
-FeatureSupport and BattleFeature retain independent failure/retry boundaries;
+the combined Content group and BattleFeature retain independent retry boundaries;
 packages do not download app products. AppState separates purchase contracts from
 MainActor-heavy save/career work so that work cannot consume the purchase suite's
 one-minute deadline. Filtered invocations require complete result-bundle evidence;
@@ -389,6 +397,13 @@ player artifact upload gets one retry using the same evidence files. [Evidence l
 still distinguish automated execution from visual, hardware and live-service proof.
 
 ## TestFlight evidence and reuse
+
+Release evidence requires qualified Xcode steps, the complete package scopes,
+both gates and executed Smoke on the exact revision. After a green partial push,
+deployment requests `scope=release` once on the matching branch head. That scope
+bypasses reuse and requires asset integrity and device Release compilation too.
+It and the separate qualified journey workflow reject unqualified Xcode fallbacks.
+Failed or cancelled CI cannot trigger this expansion to bypass a failure.
 
 Routine beta verification uses green exact-commit standard CI, actual Smoke, and qualified
 high-risk journeys selected against the last available beta. FullUI remains

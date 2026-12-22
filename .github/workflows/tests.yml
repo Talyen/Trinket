@@ -200,6 +200,9 @@ jobs:
           artifact-name: smoke
           artifact-prefix: ${{ inputs.artifact-prefix }}
           command: ./Scripts/test.sh smoke --no-build ${{ steps.ui-matrices.outputs.smoke-targets }}
+      - name: Require release Smoke execution
+        if: inputs.xcode-channel == 'release' && steps.smoke.outputs.executed != 'true'
+        run: exit 1
       - name: Record completed Smoke execution
         if: steps.smoke.outputs.executed == 'true'
         run: echo 'The complete selected Smoke scope executed successfully.'
@@ -344,6 +347,9 @@ jobs:
           artifact-prefix: ${{ inputs.artifact-prefix }}
           command: ./Scripts/test-ci-packages.sh ${{ matrix.packages }}
           requires-simulator: 'false'
+      - name: Require release package execution
+        if: inputs.xcode-channel == 'release' && steps.package-tests.outputs.executed != 'true'
+        run: exit 1
       - name: Record completed package execution
         if: steps.package-tests.outputs.executed == 'true'
         run: echo 'The complete selected package scope executed successfully.'
