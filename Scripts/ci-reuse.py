@@ -124,10 +124,19 @@ def complete_packages(successful: dict) -> bool:
     """Require a complete, executed package and gate portfolio for this revision."""
     required = {"tests / CI OK", "tests / gate / Generate and style", "tests / gate / Portable checks"}
     required.update(f"tests / Unit tests ({shard})" for shard in SHARDS)
-    if "tests / Build and smoke UI" not in successful:
-        required.update(("tests / Build for testing", "tests / Smoke UI"))
+    required.add("tests / Build and smoke UI")
     if not required.issubset(successful):
         return False
+    # A fallback image can provide developer feedback. Only a qualified
+    # compiler can supply standard evidence for reuse or release.
+    for name in required:
+        if name in ("tests / CI OK", "tests / gate / Portable checks"):
+            continue
+        steps = successful.get(name, {}).get("steps")
+        if not isinstance(steps, list) or not any(
+                isinstance(step, dict) and step.get("name") == "Record qualified Xcode"
+                and step.get("conclusion") == "success" for step in steps):
+            return False
     for shard, packages in SHARDS.items():
         steps = successful[f"tests / Unit tests ({shard})"].get("steps", [])
         scope = f"Test packages ({' '.join(packages)})"
@@ -152,7 +161,7 @@ def proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, branch: 
         return None
     # A skipped build/unit suite cannot prove product verification. A missing or
     # expired artifact also forces the ordinary build+smoke path, not a false pass.
-    build = successful.get('tests / Build and smoke UI') or successful.get('tests / Build for testing')
+    build = successful["tests / Build and smoke UI"]
     if not successful_build_step(build, sha):
         return None
     if not any(step.get('name') == 'Record completed Smoke execution' and step.get('conclusion') == 'success'

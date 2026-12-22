@@ -120,6 +120,9 @@ class CIEffortTests(unittest.TestCase):
                       steps=[dict(name=f'Test packages ({" ".join(packages)})', conclusion='success'),
                              dict(name='Record completed package execution', conclusion='success')])
                  for shard, packages in REUSE.SHARDS.items()]
+        for job in jobs:
+            if job['name'] not in ('tests / CI OK', 'tests / gate / Portable checks'):
+                job.setdefault('steps', []).append(dict(name='Record qualified Xcode', conclusion='success'))
         return run, jobs, [dict(name='build-derived-data-10-1', expired=False)]
 
     def test_reuse_requires_exact_commit_complete_checks_and_available_products(self):
@@ -127,6 +130,9 @@ class CIEffortTests(unittest.TestCase):
         self.assertEqual(REUSE.proof(run, jobs, artifacts, 'abc', 'main')['standard'], 'true')
         for changes in ({'head_sha': 'old'}, {'head_branch': 'other'}, {'status': 'in_progress'}, {'conclusion': 'failure'}):
             self.assertIsNone(REUSE.proof({**run, **changes}, jobs, artifacts, 'abc', 'main'))
+        fallback = copy.deepcopy(jobs)
+        fallback[-1]['steps'][-1]['conclusion'] = 'skipped'
+        self.assertIsNone(REUSE.proof(run, fallback, artifacts, 'abc', 'main'))
         for conclusion in ('skipped', 'failure', 'cancelled'):
             altered = copy.deepcopy(jobs)
             altered[-1]['conclusion'] = conclusion

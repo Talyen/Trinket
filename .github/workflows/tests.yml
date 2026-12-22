@@ -167,6 +167,9 @@ jobs:
           metal: 'true'
           xcode-channel: ${{ inputs.xcode-channel }}
           xcode-build: ${{ inputs.xcode-build }}
+      - name: Record qualified Xcode
+        if: env.TRINKET_QUALIFIED_XCODE == 'true'
+        run: echo "Qualified Xcode $XCODE_VERSION ($XCODE_BUILD)"
       - name: Read smoke test classes
         id: ui-matrices
         shell: bash
@@ -330,6 +333,9 @@ jobs:
           shard: ${{ matrix.name }}
           packages: ${{ matrix.packages }}
           native-only: ${{ matrix.name == 'Logic' }}
+      - name: Record qualified Xcode
+        if: env.TRINKET_QUALIFIED_XCODE == 'true'
+        run: echo "Qualified Xcode $XCODE_VERSION ($XCODE_BUILD)"
       - name: Test packages (${{ matrix.packages }})
         id: package-tests
         uses: ./.github/actions/test-job

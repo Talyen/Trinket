@@ -62,6 +62,9 @@ jobs:
           xcode-channel: ${{ inputs.xcode-channel }}
           xcode-build: ${{ inputs.xcode-build }}
       # Same semantics as local ./Scripts/ci-gate.sh (single owner).
+      - name: Record qualified Xcode
+        if: env.TRINKET_QUALIFIED_XCODE == 'true'
+        run: echo "Qualified Xcode $XCODE_VERSION ($XCODE_BUILD)"
       - name: CI gate
         env:
           RESULTS_DIR: ${{ github.workspace }}/.DerivedData/TestResults

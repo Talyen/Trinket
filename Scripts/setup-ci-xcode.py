@@ -180,6 +180,7 @@ def main() -> None:
     with Path(os.environ["GITHUB_ENV"]).open("a") as output:
         for key, value in {"DEVELOPER_DIR": environment["DEVELOPER_DIR"], "XCODE_PATH": str(app),
                            "XCODE_VERSION": version, "XCODE_BUILD": build,
+                           "TRINKET_QUALIFIED_XCODE": str((version, build) in qualified_builds(approved)).lower(),
                            "TRINKET_CI_ADAPTIVE": '1',
                            "TRINKET_CI_NATIVE_PACKAGES": ' '.join(native)}.items():
             output.write(f"{key}={value}\n")

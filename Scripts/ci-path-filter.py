@@ -196,7 +196,8 @@ def needs_smoke(paths: list[str]) -> bool:
 
 
 PORTABLE_CORE = ('BattleGoldFlow', 'CombatantProgression', 'EnemyPowerCurve', 'ExperienceScaling',
-          'ItemSlot', 'SaturatedArithmetic', 'SeededRandomNumberGenerator')
+                 'ItemSlot', 'SaturatedArithmetic', 'SeededRandomNumberGenerator')
+
 
 def portable_tests_only(paths: list[str]) -> bool:
     files = {f"Packages/TrinketCore/Tests/TrinketCoreTests/{name}Tests.swift" for name in PORTABLE_CORE}
@@ -224,14 +225,14 @@ VERIFIED_SHARDS = {"Logic": SHARDS["Engine"] + SHARDS["Core"],
 # Reviewed static layouts keep Tests private and shared support under Sources.
 # Update only after reviewing target/input ownership; never refresh automatically.
 REVIEWED_MANIFESTS = {
-    "BattleEngine": "3ec585663958b4c2352fd58f9439d7f64efb510587d54307790aeb761cb58e34",
-    "TrinketAppState": "a718bfff07a2e0421daacebfb96502e7c9c1e1049d5e5b03b0bcd82f58b1a8e5",
-    "TrinketBattleFeature": "31b3930d5d631029c1b4ca082f118fbd60bd760f639402b1295bf4c2dc393576",
-    "TrinketContent": "0fad35c1e4a5c26490417c0eb9fd224c40b59f4c71747e6600052367d8ba8d9c",
-    "TrinketCore": "a65853629752a8ef2be3b782af81a98e157611d5cc28952b5833233198d992cf",
-    "TrinketDesignSystem": "a3e8ebd730bb083e90bb032641d0cd5029aea715d63fec4840566169e11944bb",
-    "TrinketFeatureSupport": "1e9f3c2d60429248367f3da19cad4354875741476d790ff88564b15ce73d4687",
-    "TrinketPersistence": "66ea7e8ea805f9b686ed97baa802b06b66243c3b09b4e9e3c59a7aedbba4bce1",
+    "BattleEngine": "4ca9c6872ba881291a2bfa9250c6aca7302ac2cd2b217557450e1a7352c738ca",
+    "TrinketAppState": "e026c7900401372251274797db498c63362187ea3e5afc70b04948721d3e9d62",
+    "TrinketBattleFeature": "46eaca06c824d132825f3200f217d9785af3343d1a6d5855e18d1e546bc0adde",
+    "TrinketContent": "83b90d1a12ce676a77c1abe98c8e46d4a1f01e3055b86d13b105d6460261862e",
+    "TrinketCore": "d6cc7e7d5f85ca06b22e2c121822620d8d904277f21b71b4e53fd4d025360018",
+    "TrinketDesignSystem": "bc4e863150cdbef2d07298a9269985b16b0198bda6ae6e5c1c15825f6cdbd35d",
+    "TrinketFeatureSupport": "848545ef78f4f1ae2599ece09989a4cdd0dac4890fecceb6b0cfdd17ecb4aae7",
+    "TrinketPersistence": "8972ab501d19e26f87d0614a975c66c0543a9dad861ce0b3171ad6418fca8c5e",
 }
 
 
@@ -305,6 +306,8 @@ def dependency_graph(repo: str, sha: str, token: str) -> dict[str, set[str]]:
             raise ValueError(f"Missing dependency manifest content in {package}")
         manifest = base64.b64decode(data["content"])
         if hashlib.sha256(manifest).hexdigest() != REVIEWED_MANIFESTS.get(package):
+            print(f"::warning::Review {package}/Package.swift ownership in ci-path-filter.py. "
+                  "Package selection has expanded to every suite.")
             raise ValueError(f"Unreviewed target layout in {package}")
         source = manifest.decode("utf-8")
         # These packages use repository-relative local dependencies. Unknown
