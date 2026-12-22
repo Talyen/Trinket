@@ -86,7 +86,9 @@ To rebuild on this Mac, restore `LaunchMarketing-Nov17/` from `Trinket-LaunchMar
 
 ### Pitch selection
 
-Give each recipient enough context to place the game in a short email.
+Include three separate links in every press and creator pitch, including
+direct messages. Lead with a narrated trailer, then link the
+[press kit](https://trinketrpg.com/press/) and [website](https://trinketrpg.com/).
 For press, put the press kit on a standalone line and name the assets.
 For release lists, include the platform and date near the opener.
 
@@ -94,7 +96,7 @@ For creators, use a natural subject that names Trinket! and fits their
 series. Introduce it as an offline fantasy RPG for iPhone and iPad. Explain
 why their viewers might like it, then describe a moment they can see in
 the [29-second narrated trailer](https://trinketrpg.com/press/video/Trinket-short-trailer.mp4).
-Lead with that link or the [full trailer](https://trinketrpg.com/press/video/Trinket-feature-reel.mp4)
+Use that link or the [full trailer](https://trinketrpg.com/press/video/Trinket-feature-reel.mp4)
 with sound. Put the creator-tagged App Store link with the free offer.
 Leave silent assets in the kit. Skip unexplained mechanics, including
 Contracts, and keep screen layout out of the subject. Each pitch should
@@ -473,8 +475,8 @@ Trinket's own iOS results.
 - Include mobile game discoveries, RPGs, offline recommendations and
   gameplay channels. For short-form outreach verify a portrait video,
   a public contact route and a relevant audience. Check the current
-  storefront, rules and past sends across aliases. Use the narrated
-  trailer and tailor the introduction to the series. Skip paid placements.
+  storefront, rules and past sends across aliases. Use the [pitch links](#pitch-selection)
+  and tailor the introduction to the series. Skip paid placements.
   Record delivery notices and replies separately from published features.
 - Rotate shared-hand decisions, the free offer and boss encounters on
   Shorts, Reels and TikTok where eligible. Keep the full frame, lyrics,
