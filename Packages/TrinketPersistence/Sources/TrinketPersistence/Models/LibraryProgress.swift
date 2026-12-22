@@ -17,10 +17,6 @@ public struct PlayerLibraryState: Codable, Equatable, Sendable {
         isReadable && progress.unlockedRecipeIDs.contains(recipeID)
     }
 
-    public func isResearchCompleted(_ projectID: String) -> Bool {
-        isReadable && progress.completedResearchIDs.contains(projectID)
-    }
-
     public init() {}
 
     public init(payload: Data?) {

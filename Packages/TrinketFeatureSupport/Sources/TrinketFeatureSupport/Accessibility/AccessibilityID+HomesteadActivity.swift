@@ -6,7 +6,6 @@ public extension AccessibilityID.Homestead {
     static let transmute = "Crucible Transmute"
     static let inscribe = "Runesmith Inscribe"
     static let wish = "Well Wish"
-    static let clearWish = "Well Clear Wish"
 
     static func inscriptionItem(_ id: String) -> String {
         "Inscription Item \(id)"

@@ -222,10 +222,6 @@ public struct ItemAffixDefinition: Identifiable, Equatable, Hashable, Sendable {
         }
     }
 
-    public var isBuildGeneric: Bool {
-        keywords.allSatisfy { $0.category != .damageType }
-    }
-
     public func isEligible(for baseType: ItemBaseType) -> Bool {
         slot == baseType.slot && !keywords.isDisjoint(with: baseType.keywordAffinities)
     }

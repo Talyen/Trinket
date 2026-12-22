@@ -44,6 +44,5 @@ and load behavior depth only for the affected concern.
 files. Concern shortcuts and specialized helpers remain optional. The
 [task index](../../Scripts/config/agent-tasks.json) supplies navigation hints,
 not coverage proof. `localization` routes copy work; `localization-tooling` routes
-its implementation. Legacy helpers are listed in the
-[command reference](../../Scripts/Reference.md#optional-retrieval); their interfaces
-remain available for existing consumers.
+its implementation. The [command reference](../../Scripts/Reference.md#optional-retrieval)
+lists the optional search and read helpers.

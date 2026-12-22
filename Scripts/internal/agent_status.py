@@ -1,4 +1,4 @@
-"""Scoped workspace status for the agent-context shell entry point."""
+"""Scoped workspace status for agent-brief.py."""
 
 from __future__ import annotations
 

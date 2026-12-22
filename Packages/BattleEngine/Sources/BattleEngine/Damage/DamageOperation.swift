@@ -51,10 +51,6 @@ public struct DamageOperation: Equatable, Hashable, Sendable {
         kind == .copiedReaction
     }
 
-    var isRedirected: Bool {
-        kind == .redirected
-    }
-
     static let elementalReaction = Self(kind: .elementalReaction, scaling: .resolved, accuracy: .unavoidable)
 
     var isElementalReaction: Bool {

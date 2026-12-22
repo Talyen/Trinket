@@ -18,7 +18,7 @@ import sys
 
 Path(sys.argv[1]).write_text("** TEST SUCCEEDED **\n" + "test progress\n" * 100000)
 PY
-xcode_runner_scan_terminal_marker_from "$TMP_DIR/large-terminal.log" 0
+[[ "$(xcode_runner_scan_progress_marker_from "$TMP_DIR/large-terminal.log" 0)" == terminal ]]
 # The production scanner revisits a bounded overlap after each read. A small
 # split log never crosses that offset and cannot protect against lost markers.
 python3 - "$TMP_DIR/split-terminal.log" <<'PY_SPLIT'
@@ -27,12 +27,12 @@ import sys
 Path(sys.argv[1]).write_text("compiling...\n" * 1000 + "** TEST SUCC")
 PY_SPLIT
 split_offset="$(xcode_runner_log_byte_size "$TMP_DIR/split-terminal.log")"
-if xcode_runner_scan_terminal_marker_from "$TMP_DIR/split-terminal.log" 0; then
+if [[ "$(xcode_runner_scan_progress_marker_from "$TMP_DIR/split-terminal.log" 0)" == terminal ]]; then
   echo "Partial terminal marker incorrectly accepted" >&2
   exit 1
 fi
 printf "EEDED **\n" >> "$TMP_DIR/split-terminal.log"
-xcode_runner_scan_terminal_marker_from "$TMP_DIR/split-terminal.log" "$split_offset"
+[[ "$(xcode_runner_scan_progress_marker_from "$TMP_DIR/split-terminal.log" "$split_offset")" == terminal ]]
 
 # Replay a quiet result-bundle export longer than the post-action idle limit.
 # Only clock and process observation are simulated.

@@ -197,6 +197,8 @@ worktrees also reserve their build numbers. A live or ambiguous checkout-local
 deployment lock from an older script version blocks new deployments until that run
 finishes. Concurrent uploads from another Mac
 can still collide and require a fresh run. Failed reservations are not reused.
+The 29 `created`-stage 0.1.0 receipts have unproven outcomes; keep them as
+reservations even though they record no archive or IPA.
 It never commits, tags, pushes, or stashes. `release.sh` remains the separate
 formal version/changelog/tag workflow and does not upload to Apple.
 

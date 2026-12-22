@@ -68,7 +68,7 @@ class AgentContextTests(ScriptRegressionTestCase):
 
     def test_voyage_and_labyrinth_focus_preserves_progression_rules_and_broad_discovery(self) -> None:
         for concern in ('voyage', 'labyrinth'):
-            command = subprocess.check_output(['bash', 'Scripts/agent-context.sh', '--task', concern, '--read-command'], cwd=ROOT, text=True)
+            command = subprocess.check_output(['python3', 'Scripts/agent-brief.py', '--task', concern, '--read-command'], cwd=ROOT, text=True)
             arguments = shlex.split(command)
             result = run_captured(arguments, cwd=ROOT, expected=0)
             for invariant in ('Reward arithmetic saturates', 'Persistence retains saved modifier IDs',
@@ -77,7 +77,7 @@ class AgentContextTests(ScriptRegressionTestCase):
                 self.assertIn(invariant, result.stdout)
             self.assertNotIn('Corruption gives', result.stdout)
             self.assertNotIn('Homestead collection and build/upgrade', result.stdout)
-            route = subprocess.check_output(['bash', 'Scripts/agent-context.sh', '--task', concern], cwd=ROOT, text=True)
+            route = subprocess.check_output(['python3', 'Scripts/agent-brief.py', '--task', concern], cwd=ROOT, text=True)
             self.assertIn('  Docs/AgentContext/persistence-progression.md\n', route)
             if concern == 'voyage':
                 self.assertIn('Voyage encounters use run-and-node identities', result.stdout)
@@ -104,12 +104,12 @@ class AgentContextTests(ScriptRegressionTestCase):
         handoff = lambda text: next(line for line in text.splitlines() if './Scripts/handoff.sh' in line)
         self.assertEqual(handoff(automatic), handoff(self.route(*task['sources'])))
         for query in ('missing-concern', 'battle'):
-            result = run_captured([str(ROOT / 'Scripts/agent-context.sh'), '--task', query], cwd=ROOT)
+            result = run_captured([str(ROOT / 'Scripts/agent-brief.py'), '--task', query], cwd=ROOT)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('matches:', result.stderr)
 
     def test_concern_read_command_executes_and_preserves_shared_shop_constraints(self) -> None:
-        output = subprocess.check_output([str(ROOT / 'Scripts/agent-context.sh'), '--task', 'shop'], cwd=ROOT, text=True)
+        output = subprocess.check_output([str(ROOT / 'Scripts/agent-brief.py'), '--task', 'shop'], cwd=ROOT, text=True)
         command = next(line.strip() for line in output.splitlines() if 'python3 Scripts/agent-read.py' in line)
         result = run_captured(shlex.split(command), cwd=ROOT, expected=0)
         for invariant in ('Shop offers are pinned', 'Empty Shops prepare stock', 'Voyage encounters use'):
@@ -120,14 +120,14 @@ class AgentContextTests(ScriptRegressionTestCase):
         path = 'Packages/BattleEngine/Sources/BattleEngine/State/BattleState.swift'
         for flags in (['--read', '--task', 'shop', '--paths', path],
                       ['--task', 'shop', '--paths', path, '--read']):
-            output = subprocess.check_output([str(ROOT / 'Scripts/agent-context.sh'), *flags], cwd=ROOT, text=True)
+            output = subprocess.check_output([str(ROOT / 'Scripts/agent-brief.py'), *flags], cwd=ROOT, text=True)
             for invariant in ('Shop offers are pinned', 'generator rather than advance', 'Packages/BattleEngine/AGENTS.md:'):
                 self.assertIn(invariant, output)
             self.assertIn('--paths ' + path, output)
             self.assertNotIn('--paths --read', output)
             self.assertNotIn('Suggested initial reads', output)
         # File-scoped work also reads local safeguards without an indexed concern.
-        output = subprocess.check_output([str(ROOT / 'Scripts/agent-context.sh'), '--read', '--paths', path], cwd=ROOT, text=True)
+        output = subprocess.check_output([str(ROOT / 'Scripts/agent-brief.py'), '--read', '--paths', path], cwd=ROOT, text=True)
         self.assertIn('Packages/BattleEngine/AGENTS.md:', output)
         self.assertNotIn('Shop offers are pinned', output)
 
@@ -266,7 +266,7 @@ class AgentContextTests(ScriptRegressionTestCase):
 
 
     def test_agent_context_requires_explicit_scope(self) -> None:
-        result = run_captured([str(ROOT / "Scripts" / "agent-context.sh"), "--agent"], cwd=ROOT)
+        result = run_captured([str(ROOT / "Scripts" / "agent-brief.py"), "--agent"], cwd=ROOT)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("requires --paths", result.stderr)
 
@@ -315,7 +315,7 @@ class AgentContextTests(ScriptRegressionTestCase):
                 self.assertNotIn('heavy_lane.py', result.stdout)
 
     def test_file_scoped_commands_reject_directories(self) -> None:
-        for script, flags in (("agent-context.sh", []), ("handoff.sh", ["--dry-run", "--isolate"])):
+        for script, flags in (("agent-brief.py", []), ("handoff.sh", ["--dry-run", "--isolate"])):
             with self.subTest(script=script):
                 result = run_captured([str(ROOT / "Scripts" / script), *flags, "--paths", "Scripts"], cwd=ROOT)
                 self.assertNotEqual(result.returncode, 0)
@@ -323,14 +323,14 @@ class AgentContextTests(ScriptRegressionTestCase):
 
     def test_working_tree_brief_reports_clean_scope_and_caps_dirty_scope(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = self.make_repo_fixture(directory, ('Scripts/agent-context.sh', '.gitignore'))
+            root = self.make_repo_fixture(directory, ('Scripts/agent-brief.py', '.gitignore'))
             env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
             run_captured(['git', 'init', '-q'], cwd=root, env=env, expected=0)
             run_captured(['git', 'config', 'core.fsmonitor', 'false'], cwd=root, env=env, expected=0)
             run_captured(['git', 'add', '.'], cwd=root, env=env, expected=0)
             run_captured(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
                           '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'baseline'], cwd=root, env=env, expected=0)
-            command = ['bash', 'Scripts/agent-context.sh', '--agent', '--status', '--working-tree']
+            command = ['python3', 'Scripts/agent-brief.py', '--agent', '--status', '--working-tree']
             for flags in ([], ['--full', '--allow-broad-scope']):
                 with self.subTest(flags=flags):
                     result = run_captured([*command, *flags], cwd=root, env=env, expected=0)
@@ -380,7 +380,7 @@ class AgentContextTests(ScriptRegressionTestCase):
     def test_large_explicit_scope_still_prints_a_runnable_command(self) -> None:
         paths = [f"Docs/example {index}.md" for index in range(10)]
         output = subprocess.check_output(
-            [str(ROOT / "Scripts/agent-context.sh"), "--paths", *paths], cwd=ROOT, text=True,
+            [str(ROOT / "Scripts/agent-brief.py"), "--paths", *paths], cwd=ROOT, text=True,
         )
         import shlex
         command = next(line.strip() for line in output.splitlines() if "./Scripts/handoff.sh" in line)
@@ -466,8 +466,8 @@ class AgentContextTests(ScriptRegressionTestCase):
             self.assertIn(' D Scripts/deleted.py', brief)
             self.assertIn('?? "Scripts/new\\nfile.py"', brief)
             self.assertIn("(supplied paths are clean)", status.briefing(entries, ["absent.py"]))
-            self.make_repo_fixture(directory, ('Scripts/agent-context.sh',))
-            command = [str(root / "Scripts/agent-context.sh"), "--paths", "Scripts/mixed name.py"]
+            self.make_repo_fixture(directory, ('Scripts/agent-brief.py',))
+            command = [str(root / "Scripts/agent-brief.py"), "--paths", "Scripts/mixed name.py"]
             plain = subprocess.check_output(command, text=True)
             detailed = subprocess.check_output([command[0], "--status", *command[1:]], text=True)
             self.assertNotIn("Workspace status:", plain)

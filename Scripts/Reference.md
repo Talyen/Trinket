@@ -50,9 +50,8 @@ arguments after `--` reach the app. Native input/capture follows the
 ### Optional retrieval
 
 Use `rg`, file reads and Git diffs. The briefing is the sole required retrieval
-command. `agent-diff.py --summary` condenses generated-output diffs. Legacy helpers
-`agent-search.py`, `agent-read.py` and `agent-investigate.py` remain available
-through their own help, and `agent-context.sh` is an alias for `agent-brief.py`.
+command. `agent-diff.py --summary` condenses generated-output diffs. `agent-search.py`
+(including `--callers`) and `agent-read.py` document themselves through `--help`.
 Caller hints are lexical, not resolved Swift call graphs; concern indexes are
 navigation, not coverage proof.
 
