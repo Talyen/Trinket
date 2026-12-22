@@ -372,7 +372,9 @@ jobs:
           path: ${{ steps.package-cache.outputs.cache-path }}
           key: ${{ steps.package-cache.outputs.cache-key }}
       - name: Inventory final package tenants
-        if: always() && steps.package-cache.outcome == 'success'
+        if: "!cancelled() && github.event_name == 'workflow_dispatch' && steps.package-cache.outcome == 'success'"
+        timeout-minutes: 1
+        continue-on-error: true
         env:
           PACKAGES: ${{ matrix.packages }}
           NATIVE_ONLY: ${{ (matrix.name == 'Engine' || matrix.name == 'Core') && (github.event_name == 'push' || inputs.native-logic) }}
@@ -381,7 +383,9 @@ jobs:
           python3 Scripts/report-cache-footprint.py report --native-only "$NATIVE_ONLY" --packages $PACKAGES \
             --label final --cache-key "$CACHE_KEY" --output .DerivedData/CacheFootprint/final.json
       - name: Retain package cache footprints
-        if: always()
+        if: "!cancelled() && github.event_name == 'workflow_dispatch'"
+        timeout-minutes: 1
+        continue-on-error: true
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
         with:
           name: ${{ inputs.artifact-prefix }}package-cache-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -512,7 +516,9 @@ jobs:
           path: ${{ steps.package-cache.outputs.cache-path }}
           key: ${{ steps.package-cache.outputs.cache-key }}
       - name: Inventory final native tenants
-        if: always() && steps.package-cache.outcome == 'success'
+        if: "!cancelled() && github.event_name == 'workflow_dispatch' && steps.package-cache.outcome == 'success'"
+        timeout-minutes: 1
+        continue-on-error: true
         env:
           PACKAGE: ${{ matrix.package }}
           CACHE_KEY: ${{ steps.package-cache.outputs.cache-key }}
@@ -520,7 +526,9 @@ jobs:
           python3 Scripts/report-cache-footprint.py report --native-only true --packages "$PACKAGE" \
             --label final --cache-key "$CACHE_KEY" --output .DerivedData/CacheFootprint/final.json
       - name: Retain native cache footprints
-        if: always()
+        if: "!cancelled() && github.event_name == 'workflow_dispatch'"
+        timeout-minutes: 1
+        continue-on-error: true
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
         with:
           name: ${{ inputs.artifact-prefix }}native-cache-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}

@@ -299,7 +299,8 @@ input timestamps; dependencies build inside that owner. Native-only lanes omit
 simulator products. The `package-v2`/`package-native-v2` namespaces exclude older
 broad archives, while retaining toolchain/platform identities and prefix reuse.
 Package selection namespaces keys so qualification subsets cannot replace a full
-shard's immutable cache. Restored/final metadata-only footprint reports follow
+shard's immutable cache. Only manually dispatched workflows scan cache tenants and
+upload their optional restored/final footprint reports. These reports follow
 [output retention](../../Scripts/Reference.md#output-retention). Allocated bytes do
 not measure transfer compression, cache effectiveness or game RAM; the reporter
 never deletes hosted caches.
