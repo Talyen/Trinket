@@ -222,6 +222,11 @@ time independently of the Logic job. Both feed `CI OK`. Explicit qualification
 retains separate iOS comparators. The Linux half of the required gate checks
 localization and runs portable Python suites. Local gates still run both halves.
 
+When Xcode 27 capacity is unavailable, `gh workflow run intel-logic.yml --ref main`
+runs the three native suites on one standard Intel Mac. Add `-f package=BattleEngine`
+to request one suite. This manual diagnostic installs the signed Swift 6.4.3 toolchain
+in the disposable runner's home directory. It cannot supply CI or release proof.
+
 [Allocation recovery](../../.github/workflows/retry-unassigned.yml) uses a standard
 Linux runner on failed main pushes. It rechecks the branch head and run attempt
 after 90 seconds on attempt one or four minutes on attempt two. Only a cancelled
