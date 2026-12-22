@@ -81,12 +81,12 @@ deliverables, with hashes in `selected-screenshots.json`.
   [Hosted release verification](https://github.com/Talyen/Trinket/actions/runs/49013709791)
 - [x] Schedule the public website and press kit to switch automatically once the
   U.S. storefront shows the free download.
-  [Release automation](LaunchMarketing.md#launch-day-and-the-first-month)
-- [ ] Before the owner’s trip, assign coverage for the first international and
-  U.S. checks and support through December 23. Name who can hold promotion
+  [Release automation](LaunchMarketing.md#press-materials)
+- [ ] Confirm who covered the first international and U.S. checks and who
+  handles support through December 23. Name who can hold promotion
   and who can take an App Store Connect action if a critical issue surfaces.
   [Storefront start times](https://developer.apple.com/help/app-store-connect/reference/pricing-and-availability/app-store-pricing-and-availability-start-times-by-country-or-region)
-- [ ] At go-live, confirm a fresh public App Store install of build 19, the
+- [ ] Reconcile launch evidence for a fresh install of build 19, the
   opening battle, a live Full Game purchase and restore, and the support link.
   Check downloads and the Full Game offer in the U.S. and selected international
   storefronts before directing traffic there. Pause promotion for blocked

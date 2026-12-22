@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-17
-updated: 2026-12-03
+updated: 2026-12-22
 expires: 2026-12-28
 ---
 
@@ -71,8 +71,8 @@ The November 17 `channel-edits/` folder next to the boss masters contains four r
 
 | Placement | Export and use |
 | --- | --- |
-| App Store and Apple Ads search results | The Forge Golem, 17 seconds, 886 × 1920 at 30 fps. Use the poster frame at 0.30 seconds and finish on combat. Use this preview on the listing and the planned combat custom product page. |
-| Organic social and off-store ads | Forge Golem and Blight Treant, 1080 × 1920 at 60 fps. Each ends with the game title and Apple’s download badge for 1.8 seconds. Use the launch cuts once the U.S. listing is live. Compare store visits from equivalent organic posts before considering spend. |
+| App Store and Apple Ads search results | The Forge Golem, 17 seconds, 886 × 1920 at 30 fps. Use the poster frame at 0.30 seconds and finish on combat. Use this preview on the listing and the matching combat custom product page. |
+| Organic social and off-store ads | Forge Golem and Blight Treant, 1080 × 1920 at 60 fps. Each ends with the game title and Apple’s download badge for 1.8 seconds. Use launch cuts with the live store badge. Compare store visits from equivalent organic posts before considering spend. |
 | Press and creators | 93.1-second portrait reel. Follow the Wizard and Frost Whelp to the Blood Countess in Sanguine Court. The Countess fight runs 26.8 seconds in one physical iPhone shot. Her song carries across the dissolve to the launch card. The distribution cuts include burned-in English captions with gold highlights timed to the narration. Optional captions and a separate SRT are also available. |
 
 ### Gameplay feature reel
@@ -112,7 +112,7 @@ The press kit’s 952 × 1920 feature reel runs at 60 fps. Its 17 gameplay shots
 
 **Review files.** Use the staged 60 fps launch cut for the website. Open `Trinket-Ambush-Launch/Trinket-iPhone-14-Pro-Launch.mp4` in Release deliverables for the Wi-Fi iPhone recording. The November 17 evidence folder retains the original layout, picture windows and English SRT in `channel-edits/countess-launch-card/`. The November 19 extended iPhone take, music alignment and narration are in `channel-edits/countess-ending/`. George retains the 1.25× delivery. On the contract board, end on the Mud Elemental’s amulet reward before the native Back transition begins.
 
-Build 15 is published to the December 21 pre-order. Hold the social cuts
-and evergreen web reel until downloads are verified in the intended storefront.
-Follow the [launch-day distribution checklist](LaunchMarketing.md#launch-day-and-the-first-month)
+Use the released end card for new posts. Verify the intended storefront and
+check the [native publishing schedule](LaunchMarketing.md#organic-video) before reusing a clip.
+Follow the [press distribution checklist](LaunchMarketing.md#press-materials)
 for the press page and both ZIPs. [Apple preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications) · [Apple badge guidelines](https://developer.apple.com/app-store/marketing/guidelines/)

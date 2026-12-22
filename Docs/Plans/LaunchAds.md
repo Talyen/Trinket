@@ -1,0 +1,136 @@
+---
+type: execution-plan
+status: active
+created: 2026-12-22
+updated: 2026-12-22
+expires: 2027-01-20
+---
+
+# Launch ads and attribution
+
+Existing experiments are running. The November pilot caps, sequencing and
+credit offers in earlier revisions are historical. Read actual settings and
+the owner's current decisions before evaluating changes. This plan grants
+no spending authority. Keep sponsored creator placements on hold.
+
+Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow) and
+[verification policy](../Platform/Verification.md). The [launch calendar](LaunchMarketing.md)
+owns review dates. Keep private evidence, contacts and account details out of Git.
+
+## December 22 snapshot
+
+Start with `~/.local/share/trinket/launch-reporting/2026-12-22/`.
+`Baseline.md` records the reporting windows. Check `Campaign-changes.md`
+for edits and `Measurement.md` for campaign tokens and conversion limits.
+Refresh the dashboards before using these observations. For acquisition,
+compare cost per first-time download. When downloads are unavailable, report
+destination clicks and cost per click separately. Impressions measure delivery.
+Use mature net proceeds for the repeat decision below.
+
+| Channel | What to check next |
+| --- | --- |
+| Apple Ads | Today Tab paused. Check the U.S. automated search test through December 28 and the Canada, Australia and UK tests starting December 29. Check overlap with manual campaigns, actual credit and custom page fallback. Daily averages and CPA targets can be exceeded. |
+| Google and YouTube | Compare qualifying spend with the January 25 offer deadline and check the January 5 verification prompt. Subscription and follow-on view conversions cannot measure game purchases. |
+| Reddit | Split comparisons at the price and buy-once edits. Preserve campaign tokens. Treat observational comparisons separately. |
+| TikTok | Separate the shared chapters token from the Countess and Wizard tokens. Read creative performance in TikTok when Apple pools variants. Check ad group state before interpreting Treant results. |
+| Meta | Check the Mobile App Install campaigns for gameplay and price. The last review showed Preparing and Scheduled respectively. Confirm delivery and install signals before judging results. Keep the earlier Sales draft separate. |
+| PixelPicked | Track the booked organic vote separately from paid inventory. |
+
+## Store page and measurement
+
+The custom page matched the U.S. English default page on December 1.
+Recheck parity after listing changes. Keep the randomized default-page
+test separate from the [custom product page](https://appstoreconnect.apple.com/apps/6811284921/distribution/productpages/eb25b38e-b7ea-4c51-8ff5-f07efcd40826).
+The private link register is
+`~/.local/share/trinket/social-launch/2026-11-26/App-Store-Campaign-Links.md`.
+Preserve separate paid and organic links.
+
+- [ ] **Agents · confirm attribution after launch.** On an iPhone, open the
+  final placement preview or destination and verify the native store
+  handoff. For off-store traffic, keep Apple's `pt` and `ct` parameters
+  intact in the outgoing link. Platform UTMs alone do not supply Apple
+  campaign attribution. Apple credits eligible first-time downloads
+  within 24 hours of the campaign tap. The most recent eligible campaign
+  link receives credit. Apple's campaign dashboard and custom-page
+  reporting have small-sample thresholds, and detailed reports can also
+  suppress rows. Mark suppressed or unavailable figures that way. A
+  storefront URL does not geofence delivery.
+  [Apple campaign links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
+  · [Custom-page analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/custom-product-pages/)
+- [ ] **Agents · confirm purchase evidence.** After the first live purchases,
+  confirm that the detailed App Store Purchases report supplies the Full
+  Game item, page title or campaign, app download date, territory, pre-order
+  flag, refunds, and estimated net proceeds. Distinguish pre-order fulfillment
+  from new paid acquisition. Use App Store Connect proceeds and the
+  platform's actual media spend for break-even. Log any promotional
+  credit separately so a repeat can be evaluated at normal cost.
+  Keep Apple Ads tap-through, view-through,
+  new downloads and redownloads distinct. Treat direct installs without a
+  page value and default-ad delivery as unallocated proceeds. Apple reports
+  organic and paid search together under App Store search, so that source
+  total alone cannot allocate paid proceeds.
+  [App Store Purchases report](https://developer.apple.com/documentation/analytics-reports/app-store-purchase)
+  · [Apple Ads reporting](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions)
+
+Use the same acquisition dates and storefront when comparing sources. Keep
+unallocated or suppressed rows visible in the readout. A source's install or
+purchase attribution assigns credit. Estimate additional sales separately
+using the comparable no-spend periods described below.
+
+| Traffic | How to identify installs | How to identify Full Game purchases |
+| --- | --- | --- |
+| Apple Ads | Apple Ads first-time tap-through downloads by campaign, ad group, ad variation, and keyword where shown. Use the dedicated custom page in App Store Connect for store conversion. | Filter detailed Apple purchase rows by the paid page title and download cohort where available. Purchases with missing page attribution and default-ad fallback stay unallocated to the paid cohort. |
+| Off-store paid | Filter App Store Connect by the Apple campaign token for Reddit, Meta, TikTok, YouTube, or PixelPicked. Report each platform's outbound clicks separately from store downloads. | Filter detailed purchase rows by the same paid campaign token. Check the active token map. When variants share a token, use ad-level platform reports for creative delivery and clicks. |
+| Organic referrals and store discovery | Filter tagged press, creators, community, and social separately. Use App Store Browse and available referral dimensions for untagged discovery. App Store Search can include paid and organic downloads. | Read tagged revenue by organic campaign and other revenue by available source. Keep untagged search or missing attribution in the mixed or unallocated totals. |
+
+## Repeat or stop
+
+- [ ] **Agents · measure and decide.** Record search terms, spend, taps, and
+  tap-through first-time downloads in Apple Ads. Use the dedicated custom
+  page and download dates in App Store Connect to measure Full Game net
+  proceeds for the paid cohort. Record the first delivery check, then read
+  early results at days 7 and 14. Apple Ads can credit a download up to 30
+  days after the ad tap. Define the included acquisition window for each
+  readout and record any late downloads separately until mature. Make the
+  repeat decision after the last included download has had 30 days to convert
+  and reporting has caught up. Hold further spend if reporting gaps,
+  suppression, or mixed traffic prevent a reliable comparison.
+  [Apple Ads reporting](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) ·
+  [App Store Purchases report](https://developer.apple.com/documentation/analytics-reports/app-store-purchase)
+- [ ] **Owner · repeat or stop.** Break-even is **$1.00 in Full Game net
+  proceeds per $1 of ad spend**. Use mature cohorts and exclude free codes.
+  A result at or above break-even qualifies for a repeat. If the margin is
+  narrow or the measurable sample is small, consider an approved repeat to
+  check whether it holds. Stop a setup with a measurable loss. If the
+  repeat covers spend and U.S. proceeds rise against comparable no-ad periods,
+  consider a phased increase with explicit owner approval. Note any featuring, coverage, or sale
+  that overlaps the comparison. If the impact cannot be isolated, hold the
+  reserve.
+
+Record gross media spend, credit actually applied, and cash charged,
+including fees and taxes where relevant. Use **net Full Game proceeds
+minus cash charged** for the cash result. Use **net Full Game proceeds
+divided by gross media spend** for the repeat decision. If a credit covers
+the full charge, report the cash result in dollars. Record any pending
+credit separately until it posts.
+
+Estimate break-even cost per download from observed unlock rate times net
+proceeds per unlock. Multiply by tap-to-first-download rate for the tap
+ceiling. Exclude owner purchases, codes and refunds. Track credit eligibility separately
+from campaign profitability.
+
+Use Apple's first-party reporting for these pilots. Revisit privacy-preserving
+app promotion measurement when there is a specific optimization event,
+enough expected volume, and a supported SDK or measurement partner worth
+maintaining. Review privacy disclosures and tracking rules before any
+integration. Reddit App Promotion requires a supported measurement
+partner, and Google Ads can import in-app events from Firebase or a partner.
+[Apple AdAttributionKit](https://developer.apple.com/app-store/ad-attribution/)
+· [Reddit App Promotion](https://business.reddithelp.com/articles/Knowledge/app-install-ads)
+· [Google mobile conversion tracking](https://support.google.com/google-ads/answer/16056245?hl=en)
+
+Estimate additional sales before scaling by cross-checking comparable
+no-spend weekdays, keeping major creative or listing changes out of the
+window, and logging simultaneous press, featuring, and release effects.
+Record ratings and reviews as separate outcomes. Use the same **$1 in net
+Full Game proceeds per $1 spent** threshold across platforms.
