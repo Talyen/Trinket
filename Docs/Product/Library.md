@@ -6,8 +6,6 @@ Blacksmith and Outfitter. It uses existing artwork and normal Homestead
 access. Collection remains the home for Trinkets and Uniques. There is no research
 currency, item archive, timer, acceptance/claim step or Where to find feature.
 
-Design references and their concept-only limitations are in the [mockup notes](LibraryDesign/Mockups.md).
-
 ## Bestiary
 
 All catalog enemies, including bosses, stay together in authored catalog order. The
