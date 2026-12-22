@@ -59,7 +59,7 @@ give the public a date. Use Apple’s storefront timing for internal coverage.
 
 ## Positioning and audience
 
-Use the shared-hand sentence below as the opening pitch. Target single-player strategy and fantasy card RPG readers. Keep outreach high-level. Describe the free download and one-time full-game unlock. Use US$4.99 for U.S. copy and verify the customer price before quoting any other storefront.
+Use the shared-hand sentence below for press. Follow [pitch selection](#pitch-selection) for creators. Target single-player strategy and fantasy card RPG readers. Keep outreach high-level. Describe the free download and one-time full-game unlock. Use US$4.99 for U.S. copy and verify the customer price before quoting any other storefront.
 
 > *Trinket!* is a turn-based card RPG where your hero and companion share a hand of cards.
 
@@ -86,14 +86,19 @@ To rebuild on this Mac, restore `LaunchMarketing-Nov17/` from `Trinket-LaunchMar
 
 ### Pitch selection
 
-Give the recipient enough context to place the game in a short one-to-one
-email. Put the press kit first on a standalone line, bold its linked label,
-and name the assets it contains. Put the TestFlight preview and the appropriate
-public App Store storefront link on the secondary line. For release lists, put the date and
-platform in the subject or near the opener. For creators, include the silent
-gameplay download. Keep named character combos and detailed rules in the
-game and press materials. Each pitch should stand on its own without a
-question, feedback request, or reply to arrange access.
+Give each recipient enough context to place the game in a short email.
+For press, put the press kit on a standalone line and name the assets.
+For release lists, include the platform and date near the opener.
+
+For creators, use a natural subject that names Trinket! and fits their
+series. Introduce it as an offline fantasy RPG for iPhone and iPad. Explain
+why their viewers might like it, then describe a moment they can see in
+the [29-second narrated trailer](https://trinketrpg.com/press/video/Trinket-short-trailer.mp4).
+Lead with that link or the [full trailer](https://trinketrpg.com/press/video/Trinket-feature-reel.mp4)
+with sound. Put the creator-tagged App Store link with the free offer.
+Leave silent assets in the kit. Skip unexplained mechanics, including
+Contracts, and keep screen layout out of the subject. Each pitch should
+stand on its own without a request to arrange access.
 [Muck Rack’s media pitching guide](https://muckrack.com/resources/guides/media-pitching)
 
 For future copy reviews, ask independent readers to name the genre and describe a decision the player makes after reading just the opening. Then compare which accurate opening they remember. Use the outreach tracker for results. This small, targeted batch gives evidence about individual placements and reader interest. [Muck Rack’s 2026 journalist survey, p. 31](https://media.muckrack.com/documents/State_of_Journalism_2026_1.pdf)
@@ -465,12 +470,12 @@ The [Steam publisher's advice](https://x.com/KirillOresxma1/status/2135370129277
 suggests testing short videos and playable access. Judge them against
 Trinket's own iOS results.
 
-- Start with creators who show iPhone games, card combat and offline picks.
-  Check the linked example, public submission rules, local availability and
-  sent history before approval. Offer a specific free encounter and the
-  [silent footage](https://trinketrpg.com/press/video/Trinket-creator-footage.mp4).
-  Review responses and coverage after the first group before expanding.
-  Keep paid offers separate. Limit community work to relevant openings.
+- Include mobile game discoveries, RPGs, offline recommendations and
+  gameplay channels. For short-form outreach verify a portrait video,
+  a public contact route and a relevant audience. Check the current
+  storefront, rules and past sends across aliases. Use the narrated
+  trailer and tailor the introduction to the series. Skip paid placements.
+  Record delivery notices and replies separately from published features.
 - Rotate shared-hand decisions, the free offer and boss encounters on
   Shorts, Reels and TikTok where eligible. Keep the full frame, lyrics,
   original sound and store ending. Compare within each platform at the
