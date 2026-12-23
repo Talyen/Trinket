@@ -25,6 +25,9 @@ public final class PlaySession: BattleProgressionDelegate {
     let battleCoordinator: PlayBattleCoordinator
     let battleRewardDate: @MainActor () -> Date
 
+    /// A live exit event only. Restoring a save must never trigger a review request.
+    public private(set) var firstChapterVictoryID: UUID?
+
     public private(set) var researchCompletionIDs: [String] = []
 
     public func dismissResearchCompletion(_ ids: [String]) {
@@ -125,6 +128,13 @@ public final class PlaySession: BattleProgressionDelegate {
         defersPresentationExit: Bool = false,
     ) -> BattleCompletionResult {
         let combatants = [configuration.hero.combatant, configuration.companion.combatant]
+        let firstChapterClear: Bool = if let run = battleCoordinator.activeRun, case let .journey(stage)? = run.route {
+            !run.launch.inputs.launch.stageRewardsAlreadyClaimed
+                && stage.id == GameContent.chapters.first(where: { $0.number == 1 })?.stages.last?.id
+        } else {
+            false
+        }
+        let victoryID = configuration.id
         return battleCoordinator.completeActiveBattle(
             configuration,
             battleGold: battleGold,
@@ -134,6 +144,9 @@ public final class PlaySession: BattleProgressionDelegate {
             defersPresentationExit: defersPresentationExit,
             onFinished: { [weak self] in
                 self?.finishBattleExit(for: combatants)
+                if firstChapterClear {
+                    self?.firstChapterVictoryID = victoryID
+                }
             },
             onClaimed: { [weak self] in
                 guard let self else { return }

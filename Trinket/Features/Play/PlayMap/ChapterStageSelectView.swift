@@ -9,6 +9,7 @@ import TrinketPersistence
 struct ChapterStageSelectView: View {
     @Environment(JourneyPlayMode.self) private var journey
     @Environment(EncounterPlayMode.self) private var encounters
+    @State private var showingPartyPicker = false
     @State private var retainedPresentation: CampaignMapSnapshot?
     @Environment(PlayerSaveStore.self) private var playerSave
 
@@ -70,6 +71,8 @@ struct ChapterStageSelectView: View {
                         },
                         partyPickerSheet: { _ in
                             StageBattlePartyPickerSheet()
+                                .onAppear { showingPartyPicker = true }
+                                .onDisappear { showingPartyPicker = false }
                         },
                     )
                 }
@@ -84,6 +87,7 @@ struct ChapterStageSelectView: View {
                 .frame(width: 0, height: 0)
                 .opacity(0)
         }
+        .modifier(ChapterReviewPrompt(showingPartyPicker: showingPartyPicker))
         .onChange(of: hasEncounter) { _, isActive in
             guard !isActive else { return }
             var transaction = Transaction()

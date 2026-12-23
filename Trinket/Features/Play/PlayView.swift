@@ -39,6 +39,10 @@ struct PlayView: View {
             for: .tabBar,
         )
         .environment(\.isBattleActive, battle.lifecyclePhase == .active)
+        .environment(
+            \.isPlayDetailPresented,
+            battle.overlayCombatantDetail != nil || battle.overlayAbilityDetail != nil || battle.isShowingBattleLog,
+        )
         .environment(\.presentPlayCombatantDetail, battle.presentCombatantDetail)
         .task(id: isLaunchPresentationReady) {
             restorePlayDestinationIfNeeded()
@@ -70,5 +74,6 @@ struct PlayView: View {
 
 extension EnvironmentValues {
     @Entry var isBattleActive = false
+    @Entry var isPlayDetailPresented = false
     @Entry var presentPlayCombatantDetail: (CombatantCardDetail) -> Void = { _ in }
 }

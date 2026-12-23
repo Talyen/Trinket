@@ -15,6 +15,20 @@ struct BattleCompletionLifetimeTests {
         context = try AppTestContext()
     }
 
+    @Test(arguments: ["chapter-1-stage-1", "chapter-1-stage-10"])
+    func `only the chapter one boss emits a milestone after leaving loot`(stageID: String) throws {
+        let play = try context.makePlaySession(arguments: ["-reset-state"])
+        let stage = try #require(GameContent.stage(id: stageID))
+        #expect(play.journey.startBattle(for: stage) == nil)
+        let configuration = try #require(play.battle.activeBattle)
+        #expect(play.completeActiveBattle(
+            configuration, battleGold: .init(), defersPresentationExit: true,
+        ).didComplete)
+        #expect(play.firstChapterVictoryID == nil)
+        play.finishBattleRewardPresentation(configurationID: configuration.id)
+        #expect(play.firstChapterVictoryID == (stageID == "chapter-1-stage-10" ? configuration.id : nil))
+    }
+
     private enum Completion: CaseIterable { case victory, defeatLeave, defeatRetry }
 
     @Test(arguments: Completion.allCases)
