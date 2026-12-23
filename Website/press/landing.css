@@ -108,11 +108,10 @@
   padding: 1.35rem clamp(.65rem, 1.6vw, 1.25rem);
   text-align: center;
 }
-.footage-files article + article { border-left: 1px solid var(--line); }
+.footage-files article:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line); }
 .footage-files h3 { margin: 0; }
 .footage-files p { text-wrap: balance; }
 .footage-files .phone-player { width: min(100%, 18rem); align-self: start; }
-.footage-files .short-trailer .phone-player { width: min(93.4%, 16.8rem); }
 .footage-files .file-format { margin: .7rem 0; }
 .file-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; }
 .file-links a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -155,7 +154,7 @@
 @media (max-width: 720px) {
   .footage-files { grid-template-columns: 1fr; row-gap: 0; }
   .footage-files article { grid-row: auto; grid-template-rows: auto 1fr auto; padding: 1.25rem 0; }
-  .footage-files article + article { border-left: 0; border-top: 1px solid var(--line); }
+  .footage-files article:nth-child(n + 2) { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
   header { display: block; padding-block: .4rem; }
