@@ -38,11 +38,10 @@
 }
 
 .boss-card-body {
-  display: grid;
+  display: flex;
   flex: 1;
-  grid-template-rows: 1fr;
-  justify-items: center;
-  align-items: start;
+  flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
   min-width: 0;
   padding: 0.9rem 0.85rem 0.55rem;
@@ -61,7 +60,7 @@
   color: var(--muted);
 }
 
-.boss-songs audio { width: 100%; min-width: 0; }
+.boss-songs audio { display: block; width: 100%; min-width: 0; margin-block-start: auto; }
 .boss-songs audio:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .boss-songs a { display: inline-grid; place-items: center; min-height: 44px; }
 
