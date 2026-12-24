@@ -317,10 +317,16 @@ public struct CombatTraitTriggers: Codable, @unchecked Sendable, Equatable, Hash
         self = Self.empty
     }}
 
+    // Keep hundreds of field defaults out of each optimized talent and affix initializer.
+    // Each configured value owns fresh storage with no candidate-index restriction.
+    @inline(never)
+    private static func makeStorage() -> Storage {{
+        Storage(Fields())
+    }}
+
     public init(_ configure: (inout Fields) -> Void) {{
-        var value = Fields()
-        configure(&value)
-        self.init(value, candidateIndices: nil)
+        storage = Self.makeStorage()
+        configure(&storage.value)
     }}
 
     public static func == (lhs: Self, rhs: Self) -> Bool {{

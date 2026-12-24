@@ -55,6 +55,17 @@ Review the outputs alongside their authored inputs. Select checks through the
 [generated-project consistency](../../Docs/Platform/Verification.md#generated-project-consistency)
 owns freshness and idempotence checks.
 
+### Release compile cost
+
+Keep the fresh storage factory in the [trigger generator](../../Scripts/internal/content/content_codegen_triggers.py)
+out of line. Inlining the 965 field defaults into talent and affix initializers
+made their combined object files 26.2 MB. The factory reduced them to 1.15 MB
+without sharing mutable state. On December 24, 2026, one before/after pair with
+Xcode 27.1, generic iOS arm64, Release, signing off and whole-module optimization
+took 340.2 and 124.4 seconds for the TrinketContent Swift compile step.
+Both runs compiled Core and Content. Total package build times were 350.6 and
+134.7 seconds. Host load and caches vary. These are package timings only.
+
 ## Key types
 
 | Type | Role |
