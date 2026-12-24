@@ -96,6 +96,25 @@ showed 485 unique impressions and 1.28% conversion with video versus 465
 and 2.26% without. Apple showed 0% confidence. It includes preorders and
 cannot be used as an arm in these paid comparisons.
 
+### US referral baseline before the split
+
+December 22 UTC, Apple reports processed December 23. Standard engagement
+and download reports (14 and 3) show the following for app referrals only.
+
+| Apple surface | Page views | First downloads excluding preorders |
+| --- | ---: | ---: |
+| Product page | 761 | 1 |
+| Store sheet | 67 | 4 |
+
+Detailed engagement (15) includes 551 TikTok and 99 YouTube product page
+views on the default page. The G6 recommendation token accounts for 63
+of the YouTube views. TikTok also had 22 store sheet views. Detailed
+downloads (4) returned no matching US first-download rows. Channel
+conversion is unknown. Count both surfaces separately when diagnosing
+handoffs. Views can repeat and downloads can lag. Never divide across
+reports to claim a visitor conversion rate or add detailed and standard
+counts. These figures predate S1 and V1.
+
 ## Next comparisons
 
 - Compare the stronger S1 order against Combat (combat, Rogue, Fox).
