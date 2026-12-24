@@ -36,7 +36,7 @@ class CIEffortTests(unittest.TestCase):
             sleep.assert_called_once_with(30)
         with patch.object(REUSE, 'source_runs', return_value=[run]), patch.object(
                 REUSE, 'api', return_value=[{'jobs': [dict(job, status='queued')]}]), patch.object(
-                REUSE.time, 'sleep') as sleep, patch.object(REUSE.time, 'monotonic', side_effect=[0, 0, 720]):
+                REUSE.time, 'sleep') as sleep, patch.object(REUSE.time, 'monotonic', side_effect=[0, 0, 0, 90, 90]):
             REUSE.wait_for_build('repo', 'sha', 'main')
             sleep.assert_called_once_with(30)
         for jobs in ([done], [dict(job, status='completed')]):

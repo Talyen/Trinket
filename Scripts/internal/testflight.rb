@@ -226,7 +226,8 @@ module TrinketTestFlight
              ENV.fetch('DEVELOPER_DIR') == @receipt.fetch('developer_dir')
         raise Failure, 'Source commit or Xcode changed. Start a new deployment; this run cannot rebuild different inputs.'
       end
-      verification_env = { 'TRINKET_ISOLATE' => '1', 'SKIP_GENERATE' => nil,
+      verification_env = { 'TRINKET_RELEASE_FALLBACK' => (@receipt['verification_mode'] == 'beta' ? '1' : nil),
+        'TRINKET_ISOLATE' => '1', 'SKIP_GENERATE' => nil,
         'TRINKET_DEPLOY_VERIFICATION_STATE' => File.join(@run_dir, 'verification.json'),
         'TRINKET_DEPLOY_BASE_COMMIT' => @receipt['verification_base_commit'],
         'TRINKET_DEPLOY_FEEDBACK_BASE_COMMIT' => @receipt['feedback_base_commit'],

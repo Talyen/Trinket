@@ -160,8 +160,8 @@ require green exact-commit CI, hosted Smoke, and qualified hosted critical UI
 journeys. The Mac archives and exports the signed Release build, uploads it, and
 waits for the exact build to be available to the configured internal testing group.
 Fastlane is [free, MIT-licensed local tooling](https://github.com/fastlane/fastlane).
-The default beta path requires no local simulator runtime, test build, simulator
-boot, or heavy-local override. Doctor checks Apple access and signing prerequisites.
+The hosted path requires no local simulator. The allocation fallback below
+uses the qualified local runtime. Doctor checks Apple access and signing prerequisites.
 
 The deployment command dispatches `release-verification.yml` on the pushed default
 branch commit when no run exists. The workflow selects a compatible installed
@@ -185,8 +185,17 @@ the same exact-source critical-journey assessment and green standard CI as inter
 betas. A separately assessed screenshot-only failure does not delay submission;
 other failures still need investigation. Use `--full-ui` when a specific candidate
 needs that portfolio as a gate. Capability gaps are retained as gaps, not passed
-tests; known game/save/purchase defects still need resolution. There is no automatic local test fallback. Use
-`test-deploy.sh --mode ui` for an explicitly requested local pass.
+tests; known game/save/purchase defects still need resolution.
+
+For standard TestFlight deployments, the December 24 allocation policy permits
+equivalent local verification after a required GitHub Mac job goes unassigned
+for ten minutes. A cancelled job requires GitHub's explicit allocation error.
+Actual test failures and unknown failures still block. The local path uses the
+qualified compiler and iOS 26.2 simulator, runs the full gate, every package,
+Smoke and critical journeys, and retains exact-source phase evidence beside the
+receipt. Release signing still builds the device archive. Resume the same
+deployment after an interruption. The fallback does not apply to `--full-ui` or
+to ordinary development. Local results never mark GitHub checks green.
 
 The command preserves the marketing version and allocates a build number above
 Apple's existing builds for that version, the project baseline, and retained

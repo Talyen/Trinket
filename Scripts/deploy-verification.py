@@ -12,6 +12,7 @@ import time
 import tempfile
 import uuid
 
+from internal import release_fallback as fallback
 from internal.cli import ROOT, load_sibling, primary_worktree_root, write_json_atomic
 from internal.deploy_cache import Inputs, PhaseCache
 from internal.ui_registration import registrations
@@ -169,6 +170,7 @@ def wait_for_beta_ci(commit, cache=None):
     dispatched = False
     while True:
         status = beta_ci_status(repository, commit, branch)
+        fallback.consider(REUSE.api, repository, commit, status)
         if status['status'] == 'completed':
             if status.get('conclusion') != 'success' and not status.get('standard_passed'):
                 if cache:
@@ -269,6 +271,7 @@ def wait_for_release_ci(commit):
     dispatched = False
     while True:
         status = hosted_release_status(repository, commit, branch)
+        fallback.consider(REUSE.api, repository, commit, status)
         if status['status'] == 'missing' and not dispatched:
             tip = REUSE.api(f'repos/{repository}/git/ref/heads/{branch}')[0]['object']['sha']
             if tip != commit:
@@ -344,7 +347,74 @@ def release_receipt(status, identity):
 
 
 def verify_beta(args, verification, identity):
-    # Release clients only consume hosted proof. No automatic local fallback.
+    try:
+        if os.environ.get('TRINKET_RELEASE_FALLBACK') == '1' and verification.state.with_suffix('.local.json').exists():
+            return local_release(verification, identity)
+        return verify_remote(args, verification, identity)
+    except fallback.LocalRequired as reason:
+        print(f'{reason}. Starting local release verification.', flush=True)
+        local_release(verification, identity)
+
+
+def local_release(client, identity):
+    commit = identity['build']['commit']
+    repository, branch = github_repository(), origin_default_branch()
+
+    def check_hosted():
+        # Inspect both workflows before using local evidence, including on resume.
+        standard = REUSE.source_runs(repository, commit, branch)
+        if not standard:
+            raise ValueError('Missing exact-commit standard workflow.')
+        run = max(standard, key=lambda item: int(item['id']))
+        focused = hosted_release_status(repository, commit, branch)
+        if not focused.get('run_id'):
+            raise ValueError('Missing exact-commit release workflow.')
+        for run_id in (run['id'], focused['run_id']):
+            fallback.check(REUSE.api, repository, commit, run_id)
+
+    check_hosted()
+    if capture('git', 'status', '--porcelain', '--untracked-files=all') or capture('git', 'rev-parse', 'HEAD') != commit:
+        raise ValueError('Local release requires unchanged clean source.')
+    os.environ.update(TRINKET_SIM_DEVICE_TYPE=QUALIFIED_PROFILE['device'], TRINKET_SIM_OS_VERSION='26.2',
+                      TRINKET_SIM_OS_MAJOR='26', TRINKET_ISOLATE='1', TRINKET_SCRIPT_TEST_JOBS='4')
+    local = dict(identity, profile=profile())
+    if local['profile'] != QUALIFIED_PROFILE:
+        raise ValueError('Local release requires the qualified StoreKit runtime.')
+    config = json.loads((ROOT / 'Scripts/config/ci-xcode.json').read_text())
+    if identity['build']['xcode'].split()[-1] not in {row['build'] for row in config['qualified_builds']}:
+        raise ValueError('Local release requires a qualified compiler.')
+    state = client.state.with_suffix('.local.json')
+    proof = Verification(state, local, True, execute=fallback.execute)
+    derived = ROOT / '.DerivedData' / 'local-release'
+    os.environ.update(DERIVED_DATA_PATH=str(derived), RESULTS_DIR=str(derived / 'TestResults'),
+                      TRINKET_SIMULATOR_NAME='Trinket Local Release')
+    os.environ.pop('SKIP_GENERATE', None)
+    os.environ.pop('TRINKET_GATE_PLATFORM', None)
+    proof.phase('gate', ['env', 'TRINKET_ISOLATE=0', './Scripts/ci-gate.sh'])
+    os.environ['SKIP_GENERATE'] = '1'
+    packages = capture('bash', '-c',
+        'source Scripts/build-inputs.env; printf "%s\\n" "${TRINKET_TEST_PACKAGES[@]}"').splitlines()
+    if not packages:
+        raise ValueError('No local test packages configured.')
+    for package in packages:
+        proof.phase(f'unit:{package}', ['./Scripts/test-package.sh', package])
+    smoke = required_smoke_classes()
+    inputs = Inputs(ROOT, local)
+    changed = inputs.changed_cases(changed_since_release(os.environ.get('TRINKET_DEPLOY_BASE_COMMIT')))
+    changed += client.cache.failed_cases()
+    classes = set(smoke + [case for case in changed if '/' not in case])
+    targets = sorted(set(changed + list(CRITICAL_CASES.values())) - set(smoke))
+    targets = [case for case in targets if '/' not in case or case.split('/')[0] not in classes]
+    if any(f'ui:{name}' not in proof.completed for name in smoke + targets):
+        fallback.execute(['./Scripts/build-for-testing.sh', '--reuse', '--app-only'], check=True)
+        proof.ui_batch('smoke', smoke)
+        proof.ui_batch('ui', targets)
+    validate_release_receipt(json.loads(state.read_text()), local)
+    check_hosted()
+    print(f'Local release checks passed for {commit}. Evidence: {state}', flush=True)
+
+
+def verify_remote(args, verification, identity):
     if not args.ci_only:
         status = wait_for_release_ci(identity['build']['commit'])
         proof = release_receipt(status, identity)

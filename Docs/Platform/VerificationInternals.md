@@ -174,8 +174,11 @@ Pushes select owning packages for edits confined to their `Tests/` directories.
 When only the portable Core test files change, the Linux gate runs those suites
 instead of requesting a Logic Mac. [The portable runner](../../Scripts/ci-portable-core.py)
 copies the unmodified manifest, sources, resources and tests into a temporary package,
-then checks Swift Testing events against independent discovery. Apple localization and
-main-thread tests remain in the full Core suite. Core production changes keep Apple
+then checks Swift Testing events against independent discovery. Core value, effect and talent models run
+on Linux. Apple localization and main-thread tests stay in the full Core suite.
+An isolated push touching only allowlisted Python regression files also skips
+the Mac gate. Run `gh workflow run ci.yml -f scope=portable` for a Linux-only
+diagnostic. It cannot supply standard release proof. Core production changes keep Apple
 execution and also run portable checks for early feedback.
 Source and shared test-support edits also select transitive dependents. Shared build
 inputs, package-manifest changes, unknown ownership, and missing dependency evidence
@@ -440,11 +443,12 @@ The local signing toolchain need not equal the runner's installed compiler.
 Runtime build changes still invalidate cached journey evidence.
 Before checkpointing a UI batch, its completed xcresult must report that same
 guest OS build; an installed runtime listing alone does not establish execution.
-The standard CI `CI OK` gate must also succeed for that commit. Smoke is
+Hosted verification requires the standard CI `CI OK` gate for that commit. Smoke is
 proven by completed hosted classes or actual standard CI execution. Unavailable
 Smoke remains a gap. Standard reuse requires completed execution markers; a green
 job containing a capability gap cannot certify full coverage. Missing, failed, cancelled, unreadable, expired, or mismatched proof
-blocks upload; there is no automatic local test fallback. Resume retains signed
+blocks hosted proof. The [release allocation policy](Release.md#local-testflight-deployment)
+allows independent local proof only for documented Mac capacity delays. Resume retains signed
 artifacts while awaiting CI. Signing keys and App Store Connect credentials stay
 on the Mac; simulator CI needs no Apple distribution credentials.
 

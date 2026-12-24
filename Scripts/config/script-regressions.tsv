@@ -127,6 +127,7 @@ Scripts/internal/agent_status.py	test_agent_context.py
 Scripts/internal/agent_tasks.py	test_agent_context.py,test_agent_read.py,test_agent_search.py
 Scripts/internal/build_symbols.py	test_profile_inventory.py,test_build_symbols.py,test_profile_device.py,test_testflight.py,test_release_retention.py
 Scripts/internal/release_retention.py	test_release_retention.py,test_retired_releases.py
+Scripts/internal/release_fallback.py	test_deploy_verification.py
 Scripts/internal/retired_releases.py	test_retired_releases.py,test_testflight.py
 Scripts/internal/expiring_evidence.py	test_expiring_evidence.py
 Scripts/internal/resource_lease.py	test_resource_lease.py,test_shared_build_lease.py,test_release_retention.py

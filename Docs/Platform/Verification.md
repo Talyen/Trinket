@@ -42,7 +42,8 @@ Explicit selectors run only that selected work; they do not replace static landi
 checks. `--route focused` is optional and `diagnostic` remains a compatibility alias.
 `--isolate` is also retained for compatibility; isolation is automatic. Ordinary
 verification needs no additional user approval or manual environment flags.
-Focused/release execution requires `TRINKET_ALLOW_HEAVY_LOCAL=1` locally and either
+Outside the [authorized release fallback](Release.md#local-testflight-deployment),
+focused/release execution requires `TRINKET_ALLOW_HEAVY_LOCAL=1` locally and either
 the single focused diagnostic exception below or an express user request for that
 local work; selectors alone never enable the override.
 Dry-run previews need no opt-in. Bounded local visual inspection is optional and authorized under the limits below.

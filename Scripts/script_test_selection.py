@@ -111,10 +111,10 @@ def select_tests(paths: list[str], root: Path = ROOT) -> list[str]:
 PORTABLE = frozenset(f'Scripts/Tests/test_{name}.py' for name in (
     'codegen_abilities', 'codegen_common', 'codegen_homestead', 'codegen_stages',
     'codegen_talents', 'codegen_triggers', 'localization', 'localization_content_inventory',
-    'agent_callers', 'agent_diff', 'agent_read', 'agent_search', 'build_size',
-    'check_unused_assets', 'ci_balance_sweep', 'content_boundary_regressions', 'content_inspect',
+    'agent_diff', 'build_size',
+    'check_unused_assets', 'ci_balance_sweep', 'content_boundary_regressions',
     'diagnostic_retention', 'exhaustive_report_regressions', 'full_ui', 'package_diagnostics',
-    'playthrough_sweep', 'resource_lease', 'retired_releases', 'shared_build_lease',
+    'playthrough_sweep', 'retired_releases', 'shared_build_lease',
     'storage_report', 'ui_stability', 'verification_policy', 'worktree_retention', 'profile_device',
     'ci_retry', 'aggregate_performance', 'build_symbols', 'cache_footprint',
     'ci_capabilities', 'ci_effort', 'ci_path_filter', 'ci_xcode', 'compare_performance',

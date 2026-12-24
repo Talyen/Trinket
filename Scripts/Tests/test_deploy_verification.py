@@ -15,6 +15,24 @@ DEPLOY = load_script('deploy_verification_test', 'deploy-verification.py')
 
 
 class DeployVerificationTests(unittest.TestCase):
+    def test_local_release_requires_ten_minutes_without_assignment_and_no_real_failure(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 24, 9, 10, tzinfo=timezone.utc)
+        job = dict(id=12, name='Qualified release journeys', labels=['xcode-27'], status='queued',
+                   created_at='2026-12-24T09:00:00Z', runner_id=None, runner_name=None, steps=[])
+        def decide(*jobs):
+            return DEPLOY.fallback.allocation(jobs, lambda _: [], now)
+        self.assertEqual(decide(job), 12)
+        for change in (dict(created_at='2026-12-24T09:00:01Z'), dict(runner_id=9),
+                       dict(status='in_progress'), dict(labels=['ubuntu-latest']), dict(steps=[{}])):
+            self.assertIsNone(decide({**job, **change}))
+        for result in ('failure', 'cancelled', 'timed_out'):
+            with self.assertRaises(ValueError):
+                decide(job, dict(job, status='completed', conclusion=result))
+        ended = dict(job, status='completed', conclusion='cancelled')
+        message = DEPLOY.fallback.RETRY.ALLOCATION_ERROR
+        self.assertEqual(DEPLOY.fallback.allocation([ended], lambda _: [dict(message=message)], now), 12)
+
     def content_fixture(self, root):
         for path, text in {
             'Scripts/config/ui-tests.tsv': 'Smoke|SHOP|ShopTests\nFullUI||AudioTests\n',

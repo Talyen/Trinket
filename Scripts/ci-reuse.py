@@ -231,6 +231,9 @@ def wait_for_build(repository: str, sha: str, branch: str) -> None:
             builds = [job for page in api(endpoint) for job in page.get('jobs', [])
                       if job.get('name') == 'tests / Build and smoke UI' and job.get('head_sha') == sha]
             if not builds or (len(builds) == 1 and builds[0].get('status') == 'queued'):
+                if time.monotonic() - started >= 90:
+                    print('No active smoke build after 90s. Requesting the release runner.', flush=True)
+                    return
                 if not builds:
                     current = api(f"repos/{repository}/actions/runs/{runs[0]['id']}")
                     if not current or current[0].get('status') == 'completed':
