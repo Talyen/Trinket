@@ -68,6 +68,7 @@ command to five minutes.
 
 | Authorized local work | Admission wait | Execution deadline |
 |---|---|---|
+| Authorized TestFlight fallback | Up to 900 seconds | Fifteen minutes per phase or UI selector |
 | Single focused diagnostic | Up to 900 seconds | Five minutes per attempt; retry a timeout under the same limits |
 | Essential build or simulator inspection | Up to 900 seconds | Five minutes by default; applicable device exceptions follow the shared host policy |
 

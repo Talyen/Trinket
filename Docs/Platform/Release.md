@@ -189,7 +189,10 @@ tests; known game/save/purchase defects still need resolution.
 
 For standard TestFlight deployments, the December 24 allocation policy permits
 focused local verification after a required GitHub Mac job goes unassigned
-for ten minutes. A cancelled job requires GitHub's explicit allocation error.
+for ten minutes. Each local phase or UI selector gets up to 15 minutes.
+Hosted jobs in progress use GitHub's own deadline. The deployment stops waiting
+after 30 minutes if still missing or queued. Set `TRINKET_CI_WAIT_SECONDS` to
+bound the whole wait for each workflow explicitly. A cancelled job requires GitHub's explicit allocation error.
 Actual test failures and unknown failures still block. The local path uses the
 qualified compiler and iOS 26.2 simulator, checks generated outputs and fast policies,
 runs Persistence, AppState, BattleEngine, Smoke and critical journeys, and retains exact-source phase evidence beside the

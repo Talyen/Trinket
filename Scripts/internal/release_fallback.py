@@ -77,5 +77,5 @@ def execute(command, **options):
                 'RUBYOPT', 'RUBYLIB', 'GEM_HOME', 'GEM_PATH', 'BUNDLE_GEMFILE', 'BUNDLE_PATH', 'BUNDLER_SETUP',
                 'TRINKET_DEPLOY_CACHE_ROOT', 'TRINKET_TESTFLIGHT_STATE_ROOT'):
         environment.pop(key, None)
-    return subprocess.run([sys.executable, helper, '--owner', owner, '--wait', '900', '--timeout', '300',
+    return subprocess.run([sys.executable, helper, '--owner', owner, '--wait', '900', '--timeout', '900',
                            '--', 'env', 'TRINKET_ALLOW_HEAVY_LOCAL=1', *command], env=environment, **options)

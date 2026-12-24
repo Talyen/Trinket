@@ -161,10 +161,18 @@ def failed_ui_cases(repository, jobs):
     return sorted(cases)
 
 
+def ci_wait_expired(start, status):
+    # Running jobs already have GitHub deadlines. Bound missing or stalled dispatches.
+    limit = os.environ.get('TRINKET_CI_WAIT_SECONDS')
+    if limit is None and status['status'] == 'in_progress':
+        return False
+    return time.monotonic() - start >= int(limit or '1800')
+
+
 def wait_for_beta_ci(commit, cache=None):
     repository = github_repository()
     branch = origin_default_branch()
-    deadline = time.monotonic() + int(os.environ.get('TRINKET_CI_WAIT_SECONDS', '1800'))
+    start = time.monotonic()
     while True:
         status = beta_ci_status(repository, commit, branch)
         fallback.consider(REUSE.api, repository, commit, status)
@@ -177,7 +185,7 @@ def wait_for_beta_ci(commit, cache=None):
             label = 'Standard CI passed, screenshot assessment failed' if status.get('standard_passed') else 'Green CI'
             print(f'{label}: https://github.com/{repository}/actions/runs/{status["run_id"]}', flush=True)
             return status
-        if time.monotonic() >= deadline:
+        if ci_wait_expired(start, status):
             raise ValueError('Exact-commit CI is not green yet; resume this retained deployment after CI completes.')
         print(f'Waiting for exact-commit CI ({status["status"]}); signed artifacts remain retained.', flush=True)
         time.sleep(30)
@@ -255,7 +263,7 @@ def hosted_release_status(repository, commit, branch):
 def wait_for_release_ci(commit):
     repository = github_repository()
     branch = origin_default_branch()
-    deadline = time.monotonic() + int(os.environ.get('TRINKET_CI_WAIT_SECONDS', '3600'))
+    start = time.monotonic()
     dispatched = False
     while True:
         status = hosted_release_status(repository, commit, branch)
@@ -277,7 +285,7 @@ def wait_for_release_ci(commit):
                 raise ValueError(f'Hosted release verification {status["run_id"]} failed: {status.get("conclusion")}')
             print(f'Qualified hosted journeys: https://github.com/{repository}/actions/runs/{status["run_id"]}', flush=True)
             return status
-        if time.monotonic() >= deadline:
+        if ci_wait_expired(start, status):
             raise ValueError('Hosted release verification is pending; resume this retained deployment after it completes.')
         print(f'Waiting for hosted release journeys ({status["status"]}); no local simulator is required.', flush=True)
         time.sleep(30)
