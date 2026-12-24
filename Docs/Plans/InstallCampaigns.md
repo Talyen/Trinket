@@ -16,6 +16,43 @@ and verify the actual handoff. Never infer device behavior from the CTA.
 
 ## Google
 
+### Next decision after the December 24 link
+
+- [Google allows 24–48 hours](https://support.google.com/google-ads/answer/16559211?hl=en)
+  for new links and key events to propagate. On the next requested review
+  after the afternoon of Dec 26 Pacific, rerun the preview and check both
+  conversion pickers. Confirm Ads Admin and Analytics Editor access.
+  [DebugView](https://firebase.google.com/docs/analytics/debugview) proves
+  receipt. Google does not promise that a debug event unlocks bidding.
+- If the iOS first open appears, select it once under Download. Check
+  bidding eligibility, campaign-specific goals and the missing-action
+  warning. Recheck dates before enabling anything. The original G8
+  window ends before the full propagation period. One $25 pilot can
+  test delivery. Avoid splitting it or treating its CPI as stable.
+  [Google’s 50× daily guidance](https://support.google.com/google-ads/answer/6167156?hl=en)
+  is for target CPI planning, not a minimum for G8’s untargeted bid.
+- If absent, check normal Analytics reports and developer filters before
+  considering a consent-reviewed, non-debug pilot on a real device.
+  Never manufacture first opens. [Reinstalls also count](https://support.google.com/analytics/answer/9234069?hl=en).
+  Keep player builds unchanged pending review of processing, disclosures
+  and regional consent requirements.
+- Separate experiment, independent of import eligibility. Google’s
+  [capability matrix](https://firebase.google.com/docs/tutorials/ads-ios-on-device-measurement)
+  supports Analytics Core plus GoogleAdsOnDeviceConversion for event
+  data without IDFA, email or phone. The earlier build omitted this
+  framework. Its ad-storage warning concerned first-party data. Neither
+  result proves how event data behaves under the same restrictions.
+  In an isolated US simulator check, keep ad storage, ad user data and
+  personalization denied. [Verify linking and the event-data signal](https://firebase.google.com/docs/tutorials/ads-ios-on-device-measurement-event-data/step-2)
+  via I-ACS023278 and presence of _psmvalue_gads. Never record its
+  value. Review transmitted fields before considering any rollout.
+  [Google excludes the EEA, UK and Switzerland](https://support.google.com/google-ads/answer/12119136).
+- Keep the existing Apple writer. Google supports [manual SKAN setup](https://support.google.com/google-ads/answer/10384955?hl=en).
+  Keep [modeled conversions](https://support.google.com/google-ads/answer/12442973)
+  separate from Apple downloads and SKAN. Never sum these sources.
+
+### Setup and diagnostic evidence
+
 The web form requires a download conversion action. The
 [Google Ads API](https://developers.google.com/google-ads/api/docs/app-campaigns/create-campaign)
 allows the advertiser to omit the explicit action for install volume.
@@ -81,6 +118,15 @@ That does not guarantee a usable default goal or iOS delivery. Google
   automatic events, identifiers, regional consent and disclosures.
 
 ## TikTok
+
+Keep T5 on the app destination. [Landing Page View](https://ads.tiktok.com/resources/help/article/landing-page-view?redirected=2)
+measures websites or Instant Pages. It cannot confirm App Store arrival.
+Where a campaign token survives the native handoff, use it to compare
+spend with Apple first downloads. Otherwise compare iPhone US TikTok
+referrals and sheet views over non-overlapping windows, labeled directional.
+[Apple’s dashboard](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links)
+requires five distinct first downloaders for a campaign and a minimum
+of five per displayed metric. Missing rows are unknown, not zero.
 
 Rechecked Dec 24. The setup dialog offered only TikTok SDK and a mobile
 measurement partner. No Events API option appeared. The account reported
