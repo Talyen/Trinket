@@ -12,12 +12,47 @@ expires: 2027-01-20
 **December 24, 2026 UTC.** App Store Connect API checks verified all five
 trailer pages approved, including Short Trailer. All nine original screenshot
 pages and six caption pages still await review. Safari verification completed.
-Neither paid test has launched.
+S1 and V1 remain on hold. V2 and V3 are scheduled separately.
 The four older approved pages have different assets or copy.
 No substitution. Recheck every six hours through December 30 at 4:30 pm
 Pacific on the launch Mac. Update this plan when review, delivery or results
 change. Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow)
 and [verification policy](../Platform/Verification.md).
+
+## Trailer comparisons
+
+On December 24 Pacific, Google showed **Scheduled** for
+`Trinket CPP V2 and V3 | iPhone trailers | Dec 26-27`. The four Demand Gen
+campaigns showed Enabled and Pending, December 26–27, 2026. Each receives
+25% of experiment traffic and has a $12.50 lifetime budget. Read the results
+as two $25 comparisons. Do not rank across pairs or count this as a test
+against screenshots.
+
+| Campaign prefix | iPhone preview | Saved token |
+| --- | --- | --- |
+| Trinket V2 A Short | Short Trailer | tr-v2-short |
+| Trinket V2 B Feature | Feature Reel | tr-v2-feature |
+| Trinket V3 A Countess | Blood Countess | tr-v3-countess |
+| Trinket V3 B Treant | Blight Treant | tr-v3-treant |
+
+Copied G6, Ad group 1, with the same audience, inventory, bids, branding,
+copy and enhancements. Removed tablets from the iOS 18+ template before
+copying it. Checked that only Illustrated logo was enabled in each arm,
+the video ad was paused and all four saved direct App Store URLs matched
+their intended pages. Google flagged no detected difference and pending ad
+reviews. Only the destination varies for the viewer. Average CPC is Google's
+diagnostic. Rank with the Apple outcomes below.
+
+- [ ] December 25 and before first spend, check all four image approvals,
+  US English phone settings, working destinations on iPhone and matching
+  start times. A physical handoff is still unverified. Hold matched traffic
+  on a failed check. Inspect actual spend split and first delivery on Dec 26.
+- [ ] Close on Dec 27 Pacific. Include the Dec 28 UTC spillover and label
+  partial dates. Do not apportion Pacific spend to UTC days without hourly
+  exports. Check Apple revisions and [cohorts](PurchaseFunnel.md) separately.
+- [ ] Compare Wizard and Frost Whelp against a supported finalist next.
+  If no winner emerges, use Short Trailer as a predeclared benchmark.
+  Keep the existing default-page preview test independent.
 
 ## First round
 
@@ -77,12 +112,16 @@ daily budgets or raise an existing campaign to fund these tests.
 ## Results
 
 Use matching UTC windows. Replace pending fields with observed values at
-first delivery, close, and days 7 and 30 after the last included download.
+first delivery, close, and days 7, 14 and 30 after the last included download.
 Keep raw exports, campaign IDs, account details and receipts private.
 Dashes mean no observation yet. Mark Apple suppression as unknown.
 
 | Arm | Window UTC | Spend USD | Impressions | Clicks | Unique page visitors | First downloads | Unlocks | Net USD |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| V2 A | Scheduled | 0 | 0 | 0 | - | - | - | - |
+| V2 B | Scheduled | 0 | 0 | 0 | - | - | - | - |
+| V3 A | Scheduled | 0 | 0 | 0 | - | - | - | - |
+| V3 B | Scheduled | 0 | 0 | 0 | - | - | - | - |
 | S1 A | Unlaunched | 0 | 0 | 0 | - | - | - | - |
 | S1 B | Unlaunched | 0 | 0 | 0 | - | - | - | - |
 | V1 A | Unlaunched | 0 | 0 | 0 | - | - | - | - |
@@ -94,7 +133,7 @@ spend per first download. Reconcile page and token counts without adding
 them. Flag missing attribution, repeated visits and non-test traffic. Compare
 uncertainty and sample size before naming a winner. Google click-through
 rate measures the ad before the visitor sees the page. Apply the
-[net proceeds rule](LaunchAds.md#repeat-or-stop) before scaling.
+[efficiency review](LaunchAds.md#repeat-or-stop) before scaling.
 
 **Separate baseline.** On December 23 the existing randomized preview test
 showed 485 unique impressions and 1.28% conversion with video versus 465

@@ -26,7 +26,9 @@ settings, attribution and results. Keep platform experiments separate.
 
 Review each creative within its audience after $20–50. Give sparse variants
 a separate turn if pooled delivery starves them. Keep platforms in rotation.
-Use click cost only to screen creative. Scale on acquisition and net proceeds.
+Optimize for inexpensive qualified exposure, first downloads and paid unlocks.
+Losses are acceptable. Track proceeds for context. Use the [daily rotation](#repeat-or-stop)
+and [purchase funnel](PurchaseFunnel.md) to decide what to repeat.
 Record spend before each change and separate prepaid balance from media cost.
 
 | Scope | Evidence and follow-up |
@@ -34,11 +36,19 @@ Record spend before each change and separate prepaid balance from media cost.
 | TikTok through Dec 23 Pacific | $140 for 1,686 destination clicks. Paused Broad 90s ($25.15/74 vs 32s $4/112) and Tabletop Blood Countess ($29.57/214 vs Wizard $9.10/143). Kept Tabletop Treant ($20.76/242). |
 | TikTok Dec 24 late morning Pacific | $145.27/1,861 destination clicks since Nov 26. One $25 top-up earlier, $19.70 cash observed in Billing. Tabletop ended, Gaming paused. Rotated out Broad Wizard ($30.18/507) after comparing Broad 32s ($7.59/257). Verified paused after reload. Initially kept 32s, Staff and Companion active. T5 supersedes this decision. The openings had only 9 and 8 impressions. Check delivery separately before replenishing. |
 | Apple Ads month to Dec 24 UTC | Before rotation, $34.38/26 taps and zero reported installs. Paused US Product Pages ($20.46/16). Kept A16 broad ($8.24/7), Search Tab ($3.98/2), Card RPG ($1.70/1). A15 showed twice without a tap. Recheck A12–14 after Dec 25. |
-| A17 replacement | Verified running in Canada on Product Pages, similar categories, all eligible users. $1 max CPT, $4.15 daily average Dec 24 to Dec 29 midnight Pacific. [Scheduled cap](https://ads.apple.com/app-store/help/bids-and-budget/0016-manage-budgets) under $25. Compare installs and actual tap cost. Country and bid both changed. Exclude from S1/V1. |
-| Google Dec 1–24 | $86.30/832 clicks including paused G1. G6 $25.75/366, G2 $18.33/246, G4 $18.30/152, G7 $3.41/19. G3 no delivery and G5 pending. G6 leads tagged YouTube arrivals. Review again by $40 and before $50 given its existing $265 total. No increase on click evidence. |
-| Reddit Dec 1–23 plus Dec 24 partial | R4 $18.96/40 clicks, R3 $17.18/30, R6 $13.25/20, R5 $14.50/18. Keep running. Review R4 first at $20 and compare R5 to R3. R7 and R8 have no active groups. |
-| Meta through Dec 24 | Active Gameplay $12.78/823 impressions, Price $7.58/437. No install counts shown. Keep both $50 lifetime limits pending the first review. |
+| A17 replacement | Verified running in Canada on Product Pages, similar categories, all eligible users. $1 max CPT, $4.15 daily average Dec 24 to Dec 29 midnight Pacific. [Scheduled cap](https://ads.apple.com/app-store/help/bids-and-budget/0016-manage-budgets) under $25. Compare installs and actual tap cost. Country and bid both changed. First read after rotation gave $0.53 for one tap from 19 impressions and no reported installs. Exclude from US tests. |
+| Google Dec 1–24 | $87.96/868 clicks including paused G1. G6 $26.92/393, G2 $18.43/251, G4 $18.69/156, G7 $3.41/19. G3 no delivery and G5 pending. G6 leads tagged YouTube arrivals. Review again by $40 and before $50 given its existing $265 total. No increase on click evidence. |
+| Reddit Dec 1–23 plus Dec 24 partial | R4 $19.25/41 clicks, R3 $17.55/31, R6 $13.25/20, R5 $14.50/18. Keep running. Review R4 first at $20 and compare R5 to R3. R7 and R8 have no active groups. |
+| Meta through Dec 24 | Active Gameplay $13.21/847 impressions, Price $7.78/457. No install counts shown. Keep both $50 lifetime limits pending the first review. |
 | Sales and Trends Pacific | Dec 23 first app units 25 worldwide, 17 US. Four paid US unlocks, $19.96 gross and $14 proceeds. Dec 22 had 24, 16 and three respectively. Keep UTC Analytics and preorders separate. |
+
+Afternoon Pacific check. T5 was active with zero impressions and no spend.
+Keep the existing balance isolated to T5. Check schedule, review, available
+balance and delivery before expiry. No new payment. A12–14 are scheduled for Dec 25. A15 had two. A16 had 329. G3 has no evidence to judge at expiry.
+Check Discover inventory and eligibility before retrying. G6 costs 6.85 cents
+per click versus G2 at 7.34 and G4 at 11.98. Keep G6 through the next review.
+No new performance pauses this pass. The two [trailer comparisons](StoreConversion.md#trailer-comparisons)
+are separate from source G6. Check the four approvals together before Dec 26.
 
 ### Native store destinations
 
@@ -54,7 +64,7 @@ December 24 Pacific routing audit:
 
 - TikTok Audience tests paused at $145.50 cumulative. All old website ads
   stay off. Traffic20261224120313 / T5 US Adults iOS App Store submitted,
-  under review. $25 lifetime, Dec 24 12:03 to Dec 25 12:03 Pacific.
+  initially under review, later active. $25 lifetime, Dec 24 12:03 to Dec 25 12:03 Pacific.
   US 18+, TikTok only, 32s Short, app traffic optimized for clicks,
   Apple App Store, deep link off, enhancements off. Verified the saved
   AI art disclosure in the caption. Select the asset disclosure on future
@@ -90,7 +100,7 @@ Before rollout, check production eligibility, privacy disclosures, the
 mapping and a signed-ad test on device. Record the first shipping build and date. Keep older traffic out of the
 comparison. Use the 32s clip and a single audience for the
 first eligible install campaign. Compare first downloads per dollar and
-mature net proceeds against historical cohorts before scaling. Record changes
+cost per reported paid unlock against comparable cohorts before scaling. Record changes
 in destination and bidding together. Never attribute the difference to one alone.
 
 ### 1.2.3 measurement without prompts
@@ -127,7 +137,7 @@ for edits and `Measurement.md` for campaign tokens and conversion limits.
 Refresh the dashboards before using these observations. For acquisition,
 compare cost per first-time download. When downloads are unavailable, report
 destination clicks and cost per click separately. Impressions measure delivery.
-Use mature net proceeds for the repeat decision below.
+Compare the deepest reliable outcome using the repeat decision below.
 
 | Channel | What to check next |
 | --- | --- |
@@ -235,7 +245,7 @@ Preserve separate paid and organic links.
   Game item, page title or campaign, app download date, territory, pre-order
   flag, refunds, and estimated net proceeds. Distinguish pre-order fulfillment
   from new paid acquisition. Use App Store Connect proceeds and the
-  platform's actual media spend for break-even. Log any promotional
+  platform's actual media spend for cash reporting. Log any promotional
   credit separately so a repeat can be evaluated at normal cost.
   Keep Apple Ads tap-through, view-through,
   new downloads and redownloads distinct. Treat direct installs without a
@@ -258,45 +268,41 @@ using the comparable no-spend periods described below.
 
 ## Repeat or stop
 
-- [ ] **Agents · measure and decide.** Record search terms, spend, taps, and
-  tap-through first-time downloads in Apple Ads. Use the dedicated custom
-  page and download dates in App Store Connect to measure Full Game net
-  proceeds for the paid cohort. Record the first delivery check, then read
-  early results at days 7 and 14. Apple Ads can credit a download up to 30
-  days after the ad tap. Define the included acquisition window for each
-  readout and record any late downloads separately until mature. Make the
-  repeat decision after the last included download has had 30 days to convert
-  and reporting has caught up. Hold further spend if reporting gaps,
-  suppression, or mixed traffic prevent a reliable comparison.
-  [Apple Ads reporting](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) ·
-  [App Store Purchases report](https://developer.apple.com/documentation/analytics-reports/app-store-purchase)
-- [ ] **Owner · repeat or stop.** Break-even is **$1.00 in Full Game net
-  proceeds per $1 of ad spend**. Use mature cohorts and exclude free codes.
-  A result at or above break-even qualifies for a repeat. If the margin is
-  narrow or the measurable sample is small, consider an approved repeat to
-  check whether it holds. Stop a setup with a measurable loss. If the
-  repeat covers spend and U.S. proceeds rise against comparable no-ad periods,
-  consider a phased increase with explicit owner approval. Note any featuring, coverage, or sale
-  that overlaps the comparison. If the impact cannot be isolated, hold the
-  reserve.
+Review daily at 10 am Pacific. Log the date, time zone, observed spend,
+impressions, destination clicks, store arrivals, first downloads, paid units,
+proceeds, changes and next review for each active test. Preserve old results.
+Separate credits, cash charges and balance from gross media spend.
 
-Record gross media spend, credit actually applied, and cash charged,
-including fees and taxes where relevant. Use **net Full Game proceeds
-minus cash charged** for the cash result. Use **net Full Game proceeds
-divided by gross media spend** for the repeat decision. If a credit covers
-the full charge, report the cash result in dollars. Record any pending
-credit separately until it posts.
+1. Compare like audiences, dates and surfaces. Divide gross spend by each
+   observed outcome separately. Prefer paid unlocks once mature and attributable,
+   then first downloads, then verified store visits. Use CPC to screen ads.
+   Missing, delayed or suppressed conversions stay unknown. Do not allocate
+   app-wide sales to a network or treat raw clicks as arrivals.
+2. At $20–50 per independent test, retain efficient performers even at a loss.
+   Pause clear laggards individually and replace on the same platform, changing
+   one audience or creative variable. Give starved variants a separate turn.
+   Preserve randomized comparisons through close. Never force an arm to $20.
+   Check eligibility and delivery before funding more. Keep all platforms in
+   rotation. Use at most $25 total per new experiment across its arms, with
+   no aggregate experiment count limit. No top-ups or uncapped daily spend.
+3. Review the [Apple cohorts](../../Attribution/README.md#daily-cohort-check)
+   at 7, 14 and 30 days. Keep late downloads separate. Apple Ads may credit
+   a download up to 30 days after a tap. Refresh after reporting catches up.
+   Repeat promising tests within caps. Require comparable downstream evidence
+   before increasing funding. Do not scale on partial days or CPC alone.
+4. Monitor US search and browse impressions, unique page visitors and first
+   downloads against comparable weekdays before and after each flight. Log
+   referrals, rankings where available, ratings, releases, press, featuring
+   and holidays. Apple Ads overlaps store discovery. Keep attributed results
+   separate. Treat organic lift as a hypothesis until a comparable holdout
+   or staggered rollout supports it.
 
-Estimate break-even cost per download from observed unlock rate times net
-proceeds per unlock. Multiply by tap-to-first-download rate for the tap
-ceiling. Exclude owner purchases, codes and refunds. Track credit eligibility separately
-from campaign profitability.
+[Apple Ads reporting](https://ads.apple.com/app-store/help/reporting/0023-reporting-options-and-definitions) ·
+[App Store Purchases report](https://developer.apple.com/documentation/analytics-reports/app-store-purchase)
 
 ### Solo developer measurement
 
-Use Apple exports first. In the private December 24 reporting directory run
-`python3 acquisition.py` after refreshing the exports. Check `acquisition.md`
-and `acquisition-US.csv`. Keep campaign-only visits separate from named
+Use Apple exports first. Refresh [local exports](../../Attribution/README.md) daily. Keep campaign-only visits separate from named
 referrers. Compare detailed and standard figures without adding them.
 
 December 24 signup check. [Singular](https://app.singular.net/react/freesignup/)
@@ -319,5 +325,4 @@ accepts app events from Firebase or a partner.
 Estimate additional sales before scaling by cross-checking comparable
 no-spend weekdays, keeping major creative or listing changes out of the
 window, and logging simultaneous press, featuring, and release effects.
-Record ratings and reviews as separate outcomes. Use the same **$1 in net
-Full Game proceeds per $1 spent** threshold across platforms.
+Record ratings and reviews as separate outcomes.

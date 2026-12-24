@@ -62,3 +62,22 @@ represent attributed downloads. Later windows do not represent new installs.
 Conversion hints are outside Apple's signature. Never total hints across
 windows as unique purchases, join people across reports, infer sale dates
 from receipt dates or add postbacks to App Store Connect results.
+
+## Daily cohort check
+
+Use the last reviewed UTC event date common to purchase and download exports.
+Keep the rolling directories. One refresh alone cannot cover 30 days.
+
+```sh
+python3 -B Attribution/cohorts.py ~/.local/share/trinket/launch-reporting/apple-* \
+  --through 2026-12-23 > "$EXPORTS/cohorts.csv"
+```
+
+Replace the sample cutoff each run. The standard report groups by source and
+download day, excluding flagged preorders. It counts the download date as
+day one. The 7, 14 and 30 day rows overlap. Never sum them. Identical processing
+segments count once. Resolve conflicting exports before comparing results.
+Check the archive for missing days and later revisions. Elapsed describes
+calendar age only. Unknown means no matching observation. Purchase units
+can include adjustments and are neither unique payers nor linked to individual
+first downloads. Inspect detailed exports separately for campaign evidence.
