@@ -402,8 +402,11 @@ def local_release(client, identity):
     targets = [case for case in targets if '/' not in case or case.split('/')[0] not in classes]
     if any(f'ui:{name}' not in proof.completed for name in smoke + targets):
         fallback.execute(['./Scripts/build-for-testing.sh', '--reuse', '--app-only'], check=True)
-        proof.ui_batch('smoke', smoke)
-        proof.ui_batch('ui', targets)
+        # A cold local simulator can consume the five-minute lease before
+        # a full plan returns its xcresult. Checkpoint each selector instead.
+        for mode, selectors in (('smoke', smoke), ('ui', targets)):
+            for selector in selectors:
+                proof.ui_batch(mode, [selector])
     validate_release_receipt(json.loads(state.read_text()), local)
     check_hosted()
     print(f'Local release checks passed for {commit}. Evidence: {state}', flush=True)
