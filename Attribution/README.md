@@ -1,0 +1,64 @@
+# Apple acquisition reporting for 1.2.3
+
+## Default path without hosting
+
+Run from the checkout. The first command uses the existing local TestFlight
+API key and sales vendor number for read-only requests. It downloads the last
+seven completed sales dates and eight recent Analytics processing dates into a
+new private directory outside Git. The other commands work offline. No npm
+install is needed for this workflow. To reuse earlier exports, set EXPORTS to
+that directory instead.
+
+```sh
+EXPORTS=$(node Attribution/fetch.mjs) || exit 1
+python3 Attribution/apple.py "$EXPORTS" --country US --scope detailed > "$EXPORTS/detailed.csv"
+python3 Attribution/apple.py "$EXPORTS" --country US --scope standard > "$EXPORTS/standard.csv"
+python3 Attribution/apple.py "$EXPORTS" --sales > "$EXPORTS/sales.csv"
+```
+
+The export helper names daily segments `number-YYYY-MM-DD-part.tsv` by
+processing date, starting at part 0. Include every segment. First downloads
+use 3/4, purchases 12/13 and page views 14/15 (standard/detailed).
+The latest revision for each event date replaces earlier revisions.
+Do not add the scopes. Repeated views, suppressed cells, daily noise
+and 24-hour campaign windows prevent a click-to-install reconciliation.
+A blank campaign remains unassigned. Use the purchase cohort column to
+distinguish download day from transaction day. Headers for missing reports
+do not imply zero sales. Keep sales files (`salesYYYY-MM-DD.tsv` or `salesDD`)
+and results outside Git. The separate Pacific sales ledger includes
+refund adjustments and uses per-unit proceeds, not retail price.
+
+## Optional signed reports, disconnected
+
+No domain, production deployment or receiver key is configured. No network
+SDK is needed for the Apple conversion updates already in the game.
+The local handler is for future use on a commercial-capable host only.
+
+```sh
+cd Attribution
+npm ci --ignore-scripts
+npm test
+```
+
+The Node handler in `server.mjs` expects raw POST streams at both exact
+paths in `receiver.mjs`. A future Vercel deployment requires a dedicated
+private Blob store, no request body logging and direct function routes.
+[Rewrites](https://vercel.com/docs/routing/rewrites) cannot target
+reserved well-known paths as incoming aliases. Test both trailing-slash
+URLs over public HTTPS without redirects or login. Verify Apple's domain
+normalization, host log retention, deletion policy and disclosures before
+activation. Never use the GitHub Pages domain for POST requests.
+Only then set [AttributionCopyEndpoint](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app)
+and [NSAdvertisingAttributionReportEndpoint](https://developer.apple.com/documentation/bundleresources/information-property-list/nsadvertisingattributionreportendpoint)
+to the validated HTTPS origin in project.yml and regenerate.
+
+Only production signatures, winning attributions and Trinket downloads
+or redownloads are eligible. Supports AdAttributionKit and SKAN 3/4.
+Private records use the report ID digest as a retry key. No full payload,
+user profile, IP field or advertising ID is stored by this handler.
+Run `npm run report` with the dedicated store credential supplied privately
+through the environment. No public read endpoint exists. First reports
+represent attributed downloads. Later windows do not represent new installs.
+Conversion hints are outside Apple's signature. Never total hints across
+windows as unique purchases, join people across reports, infer sale dates
+from receipt dates or add postbacks to App Store Connect results.

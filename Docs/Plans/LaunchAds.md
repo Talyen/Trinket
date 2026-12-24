@@ -93,20 +93,30 @@ first eligible install campaign. Compare first downloads per dollar and
 mature net proceeds against historical cohorts before scaling. Record changes
 in destination and bidding together. Never attribute the difference to one alone.
 
-TikTok rejected Trinket as unverified in the dedicated iOS campaign picker.
+### 1.2.3 measurement without prompts
+
+Use the [local Apple reports](../../Attribution/README.md) with fresh
+exports. No new hosting, identifier collection, tracking or analytics prompt.
+Signed postback copies are optional and disconnected. Use Apple's
+[campaign tokens](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links)
+where supported, including on native sheets. Dashboard metrics may be
+suppressed below five. Review new data after at least 24 hours.
+Do not substitute a web destination to recover attribution.
+
+TikTok rejected Trinket as unverified for dedicated iOS delivery.
 [Verification](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en)
-requires a partner integration or real SDK or server events. The
-[Events API helper](https://business-api.tiktok.com/payload_helper/) requests
-customer information. No documented Apple-only verification path was found.
-Keep the existing privacy boundary. Do not forward player events, simulate
-installs or replay Apple aggregates as individual events.
+requires an eligible integration. Both app API generations require
+allowlisting. The app-specific 2.0 schema does not mark customer fields
+mandatory. SDK 1.7.2 attaches a persistent UUID and vendor ID even to
+manual events. Disabling uploads defeats verification. Do not forward
+player events or replay Apple aggregates.
 
 | Platform | Action and current constraint |
 | --- | --- |
 | [Apple Ads](https://ads.apple.com/app-store/best-practices/maximize-conversions) | Existing Maximize Conversions tests target downloads. Inspect first downloads and redownloads separately. Promote converting queries to exact and exclude those exact terms from discovery. Compare paid-page proceeds manually. |
 | [TikTok](https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk) | Pending app verification, no events. Direct SDK verification requires real events. SKAN value 1 to Purchase accepted as a draft. Discarded because applying warns of a 72-hour pause. Schedule away from live tests. Do not use default zero dollar bounds for ROAS. |
-| [Google](https://support.google.com/google-ads/answer/13286653?hl=en) | Only YouTube actions visible. Use Firebase first_open and one verified purchase action after privacy review. Map fine values through Analytics or the Ads API. Mapping alone cannot create biddable actions. Check [budget guidance](https://support.google.com/google-ads/answer/6167156?hl=en) before splitting pilots. |
-| [Meta](https://developers.facebook.com/docs/app-ads/measuring/measuring-installs-and-in-app-conversions/) | Trinket passed the iOS 14+ eligibility check. Its inactive dataset has never received events. Custom SKAN setup blocks mapping until events arrive. Review direct App Events SDK or Conversions API, validate activation and one purchase without duplicate auto-logging. Keep Price and Gameplay separate. |
+| [Google](https://support.google.com/google-ads/answer/13286653?hl=en) | Only YouTube actions visible. Keep Firebase off. The standalone [on-device library](https://developers.google.com/app-conversion-tracking/api/integrated-conversion-measurement) still requires an event pipeline. Check the [SKAN report](https://support.google.com/google-ads/answer/14892597) only for eligible App campaigns. Separate modeled from observed values. Map fine values through Analytics or the Ads API. Mapping alone cannot create biddable actions. Check [budget guidance](https://support.google.com/google-ads/answer/6167156?hl=en) before splitting pilots. |
+| [Meta](https://developers.facebook.com/docs/app-ads/measuring/measuring-installs-and-in-app-conversions/) | Trinket passed the iOS 14+ eligibility check. Its inactive dataset has never received events. Custom SKAN setup blocks mapping until events arrive. Keep direct event uploads off. Check Apple-attributed installs separately from modeled results. Keep Price and Gameplay separate. |
 | [Reddit](https://business.reddithelp.com/articles/Knowledge/app-install-ads) | Native app optimization requires a partner. Use separate feed and conversation tokens and manual allocation by Apple outcomes. |
 
 ## December 23 delivery checks

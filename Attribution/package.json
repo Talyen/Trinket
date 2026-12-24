@@ -1,0 +1,12 @@
+{
+  "name": "trinket-attribution",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "report": "node report.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1"
+  }
+}
