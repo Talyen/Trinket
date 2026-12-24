@@ -74,7 +74,7 @@ def execute(command, **options):
     environment = dict(options.pop('env', os.environ))
     for key in ('TRINKET_DEPLOY_BASE_COMMIT', 'TRINKET_DEPLOY_FEEDBACK_BASE_COMMIT',
                 'TRINKET_RELEASE_FALLBACK', 'TRINKET_DEPLOY_VERIFICATION_STATE',
-                'RUBYOPT', 'RUBYLIB', 'GEM_HOME', 'GEM_PATH', 'BUNDLE_GEMFILE', 'BUNDLE_PATH',
+                'RUBYOPT', 'RUBYLIB', 'GEM_HOME', 'GEM_PATH', 'BUNDLE_GEMFILE', 'BUNDLE_PATH', 'BUNDLER_SETUP',
                 'TRINKET_DEPLOY_CACHE_ROOT', 'TRINKET_TESTFLIGHT_STATE_ROOT'):
         environment.pop(key, None)
     return subprocess.run([sys.executable, helper, '--owner', owner, '--wait', '900', '--timeout', '300',

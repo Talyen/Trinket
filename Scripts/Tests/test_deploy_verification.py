@@ -33,6 +33,13 @@ class DeployVerificationTests(unittest.TestCase):
         message = DEPLOY.fallback.RETRY.ALLOCATION_ERROR
         self.assertEqual(DEPLOY.fallback.allocation([ended], lambda _: [dict(message=message)], now), 12)
 
+    def test_local_verification_does_not_inherit_the_upload_bundle(self):
+        env = dict(BUNDLER_SETUP='bundler/setup.rb', BUNDLE_PATH='upload', RUBYOPT='-rbundler/setup',
+                   TRINKET_DEPLOY_EXPECTED_CASES='["Purchase/testUnlock"]')
+        with patch.object(DEPLOY.fallback.subprocess, 'run') as run:
+            DEPLOY.fallback.execute(['./Scripts/test.sh', 'smoke'], env=env, check=True)
+        self.assertEqual(run.call_args.kwargs['env'], {'TRINKET_DEPLOY_EXPECTED_CASES': env['TRINKET_DEPLOY_EXPECTED_CASES']})
+
     def content_fixture(self, root):
         for path, text in {
             'Scripts/config/ui-tests.tsv': 'Smoke|SHOP|ShopTests\nFullUI||AudioTests\n',
