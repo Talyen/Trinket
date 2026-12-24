@@ -189,7 +189,7 @@ tests; known game/save/purchase defects still need resolution.
 
 For standard TestFlight deployments, the December 24 allocation policy permits
 focused local verification after a required GitHub Mac job goes unassigned
-for ten minutes. Each local phase or UI selector gets up to 15 minutes.
+for ten minutes. Each local phase or UI batch gets up to 15 minutes.
 Hosted jobs in progress use GitHub's own deadline. The deployment stops waiting
 after 30 minutes if still missing or queued. Set `TRINKET_CI_WAIT_SECONDS` to
 bound the whole wait for each workflow explicitly. A cancelled job requires GitHub's explicit allocation error.
@@ -322,8 +322,9 @@ Resume keeps passed phases only while their source and build identity remain
 compatible; missing products are rebuilt. See the linked
 [checkpoint contract](VerificationInternals.md#testflight-evidence-and-reuse).
 New beta receipts record their verification mode and source baseline. Legacy
-receipts retain their original FullUI requirement. After qualified hosted UI passes, signed
-archive/export runs while standard hosted CI finishes; upload waits for CI and Smoke.
+receipts retain their original FullUI requirement. After input preparation, beta archive and export
+run alongside focused verification. Both use the same generated inputs and
+separate build directories. Upload waits for the signed export and all required checks.
 An interrupted CI wait retains the signed IPA and focused results for resume.
 Release archives use a retained DerivedData cache keyed by checkout and Xcode.
 The process-local `IDEBuildLocationStyle=Unique` override keeps the complete Xcode

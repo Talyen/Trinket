@@ -193,8 +193,8 @@ begin
     full = factory.call(full_ui: true)
     full.execute
     assert(full.receipt['verification_mode'] == 'ui')
-    assert(full.commands.map(&:first) == ['verification', 'build'])
-    assert(full.commands.first.last == ['./Scripts/test-deploy.sh', '--mode', 'beta', '--require-full-ui'])
+    assert(full.commands.map(&:first) == ['preparation', 'verification', 'build'])
+    assert(full.commands[1].last == ['./Scripts/test-deploy.sh', '--mode', 'beta', '--require-full-ui'])
   end
 
   Dir.mktmpdir do |root|
@@ -217,10 +217,14 @@ begin
   end
 
   fixture do |deploy, portal|
-    deploy.fail_gate = true
+    deploy.define_singleton_method(:command) do |label, *args|
+      raise TrinketTestFlight::Failure, 'gate failed' if label == 'verification'
+      super(label, *args)
+    end
     rejects('gate failed') { deploy.execute }
     assert(portal.calls.empty?)
     assert(!deploy.receipt['verified'])
+    assert(deploy.receipt['stage'] == 'exported', 'a failed check should retain the concurrent export')
   end
 
   fixture do |deploy, portal, factory|

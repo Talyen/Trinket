@@ -234,16 +234,22 @@ module TrinketTestFlight
         'TRINKET_DEPLOY_CACHE_ROOT' => File.join(@state_root, 'verification-cache') }
       mode = @receipt.fetch('verification_mode', 'ui') # Legacy receipts keep their original gate.
       raise Failure, 'Unsupported verification mode in receipt.' unless %w[beta ui].include?(mode)
+      prepare_inputs unless @receipt['stage'] == 'exported' && @receipt['focused_verified']
       unless @receipt['verified']
         if mode == 'beta'
-          unless @receipt['focused_verified']
-            command('verification', verification_env, './Scripts/test-deploy.sh', '--mode', 'beta', '--focused-only')
-            @receipt['focused_verified'] = true
-            save
-          end
-          # Archive while hosted CI finishes; upload remains gated by green CI and Smoke.
           raise Failure, 'Source changed before archive.' unless clean_commit == @receipt['commit']
-          build unless @receipt['stage'] == 'exported'
+          # Only the archive worker writes the receipt until it joins. A failed
+          # verification can still leave a signed, resumable export, never an upload.
+          archive = Thread.new { build } unless @receipt['stage'] == 'exported'
+          begin
+            unless @receipt['focused_verified']
+              command('verification', verification_env, './Scripts/test-deploy.sh', '--mode', 'beta', '--focused-only')
+            end
+          ensure
+            archive&.value
+          end
+          @receipt['focused_verified'] = true
+          save
           command('verification-ci', verification_env, './Scripts/test-deploy.sh', '--mode', 'beta', '--ci-only')
         else
           command('verification', verification_env, './Scripts/test-deploy.sh', '--mode', 'beta', '--require-full-ui')
@@ -280,12 +286,15 @@ module TrinketTestFlight
       end
     end
 
-    def build
+    def prepare_inputs
       preparation = File.join(@root, '.DerivedData/release-preparation')
       command('preparation', { 'TRINKET_ISOLATE' => '1', 'SKIP_GENERATE' => nil,
         'DERIVED_DATA_PATH' => preparation, 'RESULTS_DIR' => File.join(preparation, 'TestResults'),
         'TRINKET_SIMULATOR_NAME' => 'Trinket Release Preparation' }, 'bash', '-ec',
         'source Scripts/run-env.sh; source Scripts/build-freshness.sh; trinket_run_env_init; prepare_generated_inputs "$RESULTS_DIR"')
+    end
+
+    def build
       artifacts = File.join(@run_dir, "artifacts-#{SecureRandom.hex(3)}")
       FileUtils.mkdir_p(artifacts)
       archive = File.join(artifacts, 'Trinket.xcarchive')
@@ -482,7 +491,7 @@ module TrinketTestFlight
     if modes.include?(:dry_run)
       puts "Would deploy #{settings['bundle_id']} version #{settings['version']} to internal TestFlight."
       puts "Cloud sync: #{options[:cloud] || settings['cloud_sync']}; build number: next above Apple/local reservations."
-      puts "Require clean checkout → API/signing preflight → #{options[:full_ui] ? 'full UI verification' : 'focused UI + green CI and Smoke'} → signed Release archive/export → upload → wait → internal group."
+      puts "Require clean checkout → API/signing preflight → #{options[:full_ui] ? 'full UI verification' : 'focused UI + green CI and Smoke'} and signed Release archive/export → upload → wait → internal group."
       puts 'No commit, tag, push, marketing-version bump, external distribution, or App Review submission.'
       return 0
     end
