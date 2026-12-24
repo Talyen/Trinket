@@ -45,7 +45,28 @@ That does not guarantee a usable default goal or iOS delivery. Google
   [Firebase](https://firebase.google.com/terms) and [Analytics](https://www.google.com/analytics/terms/us.html)
   terms. Spark still $0/month. Firebase confirmed Analytics enabled
   for Trinket! and the dashboard had no data. No SDK or player events.
-  No Ads link or first-open import configured in this step.
+  Subsequently linked the Trinket! iOS stream to Google Ads with both
+  audience import and app/web metrics off. Verified the linked status.
+  Firebase Events Config showed first_open permanently marked as a key
+  event with no stream data. Marked it [non-personalized](https://support.google.com/analytics/answer/9494752)
+  and verified its NPA label. Both Ads under Download and Analytics
+  under Advertising → Conversion management showed no importable events.
+  The preview now checks [hidden and enabled actions](https://developers.google.com/google-ads/api/docs/conversions/categories)
+  before the campaign dry run. At 3:46 pm Pacific it returned zero Firebase
+  iOS or GA4 actions. Import only the matching iOS first open once available.
+  Do not invent a replacement event or count a launch as an
+  attributed install. See the [development check](../../Attribution/README.md#google-first-open).
+- Dec 24 simulator evidence. Firebase 13.3.0 created an installation ID
+  even with all four consent settings denied. The first run also had
+  a simulator signing issue, so it cannot isolate storage effects.
+  On a clean, signed simulator with only analytics storage allowed,
+  DebugView confirmed one each of first_open, session_start and
+  user_engagement at 3:48 pm Pacific. Upload HTTP 204. No ATT request.
+  IDFA inaccessible. The SDK reported on-device measurement unavailable
+  with ad storage denied. This does not rule out aggregate reporting.
+  At 3:49 pm both Analytics and the Ads query still returned zero
+  importable actions. This test is developer traffic. No player build
+  changed. Recheck on demand after processing before planning a release.
 - Before any paid trial, verify the Apple app ID, US and English criteria,
   creative, policy review and billing limits. App campaigns use daily
   budgets. For a new test allow at most two Pacific calendar dates at
@@ -60,6 +81,14 @@ That does not guarantee a usable default goal or iOS delivery. Google
   automatic events, identifiers, regional consent and disclosures.
 
 ## TikTok
+
+Rechecked Dec 24. The setup dialog offered only TikTok SDK and a mobile
+measurement partner. No Events API option appeared. The account reported
+no events. The SDK’s [Limited Data Use flag](https://github.com/tiktok/tiktok-business-ios-sdk/blob/2a3a35560c2c0547f74869c58160946e29c0932c/TikTokBusinessSDK/Core/TikTokRequestHandler.m#L370-L393)
+adds a field to the event after the anonymous ID is included. It does
+not strip identifiers. TikTok [describes this feature](https://ads.tiktok.com/business/en-GB/blog/privacy-updates-improved-data-control-transparency-tools)
+for specific US state opt-outs. No verified global no-matching mode.
+
 
 Events Manager showed TikTok SDK as preferred connection, pending verification.
 TikTok [documents standalone SDK setup](https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk).

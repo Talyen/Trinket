@@ -24,3 +24,6 @@ PlaythroughReports/
 
 # Legacy unselected imports; selected masters are tracked in AssetSources/.
 /Raw Assets/
+
+# Optional Firebase diagnostic, generated locally only.
+/TrinketFirstOpen.xcodeproj/

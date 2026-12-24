@@ -98,3 +98,40 @@ Check the archive for missing days and later revisions. Elapsed describes
 calendar age only. Unknown means no matching observation. Purchase units
 can include adjustments and are neither unique payers nor linked to individual
 first downloads. Inspect detailed exports separately for campaign evidence.
+
+## Google first open
+
+Use the isolated diagnostic only for development. The ordinary project
+includes no Firebase dependency. The diagnostic project uses
+[FirebaseAnalyticsCore](https://firebase.google.com/docs/analytics/ios/configure-data-collection)
+without AdSupport, disables IDFV, screen reporting, proxying and Google’s
+SKAdNetwork registration. The [consent defaults](https://developers.google.com/tag-platform/security/guides/app-consent)
+allow analytics storage on the test simulator only. Ad storage, ad user
+data and personalization are denied. No custom events, developer-assigned
+user IDs or ATT request. Firebase creates installation identifiers and
+sends automatic events to the linked property. Never distribute this project.
+
+1. From the repo root, put the official Trinket Apple configuration in
+   ignored `Attribution/Local/GoogleService-Info.plist`. Check the bundle ID
+   matches `com.ryanmcintire.Trinket`. Never commit that file.
+2. Run the commands below with the pinned XcodeGen. Select the Trinket
+   scheme in TrinketFirstOpen.xcodeproj, Debug, on an isolated simulator.
+   Use normal simulator signing for keychain access. The scheme sets
+   `-FIRDebugEnabled` and `-FIRAnalyticsDebugEnabled`. Without the first
+   flag the delegate skips Firebase configuration. Use a fresh simulator
+   without player data. An update may not generate a first open.
+
+```sh
+./Scripts/generate.sh
+xcodegen generate -s Attribution/FirstOpen.yml -r . -p .
+```
+
+3. Inspect the SDK log and [DebugView](https://firebase.google.com/docs/analytics/debugview).
+   A local event does not prove upload, attribution or bidding. Exclude
+   developer activity from reports. Debug traffic can appear in exports.
+4. Before a player build, audit automatic data, regional requirements,
+   App Privacy and website disclosures. After genuine activity appears,
+   [import the iOS first_open event](https://support.google.com/google-ads/answer/16559211)
+   under Download once. Check G8's bidding warning clears and verify
+   attributed results separately. Keep first opens distinct from Apple's
+   first downloads. A reinstall can cause a new first open.

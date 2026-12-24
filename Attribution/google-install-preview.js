@@ -7,6 +7,16 @@ function main() {
   }
   const account = AdsApp.currentAccount();
   if (account.getCurrencyCode() !== 'USD') throw new Error('Expected USD.');
+  const actions = AdsApp.search("SELECT conversion_action.type, conversion_action.status, conversion_action.name, conversion_action.app_id FROM conversion_action WHERE conversion_action.status IN ('HIDDEN', 'ENABLED')");
+  let found = 0;
+  for (const row of actions) {
+    const action = row.conversionAction;
+    if (/FIREBASE_IOS|GOOGLE_ANALYTICS_4/.test(action.type)) {
+      console.log([action.type, action.status, action.name, action.appId].join(' | '));
+      found++;
+    }
+  }
+  console.log('Firebase iOS or GA4 actions: ' + found);
   const customer = account.getCustomerId().replace(/-/g, '');
   const budget = 'customers/' + customer + '/campaignBudgets/-1';
   const name = 'Trinket iOS install validation ' + Date.now();

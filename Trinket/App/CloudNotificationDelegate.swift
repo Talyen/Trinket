@@ -1,4 +1,11 @@
 import CloudKit
+#if TRINKET_FIRST_OPEN
+import FirebaseCore
+
+#if !DEBUG || !targetEnvironment(simulator)
+#error("The Firebase first-open diagnostic requires a Debug simulator build.")
+#endif
+#endif
 import os
 import TrinketAppState
 import TrinketPersistence
@@ -19,6 +26,12 @@ final class CloudNotificationDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil,
     ) -> Bool {
+        #if TRINKET_FIRST_OPEN
+        // Let Analytics generate first_open on a fresh install. Never synthesize a conversion.
+        if ProcessInfo.processInfo.arguments.contains("-FIRDebugEnabled") {
+            FirebaseApp.configure()
+        }
+        #endif
         if !AppEnvironment.shared.disableCloudSync {
             application.registerForRemoteNotifications()
         }
