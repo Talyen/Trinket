@@ -228,15 +228,25 @@ proceeds per unlock. Multiply by tap-to-first-download rate for the tap
 ceiling. Exclude owner purchases, codes and refunds. Track credit eligibility separately
 from campaign profitability.
 
-Use Apple's first-party reporting for these pilots. Revisit privacy-preserving
-app promotion measurement when there is a specific optimization event,
-enough expected volume, and a supported SDK or measurement partner worth
-maintaining. Review privacy disclosures and tracking rules before any
-integration. Reddit App Promotion requires a supported measurement
-partner, and Google Ads can import in-app events from Firebase or a partner.
-[Apple AdAttributionKit](https://developer.apple.com/app-store/ad-attribution/)
-· [Reddit App Promotion](https://business.reddithelp.com/articles/Knowledge/app-install-ads)
-· [Google mobile conversion tracking](https://support.google.com/google-ads/answer/16056245?hl=en)
+### Solo developer measurement
+
+Use Apple exports first. In the private December 24 reporting directory run
+`python3 acquisition.py` after refreshing the exports. Check `acquisition.md`
+and `acquisition-US.csv`. Keep campaign-only visits separate from named
+referrers. Compare detailed and standard figures without adding them.
+
+[Singular Starter](https://support.singular.net/hc/en-us/articles/20605832449307-Singular-s-FREE-Tier-FAQ)
+is a candidate with 15,000 free attributed conversions total. Check current
+solo eligibility, terms and overage behavior before signup. No account yet.
+Its [TikTok setup](https://support.singular.net/hc/en-us/articles/7175569172891-TikTok-Ads-Attribution-Integration)
+requires sending unattributed installs too. Review data flows against the
+[privacy promise](../../Website/privacy.html), App Privacy and
+[Apple tracking rules](https://developer.apple.com/support/user-privacy-and-data-use/)
+before enabling any SDK or postback. Prefer aggregate
+[AdAttributionKit](https://developer.apple.com/app-store/ad-attribution/).
+Reddit [App Promotion](https://business.reddithelp.com/articles/Knowledge/app-install-ads)
+requires a partner. [Google](https://support.google.com/google-ads/answer/16056245?hl=en)
+accepts app events from Firebase or a partner.
 
 Estimate additional sales before scaling by cross-checking comparable
 no-spend weekdays, keeping major creative or listing changes out of the
