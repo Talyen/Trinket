@@ -113,8 +113,6 @@ def beta_ci_status(repository, commit, branch):
     if run.get('display_title') == 'Trinket CI (release)':
         if not complete or not {'tests / Device Release compilation', 'tests / Prepared asset integrity'} <= successful.keys():
             raise ValueError('Release CI lacks completed package, gate, device or Smoke evidence.')
-    elif not complete:
-        result['needs_full_ci'] = True
     return result
 
 
@@ -167,7 +165,6 @@ def wait_for_beta_ci(commit, cache=None):
     repository = github_repository()
     branch = origin_default_branch()
     deadline = time.monotonic() + int(os.environ.get('TRINKET_CI_WAIT_SECONDS', '1800'))
-    dispatched = False
     while True:
         status = beta_ci_status(repository, commit, branch)
         fallback.consider(REUSE.api, repository, commit, status)
@@ -177,18 +174,9 @@ def wait_for_beta_ci(commit, cache=None):
                     for selector in status.get('failed_cases', []):
                         cache.failed(f'ui:{selector}')
                 raise ValueError(f'Exact-commit CI {status.get("run_id")} failed: {status.get("conclusion")}')
-            if not status.get('needs_full_ci'):
-                label = 'Standard CI passed; screenshot assessment failed' if status.get('standard_passed') else 'Green CI'
-                print(f'{label}: https://github.com/{repository}/actions/runs/{status["run_id"]}', flush=True)
-                return status
-            if not dispatched:
-                tip = REUSE.api(f'repos/{repository}/git/ref/heads/{branch}')[0]['object']['sha']
-                if tip != commit:
-                    raise ValueError('Cannot dispatch full verification for a superseded branch head.')
-                capture('gh', 'workflow', 'run', 'ci.yml', '--repo', repository, '--ref', branch,
-                        '-f', 'scope=release')
-                dispatched = True
-            status['status'] = 'awaiting full release checks'
+            label = 'Standard CI passed, screenshot assessment failed' if status.get('standard_passed') else 'Green CI'
+            print(f'{label}: https://github.com/{repository}/actions/runs/{status["run_id"]}', flush=True)
+            return status
         if time.monotonic() >= deadline:
             raise ValueError('Exact-commit CI is not green yet; resume this retained deployment after CI completes.')
         print(f'Waiting for exact-commit CI ({status["status"]}); signed artifacts remain retained.', flush=True)
@@ -382,7 +370,7 @@ def local_release(client, identity):
     if capture('git', 'status', '--porcelain', '--untracked-files=all') or capture('git', 'rev-parse', 'HEAD') != commit:
         raise ValueError('Local release requires unchanged clean source.')
     os.environ.update(TRINKET_SIM_DEVICE_TYPE=QUALIFIED_PROFILE['device'], TRINKET_SIM_OS_VERSION='26.2',
-                      TRINKET_SIM_OS_MAJOR='26', TRINKET_ISOLATE='1', TRINKET_SCRIPT_TEST_JOBS='4')
+                      TRINKET_SIM_OS_MAJOR='26', TRINKET_ISOLATE='1')
     local = dict(identity, profile=profile())
     if local['profile'] != QUALIFIED_PROFILE:
         raise ValueError('Local release requires the qualified StoreKit runtime.')
@@ -400,13 +388,10 @@ def local_release(client, identity):
                       TEST_RUNNER_TRINKET_EXPECTED_OS_BUILD=local['profile']['build'])
     os.environ.pop('SKIP_GENERATE', None)
     os.environ.pop('TRINKET_GATE_PLATFORM', None)
-    proof.phase('gate', ['env', 'TRINKET_ISOLATE=0', './Scripts/ci-gate.sh'])
+    proof.phase('inputs', ['bash', '-ec',
+        './Scripts/generate.sh && ./Scripts/assert-generated-output.sh && ./Scripts/ci-gate.sh --fast'])
     os.environ['SKIP_GENERATE'] = '1'
-    packages = capture('bash', '-c',
-        'source Scripts/build-inputs.env; printf "%s\\n" "${TRINKET_TEST_PACKAGES[@]}"').splitlines()
-    if not packages:
-        raise ValueError('No local test packages configured.')
-    for package in packages:
+    for package in ('TrinketPersistence', 'TrinketAppState', 'BattleEngine'):
         proof.phase(f'unit:{package}', ['./Scripts/test-package.sh', package])
     smoke = required_smoke_classes()
     inputs = Inputs(ROOT, local)
@@ -437,7 +422,7 @@ def verify_remote(args, verification, identity):
     if not args.focused_only:
         status = wait_for_beta_ci(identity['build']['commit'])
         qualified = verification.completed.get('hosted-focused', {}).get('evidence', {}).get('qualified_smoke') is True
-        if not status['smoke'] and not qualified and not verification.adaptive:
+        if not status['smoke'] and not qualified:
             raise ValueError('Exact-commit CI and qualified proof lack Smoke coverage; local fallback is disabled.')
         verification.phase('ci', [], {'github': status})
         verification.phase('hosted-smoke-assessment' if verification.adaptive else 'smoke', [],

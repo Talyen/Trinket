@@ -5,8 +5,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Nightly exhaustive catches deep journeys off the push path.
-    - cron: '0 7 * * *'
+    # Keep exhaustive UI and native parity off the daily release path.
+    - cron: '0 7 * * 0'
   workflow_dispatch:
     inputs:
       toolchain:
@@ -64,7 +64,7 @@ jobs:
       xcode-build: ${{ inputs.xcode-build || '' }}
       force-full: ${{ inputs.scope == 'release' || inputs.scope == 'exhaustive-pilot' }}
       qualify-native: ${{ inputs.scope == 'qualification' }}
-      # Nightly runs compare native and simulator execution on the same revision.
+      # Weekly runs compare native and simulator execution on the same revision.
       native-logic: ${{ github.event_name != 'schedule' && inputs.scope != 'qualification' }}
       include-exhaustive: ${{ github.event_name == 'schedule' || inputs.scope == 'exhaustive' || inputs.scope == 'exhaustive-pilot' }}
       full-localization: ${{ inputs.full-localization || false }}

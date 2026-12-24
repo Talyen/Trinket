@@ -180,7 +180,7 @@ artifacts while awaiting CI. Signing credentials remain on the Mac.
 [Verification internals](VerificationInternals.md#testflight-evidence-and-reuse)
 owns proof identity, selector checkpoints and cache mechanics.
 
-FullUI runs nightly and on demand as advisory coverage. App Store candidates use
+FullUI runs weekly and on demand as advisory coverage. App Store candidates use
 the same exact-source critical-journey assessment and green standard CI as internal
 betas. A separately assessed screenshot-only failure does not delay submission;
 other failures still need investigation. Use `--full-ui` when a specific candidate
@@ -188,11 +188,11 @@ needs that portfolio as a gate. Capability gaps are retained as gaps, not passed
 tests; known game/save/purchase defects still need resolution.
 
 For standard TestFlight deployments, the December 24 allocation policy permits
-equivalent local verification after a required GitHub Mac job goes unassigned
+focused local verification after a required GitHub Mac job goes unassigned
 for ten minutes. A cancelled job requires GitHub's explicit allocation error.
 Actual test failures and unknown failures still block. The local path uses the
-qualified compiler and iOS 26.2 simulator, runs the full gate, every package,
-Smoke and critical journeys, and retains exact-source phase evidence beside the
+qualified compiler and iOS 26.2 simulator, checks generated outputs and fast policies,
+runs Persistence, AppState, BattleEngine, Smoke and critical journeys, and retains exact-source phase evidence beside the
 receipt. Release signing still builds the device archive. Resume the same
 deployment after an interruption. The fallback does not apply to `--full-ui` or
 to ordinary development. Local results never mark GitHub checks green.

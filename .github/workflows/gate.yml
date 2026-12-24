@@ -3,6 +3,9 @@ name: Gate
 on:
   workflow_call:
     inputs:
+      script-regressions:
+        type: boolean
+        default: true
       linux-only:
         type: boolean
         default: false
@@ -74,6 +77,7 @@ jobs:
           RESULTS_DIR: ${{ github.workspace }}/.DerivedData/TestResults
           TRINKET_CLEANUP_TEST_ARTIFACTS: 0
           TRINKET_GATE_PLATFORM: macos
+          TRINKET_SCRIPT_REGRESSIONS: ${{ inputs.script-regressions }}
         run: |
           set -euo pipefail
           mkdir -p "$RESULTS_DIR"

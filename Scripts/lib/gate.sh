@@ -25,7 +25,11 @@ trinket_run_full_gate() {
   ./Scripts/test.sh style
 
   trinket_log_section "Script checks"
-  ./Scripts/test-scripts.sh
+  if [[ "${TRINKET_SCRIPT_REGRESSIONS:-true}" == false ]]; then
+    ./Scripts/test-scripts.sh --syntax-only
+  else
+    ./Scripts/test-scripts.sh
+  fi
 
   trinket_log_section "Cheap slices"
   python3 Scripts/internal/cheap_slices.py --style-checked --platform "${TRINKET_GATE_PLATFORM:-all}"

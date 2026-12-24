@@ -13,7 +13,7 @@ State verify saves and AppState on available iOS simulators, and Smoke exercises
 the app. Native execution must complete every discovered function and parameterized
 case without skips or issues. DesignSystem color and contrast checks stay on iOS.
 
-Nightly CI and the explicit `qualification` diagnostic compare iOS and native execution.
+Weekly CI and the explicit `qualification` diagnostic compare iOS and native execution.
 Native comparators run in separate 25-minute hosted jobs,
 with three minutes reserved for diagnostics. The iOS lane transfers compact
 successful execution proof bound to repository, commit, run, attempt, package and
@@ -131,8 +131,8 @@ gates and the machinery used by explicit diagnostic/release routes.
 | `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while `--mode beta` consumes hosted proof without a local heavy run. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |
 | Main CI | Post-push on `main` (no pull-request workflow): path filter, generation/style/full script regressions, app build with smoke on the same runner, and package unit for product changes |
 | Clean analysis | Explicit local `lint-analyze.sh [SwiftPath ...]` cleanup using a clean app build; unused imports fail the command; never part of CI or handoff |
-| Device Release compilation | Nightly and standard manual CI run unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`, ordinary pushes skip it. Signing/export/upload remain TestFlight responsibilities. |
-| Nightly exhaustive | Scheduled or manually dispatched exhaustive UI with all registered classes on one runner; advisory, never blocks `CI OK` |
+| Device Release compilation | Weekly and standard manual CI run unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`, ordinary pushes skip it. Signing/export/upload remain TestFlight responsibilities. |
+| Weekly exhaustive | Scheduled or manually dispatched exhaustive UI with all registered classes on one runner; advisory, never blocks `CI OK` |
 | Performance diagnostics | Manual `performance.yml` dispatch with a validated group/repetition selection; never part of routine local or push verification |
 
 Nightlies validate the newest installed Xcode even when the commit is unchanged:
@@ -406,16 +406,18 @@ still distinguish automated execution from visual, hardware and live-service pro
 
 ## TestFlight evidence and reuse
 
-Release evidence requires qualified Xcode steps, the complete package scopes,
-both gates and executed Smoke on the exact revision. After a green partial push,
-deployment requests `scope=release` once on the matching branch head. That scope
-bypasses reuse and requires asset integrity and device Release compilation too.
-It and the separate qualified journey workflow reject unqualified Xcode fallbacks.
-Failed or cancelled CI cannot trigger this expansion to bypass a failure.
+A green scoped push and the qualified release journeys cover routine releases.
+Do not automatically request a second complete CI run. Smoke must execute on
+the push or in the qualified release workflow. Manual `scope=release` still
+requires every package, both gates, asset integrity and device compilation.
+Product-only pushes run script syntax on macOS. Infrastructure changes,
+weekly and manual runs retain Mac tooling regressions. Ubuntu keeps running
+the portable checks. See the [local release path](Release.md#local-testflight-deployment)
+for the smaller set of packages required during a Mac allocation delay.
 
 Routine beta verification uses green exact-commit standard CI, actual Smoke, and qualified
 high-risk journeys selected against the last available beta. FullUI remains
-nightly/on-demand; `testflight.sh --full-ui` and `release.sh` retain the complete
+weekly/on-demand; `testflight.sh --full-ui` and `release.sh` retain the complete
 portfolio. Use `--mode smoke` for the optional local canary. Beta selectors batch
 by Smoke/FullUI plan with StoreKit configuration and exact-method execution proof;
 `testflight.sh --full-ui` requires the latest executed exact-commit verified
@@ -443,9 +445,7 @@ The local signing toolchain need not equal the runner's installed compiler.
 Runtime build changes still invalidate cached journey evidence.
 Before checkpointing a UI batch, its completed xcresult must report that same
 guest OS build; an installed runtime listing alone does not establish execution.
-Hosted verification requires the standard CI `CI OK` gate for that commit. Smoke is
-proven by completed hosted classes or actual standard CI execution. Unavailable
-Smoke remains a gap. Standard reuse requires completed execution markers; a green
+Hosted verification requires the standard CI `CI OK` gate for that commit. Smoke requires completed hosted classes or actual standard CI execution. Standard reuse requires completed execution markers; a green
 job containing a capability gap cannot certify full coverage. Missing, failed, cancelled, unreadable, expired, or mismatched proof
 blocks hosted proof. The [release allocation policy](Release.md#local-testflight-deployment)
 allows independent local proof only for documented Mac capacity delays. Resume retains signed

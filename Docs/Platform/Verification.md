@@ -29,7 +29,7 @@ The default `auto` route and local `static` route never enable compiled work,
 even if a shell inherited `TRINKET_ALLOW_HEAVY_LOCAL=1`. Direct package edits,
 shared-fixture consumers, app/UI changes and public-API consumer checks remain
 visible as hosted obligations. Main CI already runs routed package tests and app
-build/Smoke qualification; nightly and manual lanes own broader UI/performance work.
+build/Smoke qualification; weekly and manual lanes own broader UI/performance work.
 The preview and report list selected and deferred work; a skipped or unexecuted
 check never counts as passed. Default selection does not certify visual quality.
 

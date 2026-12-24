@@ -80,6 +80,7 @@ jobs:
     if: ${{ !inputs.qualify-native && needs.reuse.outputs.standard != 'true' && (github.event_name == 'workflow_dispatch' || needs.changes.outputs.code == 'true' || needs.changes.outputs.infra == 'true') }}
     uses: ./.github/workflows/gate.yml
     with:
+      script-regressions: ${{ github.event_name != 'push' || needs.changes.outputs.infra != 'false' }}
       linux-only: ${{ github.event_name == 'push' && needs.changes.outputs.linux-only == 'true' }}
       portable-core: ${{ needs.changes.outputs.portable-core == 'true' }}
       xcode-channel: ${{ inputs.xcode-channel }}

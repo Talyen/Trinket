@@ -438,7 +438,7 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
             with patch.object(DEPLOY.REUSE, 'api', side_effect=[[dict(workflow_runs=runs)], [dict(jobs=selected)]]):
                 return DEPLOY.beta_ci_status('owner/repo', 'abc', 'main')
         self.assertTrue(status([run])['smoke'])
-        self.assertTrue(status([run])['needs_full_ci'])
+        self.assertNotIn('needs_full_ci', status([run]))
         with self.assertRaisesRegex(ValueError, 'Release CI lacks'):
             status([{**run, 'event': 'workflow_dispatch', 'display_title': 'Trinket CI (release)'}])
         self.assertFalse(status([run], jobs[:1])['smoke'])
@@ -451,23 +451,14 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
             status([run], jobs[1:])
         self.assertEqual(status([run, {**run, 'id': 11, 'conclusion': 'failure'}])['conclusion'], 'failure')
 
-    def test_partial_push_requests_full_scope_once_and_only_on_current_head(self):
-        partial = dict(run_id=11, status='completed', conclusion='success', needs_full_ci=True)
-        full = dict(run_id=12, status='completed', conclusion='success', smoke=True)
-        for head in ('abc', 'new'):
-            with patch.object(DEPLOY, 'github_repository', return_value='owner/repo'), \
-                 patch.object(DEPLOY, 'origin_default_branch', return_value='main'), \
-                 patch.object(DEPLOY, 'beta_ci_status', side_effect=[partial.copy(), partial.copy(), full]), \
-                 patch.object(DEPLOY.REUSE, 'api', return_value=[{'object': {'sha': head}}]), \
-                 patch.object(DEPLOY.time, 'sleep'), patch.object(DEPLOY, 'capture') as dispatch:
-                if head == 'abc':
-                    self.assertEqual(DEPLOY.wait_for_beta_ci('abc'), full)
-                    dispatch.assert_called_once_with('gh', 'workflow', 'run', 'ci.yml', '--repo', 'owner/repo',
-                                                     '--ref', 'main', '-f', 'scope=release')
-                else:
-                    with self.assertRaisesRegex(ValueError, 'superseded'):
-                        DEPLOY.wait_for_beta_ci('abc')
-                    dispatch.assert_not_called()
+    def test_successful_scoped_push_does_not_dispatch_a_second_build(self):
+        scoped = dict(run_id=11, status='completed', conclusion='success', smoke=False)
+        with patch.object(DEPLOY, 'github_repository', return_value='owner/repo'), \
+             patch.object(DEPLOY, 'origin_default_branch', return_value='main'), \
+             patch.object(DEPLOY, 'beta_ci_status', return_value=scoped), \
+             patch.object(DEPLOY, 'capture') as dispatch:
+            self.assertEqual(DEPLOY.wait_for_beta_ci('abc'), scoped)
+            dispatch.assert_not_called()
 
     def test_beta_accepts_proven_standard_checks_without_claiming_advisory_success(self):
         run = dict(id=10, head_sha='abc', head_branch='main', event='workflow_dispatch',
