@@ -41,6 +41,28 @@ Use mature net proceeds for the repeat decision below.
 | Meta | Check the Mobile App Install campaigns for gameplay and price. Both were active December 23 with $8.92 and $1.65 spent respectively and no install count shown. Confirm delivery and install signals before judging results. Keep the earlier Sales draft separate. |
 | PixelPicked | Track the booked organic vote separately from paid inventory. |
 
+### A11 US Search Results
+
+December 23 Pacific. All five core exact terms were running. US Card RPG
+Exact had turn based rpg and offline rpg at $1.50, turn based strategy and
+fantasy rpg at $0.75. Single player rpg was paused there but running in A10
+at $1.50. Recheck after the original campaigns end.
+
+A11 RPG intent exact started December 23 with 39 additional exact phrases.
+Apple showed Running, $0 spend, 0 impressions and 0 taps at setup. Default
+page, all eligible users, Search Match off, $1.50 max CPT, $4.15 daily
+average shared until December 28 at 12 am Pacific. Keep the $25 test cap.
+This is a delivery check. Allocation depends on auctions. Check search
+terms for overlap and measure first tap-through downloads and cost by keyword.
+Do not assign unattributed default-page purchases to A11.
+
+| Theme | Exact keywords |
+| --- | --- |
+| Turns | turn based strategy rpg, turn based tactics, turn based tactical rpg, turn based fantasy games, turn based adventure, turn based battles, turn based combat games, turn based role playing games, turn based dungeon crawler, turn based roguelite |
+| Offline | offline turn based rpg, offline turn based strategy, offline fantasy rpg, offline adventure rpg, offline role playing games, offline tactical rpg, offline dungeon crawler, rpg no ads, no wifi rpg, offline rpg no ads |
+| Solo | single player fantasy rpg, single player strategy games, single player adventure games, single player role playing games, solo rpg, solo adventure games |
+| Casual and fantasy | casual rpg, casual strategy games, casual turn based games, fantasy strategy games, fantasy role playing games, hero rpg, party based rpg, team based rpg, adventure rpg, tactical strategy games, roguelite rpg, dungeon adventure games, hero strategy games |
+
 ## Store page and measurement
 
 The custom page matched the U.S. English default page on December 1.

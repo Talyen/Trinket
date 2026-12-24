@@ -129,8 +129,9 @@ framed Copy pages from traffic even if approved.
 | C2 | Rogue, Fox, combat | Rogue Tactics / Rogue Offer |
 | C3 | Combat, Rogue, Fox | Combat Tactics / Combat Offer |
 
-Each pair changes only the first three captions. Tactics highlights choosing
-a companion, picking a hero and turn-based battles. Offer highlights no
+Each pair changes only the first three captions. Use full-bleed shots with
+gold trim above single-line captions and a dark fade clear of faces.
+Tactics uses “Pick a Companion”, “Pick your hero” and “Turn-based battles”. Offer highlights no
 subscriptions, offline play without ads and trying three chapters. Keep
 access restrictions out of captions. Shared promotional text explains the
 free chapters and one-time unlock. It differs from S1, so a plain comparison
@@ -153,7 +154,4 @@ budget cap and reporting rules as S1 for each pair.
   are iPhone only. Use fresh attribution tokens for each new comparison.
 - Validate finalists with the next native randomized store experiment.
   Keep inconclusive outcomes open. Further comparisons are queued, not live.
-- Separately, test Apple Ads search intent with existing turn-based RPG
-  terms and a proposed offline RPG group. Hold the page, creative and bid
-  constant. Check overlap before adding terms. Compare first download cost
-  and net proceeds. Keep this out of the page experiments.
+- Keep [A11](LaunchAds.md#a11-us-search-results) separate from these comparisons.
