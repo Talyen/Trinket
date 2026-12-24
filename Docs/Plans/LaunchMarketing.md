@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-22
+updated: 2026-12-24
 expires: 2027-01-20
 ---
 
@@ -95,6 +95,9 @@ where scheduling is unavailable. Keep proposed January edits separate.
 
 
 ### Store experiments
+
+Track [paid screenshot and trailer comparisons](StoreConversion.md) separately
+from the randomized default-page test below.
 
 - [x] **Agents · submit the video-versus-screenshots comparison.**
   The English (U.S.) test splits eligible traffic 50/50. The original has the

@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 expires: 2027-01-20
 ---
 
@@ -17,7 +17,12 @@ Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow) and
 [verification policy](../Platform/Verification.md). The [launch calendar](LaunchMarketing.md)
 owns review dates. Keep private evidence, contacts and account details out of Git.
 
-## December 22 snapshot
+## Paid storefront comparisons
+
+[Store conversion tests](StoreConversion.md) owns approvals, matched ad
+settings, attribution and results. Keep platform experiments separate.
+
+## December 23 delivery checks
 
 Start with `~/.local/share/trinket/launch-reporting/2026-12-22/`.
 `Baseline.md` records the reporting windows. Check `Campaign-changes.md`
@@ -29,11 +34,11 @@ Use mature net proceeds for the repeat decision below.
 
 | Channel | What to check next |
 | --- | --- |
-| Apple Ads | Today Tab paused. Check the U.S. automated search test through December 28 and the Canada, Australia and UK tests starting December 29. Check overlap with manual campaigns, actual credit and custom page fallback. Daily averages and CPA targets can be exceeded. |
-| Google and YouTube | Compare qualifying spend with the January 25 offer deadline and check the January 5 verification prompt. Subscription and follow-on view conversions cannot measure game purchases. |
+| Apple Ads | Today Tab paused. US, Canada, Australia and UK automated search started December 22 and end December 29 at midnight Pacific. Daily averages are $75, $67.50, $66 and $75 respectively. A10 runs at $75 daily until December 25 at midnight Pacific. Check overlap with manual campaigns, actual credit and custom page fallback. Daily averages and CPA targets can be exceeded. |
+| Google and YouTube | G1 paused at $20.45 for 48 clicks. G7 enabled at $25 total through December 27 with offer copy. Compare qualifying spend with the January 25 offer deadline and check the January 5 verification prompt. Subscription and follow-on view conversions cannot measure game purchases. |
 | Reddit | Split comparisons at the price and buy-once edits. Preserve campaign tokens. Treat observational comparisons separately. |
 | TikTok | Separate the shared chapters token from the Countess and Wizard tokens. Read creative performance in TikTok when Apple pools variants. Check ad group state before interpreting Treant results. |
-| Meta | Check the Mobile App Install campaigns for gameplay and price. The last review showed Preparing and Scheduled respectively. Confirm delivery and install signals before judging results. Keep the earlier Sales draft separate. |
+| Meta | Check the Mobile App Install campaigns for gameplay and price. Both were active December 23 with $8.92 and $1.65 spent respectively and no install count shown. Confirm delivery and install signals before judging results. Keep the earlier Sales draft separate. |
 | PixelPicked | Track the booked organic vote separately from paid inventory. |
 
 ## Store page and measurement
