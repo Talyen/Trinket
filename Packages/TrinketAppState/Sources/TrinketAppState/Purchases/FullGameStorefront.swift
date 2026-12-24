@@ -20,6 +20,7 @@ struct FullGameStorefront {
     static let system = Self(
         currentOwnership: resolveCurrentOwnership,
         observeUpdates: { receive in
+            AcquisitionConversion.shared.start()
             await receiveDeliveries(from: Transaction.updates, receive: receive)
         },
         recoverUnfinished: { receive in
@@ -43,7 +44,10 @@ struct FullGameStorefront {
     static func delivery(_ result: VerificationResult<Transaction>) -> FullGameTransaction? {
         switch result {
         case let .verified(transaction) where transaction.productID == FullGameStore.productID:
-            FullGameTransaction(finish: { await transaction.finish() })
+            FullGameTransaction(finish: {
+                await AcquisitionConversion.shared.verifiedUnlock(transaction)
+                await transaction.finish()
+            })
         case let .unverified(transaction, _) where transaction.productID == FullGameStore.productID:
             FullGameTransaction(finish: nil)
         default:

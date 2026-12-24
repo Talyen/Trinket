@@ -37,24 +37,37 @@ Record spend before each change and separate prepaid balance from media cost.
 | Dec 23 dashboard dates | Google $27.77/395 clicks, Reddit $33.48/53, Meta active pair $11.94. G6 reached $24.80/350 through Dec 24. Check attributable downloads before extending. R3–6 each below $20 through Dec 23. |
 | Sales and Trends Pacific | Dec 23 first app units 25 worldwide, 17 US. Four paid US unlocks, $19.96 gross and $14 proceeds. Dec 22 had 24, 16 and three respectively. Keep UTC Analytics and preorders separate. |
 
-### Platform checks before a repeat
+### Install and purchase tests without a measurement partner
 
-- [TikTok](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id)
-  shows pending verification and no events. Validate production install
-  measurement before comparing App Promotion to Traffic. Keep audience,
-  short gameplay clip, offer, dates and store assets matched. Separate tokens.
-  Compare cost per first download, then net proceeds. Test purchase bidding
-  only after reliable event volume. See [store evidence](StoreConversion.md#us-referral-baseline-before-the-split).
-- [Apple](https://ads.apple.com/app-store/best-practices/campaign-structure)
-  separates discovery from exact intent. Promote converting queries to exact
-  and exclude those exact terms in discovery. Check reach before changing caps.
-- [Google](https://support.google.com/google-ads/answer/6167156?hl=en)
-  suggests daily install budgets around 50 times target CPI. Check feasibility
-  before splitting small pilots. Keep video traffic separate from installs.
-- [Meta](https://developers.facebook.com/docs/app-ads/measuring/measuring-installs-and-in-app-conversions/)
-  needs a verified app event path for install measurement. Compare Price and
-  Gameplay using outbound clicks and Apple results until then. On Reddit,
-  keep feed and conversations separate pending supported partner measurement.
+December 24. App code prepared, no release or live postbacks verified.
+[AcquisitionConversion](../../Packages/TrinketAppState/Sources/TrinketAppState/Purchases/AcquisitionConversion.swift)
+is the sole conversion writer. Apple [bridges StoreKit updates](https://developer.apple.com/documentation/adattributionkit/adattributionkit-skadnetwork-interoperability)
+to AdAttributionKit. Disable competing conversion writers before connecting
+another event source. Only eligible signed ads can generate postbacks.
+
+| Fine / coarse | Action | Interpretation |
+| --- | --- | --- |
+| 0 / low | First observed open | Start attribution. Count installs from first postbacks, including installs subsequently upgraded to paid. An app update alone is no evidence of a new install. |
+| 1 / high | Original paid Full Game delivery after that open | Production, verified, positive price, no offer, revocation or family share. Count once. No dollar estimate. Reconcile refunds and proceeds with Apple. |
+
+No IDs or receipt data go to an ad SDK. Never infer zero sales from delayed
+or suppressed values. Do not add postback counts to App Store downloads.
+Before rollout, check production eligibility, privacy disclosures, the
+mapping and a signed-ad test on device. Record the first shipping build and date. Keep older traffic out of the
+comparison. Use a separate app campaign with one audience, the 32s clip,
+the same offer and page as its traffic comparison, distinct tokens, and the
+approved lifetime cap. Test install bidding first. Compare first downloads
+per dollar and mature net proceeds before purchase bidding or scaling.
+Separate website and app objective results. A change in both destination
+and bidding makes the result a comparison of the complete setup.
+
+| Platform | Action and current constraint |
+| --- | --- |
+| [Apple Ads](https://ads.apple.com/app-store/best-practices/maximize-conversions) | Existing Maximize Conversions tests target downloads. Inspect first downloads and redownloads separately. Promote converting queries to exact and exclude those exact terms from discovery. Compare paid-page proceeds manually. |
+| [TikTok](https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk) | Pending app verification, no events. Direct SDK verification requires real events. SKAN value 1 to Purchase accepted as a draft. Discarded because applying warns of a 72-hour pause. Schedule away from live tests. Do not use default zero dollar bounds for ROAS. |
+| [Google](https://support.google.com/google-ads/answer/13286653?hl=en) | Only YouTube actions visible. Use Firebase first_open and one verified purchase action after privacy review. Map fine values through Analytics or the Ads API. Mapping alone cannot create biddable actions. Check [budget guidance](https://support.google.com/google-ads/answer/6167156?hl=en) before splitting pilots. |
+| [Meta](https://developers.facebook.com/docs/app-ads/measuring/measuring-installs-and-in-app-conversions/) | Trinket passed the iOS 14+ eligibility check. Its inactive dataset has never received events. Custom SKAN setup blocks mapping until events arrive. Review direct App Events SDK or Conversions API, validate activation and one purchase without duplicate auto-logging. Keep Price and Gameplay separate. |
+| [Reddit](https://business.reddithelp.com/articles/Knowledge/app-install-ads) | Native app optimization requires a partner. Use separate feed and conversation tokens and manual allocation by Apple outcomes. |
 
 ## December 23 delivery checks
 
