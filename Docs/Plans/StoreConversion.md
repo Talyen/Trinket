@@ -9,7 +9,7 @@ expires: 2027-01-20
 
 # Trinket US store conversion tests
 
-**December 23, 2026 Pacific, 4:26 pm (December 24 UTC).** All nine screenshot
+**December 23, 2026 Pacific, 4:41 pm (December 24 UTC).** The original nine screenshot
 pages and five trailer pages are waiting for Apple review. Neither paid test
 has launched. The four older approved pages have different assets or copy.
 No substitution. Recheck every six hours through December 30 at 4:30 pm
@@ -115,11 +115,37 @@ handoffs. Views can repeat and downloads can lag. Never divide across
 reports to claim a visitor conversion rate or add detailed and standard
 counts. These figures predate S1 and V1.
 
+## Full-bleed captions
+
+Six additional US pages are **Ready for Review**, outside the two pending
+submissions. Apple blocked submission at its two-review limit. The six-hour
+check runs `node retry.mjs` in `StoreTests/Captions/bleed/` to submit this
+group once a slot opens. Keep the original reviews intact. Retire the three
+framed Copy pages from traffic even if approved.
+
+| Pair | First three shots | Page suffixes |
+| --- | --- | --- |
+| C1 | Fox, Rogue, combat | Fox Tactics / Fox Offer |
+| C2 | Rogue, Fox, combat | Rogue Tactics / Rogue Offer |
+| C3 | Combat, Rogue, Fox | Combat Tactics / Combat Offer |
+
+Each pair changes only the first three captions. Tactics highlights choosing
+a companion, picking a hero and turn-based battles. Offer highlights no
+subscriptions, offline play without ads and trying three chapters. Keep
+access restrictions out of captions. Shared promotional text explains the
+free chapters and one-time unlock. It differs from S1, so a plain comparison
+needs a new control with matching text.
+
+Verified all 120 iPhone and iPad positions, including checksums for 36
+overlays. No previews. Recheck with `node verify.mjs` and use the separate
+`Test-links.csv` in that directory. No traffic or spend yet. Prioritize the
+best-supported order from S1 and the combat comparison. Use the same split,
+budget cap and reporting rules as S1 for each pair.
+
 ## Next comparisons
 
 - Compare the stronger S1 order against Combat (combat, Rogue, Fox).
-  Pair each plain order with its matching Copy page to test captions and
-  framing together. Wolf with Ranger and Blood Countess first are separate
+  Wolf with Ranger and Blood Countess first are separate
   lineup tests.
 - Test Feature Reel, Wizard and Frost Whelp, Blood Countess and Blight
   Treant separately against a concurrent screenshot control. All five
@@ -127,3 +153,7 @@ counts. These figures predate S1 and V1.
   are iPhone only. Use fresh attribution tokens for each new comparison.
 - Validate finalists with the next native randomized store experiment.
   Keep inconclusive outcomes open. Further comparisons are queued, not live.
+- Separately, test Apple Ads search intent with existing turn-based RPG
+  terms and a proposed offline RPG group. Hold the page, creative and bid
+  constant. Check overlap before adding terms. Compare first download cost
+  and net proceeds. Keep this out of the page experiments.
