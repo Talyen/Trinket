@@ -11,8 +11,8 @@ expires: 2027-01-20
 
 **December 24, 2026 UTC.** App Store Connect API checks verified all five
 trailer pages approved, including Short Trailer. All nine original screenshot
-pages are still waiting for review. Safari requires a fresh App Store Connect
-sign-in for the separate visual check. Neither paid test has launched.
+pages and six caption pages still await review. Safari verification completed.
+Neither paid test has launched.
 The four older approved pages have different assets or copy.
 No substitution. Recheck every six hours through December 30 at 4:30 pm
 Pacific on the launch Mac. Update this plan when review, delivery or results
@@ -98,6 +98,10 @@ showed 485 unique impressions and 1.28% conversion with video versus 465
 and 2.26% without. Apple showed 0% confidence. It includes preorders and
 cannot be used as an arm in these paid comparisons.
 
+December 24 Safari check of the default test showed 613 original impressions
+at 0.97% and 606 screenshots-only at 2.61%. Apple showed 1.3% confidence.
+Keep collecting. No winner or individual trailer conclusion yet.
+
 ### US referral baseline before the split
 
 December 22 UTC, Apple reports processed December 23. Standard engagement
@@ -116,6 +120,21 @@ conversion is unknown. Count both surfaces separately when diagnosing
 handoffs. Views can repeat and downloads can lag. Never divide across
 reports to claim a visitor conversion rate or add detailed and standard
 counts. These figures predate S1 and V1.
+
+TikTok's December 22 UTC product page rows split into Broad Wizard 181,
+Broad Countess 127, Tabletop Treant 133, Countess 71 and Wizard 39.
+The 22 sheet views lacked campaign tokens. TikTok reported zero
+[landing page views](https://ads.tiktok.com/resources/help/article/landing-page-view)
+for 1,686 destination clicks through December 23 Pacific. This web metric
+misses observed native arrivals. Avoid optimizing these links for it.
+
+For each refresh, run `python3 tiktok_funnel.py` beside the private December
+24 reports after refreshing the inputs. Use the latest revision per event
+date. Compare Apple UTC days to TikTok hourly exports starting 16:00 Pacific
+the previous day in December. Record missing dates and suppressed rows as
+unknown. Check native iPhone routing separately from web redirects. If
+arrivals persist with weak downloads, compare a matching gameplay opener
+against Control while keeping the ad fixed. Do not mix with S1 or V1.
 
 ## Full-bleed captions
 

@@ -22,6 +22,40 @@ owns review dates. Keep private evidence, contacts and account details out of Gi
 [Store conversion tests](StoreConversion.md) owns approvals, matched ad
 settings, attribution and results. Keep platform experiments separate.
 
+## December 24 decisions
+
+Review each creative within its audience after $20–50. Give sparse variants
+a separate turn if pooled delivery starves them. Keep platforms in rotation.
+Use click cost only to screen creative. Scale on acquisition and net proceeds.
+Record spend before each change and separate prepaid balance from media cost.
+
+| Scope | Evidence and follow-up |
+| --- | --- |
+| TikTok through Dec 23 Pacific | $140 for 1,686 destination clicks. Paused Broad 90s ($25.15/74 vs 32s $4/112) and Tabletop Blood Countess ($29.57/214 vs Wizard $9.10/143). Kept Tabletop Treant ($20.76/242). |
+| Dec 24 TikTok | Added $25 once, shared. Broad and Tabletop active. Tabletop lifetime cap $60 to $70 despite stale name. Broad Wizard $28.58/486. Check Staff and Companion openings first (7 and 5 impressions). Gaming deferred, starts no earlier than Dec 28 and remains paused. |
+| Apple Ads month to Dec 24 UTC | $26.08, 21 taps, zero reported installs. Product Pages $19.07/15 taps, review at $20. A16 broad $7.01/6 and 261 of 290 search impressions. Check A12–14 after Dec 25 start before raising bids. |
+| Dec 23 dashboard dates | Google $27.77/395 clicks, Reddit $33.48/53, Meta active pair $11.94. G6 reached $24.80/350 through Dec 24. Check attributable downloads before extending. R3–6 each below $20 through Dec 23. |
+| Sales and Trends Pacific | Dec 23 first app units 25 worldwide, 17 US. Four paid US unlocks, $19.96 gross and $14 proceeds. Dec 22 had 24, 16 and three respectively. Keep UTC Analytics and preorders separate. |
+
+### Platform checks before a repeat
+
+- [TikTok](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id)
+  shows pending verification and no events. Validate production install
+  measurement before comparing App Promotion to Traffic. Keep audience,
+  short gameplay clip, offer, dates and store assets matched. Separate tokens.
+  Compare cost per first download, then net proceeds. Test purchase bidding
+  only after reliable event volume. See [store evidence](StoreConversion.md#us-referral-baseline-before-the-split).
+- [Apple](https://ads.apple.com/app-store/best-practices/campaign-structure)
+  separates discovery from exact intent. Promote converting queries to exact
+  and exclude those exact terms in discovery. Check reach before changing caps.
+- [Google](https://support.google.com/google-ads/answer/6167156?hl=en)
+  suggests daily install budgets around 50 times target CPI. Check feasibility
+  before splitting small pilots. Keep video traffic separate from installs.
+- [Meta](https://developers.facebook.com/docs/app-ads/measuring/measuring-installs-and-in-app-conversions/)
+  needs a verified app event path for install measurement. Compare Price and
+  Gameplay using outbound clicks and Apple results until then. On Reddit,
+  keep feed and conversations separate pending supported partner measurement.
+
 ## December 23 delivery checks
 
 Start with `~/.local/share/trinket/launch-reporting/2026-12-22/`.
