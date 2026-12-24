@@ -119,6 +119,31 @@ That does not guarantee a usable default goal or iOS delivery. Google
 
 ## TikTok
 
+### No-prompt evidence, Dec 24
+
+- TikTok SDK collaborators [confirm installs can be reported without ATT
+  authorization](https://github.com/tiktok/tiktok-business-ios-sdk/issues/23)
+  and [describe probabilistic attribution without IDFA](https://github.com/tiktok/tiktok-business-ios-sdk/issues/59).
+  Neither establishes exclusive use of Apple's aggregate attribution.
+  [Apple permits AdAttributionKit without ATT](https://developer.apple.com/app-store/ad-attribution/)
+  but prohibits device fingerprinting and requires permission for
+  cross-company user or device linking for ad measurement.
+- TikTok documents an app-level [Advanced Predictive Measurement switch](https://business-api.tiktok.com/portal/docs/advanced-predictive-measurement/v1.3).
+  In Trinket's Events Manager settings the SDK was pending verification,
+  SKAN showed 3.0, the 4.0 upgrade was disabled and no predictive switch
+  was visible. Its state is unknown. Recheck before any integration.
+  Disabling that feature alone would not establish SKAN-only operation.
+- [Issue 76](https://github.com/tiktok/tiktok-business-ios-sdk/issues/76)
+  raises a separate concern. Reviewed 1.7.2 source. The package omits
+  the root privacy manifest from its SwiftPM targets. The [startup request](https://github.com/tiktok/tiktok-business-ios-sdk/blob/2a3a35560c2c0547f74869c58160946e29c0932c/TikTokBusinessSDK/Core/TikTokRequestHandler.m#L843-L866)
+  includes [boot time and prior values](https://github.com/tiktok/tiktok-business-ios-sdk/blob/2a3a35560c2c0547f74869c58160946e29c0932c/TikTokBusinessSDK/Core/TikTokDebugInfo.m#L19-L57).
+  This is source evidence, not proof of backend matching or an App Review
+  ruling. Check for a corrected SDK and a documented restriction on
+  matching before shipping. A simulator inspection alone cannot prove
+  server-side behavior.
+
+### Current fallback
+
 Keep T5 on the app destination. [Landing Page View](https://ads.tiktok.com/resources/help/article/landing-page-view?redirected=2)
 measures websites or Instant Pages. It cannot confirm App Store arrival.
 Where a campaign token survives the native handoff, use it to compare
