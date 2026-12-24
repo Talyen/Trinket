@@ -410,7 +410,7 @@ def local_release(client, identity):
     targets = [case for case in targets if '/' not in case or case.split('/')[0] not in classes]
     if any(f'ui:{name}' not in proof.completed for name in smoke + targets):
         fallback.execute(['./Scripts/build-for-testing.sh', '--reuse', '--app-only'], check=True)
-        # A cold local simulator can consume the five-minute lease before
+        # A cold local simulator can consume the shared host lease before
         # a full plan returns its xcresult. Checkpoint each selector instead.
         for mode, selectors in (('smoke', smoke), ('ui', targets)):
             for selector in selectors:
