@@ -121,6 +121,7 @@ jobs:
           status=0
           while IFS= read -r path; do
             suite="${path##*/}"
+            echo "Running $suite"
             python3 Scripts/script_test_execution.py "${suite%.py}" || status=1
           done <<< "$suites"
           exit "$status"
