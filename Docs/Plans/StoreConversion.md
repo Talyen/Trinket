@@ -1,7 +1,7 @@
 ---
 type: execution-plan
 status: blocked
-reason: Apple is reviewing all four first-round destinations.
+reason: Fox, Rogue and Control are waiting for Apple review.
 created: 2026-12-24
 updated: 2026-12-24
 expires: 2027-01-20
@@ -9,9 +9,11 @@ expires: 2027-01-20
 
 # Trinket US store conversion tests
 
-**December 23, 2026 Pacific, 4:41 pm (December 24 UTC).** The original nine screenshot
-pages and five trailer pages are waiting for Apple review. Neither paid test
-has launched. The four older approved pages have different assets or copy.
+**December 24, 2026 UTC.** App Store Connect API checks verified all five
+trailer pages approved, including Short Trailer. All nine original screenshot
+pages are still waiting for review. Safari requires a fresh App Store Connect
+sign-in for the separate visual check. Neither paid test has launched.
+The four older approved pages have different assets or copy.
 No substitution. Recheck every six hours through December 30 at 4:30 pm
 Pacific on the launch Mac. Update this plan when review, delivery or results
 change. Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow)
@@ -22,7 +24,7 @@ and [verification policy](../Platform/Verification.md).
 | Test | Arm A | Arm B | Single change | Status |
 | --- | --- | --- | --- | --- |
 | S1 | Fox, Rogue, combat | Rogue, Fox, combat | Swap screenshots 1 and 2 | Waiting for both approvals |
-| V1 | Control, original screenshot order | Short Trailer, same screenshot order | Add one iPhone preview | Waiting for both approvals |
+| V1 | Control, original screenshot order | Short Trailer, same screenshot order | Add one iPhone preview | Short Trailer approved, waiting for Control |
 
 Start together. Prefer one [Google Demand Gen custom experiment](https://support.google.com/google-ads/answer/13719071?hl=en)
 with four equal randomized groups to avoid audience overlap. Otherwise use
@@ -117,11 +119,11 @@ counts. These figures predate S1 and V1.
 
 ## Full-bleed captions
 
-Six additional US pages are **Ready for Review**, outside the two pending
-submissions. Apple blocked submission at its two-review limit. The six-hour
-check runs `node retry.mjs` in `StoreTests/Captions/bleed/` to submit this
-group once a slot opens. Keep the original reviews intact. Retire the three
-framed Copy pages from traffic even if approved.
+On December 24 UTC a review slot opened. The six-hour check verified all
+six US caption pages and submitted them together. Apple returned **Waiting
+for Review** on submission and readback. Use `node retry.mjs` in
+`StoreTests/Captions/bleed/` to check the same submission. Keep these
+pages and the three framed Copy pages out of paid traffic.
 
 | Pair | First three shots | Page suffixes |
 | --- | --- | --- |
