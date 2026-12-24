@@ -20,7 +20,7 @@ struct FullGameStorefront {
     static let system = Self(
         currentOwnership: resolveCurrentOwnership,
         observeUpdates: { receive in
-            AcquisitionConversion.shared.start()
+            await AcquisitionConversion.shared.start()
             await receiveDeliveries(from: Transaction.updates, receive: receive)
         },
         recoverUnfinished: { receive in
