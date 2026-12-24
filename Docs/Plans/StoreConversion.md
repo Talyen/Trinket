@@ -54,7 +54,10 @@ daily budgets or raise an existing campaign to fund these tests.
    Its status column is a submission snapshot. Verify each native handoff
    with the intended page, provider and token before sending paid traffic.
 2. Search for the four labels and existing experiments before creating
-   anything. Use fresh paused copies of G6, Ad group 1, **Illustrated logo**
+   anything. Apply the [native destination rule](LaunchAds.md#native-store-destinations)
+   to every arm. If a native route exists but loses the page or token,
+   hold the comparison. Never add a web control. Where only direct store
+   links are available, use fresh paused copies of G6, Ad group 1, **Illustrated logo**
    image ad only. It had 242 clicks on 8,848 impressions for $19.51 at
    setup. These historical clicks are excluded from the experiment.
    Preserve the same assets, copy, CTA and branding. Exclude G6's video
@@ -118,8 +121,7 @@ Dec 23 detailed US tagged views included 295 TikTok product views, 185
 YouTube product views (105 G6) and 26 Reddit sheet views. TikTok also
 had 40 untagged sheet views under its main bundle ID. Standard US app
 referral sheets showed two paid unlocks and $7 proceeds across all apps.
-No per-campaign purchase or download counts were available. Check the
-native sheet route next. These aggregates alone cannot identify a winner.
+No per-campaign purchase or download counts were available. See the [routing audit](LaunchAds.md#native-store-destinations). These aggregates alone cannot identify a winner.
 
 Dec 22 detailed engagement (15) includes 551 TikTok and 99 YouTube product page
 views on the default page. The G6 recommendation token accounts for 63

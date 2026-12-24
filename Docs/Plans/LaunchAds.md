@@ -32,13 +32,42 @@ Record spend before each change and separate prepaid balance from media cost.
 | Scope | Evidence and follow-up |
 | --- | --- |
 | TikTok through Dec 23 Pacific | $140 for 1,686 destination clicks. Paused Broad 90s ($25.15/74 vs 32s $4/112) and Tabletop Blood Countess ($29.57/214 vs Wizard $9.10/143). Kept Tabletop Treant ($20.76/242). |
-| TikTok Dec 24 late morning Pacific | $145.27/1,861 destination clicks since Nov 26. One $25 top-up earlier, $19.70 cash observed in Billing. Tabletop ended, Gaming paused. Rotated out Broad Wizard ($30.18/507) after comparing Broad 32s ($7.59/257). Verified paused after reload. Keep 32s, Staff and Companion active. The openings had only 9 and 8 impressions. Check delivery separately before replenishing. |
+| TikTok Dec 24 late morning Pacific | $145.27/1,861 destination clicks since Nov 26. One $25 top-up earlier, $19.70 cash observed in Billing. Tabletop ended, Gaming paused. Rotated out Broad Wizard ($30.18/507) after comparing Broad 32s ($7.59/257). Verified paused after reload. Initially kept 32s, Staff and Companion active. T5 supersedes this decision. The openings had only 9 and 8 impressions. Check delivery separately before replenishing. |
 | Apple Ads month to Dec 24 UTC | Before rotation, $34.38/26 taps and zero reported installs. Paused US Product Pages ($20.46/16). Kept A16 broad ($8.24/7), Search Tab ($3.98/2), Card RPG ($1.70/1). A15 showed twice without a tap. Recheck A12–14 after Dec 25. |
 | A17 replacement | Verified running in Canada on Product Pages, similar categories, all eligible users. $1 max CPT, $4.15 daily average Dec 24 to Dec 29 midnight Pacific. [Scheduled cap](https://ads.apple.com/app-store/help/bids-and-budget/0016-manage-budgets) under $25. Compare installs and actual tap cost. Country and bid both changed. Exclude from S1/V1. |
 | Google Dec 1–24 | $86.30/832 clicks including paused G1. G6 $25.75/366, G2 $18.33/246, G4 $18.30/152, G7 $3.41/19. G3 no delivery and G5 pending. G6 leads tagged YouTube arrivals. Review again by $40 and before $50 given its existing $265 total. No increase on click evidence. |
 | Reddit Dec 1–23 plus Dec 24 partial | R4 $18.96/40 clicks, R3 $17.18/30, R6 $13.25/20, R5 $14.50/18. Keep running. Review R4 first at $20 and compare R5 to R3. R7 and R8 have no active groups. |
 | Meta through Dec 24 | Active Gameplay $12.78/823 impressions, Price $7.58/437. No install counts shown. Keep both $50 lifetime limits pending the first review. |
 | Sales and Trends Pacific | Dec 23 first app units 25 worldwide, 17 US. Four paid US unlocks, $19.96 gross and $14 proceeds. Dec 22 had 24, 16 and three respectively. Keep UTC Analytics and preorders separate. |
+
+### Native store destinations
+
+For new, resumed and replacement ads, use the native iOS store sheet whenever
+available. Pause superseded website versions even below $20 and preserve their
+history. Skip paid web controls. Where rendering is platform-controlled, use
+the app destination and verify delivery separately in Apple's Page Type report.
+A CTA, store link or install objective alone cannot establish a sheet view.
+Use a direct store URL only where the app route is unavailable. Keep the
+$25 ceiling per new experiment and avoid refilling a shared balance by default.
+
+December 24 Pacific routing audit:
+
+- TikTok Audience tests paused at $145.50 cumulative. All old website ads
+  stay off. Traffic20261224120313 / T5 US Adults iOS App Store submitted,
+  under review. $25 lifetime, Dec 24 12:03 to Dec 25 12:03 Pacific.
+  US 18+, TikTok only, 32s Short, app traffic optimized for clicks,
+  Apple App Store, deep link off, enhancements off. Verified the saved
+  AI art disclosure in the caption. Select the asset disclosure on future
+  uploads before submission. No new payment. Check actual delivery and
+  sheet views before allocating more. No distinct T5 token surfaced.
+- Reddit R3/R4 produced 26 tagged US sheet views on Dec 23 UTC. Keep
+  their direct store format for R5/R6. Verify each token separately.
+- Meta Price and Gameplay use app installs. Gameplay spot check confirmed
+  Apple App Store and Install now. Sheet rendering remains unverified.
+- Google App installs recognized Trinket but requested a download action.
+  The iOS import choices require Analytics or a third party. No sheet
+  selector verified. Keep direct store links as fallback pending eligibility.
+- Apple Ads already runs inside the store. Keep its reporting separate.
 
 ### Install and purchase tests without a measurement partner
 
@@ -59,12 +88,18 @@ No IDs or receipt data go to an ad SDK. Never infer zero sales from delayed
 or suppressed values. Do not add postback counts to App Store downloads.
 Before rollout, check production eligibility, privacy disclosures, the
 mapping and a signed-ad test on device. Record the first shipping build and date. Keep older traffic out of the
-comparison. Use a separate app campaign with one audience, the 32s clip,
-the same offer and page as its traffic comparison, distinct tokens, and the
-approved lifetime cap. Test install bidding first. Compare first downloads
-per dollar and mature net proceeds before purchase bidding or scaling.
-Separate website and app objective results. A change in both destination
-and bidding makes the result a comparison of the complete setup.
+comparison. Use the 32s clip and a single audience for the
+first eligible install campaign. Compare first downloads per dollar and
+mature net proceeds against historical cohorts before scaling. Record changes
+in destination and bidding together. Never attribute the difference to one alone.
+
+TikTok rejected Trinket as unverified in the dedicated iOS campaign picker.
+[Verification](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en)
+requires a partner integration or real SDK or server events. The
+[Events API helper](https://business-api.tiktok.com/payload_helper/) requests
+customer information. No documented Apple-only verification path was found.
+Keep the existing privacy boundary. Do not forward player events, simulate
+installs or replay Apple aggregates as individual events.
 
 | Platform | Action and current constraint |
 | --- | --- |
