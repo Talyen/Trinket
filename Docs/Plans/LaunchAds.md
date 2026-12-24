@@ -39,7 +39,12 @@ Record spend before each change and separate prepaid balance from media cost.
 
 ### Install and purchase tests without a measurement partner
 
-December 24. App code prepared, no release or live postbacks verified.
+December 24. Version 1.2.2 is prepared for automatic release after Apple
+approval. No live postbacks verified. Keep third-party SDK sharing off.
+US detailed data for Dec 22 UTC showed tagged product page views from
+TikTok (551) and YouTube (99) and Reddit store sheet views (18). These
+can repeat. No tagged download or purchase counts were visible for those
+rows. Meta arrival remains unconfirmed in this sample.
 [AcquisitionConversion](../../Packages/TrinketAppState/Sources/TrinketAppState/Purchases/AcquisitionConversion.swift)
 is the sole conversion writer. Apple [bridges StoreKit updates](https://developer.apple.com/documentation/adattributionkit/adattributionkit-skadnetwork-interoperability)
 to AdAttributionKit. Disable competing conversion writers before connecting
@@ -173,9 +178,10 @@ Preserve separate paid and organic links.
   intact in the outgoing link. Platform UTMs alone do not supply Apple
   campaign attribution. Apple credits eligible first-time downloads
   within 24 hours of the campaign tap. The most recent eligible campaign
-  link receives credit. Apple's campaign dashboard and custom-page
-  reporting have small-sample thresholds, and detailed reports can also
-  suppress rows. Mark suppressed or unavailable figures that way. A
+  link receives credit. Apple's campaign dashboard requires five
+  distinct first-time downloaders and at least five events per displayed
+  metric in the selected period. Custom pages have separate thresholds.
+  Detailed reports can also suppress rows. Mark suppressed or unavailable figures that way. A
   storefront URL does not geofence delivery.
   [Apple campaign links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
   · [Custom-page analytics](https://developer.apple.com/help/app-store-connect-analytics/acquisition/custom-product-pages/)

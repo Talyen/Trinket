@@ -1,5 +1,1 @@
-Tap Auto Battle once to play at normal speed, again for 2× speed, and a third time to take over. Turn on Remember Auto-Battle Preference in Options to keep your preferred speed between battles.
-
-In the Homestead, look for a gold dot beside Build or Upgrade when you have enough resources.
-
-The Full Game purchase screen has a new look with full-screen artwork.
+VoiceOver now identifies characters on the starter selection screen and in battle. When you play a card manually, VoiceOver announces what happened.
