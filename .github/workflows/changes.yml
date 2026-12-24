@@ -6,6 +6,9 @@ on:
       units:
         description: Whether affected package suites need execution
         value: ${{ jobs.changes.outputs.units }}
+      linux-only:
+        description: Only audited Python regression tests changed
+        value: ${{ jobs.changes.outputs.linux-only }}
       portable-core:
         description: Run platform-independent Core functions on Linux
         value: ${{ jobs.changes.outputs.portable-core }}
@@ -35,6 +38,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       units: ${{ steps.filter.outputs.units }}
+      linux-only: ${{ steps.filter.outputs.linux-only }}
       portable-core: ${{ steps.filter.outputs.portable-core }}
       unit-matrix: ${{ steps.filter.outputs.unit-matrix }}
       unit-stages: ${{ steps.filter.outputs.unit-stages }}
@@ -56,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/trinket-path-filter/internal /tmp/trinket-path-filter/config
-          for path in ci-path-filter.py build-inputs.env internal/cli.py internal/path_matching.py internal/source_ownership.py config/generated-paths.tsv; do
+          for path in ci-path-filter.py script_test_selection.py build-inputs.env internal/cli.py internal/path_matching.py internal/source_ownership.py config/generated-paths.tsv; do
             gh api "repos/${GITHUB_REPOSITORY}/contents/Scripts/${path}?ref=${SHA}" \
               --jq .content | base64 --decode > "/tmp/trinket-path-filter/${path}"
           done

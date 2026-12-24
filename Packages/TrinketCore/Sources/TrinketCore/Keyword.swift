@@ -79,9 +79,4 @@ public enum Keyword: String, CaseIterable, Identifiable, Hashable, Codable, Send
         case .physical, .gold, .holy, .mana, .deathsDoor, .thorns: []
         }
     }
-
-    /// Canonical English for headless consumers; the catalog owns displayed rule wording.
-    public var rulesText: String {
-        localizedRules(locale: Locale(identifier: "en")).text
-    }
 }

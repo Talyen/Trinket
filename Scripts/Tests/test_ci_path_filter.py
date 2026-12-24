@@ -49,6 +49,17 @@ class CIPathFilterTests(unittest.TestCase):
             self.assertEqual(set(admitted), selected)
             self.assertEqual(len(admitted), len(selected))
 
+    def test_only_portable_python_tests_can_skip_the_mac_gate(self):
+        environment = {'BEFORE': 'before', 'SHA': 'after', 'GITHUB_REPOSITORY': 'fixture/repo', 'GH_TOKEN': 'fixture'}
+        tests = ['Scripts/Tests/test_ci_retry.py', 'Scripts/Tests/test_ci_path_filter.py']
+        for extra in ([], ['Scripts/Tests/test_testflight.py'], ['Scripts/script_test_selection.py'], ['project.yml']):
+            with patch.dict(os.environ, environment, clear=True), \
+                 patch.object(self.filter, 'compare_filenames', return_value=tests + extra), \
+                 patch.object(self.filter, 'dependency_graph', return_value={}), \
+                 patch('sys.stdout', new=io.StringIO()) as output:
+                self.filter.main()
+            self.assertIn('linux-only=' + ('false' if extra else 'true'), output.getvalue())
+
     def test_portable_transfer_rejects_mixed_or_unknown_inputs(self):
         path = 'Packages/TrinketCore/Tests/TrinketCoreTests/EnemyPowerCurveTests.swift'
         self.assertTrue(self.filter.portable_tests_only([path, 'Docs/README.md']))

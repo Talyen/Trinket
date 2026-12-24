@@ -3,6 +3,9 @@ name: Gate
 on:
   workflow_call:
     inputs:
+      linux-only:
+        type: boolean
+        default: false
       portable-core:
         type: boolean
         default: false
@@ -17,6 +20,7 @@ on:
 jobs:
   gate:
     name: Generate and style
+    if: ${{ !inputs.linux-only }}
     runs-on: xcode-27
     # Full-source checkout can take eight minutes; the static gate needs five more.
     timeout-minutes: 20
@@ -98,9 +102,13 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /Scripts/
+            /.github/
+            /Performance/Baselines/
+            /TrinketUITests/
             /Packages/TrinketCore/
             /Localization/
             /ContentManifest/
+            /*.xctestplan
             *.swift
             *.xcstrings
       - name: Check localization against committed sources
@@ -117,5 +125,5 @@ jobs:
           done <<< "$suites"
           exit "$status"
       - name: Verify portable Core functions
-        if: inputs.portable-core
+        if: ${{ !cancelled() && inputs.portable-core }}
         run: python3 Scripts/ci-portable-core.py

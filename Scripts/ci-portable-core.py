@@ -9,7 +9,10 @@ from internal.cli import load_sibling
 
 CORE = Path(__file__).resolve().parents[1] / 'Packages/TrinketCore'
 SUITES = load_sibling('ci_owners', 'ci-path-filter.py').PORTABLE_CORE
-SOURCES = SUITES + ('CombatRounding', 'GoldBalance', 'ProgressionEnums', 'Collection+Safe', 'HomesteadTypes')
+SOURCES = tuple(name for name in SUITES if name not in ('CoreValueTypes', 'EffectModel')) + (
+    'CombatRounding', 'GoldBalance', 'ProgressionEnums', 'Collection+Safe', 'HomesteadTypes',
+    'Keyword', 'DamageCondition', 'Effect', 'Effect+Properties',
+)
 
 
 def main():

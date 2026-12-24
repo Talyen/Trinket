@@ -1,6 +1,11 @@
 import Foundation
 
 public extension Keyword {
+    /// Canonical English for headless consumers; the catalog owns displayed rule wording.
+    var rulesText: String {
+        localizedRules(locale: Locale(identifier: "en")).text
+    }
+
     func localizedName(locale: Locale = .current) -> String {
         var resource = nameResource
         resource.locale = locale

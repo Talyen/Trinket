@@ -1,5 +1,5 @@
 name: Trinket CI
-run-name: ${{ inputs.scope == 'qualification' && 'Native qualification' || 'Trinket CI' }} (${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }})
+run-name: ${{ inputs.scope == 'portable' && 'Linux diagnostic' || inputs.scope == 'qualification' && 'Native qualification' || 'Trinket CI' }} (${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }})
 
 on:
   push:
@@ -33,6 +33,7 @@ on:
           - exhaustive
           - exhaustive-pilot
           - qualification
+          - portable
       full-localization:
         description: Capture every localization instead of the bounded rotating sample
         type: boolean
@@ -49,7 +50,14 @@ permissions:
   actions: read
 
 jobs:
+  portable:
+    if: github.event_name == 'workflow_dispatch' && inputs.scope == 'portable'
+    uses: ./.github/workflows/gate.yml
+    with:
+      linux-only: true
+      portable-core: true
   tests:
+    if: inputs.scope != 'portable'
     uses: ./.github/workflows/tests.yml
     with:
       xcode-channel: ${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }}
