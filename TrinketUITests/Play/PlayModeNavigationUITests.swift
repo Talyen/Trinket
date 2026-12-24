@@ -98,6 +98,12 @@ final class PlayModeNavigationUITests: TrinketUITestCase {
             AccessibilityID.Play.labyrinthNode(""), "Boss",
         )).firstMatch
         reveal(boss)
+        // XCTest can report a sliver of the hex as hittable while its center is behind the tab bar.
+        let tabBar = app.tabBars.firstMatch
+        if tabBar.exists, boss.frame.midY >= tabBar.frame.minY {
+            map.swipeUp()
+            reveal(boss)
+        }
         let nodeID = String(boss.identifier.dropFirst(AccessibilityID.Play.labyrinthNode("").count))
         tapWhenReady(boss)
         tapButton(AccessibilityID.Play.labyrinthInspectorAction(nodeID))
