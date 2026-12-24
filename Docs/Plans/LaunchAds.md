@@ -235,10 +235,14 @@ Use Apple exports first. In the private December 24 reporting directory run
 and `acquisition-US.csv`. Keep campaign-only visits separate from named
 referrers. Compare detailed and standard figures without adding them.
 
-[Singular Starter](https://support.singular.net/hc/en-us/articles/20605832449307-Singular-s-FREE-Tier-FAQ)
-is a candidate with 15,000 free attributed conversions total. Check current
-solo eligibility, terms and overage behavior before signup. No account yet.
-Its [TikTok setup](https://support.singular.net/hc/en-us/articles/7175569172891-TikTok-Ads-Attribution-Integration)
+December 24 signup check. [Singular](https://app.singular.net/react/freesignup/)
+rejected Gmail and lists 15,000 free conversions valid for one year.
+[Tenjin](https://dashboard.tenjin.com/signup) requires manual assistance for
+free email domains. [AppsFlyer](https://www.appsflyer.com/start/zero/) asks
+for work email. Continue Apple reporting until a self-service option is
+verified for individual developers with personal email and no commitment.
+
+Singular's [TikTok setup](https://support.singular.net/hc/en-us/articles/7175569172891-TikTok-Ads-Attribution-Integration)
 requires sending unattributed installs too. Review data flows against the
 [privacy promise](../../Website/privacy.html), App Privacy and
 [Apple tracking rules](https://developer.apple.com/support/user-privacy-and-data-use/)
