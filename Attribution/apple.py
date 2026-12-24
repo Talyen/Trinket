@@ -41,10 +41,12 @@ def latest(folder):
             yield number, day, row
 
 
-def analytics(folder, country):
+def analytics(folder, country, device=None):
     groups = defaultdict(lambda: defaultdict(Decimal))
     for n, day, row in latest(folder):
         if row['Territory'] != country or row.get('Pre-Order', '').strip():
+            continue
+        if device and row['Device'] != device:
             continue
         scope = 'detailed' if n in (4, 13, 15) else 'standard'
         ref = row.get('Source Info', '')
@@ -98,7 +100,10 @@ if __name__ == '__main__':
     parser.add_argument('--sales', action='store_true', help='Separate Pacific sales ledger')
     parser.add_argument('--country', default='US', help='Analytics territory only')
     parser.add_argument('--scope', choices=['standard', 'detailed'], default='detailed')
+    parser.add_argument('--device', help='Exact Analytics Device value, e.g. iPhone')
     args = parser.parse_args()
+    if args.sales and args.device:
+        parser.error('Device filtering is available for Analytics only')
     writer = csv.writer(sys.stdout)
     if args.sales:
         rows = sales(args.folder)
@@ -108,7 +113,7 @@ if __name__ == '__main__':
         for date, values in sorted(rows.items()):
             writer.writerow([date, *values])
     else:
-        rows = analytics(args.folder, args.country.upper())
+        rows = analytics(args.folder, args.country.upper(), args.device)
         selected = [k for k in sorted(rows) if k[1] == args.scope]
         if not selected:
             sys.exit('No matching analytics rows. Missing data is not zero.')

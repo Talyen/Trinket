@@ -26,8 +26,8 @@ settings, attribution and results. Keep platform experiments separate.
 
 Review each creative within its audience after $20–50. Give sparse variants
 a separate turn if pooled delivery starves them. Keep platforms in rotation.
-Optimize for inexpensive qualified exposure, first downloads and paid unlocks.
-Losses are acceptable. Track proceeds for context. Use the [daily rotation](#repeat-or-stop)
+Prioritize cost per first download and the route from click to store arrival.
+Losses are acceptable. Track proceeds for context. Use the [campaign review](#repeat-or-stop)
 and [purchase funnel](PurchaseFunnel.md) to decide what to repeat.
 Record spend before each change and separate prepaid balance from media cost.
 
@@ -49,6 +49,20 @@ Check Discover inventory and eligibility before retrying. G6 costs 6.85 cents
 per click versus G2 at 7.34 and G4 at 11.98. Keep G6 through the next review.
 No new performance pauses this pass. The two [trailer comparisons](StoreConversion.md#trailer-comparisons)
 are separate from source G6. Check the four approvals together before Dec 26.
+
+### December 24 follow-up, about 2:45 pm Pacific
+
+- Reddit Dec 1–23 plus Dec 24 partial, spend and clicks. R4 $19.71/43,
+  R3 $18.85/34, R6 $14.07/22 and R5 $14.50/18. Retain R4 and R3 for
+  their tagged sheet arrivals. Compare R5 against R3 after $20.
+- TikTok T5 ad and group both active, $0 and zero impressions. No explicit
+  bid cap shown. No evidence yet on the new destination. No top-up.
+- Apple Ads observed $35.91/28 taps with zero reported installs across
+  placements. A17 Canada accounted for $1.53/2. Preserve the US Product
+  Pages pause and evaluate A17 separately.
+- [Click to first download](../../Attribution/README.md#click-to-first-download)
+  is the current focus. Check [device-specific results](StoreConversion.md#us-referral-baseline-before-the-split)
+  before changing funding. Keep existing offer artwork and copy.
 
 ### Native store destinations
 
@@ -268,14 +282,15 @@ using the comparable no-spend periods described below.
 
 ## Repeat or stop
 
-Review daily at 10 am Pacific. Log the date, time zone, observed spend,
+Review on owner request. Leave recurring ad checks off. Log the date, time zone, observed spend,
 impressions, destination clicks, store arrivals, first downloads, paid units,
 proceeds, changes and next review for each active test. Preserve old results.
 Separate credits, cash charges and balance from gross media spend.
 
 1. Compare like audiences, dates and surfaces. Divide gross spend by each
-   observed outcome separately. Prefer paid unlocks once mature and attributable,
-   then first downloads, then verified store visits. Use CPC to screen ads.
+   observed outcome separately. Rank by cost per attributed first download,
+   then cost per verified store visit when downloads are unavailable. Use
+   CPC to screen ads. Keep paid unlocks as a secondary quality check.
    Missing, delayed or suppressed conversions stay unknown. Do not allocate
    app-wide sales to a network or treat raw clicks as arrivals.
 2. At $20–50 per independent test, retain efficient performers even at a loss.
@@ -302,7 +317,7 @@ Separate credits, cash charges and balance from gross media spend.
 
 ### Solo developer measurement
 
-Use Apple exports first. Refresh [local exports](../../Attribution/README.md) daily. Keep campaign-only visits separate from named
+Use Apple exports first. Refresh [local exports](../../Attribution/README.md) on request. Keep campaign-only visits separate from named
 referrers. Compare detailed and standard figures without adding them.
 
 December 24 signup check. [Singular](https://app.singular.net/react/freesignup/)

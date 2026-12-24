@@ -8,9 +8,9 @@ expires: 2027-01-20
 
 # From first download to Full Game
 
-Use with [daily rotation](LaunchAds.md#repeat-or-stop) and the
-[store experiments](StoreConversion.md). Optimize the cost of bringing in
-players who explore the game and unlock more of it. Keep the free game intact.
+Use with [campaign review](LaunchAds.md#repeat-or-stop) and the
+[store experiments](StoreConversion.md). Focus on click to first download. Defer checkout experiments. Keep
+the existing offer and free game intact.
 
 ## December 24 audit
 
@@ -50,7 +50,10 @@ Static source review, without live checkout timing or player telemetry.
   through Collection or recruitment. Contracts remain unlimited.
   Options offers a voluntary route. See [access rules](../Product/Monetization.md).
 - [Offer presentation](../../Trinket/Features/Monetization/FullGameOfferHost.swift)
-  prepares contextual art before presenting the cover. Repeated requests
+  already displays Fox when Fox is selected. It uses the requested
+  combatant’s image and focal point, and the requested chapter, Spire
+  or Labyrinth background for mode gates. Options and missing art use
+  the chapter 4 fallback. It prepares art before presenting the cover. Repeated requests
   during preparation are ignored. Check the delay on a cold device.
   [Checkout](../../Trinket/Features/Monetization/FullGameOfferView.swift)
   uses the same three benefits across origins, StoreKit pricing, close,
@@ -60,17 +63,16 @@ Static source review, without live checkout timing or player telemetry.
   already uses the first victory and return to the campaign list. Keep
   purchase requests away from that moment.
 
-## Next checks and tests
+## Deferred checks and tests
 
 1. On a clean sandbox profile compare Rogue and Fox selection. Cancel,
    return to a free choice, then verify purchase, preserved selection,
    pending approval, restore, restricted payments and offline retry.
    Repeat at the first locked chapter. Check the displayed localized price,
    immediate feedback and path back to play. Record failures before changing copy.
-2. First test the selected character's actual benefit in the existing offer
-   when reached from starter selection. Preserve the price, artwork, free
-   choices and dismissal. Then separately test a preview of the next chapter
-   at the chapter 4 gate. No automatic interruption or new trailer.
+2. Only revisit benefit wording if evidence points to confusion about
+   starter choice versus later recruitment. The selected character and
+   locked chapter already have contextual artwork.
 3. Apple reports cannot distinguish offer exposure, cancellation or checkout
    failure. Use observed sandbox steps for usability. Keep app changes separate
    from paid page tests. Compare mature cohorts under similar acquisition mix,

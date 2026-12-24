@@ -63,6 +63,23 @@ Conversion hints are outside Apple's signature. Never total hints across
 windows as unique purchases, join people across reports, infer sale dates
 from receipt dates or add postbacks to App Store Connect results.
 
+## Click to first download
+
+At each requested review, isolate the devices eligible for the test. For
+the US iPhone trailer arms run both commands and keep the filenames distinct.
+
+```sh
+for scope in standard detailed; do
+  python3 Attribution/apple.py "$EXPORTS" --device iPhone --scope "$scope" > "$EXPORTS/iphone-$scope.csv"
+done
+```
+
+Compare the same territory, date, device and destination. Standard gives the
+overall surface counts. Detailed shows available campaigns and referrers.
+Use hourly platform destination clicks and spend aligned to UTC where available.
+Do not divide all-device spend by phone-only downloads. Views may repeat.
+Report missing campaign downloads as unknown. Exclude unmatched days.
+
 ## Daily cohort check
 
 Use the last reviewed UTC event date common to purchase and download exports.

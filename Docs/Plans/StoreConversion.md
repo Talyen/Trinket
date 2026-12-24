@@ -43,7 +43,14 @@ their intended pages. Google flagged no detected difference and pending ad
 reviews. Only the destination varies for the viewer. Average CPC is Google's
 diagnostic. Rank with the Apple outcomes below.
 
-- [ ] December 25 and before first spend, check all four image approvals,
+December 24 afternoon recheck. Google listed campaign pending for each
+image ad. The blank Demand Gen form first accepts Dec 25. The saved split
+shows duration and Cancel, with no start-date edit. Its campaigns are
+absent from the new split selector. Retained the Dec 26 flight. Advancing
+only the campaigns risks unsplit spend. No duplicate or new budget.
+For future approved tests use the earliest common selectable date.
+
+- [ ] Before first spend, check all four image approvals,
   US English phone settings, working destinations on iPhone and matching
   start times. A physical handoff is still unverified. Hold matched traffic
   on a failed check. Inspect actual spend split and first delivery on Dec 26.
@@ -151,10 +158,20 @@ and download reports (14 and 3) show the following for app referrals only.
 
 | Apple surface | Page views | First downloads excluding preorders |
 | --- | ---: | ---: |
-| Dec 22 product page | 761 | 1 |
-| Dec 22 store sheet | 67 | 4 |
+| Dec 22 product page | 795 | 1 |
+| Dec 22 store sheet | 69 | 4 |
 | Dec 23 product page | 632 | 1 |
 | Dec 23 store sheet | 147 | 6 |
+
+The afternoon refresh supersedes the earlier Dec 22 counts of 761 and 67.
+Restricting the same standard reports to iPhone gives 1,425 product page
+views and two first downloads over both days, versus 210 sheet views and
+nine first downloads. These are separate event counts. Repeats, differences
+in acquisition mix and reporting delays preclude a user conversion rate
+or causal comparison. Detailed iPhone rows include 877 TikTok and 285
+YouTube product page views and 44 Reddit sheet views. No matching first
+downloads by campaign were visible. Prioritize checking the handoff and
+listing with [aligned exports](../../Attribution/README.md#click-to-first-download).
 
 Dec 23 detailed US tagged views included 295 TikTok product views, 185
 YouTube product views (105 G6) and 26 Reddit sheet views. TikTok also
