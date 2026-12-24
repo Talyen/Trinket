@@ -48,7 +48,7 @@ Exact had turn based rpg and offline rpg at $1.50, turn based strategy and
 fantasy rpg at $0.75. Single player rpg was paused there but running in A10
 at $1.50. Recheck after the original campaigns end.
 
-A11 RPG intent exact started December 23 with 39 additional exact phrases.
+A11 RPG intent exact started December 23 with 39 exact phrases.
 Apple showed Running, $0 spend, 0 impressions and 0 taps at setup. Default
 page, all eligible users, Search Match off, $1.50 max CPT, $4.15 daily
 average shared until December 28 at 12 am Pacific. Keep the $25 test cap.
@@ -62,6 +62,54 @@ Do not assign unattributed default-page purchases to A11.
 | Offline | offline turn based rpg, offline turn based strategy, offline fantasy rpg, offline adventure rpg, offline role playing games, offline tactical rpg, offline dungeon crawler, rpg no ads, no wifi rpg, offline rpg no ads |
 | Solo | single player fantasy rpg, single player strategy games, single player adventure games, single player role playing games, solo rpg, solo adventure games |
 | Casual and fantasy | casual rpg, casual strategy games, casual turn based games, fantasy strategy games, fantasy role playing games, hero rpg, party based rpg, team based rpg, adventure rpg, tactical strategy games, roguelite rpg, dungeon adventure games, hero strategy games |
+
+### A12 through A16 US delivery tests
+
+December 23 Pacific, changes complete by 5:16 pm. Before changes Search
+Results had four impressions (three original, one competitor), no taps or
+spend. All five new campaigns showed $0 and zero impressions at setup.
+Use US Search Results, all eligible users, default page, manual bids and
+$4.15 average daily per campaign. Each has a $25 experiment ceiling. Dates
+below are Pacific with midnight cutoffs. Verify first delivery separately.
+
+| Campaign | Max CPT | Window | Initial status |
+| --- | ---: | --- | --- |
+| A12 Base Exact | $1.50 | Dec 25 to Dec 30 | On hold, scheduled |
+| A13 RPG Exact | $2 | Dec 25 to Dec 30 | On hold, scheduled |
+| A14 Strategy Exact | $2.50 | Dec 25 to Dec 30 | On hold, ad group start date not reached |
+| A15 Manual Search Match | $1.50 | Dec 23 to Dec 28 | Running |
+| A16 Broad Discovery | $1.50 | Dec 23 to Dec 28 | Running |
+
+The rows below also give the immediate bid changes in US Card RPG Exact
+and A10. Original bids in the first column, new bids in the table above.
+All 43 active original rows and five A10 rows verified. Original paused
+duplicates of single player rpg and offline strategy games remain paused.
+
+| Destination and prior CPT | Exact terms |
+| --- | --- |
+| A12 from $0.75 | strategy cards, rpg card games, card games rpg, card battle, card roguelike, roguelike card games, roguelike deckbuilder, deck builder games, deck building, deckbuilding, dungeon cards, card adventure |
+| A13 from $0.75 | fantasy rpg, offline rpg games, rpg games, role playing games, fantasy adventure games, dungeon crawler |
+| A13 from $1.50 | turn based rpg, turn based rpg games, offline rpg, deck builder rpg, deck building games, card battle games, deckbuilding games, deck builder, single player card games, offline card games, turn based card game, offline card rpg |
+| A13 from A10 $1.50 | single player rpg, offline games no ads, no ads games, games without ads |
+| A14 from $0.75 | turn based strategy, turn based strategy games, turn based combat, turn based games, turn based roguelike, strategy rpg |
+| A14 from $1.50 | tactical rpg, card strategy games, strategy card games |
+| A14 from A10 $1.50 | offline strategy games |
+| A14 from $2 | fantasy card games, card rpg, card battler |
+
+Single player strategy games rose from $0.75 to $1.50 in the original and
+also runs in A11. Flag the overlap until the original ends. Competitor
+Exact raised dawncaster, dicey dungeons, night of the full moon and slay
+the spire from $1 to $1.50. Search Tab rose from $1.60 to $2 after 80
+impressions without taps. No existing budgets or CPA targets changed.
+
+Only A15 enables Search Match among these five, without positive keywords.
+A16 broad seeds are turn based rpg, turn based strategy, fantasy rpg,
+offline rpg, single player rpg, casual rpg, tactical rpg and turn based combat.
+Both discovery campaigns exclude the same 90 exact phrases (A11 through
+A14 plus competitor terms). Check query overlap with automated campaigns,
+close variants and each other. Compare delivery, actual CPT and first
+tap-through downloads per term. Different keyword mixes confound bid effects.
+Isolate results from the paid page tests and keep unattributed unlocks separate.
 
 ## Store page and measurement
 
