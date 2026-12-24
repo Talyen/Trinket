@@ -37,7 +37,7 @@ Record spend before each change and separate prepaid balance from media cost.
 | TikTok Dec 24 late morning Pacific | $145.27/1,861 destination clicks since Nov 26. One $25 top-up earlier, $19.70 cash observed in Billing. Tabletop ended, Gaming paused. Rotated out Broad Wizard ($30.18/507) after comparing Broad 32s ($7.59/257). Verified paused after reload. Initially kept 32s, Staff and Companion active. T5 supersedes this decision. The openings had only 9 and 8 impressions. Check delivery separately before replenishing. |
 | Apple Ads month to Dec 24 UTC | Before rotation, $34.38/26 taps and zero reported installs. Paused US Product Pages ($20.46/16). Kept A16 broad ($8.24/7), Search Tab ($3.98/2), Card RPG ($1.70/1). A15 showed twice without a tap. Recheck A12–14 after Dec 25. |
 | A17 replacement | Verified running in Canada on Product Pages, similar categories, all eligible users. $1 max CPT, $4.15 daily average Dec 24 to Dec 29 midnight Pacific. [Scheduled cap](https://ads.apple.com/app-store/help/bids-and-budget/0016-manage-budgets) under $25. Compare installs and actual tap cost. Country and bid both changed. First read after rotation gave $0.53 for one tap from 19 impressions and no reported installs. Exclude from US tests. |
-| Google Dec 1–24 | $87.96/868 clicks including paused G1. G6 $26.92/393, G2 $18.43/251, G4 $18.69/156, G7 $3.41/19. G3 no delivery and G5 pending. G6 leads tagged YouTube arrivals. Review again by $40 and before $50 given its existing $265 total. No increase on click evidence. |
+| Google Dec 1–24 | $87.96/868 clicks including paused G1. G6 $26.92/393, G2 $18.43/251, G4 $18.69/156, G7 $3.41/19. G3 no delivery and G5 pending. G6 leads tagged YouTube arrivals. Original $265 total superseded below. No increase on click evidence. |
 | Reddit Dec 1–23 plus Dec 24 partial | R4 $19.25/41 clicks, R3 $17.55/31, R6 $13.25/20, R5 $14.50/18. Keep running. Review R4 first at $20 and compare R5 to R3. R7 and R8 have no active groups. |
 | Meta through Dec 24 | Active Gameplay $13.21/847 impressions, Price $7.78/457. No install counts shown. Keep both $50 lifetime limits pending the first review. |
 | Sales and Trends Pacific | Dec 23 first app units 25 worldwide, 17 US. Four paid US unlocks, $19.96 gross and $14 proceeds. Dec 22 had 24, 16 and three respectively. Keep UTC Analytics and preorders separate. |
@@ -63,6 +63,34 @@ are separate from source G6. Check the four approvals together before Dec 26.
 - [Click to first download](../../Attribution/README.md#click-to-first-download)
   is the current focus. Check [device-specific results](StoreConversion.md#us-referral-baseline-before-the-split)
   before changing funding. Keep existing offer artwork and copy.
+
+### December 24 changes around 3 pm Pacific
+
+- G6, 423 clicks for $27.96 in the table, $27.97 spent in settings.
+  Reduced lifetime budget from $265 to **$40** and closed the window at
+  Dec 25 in one save. The earlier Jan 15 end required at least $115.
+  Read back the effective amount and dates. The original name still
+  says $265. Leave the separate [trailer arms](StoreConversion.md) alone.
+  G2 $19/264, G4 $19.31/161, G7 $3.42/19. No budget increases.
+- T5 app traffic started delivering. Six impressions, two destination
+  clicks and $0.45 spent. Earlier zeros did not establish a bid issue.
+  No top-up. Look for TikTok sheet traffic after cutover, allowing for
+  untagged traffic, overlapping reporting windows and old ad clicks.
+- Reddit R9 is active. R4 supplied the ads and feed placement. US iOS,
+  manual StrategyRpg, StrategyGames and JRPG instead of the two
+  deckbuilding communities alongside StrategyRpg. Check
+  `trinket-r9-free` and `trinket-r9-once` separately in Apple's reports.
+  The inherited schedule ends Dec 28 at 1:30 pm Pacific. Saved group
+  lifetime $20.83, maximum $25 with Reddit's displayed 20% allowance.
+  The duplicate initially entered processing with the inherited $41.66
+  group amount. Switched it off immediately, saw no reported spend and
+  verified the corrected group before switching it back on. Recheck for
+  delayed spend. Treat Duplicate → Save as submission. Edit the group
+  and ads before saving any future copy.
+- Hold additional audience spend until R9's sheet route can be assessed.
+  Split casual strategy and fantasy RPG into separate follow-ups if useful.
+  The app destination and click count cannot establish a sheet opening.
+  See [dedicated install campaign checks](InstallCampaigns.md).
 
 ### Native store destinations
 
@@ -139,7 +167,7 @@ player events or replay Apple aggregates.
 | --- | --- |
 | [Apple Ads](https://ads.apple.com/app-store/best-practices/maximize-conversions) | Existing Maximize Conversions tests target downloads. Inspect first downloads and redownloads separately. Promote converting queries to exact and exclude those exact terms from discovery. Compare paid-page proceeds manually. |
 | [TikTok](https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk) | Pending app verification, no events. Direct SDK verification requires real events. SKAN value 1 to Purchase accepted as a draft. Discarded because applying warns of a 72-hour pause. Schedule away from live tests. Do not use default zero dollar bounds for ROAS. |
-| [Google](https://support.google.com/google-ads/answer/13286653?hl=en) | Only YouTube actions visible. Keep Firebase off. The standalone [on-device library](https://developers.google.com/app-conversion-tracking/api/integrated-conversion-measurement) still requires an event pipeline. Check the [SKAN report](https://support.google.com/google-ads/answer/14892597) only for eligible App campaigns. Separate modeled from observed values. Map fine values through Analytics or the Ads API. Mapping alone cannot create biddable actions. Check [budget guidance](https://support.google.com/google-ads/answer/6167156?hl=en) before splitting pilots. |
+| [Google](https://support.google.com/google-ads/answer/13286653?hl=en) | G8 paused pending a download action. See [Firebase status](InstallCampaigns.md#google). The standalone [on-device library](https://developers.google.com/app-conversion-tracking/api/integrated-conversion-measurement) still requires an event pipeline. Check the [SKAN report](https://support.google.com/google-ads/answer/14892597) only for eligible App campaigns. Separate modeled from observed values. Map fine values through Analytics or the Ads API. Mapping alone cannot create biddable actions. Check [budget guidance](https://support.google.com/google-ads/answer/6167156?hl=en) before splitting pilots. |
 | [Meta](https://developers.facebook.com/docs/app-ads/measuring/measuring-installs-and-in-app-conversions/) | Trinket passed the iOS 14+ eligibility check. Its inactive dataset has never received events. Custom SKAN setup blocks mapping until events arrive. Keep direct event uploads off. Check Apple-attributed installs separately from modeled results. Keep Price and Gameplay separate. |
 | [Reddit](https://business.reddithelp.com/articles/Knowledge/app-install-ads) | Native app optimization requires a partner. Use separate feed and conversation tokens and manual allocation by Apple outcomes. |
 

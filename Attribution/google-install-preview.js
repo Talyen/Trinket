@@ -1,0 +1,35 @@
+// Google Ads Scripts. No external services, no ad assets, no activation.
+// Test whether the account accepts install bidding without an explicit
+// download conversion action. A successful preview cannot prove delivery.
+function main() {
+  if (!AdsApp.getExecutionInfo().isPreview()) {
+    throw new Error('Preview only. No live campaign creation.');
+  }
+  const account = AdsApp.currentAccount();
+  if (account.getCurrencyCode() !== 'USD') throw new Error('Expected USD.');
+  const customer = account.getCustomerId().replace(/-/g, '');
+  const budget = 'customers/' + customer + '/campaignBudgets/-1';
+  const name = 'Trinket iOS install validation ' + Date.now();
+  const results = AdsApp.mutateAll([
+    { campaignBudgetOperation: { create: {
+      resourceName: budget, name: name, amountMicros: '5000000',
+      deliveryMethod: 'STANDARD', explicitlyShared: false
+    } } },
+    { campaignOperation: { create: {
+      name: name, status: 'PAUSED', campaignBudget: budget,
+      advertisingChannelType: 'MULTI_CHANNEL',
+      advertisingChannelSubType: 'APP_CAMPAIGN',
+      containsEuPoliticalAdvertising: 'DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING',
+      appCampaignSetting: {
+        appId: '6811284921', appStore: 'APPLE_APP_STORE',
+        biddingStrategyGoalType: 'OPTIMIZE_INSTALLS_WITHOUT_TARGET_INSTALL_COST'
+      },
+      maximizeConversions: {}
+    } } }
+  ], { partialFailure: false });
+  if (results.length !== 2) throw new Error('Incomplete preview.');
+  for (const result of results) {
+    if (!result.isSuccessful()) throw new Error(result.getErrorMessages().join(' '));
+  }
+  console.log('Preview accepted. No campaign launched. Serving remains unverified.');
+}
