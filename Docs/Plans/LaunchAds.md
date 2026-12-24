@@ -32,19 +32,19 @@ Record spend before each change and separate prepaid balance from media cost.
 | Scope | Evidence and follow-up |
 | --- | --- |
 | TikTok through Dec 23 Pacific | $140 for 1,686 destination clicks. Paused Broad 90s ($25.15/74 vs 32s $4/112) and Tabletop Blood Countess ($29.57/214 vs Wizard $9.10/143). Kept Tabletop Treant ($20.76/242). |
-| Dec 24 TikTok | Added $25 once, shared. Broad and Tabletop active. Tabletop lifetime cap $60 to $70 despite stale name. Broad Wizard $28.58/486. Check Staff and Companion openings first (7 and 5 impressions). Gaming deferred, starts no earlier than Dec 28 and remains paused. |
-| Apple Ads month to Dec 24 UTC | $26.08, 21 taps, zero reported installs. Product Pages $19.07/15 taps, review at $20. A16 broad $7.01/6 and 261 of 290 search impressions. Check A12–14 after Dec 25 start before raising bids. |
-| Dec 23 dashboard dates | Google $27.77/395 clicks, Reddit $33.48/53, Meta active pair $11.94. G6 reached $24.80/350 through Dec 24. Check attributable downloads before extending. R3–6 each below $20 through Dec 23. |
+| TikTok Dec 24 late morning Pacific | $145.27/1,861 destination clicks since Nov 26. One $25 top-up earlier, $19.70 cash observed in Billing. Tabletop ended, Gaming paused. Rotated out Broad Wizard ($30.18/507) after comparing Broad 32s ($7.59/257). Verified paused after reload. Keep 32s, Staff and Companion active. The openings had only 9 and 8 impressions. Check delivery separately before replenishing. |
+| Apple Ads month to Dec 24 UTC | Before rotation, $34.38/26 taps and zero reported installs. Paused US Product Pages ($20.46/16). Kept A16 broad ($8.24/7), Search Tab ($3.98/2), Card RPG ($1.70/1). A15 showed twice without a tap. Recheck A12–14 after Dec 25. |
+| A17 replacement | Verified running in Canada on Product Pages, similar categories, all eligible users. $1 max CPT, $4.15 daily average Dec 24 to Dec 29 midnight Pacific. [Scheduled cap](https://ads.apple.com/app-store/help/bids-and-budget/0016-manage-budgets) under $25. Compare installs and actual tap cost. Country and bid both changed. Exclude from S1/V1. |
+| Google Dec 1–24 | $86.30/832 clicks including paused G1. G6 $25.75/366, G2 $18.33/246, G4 $18.30/152, G7 $3.41/19. G3 no delivery and G5 pending. G6 leads tagged YouTube arrivals. Review again by $40 and before $50 given its existing $265 total. No increase on click evidence. |
+| Reddit Dec 1–23 plus Dec 24 partial | R4 $18.96/40 clicks, R3 $17.18/30, R6 $13.25/20, R5 $14.50/18. Keep running. Review R4 first at $20 and compare R5 to R3. R7 and R8 have no active groups. |
+| Meta through Dec 24 | Active Gameplay $12.78/823 impressions, Price $7.58/437. No install counts shown. Keep both $50 lifetime limits pending the first review. |
 | Sales and Trends Pacific | Dec 23 first app units 25 worldwide, 17 US. Four paid US unlocks, $19.96 gross and $14 proceeds. Dec 22 had 24, 16 and three respectively. Keep UTC Analytics and preorders separate. |
 
 ### Install and purchase tests without a measurement partner
 
-December 24. Version 1.2.2 is prepared for automatic release after Apple
-approval. No live postbacks verified. Keep third-party SDK sharing off.
-US detailed data for Dec 22 UTC showed tagged product page views from
-TikTok (551) and YouTube (99) and Reddit store sheet views (18). These
-can repeat. No tagged download or purchase counts were visible for those
-rows. Meta arrival remains unconfirmed in this sample.
+December 24. Build 24 of 1.2.2 reached TestFlight. App Review submission awaits a free slot. No live postbacks verified. Keep third-party SDK sharing off.
+See the [referral baseline](StoreConversion.md#us-referral-baseline-before-the-split)
+for the Dec 22–23 Apple exports. Meta arrival remains unconfirmed.
 [AcquisitionConversion](../../Packages/TrinketAppState/Sources/TrinketAppState/Purchases/AcquisitionConversion.swift)
 is the sole conversion writer. Apple [bridges StoreKit updates](https://developer.apple.com/documentation/adattributionkit/adattributionkit-skadnetwork-interoperability)
 to AdAttributionKit. Disable competing conversion writers before connecting

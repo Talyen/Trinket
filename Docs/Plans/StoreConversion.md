@@ -104,15 +104,24 @@ Keep collecting. No winner or individual trailer conclusion yet.
 
 ### US referral baseline before the split
 
-December 22 UTC, Apple reports processed December 23. Standard engagement
+December 22–23 UTC, refreshed December 24. Standard engagement
 and download reports (14 and 3) show the following for app referrals only.
 
 | Apple surface | Page views | First downloads excluding preorders |
 | --- | ---: | ---: |
-| Product page | 761 | 1 |
-| Store sheet | 67 | 4 |
+| Dec 22 product page | 761 | 1 |
+| Dec 22 store sheet | 67 | 4 |
+| Dec 23 product page | 632 | 1 |
+| Dec 23 store sheet | 147 | 6 |
 
-Detailed engagement (15) includes 551 TikTok and 99 YouTube product page
+Dec 23 detailed US tagged views included 295 TikTok product views, 185
+YouTube product views (105 G6) and 26 Reddit sheet views. TikTok also
+had 40 untagged sheet views under its main bundle ID. Standard US app
+referral sheets showed two paid unlocks and $7 proceeds across all apps.
+No per-campaign purchase or download counts were available. Check the
+native sheet route next. These aggregates alone cannot identify a winner.
+
+Dec 22 detailed engagement (15) includes 551 TikTok and 99 YouTube product page
 views on the default page. The G6 recommendation token accounts for 63
 of the YouTube views. TikTok also had 22 store sheet views. Detailed
 downloads (4) returned no matching US first-download rows. Channel
