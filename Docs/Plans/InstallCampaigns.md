@@ -39,8 +39,13 @@ That does not guarantee a usable default goal or iOS delivery. Google
   action. Keep G8 paused. No delivery or sheet evidence. The script
   requested Dec 24–25. Recheck dates and budget before any future run.
 - Registered the iOS app in a new free Spark project under the Ads
-  owner. Gemini and Analytics off. No SDK, player events or billing.
-  Keep unrelated Analytics properties separate.
+  owner. Created a dedicated Trinket Analytics account under that same
+  login, selected United States and linked it to Firebase. All four
+  optional sharing settings off. Gemini off. Accepted the approved
+  [Firebase](https://firebase.google.com/terms) and [Analytics](https://www.google.com/analytics/terms/us.html)
+  terms. Spark still $0/month. Firebase confirmed Analytics enabled
+  for Trinket! and the dashboard had no data. No SDK or player events.
+  No Ads link or first-open import configured in this step.
 - Before any paid trial, verify the Apple app ID, US and English criteria,
   creative, policy review and billing limits. App campaigns use daily
   budgets. For a new test allow at most two Pacific calendar dates at
