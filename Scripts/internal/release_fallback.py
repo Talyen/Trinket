@@ -48,6 +48,8 @@ def check(api, repository, commit, run_id):
     prefix = f'repos/{repository}'
     pages = api(f'{prefix}/actions/runs/{run_id}/jobs?filter=latest&per_page=100')
     jobs = [job for page in pages for job in page['jobs']]
+    if not jobs and pages and pages[0].get('total_count') == 0:
+        return None
     if not jobs or len(jobs) != pages[0]['total_count'] or any(job['head_sha'] != commit for job in jobs):
         raise ValueError('Incomplete or mismatched job evidence for local release.')
     def annotations(job_id):
@@ -70,7 +72,9 @@ def execute(command, **options):
     owner = os.environ.get('CODEX_THREAD_ID') or f'trinket-release:{os.getpid()}'
     # Bound each phase independently. Never hold the host lane while waiting on GitHub.
     environment = dict(options.pop('env', os.environ))
-    for key in ('TRINKET_DEPLOY_BASE_COMMIT', 'TRINKET_DEPLOY_FEEDBACK_BASE_COMMIT', 'TRINKET_RELEASE_FALLBACK', 'TRINKET_DEPLOY_VERIFICATION_STATE',
+    for key in ('TRINKET_DEPLOY_BASE_COMMIT', 'TRINKET_DEPLOY_FEEDBACK_BASE_COMMIT',
+                'TRINKET_RELEASE_FALLBACK', 'TRINKET_DEPLOY_VERIFICATION_STATE',
+                'RUBYOPT', 'RUBYLIB', 'GEM_HOME', 'GEM_PATH', 'BUNDLE_GEMFILE', 'BUNDLE_PATH',
                 'TRINKET_DEPLOY_CACHE_ROOT', 'TRINKET_TESTFLIGHT_STATE_ROOT'):
         environment.pop(key, None)
     return subprocess.run([sys.executable, helper, '--owner', owner, '--wait', '900', '--timeout', '300',

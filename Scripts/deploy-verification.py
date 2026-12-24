@@ -272,6 +272,12 @@ def wait_for_release_ci(commit):
     while True:
         status = hosted_release_status(repository, commit, branch)
         fallback.consider(REUSE.api, repository, commit, status)
+        if os.environ.get('TRINKET_RELEASE_FALLBACK') == '1' and status['status'] in ('queued', 'in_progress'):
+            runs = REUSE.source_runs(repository, commit, branch)
+            if runs:
+                standard = max(runs, key=lambda item: int(item['id']))
+                if standard['status'] in ('queued', 'in_progress'):
+                    fallback.consider(REUSE.api, repository, commit, dict(run_id=standard['id']))
         if status['status'] == 'missing' and not dispatched:
             tip = REUSE.api(f'repos/{repository}/git/ref/heads/{branch}')[0]['object']['sha']
             if tip != commit:
@@ -386,8 +392,12 @@ def local_release(client, identity):
     state = client.state.with_suffix('.local.json')
     proof = Verification(state, local, True, execute=fallback.execute)
     derived = ROOT / '.DerivedData' / 'local-release'
+    # Let run-env acquire the managed device lease. Pinning a simulator
+    # name alongside DerivedData would bypass the slot pool.
+    os.environ.pop('TRINKET_SIMULATOR_NAME', None)
     os.environ.update(DERIVED_DATA_PATH=str(derived), RESULTS_DIR=str(derived / 'TestResults'),
-                      TRINKET_SIMULATOR_NAME='Trinket Local Release')
+                      TRINKET_SIM_OS_BUILD=local['profile']['build'],
+                      TEST_RUNNER_TRINKET_EXPECTED_OS_BUILD=local['profile']['build'])
     os.environ.pop('SKIP_GENERATE', None)
     os.environ.pop('TRINKET_GATE_PLATFORM', None)
     proof.phase('gate', ['env', 'TRINKET_ISOLATE=0', './Scripts/ci-gate.sh'])
