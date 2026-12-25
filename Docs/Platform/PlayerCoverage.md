@@ -9,8 +9,8 @@ Apple-service readiness.
 
 | Player risk | Executable owner | Cadence |
 |---|---|---|
-| Collected reward interrupted; duplicate Continue | Campaign `SmokeBattleTests` with a committed-reward checkpoint | Required routed push smoke |
-| Normal-speed rapid cards/drag, background return and retreat | `SmokeBattleTests` | Required routed push smoke |
+| Collected reward interrupted; duplicate Continue | Campaign `SmokeBattleTests` with a committed-reward checkpoint | Release, manual and weekly smoke |
+| Normal-speed rapid cards/drag, background return and retreat | `SmokeBattleTests` | Release, manual and weekly smoke |
 | Accepted claim termination; failed-write Leave; talent confirmation | `BattleLifecycleUITests`, AppState integration, BattleFeature card-play tests | Package checks plus nightly/manual FullUI |
 | Voyage, Spires, Labyrinth inspector | `PlayModeNavigationUITests` | Nightly/manual FullUI |
 | Homestead displayed cost/tier; Reset cancellation and confirmed erasure | `HomesteadControlsUITests`, `OptionsUITests`; Homestead durability in `PlayerHomesteadStoreTests` | Nightly/manual FullUI plus package checks |

@@ -83,9 +83,14 @@ trinket_run_full_gate
         self.assertEqual(sorted(packages), sorted(selection.all_packages()), 'missing or duplicate package owner')
         self.assertIn('fromJSON(needs.changes.outputs.unit-matrix)', workflow)
 
-    def test_manual_runs_queue_while_pushes_supersede_branch_verification(self) -> None:
+    def test_linux_pushes_run_independently_of_apple_verification(self) -> None:
         ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-        self.assertIn("group: ci-${{ github.workflow }}-${{ github.ref }}\n", ci)
+        self.assertIn("github.event_name == 'push' && 'push' || 'verification'", ci)
+        portable, tests = ci.split("  tests:\n", 1)
+        self.assertIn("if: github.event_name == 'push' || inputs.scope == 'portable'", portable)
+        self.assertIn("linux-only: true", portable)
+        self.assertIn("portable-core: true", portable)
+        self.assertIn("if: github.event_name != 'push' && inputs.scope != 'portable'", tests)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'push' }}", ci)
 
     def test_beta_validation_cannot_reuse_verified_builds_or_skip_on_commit_identity(self) -> None:

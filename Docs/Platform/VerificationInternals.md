@@ -6,7 +6,7 @@ when changing or diagnosing the verification machinery.
 
 ## Native pure-logic qualification
 
-Ordinary pushes and standard manual CI run portable `BattleEngine`, `TrinketCore`
+Standard manual CI runs portable `BattleEngine`, `TrinketCore`
 and `TrinketContent` tests natively. Known compiler entries may retain a smaller
 native set; newly installed compilers use the portable default. Persistence and
 State verify saves and AppState on available iOS simulators, and Smoke exercises
@@ -129,7 +129,7 @@ gates and the machinery used by explicit diagnostic/release routes.
 | `ci-gate.sh --fast` | Only the ordered commands in [the cheap-slice registry](../../Scripts/config/cheap-slices.txt) |
 | `ci-assets-gate.sh` | Check committed prepared assets and manifest/resource integrity without source masters |
 | `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while `--mode beta` consumes hosted proof without a local heavy run. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |
-| Main CI | Post-push on `main` (no pull-request workflow): path filter, generation/style/full script regressions, app build with smoke on the same runner, and package unit for product changes |
+| Main CI | One Linux job on every main push checks localization, portable script regressions and selected Core Swift tests |
 | Clean analysis | Explicit local `lint-analyze.sh [SwiftPath ...]` cleanup using a clean app build; unused imports fail the command; never part of CI or handoff |
 | Device Release compilation | Weekly and standard manual CI run unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`, ordinary pushes skip it. Signing/export/upload remain TestFlight responsibilities. |
 | Weekly exhaustive | Scheduled or manually dispatched exhaustive UI with all registered classes on one runner; advisory, never blocks `CI OK` |
@@ -137,7 +137,7 @@ gates and the machinery used by explicit diagnostic/release routes.
 
 Nightlies validate the newest installed Xcode even when the commit is unchanged:
 runner images and Apple component catalogs can change independently of source.
-Required pushes use an explicitly qualified toolchain; admission, preference and Metal readiness follow the
+Manual verified runs use an explicitly qualified toolchain; admission, preference and Metal readiness follow the
 [toolchain ladder](../../Scripts/Reference.md#toolchain-ladder). Latest-toolchain
 manual runs cannot reuse qualified-toolchain checks; exhaustive UI remains advisory.
 
@@ -169,25 +169,11 @@ changelog tool can validate the gate without downloading the omitted raw asset
 blobs. A stalled HTTPS fetch returns control to checkout's retry logic.
 Product archives use fast gzip compression; the test transfer retains its existing
 product and build-stamp validation before reuse.
-App-only Swift edits require generation, build and Smoke without rebuilding package test targets.
-Pushes select owning packages for edits confined to their `Tests/` directories.
-When only the portable Core test files change, the Linux gate runs those suites
-instead of requesting a Logic Mac. [The portable runner](../../Scripts/ci-portable-core.py)
-copies the unmodified manifest, sources, resources and tests into a temporary package,
-then checks Swift Testing events against independent discovery. Core value, effect and talent models run
-on Linux. Apple localization and main-thread tests stay in the full Core suite.
-An isolated push touching only allowlisted Python regression files also skips
-the Mac gate. Run `gh workflow run ci.yml -f scope=portable` for a Linux-only
-diagnostic. It cannot supply standard release proof. Core production changes keep Apple
-execution and also run portable checks for early feedback.
-Source and shared test-support edits also select transitive dependents. Shared build
-inputs, package-manifest changes, unknown ownership, and missing dependency evidence
-select the full portfolio. Narrow selection requires all manifests to match the
-reviewed layout fingerprints in `ci-path-filter.py`; any changed manifest retains
-full coverage until its target/input ownership is reviewed and its fingerprint
-deliberately updated. Tests and handoff never refresh these fingerprints.
-Rewound or divergent push history, unknown comparison status, and incomplete file
-inventories select all gates because merge-base comparisons can omit removed changes.
+Pushes use the same Linux checks as `gh workflow run ci.yml -f scope=portable`.
+[Portable Core](../../Scripts/ci-portable-core.py) checks selected value, effect
+and talent tests against Swift Testing discovery. Push success establishes no
+iOS compilation, simulator behavior, asset integrity or full package coverage.
+Use standard manual CI for those checks before a release when needed.
 Standard manual and scheduled runs retain full package coverage; partial push
 verification does not substitute for it. Native qualification follows the
 [executed-scope contract](#native-pure-logic-qualification). Dispatch
@@ -230,14 +216,6 @@ runs the three native suites on one standard Intel Mac. Add `-f package=BattleEn
 to request one suite. This manual diagnostic installs the signed Swift 6.4.3 toolchain
 in the disposable runner's home directory. It cannot supply CI or release proof.
 
-[Allocation recovery](../../.github/workflows/retry-unassigned.yml) uses a standard
-Linux runner on failed main pushes. It rechecks the branch head and run attempt
-after 90 seconds on attempt one or four minutes on attempt two. Only a cancelled
-Xcode job with no runner, no steps and GitHub's allocation annotation qualifies.
-Multiple jobs can retry together when the only other failure is the aggregate
-report. With mixed failures it targets one unassigned job. Test failures, job
-timeouts and superseded pushes never trigger a retry of the failed test.
-
 The Xcode watchdog keeps the wall deadline active through result export. Only
 a full build or test action marker starts the shorter idle cutoff. Suite summaries
 and test observer messages can precede result export by minutes. Package tests
@@ -255,8 +233,7 @@ and simulator/guest ownership safeguards.
 
 ### Hosted proof reuse
 
-Manual runs queue behind current branch verification without allocating a waiting
-runner. They reuse successful standard checks only for the exact commit and branch,
+Manual and weekly verification share a queue independent of pushes. They reuse successful standard checks only for the exact commit and branch,
 with actual successful build/smoke, gate, and all unit jobs proving the full package
 portfolio in their successful test steps, plus one available product artifact from
 the same commit and attempt as its successful producing build step. A partial rerun
@@ -264,7 +241,7 @@ may reuse an earlier attempt's artifact when its original producer is unambiguou
 Skipped jobs,
 ambiguous or expired products, and unreadable evidence fall back to ordinary
 verification. Asset verification is reused only with its own successful job evidence;
-standard manual device Release compilation still runs. New pushes supersede obsolete branch runs.
+standard manual device Release compilation still runs. New pushes supersede only older pushes.
 See [ci-reuse.py](../../Scripts/ci-reuse.py) for the proof contract. A completed
 verified exact-commit run with a green standard gate may reuse its independently
 proven standard jobs and build product when the only failures are explicitly
@@ -406,16 +383,14 @@ still distinguish automated execution from visual, hardware and live-service pro
 
 ## TestFlight evidence and reuse
 
-A green scoped push and the qualified release journeys cover routine releases.
-Do not automatically request a second complete CI run. Smoke must execute on
-the push or in the qualified release workflow. Manual `scope=release` still
-requires every package, both gates, asset integrity and device compilation.
-Product-only pushes run script syntax on macOS. Infrastructure changes,
-weekly and manual runs retain Mac tooling regressions. Ubuntu keeps running
-the portable checks. See the [local release path](Release.md#local-testflight-deployment)
+A green Linux push and the qualified release journeys cover routine releases.
+The release Mac starts without waiting for a push artifact, checks for compatible
+existing products and builds on a miss. Qualified journeys supply Smoke when
+the push has none. Manual `scope=release` still requires every package, both
+gates, asset integrity and device compilation. See the [local release path](Release.md#local-testflight-deployment)
 for the smaller set of packages required during a Mac allocation delay.
 
-Routine beta verification uses green exact-commit standard CI, actual Smoke, and qualified
+Routine beta verification uses green exact-commit CI, actual Smoke, and qualified
 high-risk journeys selected against the last available beta. FullUI remains
 weekly/on-demand; `testflight.sh --full-ui` and `release.sh` retain the complete
 portfolio. Use `--mode smoke` for the optional local canary. Beta selectors batch
@@ -445,7 +420,7 @@ The local signing toolchain need not equal the runner's installed compiler.
 Runtime build changes still invalidate cached journey evidence.
 Before checkpointing a UI batch, its completed xcresult must report that same
 guest OS build; an installed runtime listing alone does not establish execution.
-Hosted verification requires the standard CI `CI OK` gate for that commit. Smoke requires completed hosted classes or actual standard CI execution. Standard reuse requires completed execution markers; a green
+Hosted verification requires successful CI for that commit. Smoke requires completed hosted classes or actual standard CI execution. Standard reuse requires completed execution markers; a green
 job containing a capability gap cannot certify full coverage. Missing, failed, cancelled, unreadable, expired, or mismatched proof
 blocks hosted proof. The [release allocation policy](Release.md#local-testflight-deployment)
 allows independent local proof only for documented Mac capacity delays. Resume retains signed

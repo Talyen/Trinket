@@ -1,5 +1,5 @@
 name: Trinket CI
-run-name: ${{ inputs.scope == 'portable' && 'Linux diagnostic' || inputs.scope == 'qualification' && 'Native qualification' || 'Trinket CI' }} (${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }})
+run-name: ${{ github.event_name == 'push' && 'Linux push' || inputs.scope == 'portable' && 'Linux diagnostic' || inputs.scope == 'qualification' && 'Native qualification' || 'Trinket CI' }} (${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }})
 
 on:
   push:
@@ -40,9 +40,8 @@ on:
         default: false
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  # Manual/weekly runs wait behind a push without occupying a runner. New pushes
-  # still supersede obsolete verification for this branch.
+  # A stuck simulator must never queue a push or be cancelled by one.
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'push' && 'push' || 'verification' }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
@@ -51,13 +50,13 @@ permissions:
 
 jobs:
   portable:
-    if: github.event_name == 'workflow_dispatch' && inputs.scope == 'portable'
+    if: github.event_name == 'push' || inputs.scope == 'portable'
     uses: ./.github/workflows/gate.yml
     with:
       linux-only: true
       portable-core: true
   tests:
-    if: inputs.scope != 'portable'
+    if: github.event_name != 'push' && inputs.scope != 'portable'
     uses: ./.github/workflows/tests.yml
     with:
       xcode-channel: ${{ inputs.scope == 'release' && 'release' || github.event_name == 'schedule' && 'latest' || inputs.toolchain || 'verified' }}

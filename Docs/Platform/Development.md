@@ -211,7 +211,7 @@ run it manually after commit. Landing policy remains in [AGENTS.md](../../AGENTS
 Direct pushes to `main` retain inexpensive pre-push safeguards: scoped style and
 committed generated-output completeness, plus the asset checks described above.
 The [verification report](Verification.md#failures-and-reporting) lists executed and deferred checks;
-watch CI for the deferred obligations after pushing. The hook implements `SKIP_TRINKET_PREPUSH=1` as a
+watch the Linux push checks. Apple builds and simulator tests run during manual, weekly or release verification. The hook implements `SKIP_TRINKET_PREPUSH=1` as a
 manual bypass, but it does not satisfy the required verification or authorize
 skipping checks during routine agent work. Report blocked checks under
 [Verification.md](Verification.md#failures-and-reporting).
