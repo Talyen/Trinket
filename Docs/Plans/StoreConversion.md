@@ -14,18 +14,18 @@ trailer pages approved, including Short Trailer. All nine original screenshot
 pages remain queued. To free a slot for 1.2.3 (22), withdrew the newer
 six caption pages and rebuilt them as a separate verified draft. Apple
 confirmed both slots occupied by the app and original nine. The temporary
-six-hour check will resubmit the same six versions when capacity opens.
-Keep those pages out of paid tests until approved.
-S1 and V1 remain on hold. V2 and V3 are scheduled separately.
-The four older approved pages have different assets or copy.
-No substitution. Recheck every six hours through December 30 at 4:30 pm
-Pacific on the launch Mac. Update this plan when review, delivery or results
-change. Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow)
+requeue is paused. Hold all six drafts, S1, V1, V2 and V3. Do not
+resubmit or start paid tests until clean phone and tablet captures
+replace affected scenes and pass the [creative review](LaunchAds.md#creative-review).
+The nine queued pages and 1.2.3 submission were left in place. Inspect
+battle card bottoms, adjacent portraits, modal footers and scroll edges.
+Recapture authentic game states. Do not invent UI to complete a frame.
+Update this plan on owner-requested checks. Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow)
 and [verification policy](../Platform/Verification.md).
 
 ## Trailer comparisons
 
-Dec 25 QA. V2/V3 still scheduled. Reopened all four enabled Illustrated
+Dec 25 update. Paused all four V2/V3 campaigns before spend due to destination screenshot issues. Earlier QA follows. Reopened all four enabled Illustrated
 logo image ads and verified distinct Apple page IDs and the tokens below.
 The copied video ads are paused. Google showed pending campaigns.
 Eligibility after start remains unverified.
@@ -152,10 +152,10 @@ Dashes mean no observation yet. Mark Apple suppression as unknown.
 
 | Arm | Window UTC | Spend USD | Impressions | Clicks | Unique page visitors | First downloads | Unlocks | Net USD |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| V2 A | Scheduled | 0 | 0 | 0 | - | - | - | - |
-| V2 B | Scheduled | 0 | 0 | 0 | - | - | - | - |
-| V3 A | Scheduled | 0 | 0 | 0 | - | - | - | - |
-| V3 B | Scheduled | 0 | 0 | 0 | - | - | - | - |
+| V2 A | Paused | 0 | 0 | 0 | - | - | - | - |
+| V2 B | Paused | 0 | 0 | 0 | - | - | - | - |
+| V3 A | Paused | 0 | 0 | 0 | - | - | - | - |
+| V3 B | Paused | 0 | 0 | 0 | - | - | - | - |
 | S1 A | Unlaunched | 0 | 0 | 0 | - | - | - | - |
 | S1 B | Unlaunched | 0 | 0 | 0 | - | - | - | - |
 | V1 A | Unlaunched | 0 | 0 | 0 | - | - | - | - |
@@ -253,8 +253,7 @@ against Control while keeping the ad fixed. Do not mix with S1 or V1.
 
 On December 24 UTC a review slot opened. The six-hour check verified all
 six US caption pages and submitted them together. Apple returned **Waiting
-for Review** on submission and readback. Use `node retry.mjs` in
-`StoreTests/Captions/bleed/` to check the same submission. Keep these
+for Review** on submission and readback. That submission was later withdrawn for the app. Keep the retry disabled. Keep these
 pages and the three framed Copy pages out of paid traffic.
 
 | Pair | First three shots | Page suffixes |

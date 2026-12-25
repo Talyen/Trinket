@@ -22,6 +22,41 @@ owns review dates. Keep private evidence, contacts and account details out of Gi
 [Store conversion tests](StoreConversion.md) owns approvals, matched ad
 settings, attribution and results. Keep platform experiments separate.
 
+## Creative review
+
+December 25 Pacific, superseding the earlier launch notes. Keep native
+previews private. The local Ad-Review gallery includes historical ads.
+Record each ad, placement, device, creative and disposition before launch.
+
+- Require eligible iPhone/iPad only. Verify saved OS and inventory
+  settings separately from preview chrome. Check delivered device reports.
+  Never use portrait video in a nonportrait player. Exclude incompatible
+  automatic placements or supply a separate native composition.
+- Inspect full-size edges and actual mobile-size preview. Read every
+  word with sound off. Reject missing letters, partial UI, stray panels,
+  cut faces, pillarboxing, tiny subjects, clipped cards and collisions
+  with captions, controls or the CTA. Review later scenes and transitions,
+  generated carousels, enhancements and the destination. Recheck after
+  publishing. Unknown formats stay out of new launches.
+- Reddit showed iOS for 24 groups. R1/R2 video already off. Paused all
+  five R6 videos after seeing portrait footage in wide players. Verified
+  inactive. Keep R6 stills. R21–24, R3 C and R4 C off for screenshot
+  defects. Verified R3 D Frost Whelp and R4 D Bear standalone art active
+  on existing budgets. Tokens trinket-r3-whelp-art and trinket-r4-bear-art.
+  Compare D to A/B from its own start. Check short headlines separately
+  in Conversations where the thumbnail can replace the main art.
+- TikTok T6 active at $0 on readback. Replaced five long captions with
+  Three free chapters. / Pick a companion. / Play offline. / One shared
+  hand. / Ad-free battles. Paused Staff, Companion, Short and Wizard
+  after finding the edge-clipped Twin Casting scene in the shared edits.
+  Verified Countess and Treant active. Do not restore prior traffic copy.
+- Meta verified all three Blight Treant stills off. Check automatic
+  carousel crops separately from feed video. Preserve unrelated drafts.
+- Google reviewed 24 ad rows. Use illustrated stills in wide feeds.
+  Hold portrait video copies and the [store trials](StoreConversion.md).
+  Apple search images inherit store artwork. Product Pages A17 showed
+  charts without an ad preview. Do not treat it as visually verified.
+
 ## December 25 follow-up, after 10 am Pacific
 
 Reddit R5 replacement. Both new ads enabled and Processing at 10:12.
@@ -34,7 +69,7 @@ Both use the existing US iOS Feed plus Conversations groups through Dec 28.
 | R3 C automatic | [Frost Whelp](../../Website/press/previews/frost-whelp.jpg) · Bring a dragon. Play three chapters free. | `trinket-r3-whelp` |
 | R4 C RPG communities | [Bear](../../Website/press/previews/bear.jpg) · Fight beside a bear. $4.99 unlocks the game. | `trinket-r4-bear` |
 
-Compare C to A/B within each group after delivery starts. Media and copy
+C retired. Compare D to A/B within each group after delivery starts. Media and copy
 both changed. Allocation is automatic. Compare spend per tagged Apple
 arrival and first download, retaining missing values as unknown. Check
 each ad for delivery before adding more. Use the >$10 early stop only
