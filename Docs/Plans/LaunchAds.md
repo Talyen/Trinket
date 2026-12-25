@@ -60,10 +60,51 @@ and disjoint native Reddit CSV filenames in the export folder. Include
 date ranges and zones in DATES. Keep retired previews. Check filters,
 originals and zoom. The snapshot is private and static.
 
+### Dec 25 afternoon, Pacific
+
+- Meta published M4, one US iOS install ad, $25 lifetime through Dec 28.
+  Broad audience. Same free chapters and US price as M1. Rogue and Fox
+  still on Facebook and Instagram feeds only. Checked both previews after
+  removing the extra carousel. Compare with M1 trailers directionally
+  because placements differ. Check delivery and reported installs first.
+- Reddit confirmed R26 Mexico and R27 Brazil, both Processing. Spanish
+  and Brazilian Portuguese shared-hand question with Frost Whelp in Card
+  and icon in Compact and Conversation. Reviewed all layouts and BR Card.
+  Both AI labels on. Same auto settings, communities, $0.20 CPC target
+  and $20.83 lifetime plus overage as R25, iOS only, 93% each. Dec 25
+  3:30 and 4 pm respectively to Dec 28 1:30 pm. Check trinket-r26-mx
+  and trinket-r27-br in all-territory Apple campaign reports. Missing
+  rows are inconclusive. Compare first downloads per dollar, then unlocks.
+- TikTok T6 at 3:33 pm, $5.20 / 599 impressions / 8 destination clicks.
+  In custom reports use Targeting > Placement for actual inventory.
+  All TikTok. Ad group > Placement only shows Automatic Placement.
+  No duplicate or top-up. Revisit if off-network delivery emerges.
+- Apple A16 month to date UTC $12.75 / 458 impressions / 11 taps /
+  zero reported installs. Added exact negatives in A16 only for mobile
+  legends ($1.34), oregon trail ($0.79) and ai dungeon (no spend).
+  Other paid queries were hidden. Verified $0.50 max CPT for turn based
+  combat, turn based rpg, casual rpg, tactical rpg and fantasy rpg.
+  Three unspent terms remain $1. Daily budget unchanged at $4.15.
+  Compare incremental spend and taps from this point. Search Tab still
+  one install at $19.46. A17 $7.71 / nine taps / zero installs.
+- AppRaven daily first downloads Dec 20–24 UTC were 7, 14, 4, 4, 0.
+  Separate the launch spike from sustained referrals. Check collections
+  and new version visibility before paying for promotion. No outreach.
+  [AppRaven](https://apps.apple.com/us/app/id1490607195) supports
+  collections and alerts. No identified source collection. A
+  [MiniReview discussion](https://www.reddit.com/r/minireview/comments/1xyxn87/)
+  concerns Android. Confirm iOS submission eligibility and outlet rules
+  before using this private draft.
+
+> I’m the developer of Trinket!, a turn-based RPG for iPhone and iPad.
+> Your hero and companion share a hand of cards. Who attacks next,
+> your hero or your dragon? Play three
+> chapters free, then unlock the rest once for $4.99 in the US.
+> The game uses AI-assisted illustrations.
+
 ### R25 shared hand, Dec 25 Pacific
 
-Published one US iOS Reddit traffic campaign. Reddit confirmed creation,
-then Processing. Check actual delivery on the next requested pass. Auto
+R25 showed Active at 3:28 pm with no spend shown yet. Auto
 targeting with StrategyRpg, StrategyGames and JRPG suggestions, automatic
 placements, 93% editor score. Dec 25 2:30 pm to Dec 28 1:30 pm Pacific.
 $20.83 lifetime plus Reddit’s 20% allowance, maximum $25. CPC cost cap

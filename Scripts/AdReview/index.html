@@ -112,9 +112,17 @@ for (const [id,label] of [['Default','Search results · images'],['Pad','Search 
 }
 for(const [platform,file,name,copy] of [
   ['Google','Google-Pick.png','Companion trio · Landscape','Choose your companion in an offline turn-based RPG.'],
-  ['Meta','Meta-Shared.png','Rogue and Fox · Square','Plan your turns together. Try three chapters free, then unlock the rest for $4.99 in the US.'],
 ])add(platform,name,'Original art · Local draft','Original-Art/'+file,null,'Draft',copy);
 
+for(const [feed,left] of [['Facebook',25],['Instagram',299]]){
+  add('Meta','Rogue and Fox','M4 · '+feed+' Feed','QA-MfourFinal',[left,510,266,511],'Clear',
+    'Dec 25 · Both faces, artwork caption and install button fit. Store screenshot carousel removed.');
+}
+for(const [mode,height] of [['Card',672],['Compact',276],['Conversation',245]]){
+  add('Reddit','Frost Whelp · Shared hand','R26 / R27 · '+mode,'QA-Dragon'+mode,[1728,698,366,height],'Clear',
+    mode==='Card'?'Dec 25 · Mexico preview. The full dragon fits under the localized offer. Brazil uses the same artwork.':
+      'Dec 25 · The icon replaces the dragon here. The localized headline explains the choice and free chapters.');
+}
 for(const [mode,height] of [['Card',494],['Compact',268],['Conversation',272]]){
   add('Reddit','Wizard and Whelp · Shared hand','R25A · '+mode,'QA-Pair'+mode,[1728,699,366,height],'Clear',
     mode==='Card'?'Both characters and the caption fit. The headline explains the shared hand.':
@@ -178,7 +186,7 @@ function stage(r,big=false){
 }
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a}
 function placementSheet(r){
-  if(r.platform!=='Meta'||!r.box||r.file==='Meta-16')return;
+  if(r.platform!=='Meta'||!r.box||r.file==='Meta-16'||r.file==='QA-MfourFinal')return;
   return r.title==='Feature'?'QA-AdvancedSmall':'QA-Grid-'+r.title;
 }
 function showSheet(r){
