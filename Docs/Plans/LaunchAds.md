@@ -53,8 +53,20 @@ duplicates. Add distinct artwork, player shapes and platform overlays
 to the source inventory with dated notes, actual status, original filename
 and preview bounds in pixels for a 2940 × 1656 capture. Check every tile
 against its placement name and saved eligibility after grid changes.
-Copy the source HTML to the private folder, reopen and test filters,
-originals and zoom. Keep the original evidence for retired variants.
+Refresh the local gallery from the repo root with
+`python3 Scripts/AdReview/performance.py "$EXPORT" --period "$DATES" --reddit "$FIRST" "$SECOND" --output "$HOME/.local/share/trinket/AdReview"`.
+Use reconciled.csv from Tenjin, detailed.csv from US Apple Analytics
+and disjoint native Reddit CSV filenames in the export folder. Include
+date ranges and zones in DATES. Keep retired previews. Check filters,
+originals and zoom. The snapshot is private and static.
+
+Dec 25 Pacific. Tenjin Nov 25 to Dec 25 UTC imported $468.39 across
+five networks. Only Apple Search Tab reported an install ($19.46).
+Paid attribution remains incomplete. Apple Sales Dec 20–24 Pacific
+showed 111 US app units and 12 US unlocks across all sources. Never
+divide these by paid spend. Reddit R3 B cost $19.29 for 34 clicks,
+R4 A $14.44 for 37. Both have tagged Apple views. Neither is a clear
+install loser. Leave capped and compare to the new art after reporting.
 
 December 25 Pacific, superseding the earlier launch notes. Keep native
 previews private. The local Ad-Review gallery includes historical ads.
@@ -74,18 +86,17 @@ Record each ad, placement, device, creative and disposition before launch.
   obscure the subject. Recheck the affected placement after publishing.
 - Reddit showed iOS for 24 groups. R1/R2 video already off. Paused all
   five R6 videos after seeing portrait footage in wide players. Verified
-  inactive. Keep R6 stills. R21–24, R3 C and R4 C off for screenshot
-  defects. Verified R3 D Frost Whelp and R4 D Bear standalone art active
+  inactive. Keep R6 stills. R21–24 A, R3 C and R4 C off for screenshot
+  defects. Published B in each existing US iOS group at $20.83 lifetime.
+  Verified Card, Compact and Conversation. Fox and Rogue Active, Bear
+  and Wizard Processing. Tags use `trinket-r21-fox-art` through
+  `trinket-r24-wizard-art` with rogue and bear in the middle.
+  Verified R3 D Frost Whelp and R4 D Bear standalone art active
   on existing budgets. Tokens trinket-r3-whelp-art and trinket-r4-bear-art.
   Compare D to A/B from its own start. Check short headlines separately
   in Conversations where the thumbnail can replace the main art.
-- TikTok T6, Dec 25 Pacific. Submitted four replacements under the
-  existing budget. Reopened the ad and verified T6-Staff, T6-Companion,
-  T6-Short, T6-Wizard, original Countess and Treant and all six separate
-  AI labels. The old clipped versions showed Deleted. The parent was
-  Active at $0.17, 28 impressions and one click. Child reporting still
-  showed only the two original active assets. Verify new clip delivery
-  before assigning results. Never use the blurred `-safe_` uploads.
+- [TikTok T6](InstallCampaigns.md#december-25-tiktok-verification)
+  owns current files, copy, ad status and results. Avoid blurred uploads.
 - For this TikTok placement, start from the 952 × 1920 gameplay master.
   The library accepted that size but delivery rejected it. Keep the
   entire image at 60 fps, centered with 64 px of dark game background
@@ -103,7 +114,7 @@ Record each ad, placement, device, creative and disposition before launch.
   showed Preparing and all three stills Off. Saved Meta previews predate
   the exclusions. Verify actual delivery after preparation.
 - Google reviewed 24 ad rows. Use illustrated stills in wide feeds.
-  Hold portrait video copies and the [store trials](StoreConversion.md).
+  Keep videos off. [Store trials](StoreConversion.md) use stills.
   Apple search images fit
   both devices. The current search examples are too similar to treat
   them as distinct creative treatments. Product Pages A17 showed
@@ -132,7 +143,7 @@ for clear underperformance against a comparable control.
 - Google G7 replacement coverage comes from the four scheduled V2/V3
   ads based on G6. Preserve those matched comparisons. For G8 see the
   [Google event check](InstallCampaigns.md#google-event-check).
-- TikTok T6 ad still Under review, campaign Not delivered, $0. Check
+- TikTok T6 active. Check
   effective time left before Dec 26 at 08:25 Pacific. No extra funding.
 - Apple last seven completed days. All four Automated groups Running
   with Search Match On, $0 and zero impressions. CA, AU and UK also

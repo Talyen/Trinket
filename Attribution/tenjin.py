@@ -16,6 +16,9 @@ def read(path, fields):
         if missing:
             raise ValueError(f'{path.name} lacks {sorted(missing)}')
         for row in rows:
+            # Tenjin leaves spend empty for Organic. Never impute paid spend.
+            if row['ad_network_name'] == 'Organic' and row['spend'] == '':
+                continue
             spend = Decimal(row['spend'])
             if not row['ad_network_name'] or not spend.is_finite():
                 raise ValueError(f'Invalid channel or spend at {path.name}:{rows.line_num}')

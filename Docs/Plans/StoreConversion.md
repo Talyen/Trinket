@@ -1,7 +1,6 @@
 ---
 type: execution-plan
-status: blocked
-reason: Fox, Rogue and Control are waiting for Apple review.
+status: active
 created: 2026-12-24
 updated: 2026-12-25
 expires: 2027-01-20
@@ -14,21 +13,19 @@ trailer pages approved, including Short Trailer. All nine original screenshot
 pages remain queued. To free a slot for 1.2.3 (22), withdrew the newer
 six caption pages and rebuilt them as a separate verified draft. Apple
 confirmed both slots occupied by the app and original nine. The temporary
-requeue is paused. Hold all six drafts, S1, V1, V2 and V3. Do not
-resubmit or start paid tests until clean phone and tablet captures
-replace affected scenes and pass the [creative review](LaunchAds.md#creative-review).
-The nine queued pages and 1.2.3 submission were left in place. Inspect
-battle card bottoms, adjacent portraits, modal footers and scroll edges.
-Recapture authentic game states. Do not invent UI to complete a frame.
-Update this plan on owner-requested checks. Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow)
-and [verification policy](../Platform/Verification.md).
+requeue is paused. Hold the six drafts, S1 and V1 until screenshots pass
+[creative review](LaunchAds.md#creative-review) and destinations are approved.
 
 ## Trailer comparisons
 
-Dec 25 update. Paused all four V2/V3 campaigns before spend due to destination screenshot issues. Earlier QA follows. Reopened all four enabled Illustrated
-logo image ads and verified distinct Apple page IDs and the tokens below.
-The copied video ads are paused. Google showed pending campaigns.
-Eligibility after start remains unverified.
+Dec 25 Pacific. Cleared the temporary V2/V3 hold before spend. The approved
+pages share ten complete game screens on phone and tablet. Native scrolling
+content is visible in context. Do not isolate cropped portraits as ad art.
+Opened all four page IDs in the physical US iPhone App Store without paid
+tokens. Each played a trailer first. Short and Feature diverge after their
+shared Staff opening. This verifies destinations separately from paid clicks.
+Google confirmed four campaigns enabled and Pending, all video copies
+paused. Check delivery when the scheduled split opens.
 
 Separate G5 hold supersedes the earlier schedule. Paused both campaigns
 at $0 and verified in the experiment and account tables after reload
@@ -68,19 +65,11 @@ absent from the new split selector. Retained the Dec 26 flight. Advancing
 only the campaigns risks unsplit spend. No duplicate or new budget.
 For future approved tests use the earliest common selectable date.
 
-December 24 evening Pacific. Apple preflight verified all five trailer
-pages. The other nine still await review. Google's four enabled V2/V3
-image rows differed only in campaign and final URL across the exported
-fields. Each showed campaign pending with no spend. All four URLs matched
-the intended approved page IDs and returned HTTP 200 after redirect.
-Apple preserved the page, provider and campaign tokens and removed
-`mt`. This checks web resolution only. Recheck iPhone handoff and
-eligibility before interpreting results.
+The web preflight separately verified HTTP 200, page IDs and campaign
+and provider tokens after redirect. Apple removed `mt`.
 
-- [ ] Before first spend, check all four image approvals,
-  US English phone settings, working destinations on iPhone and matching
-  start times. A physical handoff is still unverified. Hold matched traffic
-  on a failed check. Inspect actual spend split and first delivery on Dec 26.
+- [ ] On Dec 26 verify all four image approvals, matching starts, device
+  delivery and spend split. Hold the affected pair if delivery is unmatched.
 - [ ] Close on Dec 27 Pacific. Include the Dec 28 UTC spillover and label
   partial dates. Do not apportion Pacific spend to UTC days without hourly
   exports. Check Apple revisions and [cohorts](PurchaseFunnel.md) separately.
@@ -152,10 +141,10 @@ Dashes mean no observation yet. Mark Apple suppression as unknown.
 
 | Arm | Window UTC | Spend USD | Impressions | Clicks | Unique page visitors | First downloads | Unlocks | Net USD |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| V2 A | Paused | 0 | 0 | 0 | - | - | - | - |
-| V2 B | Paused | 0 | 0 | 0 | - | - | - | - |
-| V3 A | Paused | 0 | 0 | 0 | - | - | - | - |
-| V3 B | Paused | 0 | 0 | 0 | - | - | - | - |
+| V2 A | Pending | 0 | 0 | 0 | - | - | - | - |
+| V2 B | Pending | 0 | 0 | 0 | - | - | - | - |
+| V3 A | Pending | 0 | 0 | 0 | - | - | - | - |
+| V3 B | Pending | 0 | 0 | 0 | - | - | - | - |
 | S1 A | Unlaunched | 0 | 0 | 0 | - | - | - | - |
 | S1 B | Unlaunched | 0 | 0 | 0 | - | - | - | - |
 | V1 A | Unlaunched | 0 | 0 | 0 | - | - | - | - |

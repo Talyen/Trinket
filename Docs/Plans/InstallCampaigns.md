@@ -21,7 +21,7 @@ in the checked event table. Exclude it. Neither the cause of verification
 nor a player install was established. Tenjin support still showed its
 automated acknowledgment. Keep SDK integration and partner callbacks off.
 
-T6 submitted, ad group Under review. US 18+ dedicated App Install. The picker
+T6 active. US 18+ dedicated App Install. The picker
 accepted Trinket and showed real-time eligibility. SKAN checked.
 Optimization Install, Maximum results, automatic targeting, eligible
 placements including TikTok Ad Network, Apple App Store. Recommended
@@ -35,13 +35,16 @@ and Countess. No automatic addition of new media. Ads only. Removed the duplicat
 all six videos in the separate disclosure picker and verified the native
 AI label in preview after reopening. Confirm after navigation because the
 draft checkbox reset. Use platform disclosure controls wherever applicable.
-Five saved text options, up to 30 combinations. Last read Under review, $0.
+Dec 25 Pacific. All six active. Four earlier cropped files deleted.
+Treant $0.81, 55 impressions, four clicks. Countess $0.20, 20 impressions,
+no clicks. No impressions on the other four yet. MMP displayed zero
+with no ongoing player signal. Do not compute CPI.
 
-1. Pick a companion. Play three chapters free. Unlock the rest with one purchase.
-2. A fox, a bear, and a world of trouble. Which companion would you bring?
-3. Block the next hit or go for the win? Take your time. It’s your turn.
-4. A turn-based fantasy RPG you can play offline. Try three chapters free.
-5. No ads. No subscription. Play the first three chapters of Trinket! free.
+- T6 A control. Three free chapters. / Pick a companion. / Play offline. /
+  One shared hand. / Ad-free battles.
+- T6 B Choices created and in review. Same six files and group budget,
+  disclosure selected for all six. Who gets the next card? / A bear or a
+  frost whelp? / Two allies. One hand. / Try 3 chapters free. / Attack or defend?
 
 One pooled test with uneven allocation. Record spend, impressions,
 destination clicks and reported installs by placement and clip where
@@ -119,7 +122,8 @@ Link ID directly with Trinket → Channels → Google Ads. Exact match.
 View stats listed Trinket iOS, **0 hits and 0 unique events in seven days**.
 Tenjin Install off, All users, inherited Link ID. Revenue and trial switches
 off. Empty Postbacks Health only rules out displayed errors. Tenjin support
-still waiting for a teammate. Do not recreate the link.
+still waiting for a teammate. Google listed only YouTube subscriptions
+and follow-on views on Dec 25. Do not recreate the link.
 
 1. Keep G8 paused. The public app lacks a Tenjin SDK event source.
    Apple postback copies in 1.2.3 do not create partner first opens.
