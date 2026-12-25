@@ -21,19 +21,28 @@ in the checked event table. Exclude it. Neither the cause of verification
 nor a player install was established. Tenjin support still showed its
 automated acknowledgment. Keep SDK integration and partner callbacks off.
 
-T6 is an unpublished US 18+ dedicated App Install draft. The picker
+T6 submitted, ad group Under review. US 18+ dedicated App Install. The picker
 accepted Trinket and showed real-time eligibility. SKAN checked.
 Optimization Install, Maximum results, automatic targeting, eligible
 placements including TikTok Ad Network, Apple App Store. Recommended
-setup scored 100. One day accepted $25 lifetime at group level. Reset
-the start and end before launch and revalidate the cap. Never accept
-the inherited 14-day budget. T5 can consume credit until noon Pacific.
+setup scored 100. Confirmed $25 lifetime at group level. Scheduled
+Dec 25 08:25 to Dec 26 08:25 Pacific. Review consumed part of the window.
+Both traffic campaigns paused before funding. Confirmed $25 available
+after one manual payment. Auto recharge off.
 
 Six existing vertical clips, Short, Staff, Companion, Wizard, Treant
 and Countess. No automatic addition of new media. Ads only. Caption
 “Pick a companion. Play three chapters free. Unlock the rest with one
 purchase. AI-assisted art.” The AI checkbox reset on draft navigation.
-Check it on the final screen and verify before publishing.
+Checked the disclosure and selected all six assets in its separate
+picker. Verified six labeled before submission.
+
+One pooled test with uneven allocation. Record spend, impressions,
+destination clicks and reported installs by placement and clip where
+available. If the network takes most spend and results are measurable,
+compare T7 TikTok-only with identical audience, assets, destination and
+$25 lifetime. If delivery or reporting fails, diagnose that first.
+T7 is a plan only. Do not count blank install fields as zero.
 
 [TikTok's guidance](https://ads.tiktok.com/resources/help/article/how-to-set-up-attribution-source-selection)
 recommends MMP attribution and MMP signals for SKAN users and calls
