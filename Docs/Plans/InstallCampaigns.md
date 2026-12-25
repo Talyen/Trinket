@@ -52,8 +52,12 @@ for all five platforms. All five showed Connected and Attribution & Spend
 in the app table. Apple requires no postbacks. The other four
 showed Off despite generic setup banners. No player traffic, budget or
 campaign changes.
-Record channel spend only after the first successful sync. Reconcile a
-completed date with the source dashboard in the same currency and time
+
+The first Nov 24 to Dec 24 import showed $71.77 for Trinket. Both the
+expanded app and direct channel reports showed only Apple Ads $36.74
+and TikTok $10.27. The $24.76 difference remains unexplained. Install,
+CPI and revenue fields were blank. Keep using platform reports until
+the imports reconcile. Compare a completed date with the source dashboard in the same currency and time
 zone. Do not interpret an empty import as zero cost or add imported cost
 to native spend. Limit reporting to Trinket campaigns.
 
