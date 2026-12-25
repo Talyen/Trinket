@@ -192,14 +192,16 @@ about SDK-free SKAN and AdAttributionKit copies on Free, dashboard access,
 and what a restricted SDK still sends. Check that thread before another
 request. Keep partner postbacks off. No human answer yet.
 
-**Preferred route.** Validated the [Apple report copy configuration](../../Attribution/README.md#tenjin-via-apple-report-copies)
-in an isolated checkout. Generation added only the SKAN receiver key.
-No SDK or tracking prompt was added. Restored, regenerated and compared
-the default plist byte for byte. No production reports sent. Account UI
-showed Verified and a disabled SKAN Features switch set to Off. Confirm
-whether the report works without that switch and whether Tenjin retains
-transport metadata or matches reports to device records. Verify disclosures
-before enabling. [Apple supports prompt-free ad attribution](https://developer.apple.com/app-store/ad-attribution/).
+**1.2.3 implementation.** The [Apple report copy configuration](../../Attribution/README.md#tenjin-via-apple-report-copies)
+sets the SKAdNetwork endpoint to Tenjin in the generated app plist.
+The localized privacy policy names Tenjin starting in 1.2.3. No SDK,
+tracking prompt, new conversion writer or AdAttributionKit copy endpoint.
+Hold the SDK pending the support reply. Check the archived app and
+App Store disclosures before submission. Tenjin showed Verified with
+the disabled SKAN Features switch set to Off. Confirm SDK-free reporting
+on Free and how Tenjin handles transport metadata. After release, check
+for a winning postback from a qualifying campaign before claiming receipt.
+[Apple supports prompt-free ad attribution](https://developer.apple.com/app-store/ad-attribution/).
 
 **Limits.** [Tenjin’s SDK](https://tenjin.com/docs/mmp-sdk-ios/) requires
 developer_device_id to record an event. Full opt-out stops requests.

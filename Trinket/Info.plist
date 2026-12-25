@@ -22,6 +22,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSAdvertisingAttributionReportEndpoint</key>
+	<string>https://tenjin-skan.com</string>
 	<key>TrinketCloudEnvironment</key>
 	<string>$(CLOUDKIT_ENVIRONMENT)</string>
 	<key>TrinketCloudSyncEnabled</key>

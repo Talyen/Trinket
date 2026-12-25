@@ -362,7 +362,8 @@ in destination and bidding together. Never attribute the difference to one alone
 
 Use the [local Apple reports](../../Attribution/README.md) with fresh
 exports. No new hosting, identifier collection, tracking or analytics prompt.
-Signed postback copies are optional and disconnected. Use Apple's
+The 1.2.3 project routes winning SKAdNetwork copies to [Tenjin](InstallCampaigns.md#tenjin-support-and-prompt-free-reporting).
+Keep partner callbacks off and check receipt after release. Use Apple's
 [campaign tokens](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links)
 where supported, including on native sheets. Dashboard metrics may be
 suppressed below five. Review new data after at least 24 hours.

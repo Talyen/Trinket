@@ -34,8 +34,8 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
-    MARKETING_VERSION: "1.2.2"
-    CURRENT_PROJECT_VERSION: "20"
+    MARKETING_VERSION: "1.2.3"
+    CURRENT_PROJECT_VERSION: "21"
     DEVELOPMENT_TEAM: "Y968D69P94"
     CLOUDKIT_SYNC_ENABLED: "YES"
   configs:
@@ -98,6 +98,7 @@ targets:
         TrinketCloudEnvironment: $(CLOUDKIT_ENVIRONMENT)
         TrinketCloudSyncEnabled: $(CLOUDKIT_SYNC_ENABLED)
         ITSAppUsesNonExemptEncryption: false
+        NSAdvertisingAttributionReportEndpoint: https://tenjin-skan.com
         UIRequiresFullScreenIgnoredStartingWithVersion: "27.1"
         UIBackgroundModes:
           - remote-notification

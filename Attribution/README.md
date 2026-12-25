@@ -30,7 +30,7 @@ refund adjustments and uses per-unit proceeds, not retail price.
 
 ## Tenjin via Apple report copies
 
-Candidate only. [Tenjin’s iOS guide](https://tenjin.com/docs/mmp-sdk-ios/)
+Configured for 1.2.3. [Tenjin’s iOS guide](https://tenjin.com/docs/mmp-sdk-ios/)
 documents the following one-line addition under
 `targets.Trinket.info.properties` in `project.yml` for SKAdNetwork.
 
@@ -47,8 +47,8 @@ this Apple destination. Keep the separate [AdAttributionKit copy key](https://de
 unset until Tenjin confirms support and the URL for that protocol.
 
 Before rollout, confirm SDK-free report access and retention with Tenjin,
-reconcile [privacy disclosures](https://developer.apple.com/app-store/app-privacy-details/)
-and name the receiver in the localized policy. Run `./Scripts/generate.sh`.
+and reconcile [privacy disclosures](https://developer.apple.com/app-store/app-privacy-details/)
+with the [localized policy](../Website/privacy.html).
 Inspect the archived app's Info.plist and privacy report. Verify the
 SKAN origin, no tracking purpose string, no partner SDK and a single
 conversion writer. After distribution, check a qualifying campaign in
@@ -61,8 +61,9 @@ See [account status and activation criteria](../Docs/Plans/InstallCampaigns.md#t
 
 ## Optional signed reports, disconnected
 
-No domain, production deployment or receiver key is configured. No network
-SDK is needed for the Apple conversion updates already in the game.
+The self-hosted receiver remains disconnected. Version 1.2.3 uses
+Tenjin for SKAN copies. The game updates Apple conversion values
+without a network SDK.
 The local handler is for future use on a commercial-capable host only.
 
 ```sh
@@ -79,7 +80,7 @@ reserved well-known paths as incoming aliases. Test both trailing-slash
 URLs over public HTTPS without redirects or login. Verify Apple's domain
 normalization, host log retention, deletion policy and disclosures before
 activation. Never use the GitHub Pages domain for POST requests.
-Only then set [AttributionCopyEndpoint](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app)
+Only when deliberately replacing Tenjin, set [AttributionCopyEndpoint](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app)
 and [NSAdvertisingAttributionReportEndpoint](https://developer.apple.com/documentation/bundleresources/information-property-list/nsadvertisingattributionreportendpoint)
 to the validated HTTPS origin in project.yml and regenerate.
 
