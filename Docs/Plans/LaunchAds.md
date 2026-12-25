@@ -113,6 +113,27 @@ are separate from source G6. Check the four approvals together before Dec 26.
   same device filter. Keep cost per first download unknown when no
   matching campaign download is reported.
 
+### December 24 evening Pacific
+
+- Google Dec 1–24. Paused G4 Shorts auto at $20.10 for 171 clicks
+  (11.75¢) and confirmed after reload. G2 in-feed $20.74/297 (6.98¢)
+  and G6 search audience $28/427 (6.56¢) stay live. US iPhone YouTube
+  referrals on Dec 22–23 UTC showed 104 tagged product views for G2
+  and 169 for G6. Treant's 12 views share a token with G1. Neither
+  lifetime click counts nor the reused tag supports a conversion rate.
+  Keep the existing G7 price creative as the Shorts replacement ($5.29
+  for 37 clicks, $25 total cap). G3 has two impressions. G8 stays off.
+- Reddit Dec 1–23 plus Dec 24 partial. R4 $20.21/45 and R3 $20.46/37
+  both retain tagged sheet evidence. R5 $14.95/19 and R6 $14.57/23
+  remain below review. R9 group and both ads active with blank metrics.
+- TikTok T5 active at $13.47, $0.16 destination CPC. No top-up.
+  [Tenjin mapping](InstallCampaigns.md#tenjin) changed during the test.
+  Meta Price $9.82/575 impressions and Gameplay $15.31/964. Both active
+  with blank install columns. No budget increases.
+- Apple reports still end Dec 23. Sales reconfirm 25 worldwide app units,
+  17 US and four paid US unlocks. Apple Ads requested Touch ID.
+  Tenjin's $36.74 Apple spend cannot establish A17 installs or delivery.
+
 ### Native store destinations
 
 For new, resumed and replacement ads, use the native iOS store sheet whenever

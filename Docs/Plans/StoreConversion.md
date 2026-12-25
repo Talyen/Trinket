@@ -50,6 +50,15 @@ absent from the new split selector. Retained the Dec 26 flight. Advancing
 only the campaigns risks unsplit spend. No duplicate or new budget.
 For future approved tests use the earliest common selectable date.
 
+December 24 evening Pacific. Apple preflight verified all five trailer
+pages. The other nine still await review. Google's four enabled V2/V3
+image rows differed only in campaign and final URL across the exported
+fields. Each showed campaign pending with no spend. All four URLs matched
+the intended approved page IDs and returned HTTP 200 after redirect.
+Apple preserved the page, provider and campaign tokens and removed
+`mt`. This checks web resolution only. Recheck iPhone handoff and
+eligibility before interpreting results.
+
 - [ ] Before first spend, check all four image approvals,
   US English phone settings, working destinations on iPhone and matching
   start times. A physical handoff is still unverified. Hold matched traffic

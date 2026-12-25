@@ -45,6 +45,15 @@ Keep both the app key and test-device ID out of Git.
   Avoid counting a Firebase and Tenjin open twice. Keep the current
   Apple conversion writer and measure first downloads separately.
 
+Evening update. Changed TikTok's preferred connection from SDK to Mobile
+measurement partner. Verified the Tenjin integration key label after
+reload. Still pending. [TikTok](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en)
+verifies connections independently and may require unattributed events.
+[Tenjin](https://tenjin.com/docs/tiktok-for-business-setup/) advises allowing
+three consecutive days with 3–5 attributed installs. Do not count the
+sandbox open or assume waiting alone enables bidding. A production test
+needs a reviewed event path and an enabled install postback.
+
 ### Ad account imports
 
 Dec 24 Pacific. Verified one account each in [Tenjin Channels](https://dashboard.tenjin.com/dashboard/integrations)
@@ -55,11 +64,18 @@ campaign changes.
 
 The first Nov 24 to Dec 24 import showed $71.77 for Trinket. Both the
 expanded app and direct channel reports showed only Apple Ads $36.74
-and TikTok $10.27. The $24.76 difference remains unexplained. Install,
+and TikTok $10.27. Meta later appeared for the exact $24.76 gap. Install,
 CPI and revenue fields were blank. Keep using platform reports until
 the imports reconcile. Compare a completed date with the source dashboard in the same currency and time
 zone. Do not interpret an empty import as zero cost or add imported cost
 to native spend. Limit reporting to Trinket campaigns.
+
+Under [Health](https://dashboard.tenjin.com/dashboard/health) linked
+16 unassigned records to Trinket (7 Reddit, 3 TikTok, 6 Google).
+The generic Reddit groups matched $12.38/28 clicks and $14.57/23.
+Verified no unlinked rows across 30 days. The overview still showed
+$71.77 immediately afterwards. Recheck costs after processing. Check
+Health again as R9 and the trailer tests deliver.
 
 - Reddit: authorized read-only ad reporting. Selected only the Trinket!
   advertiser and excluded Alchemy. Tenjin showed Active, Never Updated.
