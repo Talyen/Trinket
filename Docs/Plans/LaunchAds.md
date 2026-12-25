@@ -65,12 +65,13 @@ Record each ad, placement, device, creative and disposition before launch.
   Use existing trailers only for vertical video. No slideshows.
   Never use portrait video in a nonportrait player. Exclude incompatible
   automatic placements or supply a separate native composition.
-- Inspect full-size edges and actual mobile-size preview. Read every
-  word with sound off. Reject missing letters, partial UI, stray panels,
-  cut faces, pillarboxing, tiny subjects, clipped cards and collisions
-  with captions, controls or the CTA. Review later scenes and transitions,
-  generated carousels, enhancements and the destination. Recheck after
-  publishing. Unknown formats stay out of new launches.
+- Review at phone size with sound off, including transitions, generated
+  carousels and the destination. Inspect suspect edges at full size.
+  Keep a cohesive ad when controls cover incidental detail. In the T6
+  originals the button crosses cards while the party, enemy, damage
+  and offer still read together. Keep Countess and Treant as framed.
+  Fix missing letters in featured names, stray panels, or crops that
+  obscure the subject. Recheck the affected placement after publishing.
 - Reddit showed iOS for 24 groups. R1/R2 video already off. Paused all
   five R6 videos after seeing portrait footage in wide players. Verified
   inactive. Keep R6 stills. R21–24, R3 C and R4 C off for screenshot
