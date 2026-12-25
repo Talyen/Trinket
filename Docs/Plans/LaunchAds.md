@@ -79,14 +79,19 @@ Record each ad, placement, device, creative and disposition before launch.
   on existing budgets. Tokens trinket-r3-whelp-art and trinket-r4-bear-art.
   Compare D to A/B from its own start. Check short headlines separately
   in Conversations where the thumbnail can replace the main art.
-- TikTok T6 active at $0 on readback. Replaced five long captions with
-  Three free chapters. / Pick a companion. / Play offline. / One shared
-  hand. / Ad-free battles. Paused Staff, Companion, Short and Wizard
-  after finding the edge-clipped Twin Casting scene in the shared edits.
-  Verified Countess and Treant active. Do not restore prior traffic copy.
-  The two blurred uploads with names containing `-safe_` were rejected
-  before submission. T6 reopened with the six original sources. Keep
-  those uploads out of auto-selection. The full-size battles read better.
+- TikTok T6, Dec 25 Pacific. Submitted four replacements under the
+  existing budget. Reopened the ad and verified T6-Staff, T6-Companion,
+  T6-Short, T6-Wizard, original Countess and Treant and all six separate
+  AI labels. The old clipped versions showed Deleted. The parent was
+  Active at $0.17, 28 impressions and one click. Child reporting still
+  showed only the two original active assets. Verify new clip delivery
+  before assigning results. Never use the blurred `-safe_` uploads.
+- For this TikTok placement, start from the 952 × 1920 gameplay master.
+  The library accepted that size but delivery rejected it. Keep the
+  entire image at 60 fps, centered with 64 px of dark game background
+  per side in a 1080 × 1920 file. The narrow player crops the margins.
+  Check the full T in Twin Casting, including later scenes. Local exports
+  live in `AdReview/Trailers/TikTok`. Other players may show the margins.
 - Meta verified all three Blight Treant stills off. Reviewed all 100
   placement samples. Price, M2 and M1 each went from 19 placements to
   Facebook and Instagram Stories and Reels only. Published individually
@@ -94,11 +99,14 @@ Record each ad, placement, device, creative and disposition before launch.
   limited-spend exceptions. No budget change. Use the individual ad set
   under Placements → Show more settings. Bulk editing was misleading.
   Draft count rose from 23 to 40. Never bulk publish or discard. Treat
-  results before and after this change separately. Recheck delivery
-  and overlays after processing. Saved previews predate the exclusions.
+  results before and after this change separately. At the next readback all 15 videos
+  showed Preparing and all three stills Off. Saved Meta previews predate
+  the exclusions. Verify actual delivery after preparation.
 - Google reviewed 24 ad rows. Use illustrated stills in wide feeds.
   Hold portrait video copies and the [store trials](StoreConversion.md).
-  Apple search images inherit store artwork. Product Pages A17 showed
+  Apple search images fit
+  both devices. The current search examples are too similar to treat
+  them as distinct creative treatments. Product Pages A17 showed
   charts without an ad preview. Do not treat it as visually verified.
 
 ## December 25 follow-up, after 10 am Pacific

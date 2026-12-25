@@ -59,6 +59,12 @@ for(const [id,name,issue] of [
   ['Treant','Blight Treant','Damage reads clearly. The attack, party and offer read together. The button over the card effects is fine.'],
   ['Countess','Blood Countess','The boss and damage are legible. The boss, damage and offer read clearly. Keep the full-size battle behind the native controls.']
 ]) add('TikTok',name,'T6 · In-feed','After-'+id,phone,['Treant','Countess'].includes(id)?'Clear':'Retired',issue,'TikTok-'+id);
+for(const [id,name,note] of [
+  ['Staff','Twin Casting','The T and the full item name now clear the left edge.'],
+  ['Companion','Bear opening','The bear stays centered. Adjacent cards belong to the game’s picker.'],
+  ['Short','Rogue opening','The portrait, name and offer read together at feed size.'],
+  ['Wizard','Frost Whelp opening','The companion’s face and name stay clear of the right rail.']
+]) add('TikTok',name,'T6 · Original framing','Native-'+id,[2346,550,260,560],'Clear',note,'After-'+id);
 for(const [n,name] of [['01','T5 · Rogue with long caption'],['04','T1 · Feature'],['12','T3 · Companion picker'],['14','T3 · Countess title']])
   add('TikTok',name,'Legacy in-feed','Legacy-'+n,legacy,'Retired','Old overlays compete with the game UI. Keep paused and use short platform captions.');
 const card=[1712,694,398,640];
@@ -82,19 +88,23 @@ for (const [n,label] of [['01','Feature'],['02','Wizard'],['03','Treant'],['07',
 for (const [n,label,network] of [['02','Wizard','Shorts'],['06','Countess','Shorts'],['10','Treant','Shorts'],['12','Gameplay set','YouTube Home'],['17','Illustrated set','YouTube'],['22','Image set','Discover'],['24','App install','G8']]){
   const shorts=network==='Shorts';
   const box=shorts?[625,360,410,750]:n==='24'?[60,392,1180,718]:[630,360,1150,750];
-  const note=shorts?'Held. The CTA obscures the lower hand. Use a trailer with room below the action and restrict it to Shorts.':
+  const note=shorts?'Historical Shorts placement. The battle reads behind the CTA. Keep separate from the unsuitable Home player.':
     n==='12'?'Vertical gameplay is tiny in landscape thumbnails. Keep off and use dedicated widescreen art.':
     n==='24'?'Hold G8. The screenshot strip is too small for gameplay text. Require a clean store source and verified install measurement.':
     'Faces are visible. Check landscape and square separately. Keep essential details away from the edges.';
   if(n==='17'){
     for(const [i,id] of ['Whelp','Countess','Logo'].entries())
       add('Google',id+' · Home and Watch','G2 / G6 · YouTube','Google-17',[635+750*i,360,750,755],'Clear',note);
+  }else if(n==='22'){
+    for(const [i,id] of ['Countess','Whelp','Logo'].entries())
+      add('Google',id+' · Square',network,'Google-22',[642+376*i,360,366,754],'Clear',
+        i===2?'The wordmark fits. Keep as the brand control.':'The face and silhouette read above the offer.');
   }else add('Google',label,network,'Google-'+n,box,shorts||n==='12'||n==='24'?'Retired':'Clear',note);
 }
 for (const [id,label] of [['Default','Search results · images'],['Pad','Search results · images'],['Text','Search results · text'],['PadText','Search results · text'],['SearchTab','Search tab'],['SearchPad','Search tab'],['Today','Today tab']]){
   const pad=id.includes('Pad'), images=label.includes('images');
-  add('Apple',label,pad?'iPad':'iPhone','Apple-'+id,pad?[950,187,1040,735]:[1190,412,560,1088],images?'Review':'Clear',
-   images?'Default and Shared Hand look alike here. Recapture clipped game UI before further tests.':'The icon and Get button remain visible. Apple controls the surrounding layout.');
+  add('Apple',label,pad?'iPad':'iPhone','Apple-'+id,pad?[950,187,1040,735]:[1190,412,560,1088],'Clear',
+   images?(pad?'The battle and Fox portrait fit. Use a distinct lead image for a future page comparison.':'Whelp, battle and Fox read clearly. The two search treatments look alike, so avoid claiming a creative winner.'):'The icon and Get button remain visible. Apple controls the surrounding layout.');
 }
 for(const [platform,file,name,copy] of [
   ['Reddit','Reddit-Pair.png','Wizard and Whelp · Feed','One hand of cards. Two allies. Play three chapters free.'],
@@ -202,7 +212,7 @@ function render(){
       const inspect=el('button','Placements');inspect.onclick=()=>showSheet(r);foot.append(inspect);
     }
     if(['After-Countess','After-Treant'].includes(r.file))foot.append(link('Lower overlay ↗','QA-Original'+r.file.slice(6)+'.jpg'));
-    if(r.before)foot.append(link('Earlier caption ↗',r.before+'.jpg'));
+    if(r.before)foot.append(link(r.file.startsWith('Native-')?'Earlier framing ↗':'Earlier caption ↗',r.before+'.jpg'));
     card.append(bar,stage(r),info,foot);grid.append(card);
   }
   if(!shown.length)grid.append(el('p','No matching layouts. Clear search or select All statuses.'));
