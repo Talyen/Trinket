@@ -39,14 +39,19 @@ Keep both the app key and test-device ID out of Git.
   TikTok SDK. Check the partner status separately before bidding.
   Account authorization for spend import does not verify the app.
 - [Google](https://tenjin.com/docs/google-ads-setup/)
-  requires an iOS Link ID and more device parameters than this pilot.
+  showed the Tenjin iOS link as Active for the correct App Store ID.
+  Saved that Link ID in Tenjin with all postbacks off. The Google
+  integration requires more device parameters than this pilot.
   Avoid counting a Firebase and Tenjin open twice. Keep the current
   Apple conversion writer and measure first downloads separately.
 
 ### Ad account imports
 
 Dec 24 Pacific. Verified one account each in [Tenjin Channels](https://dashboard.tenjin.com/dashboard/integrations)
-for all five platforms. No player traffic, budget or campaign changes.
+for all five platforms. All five showed Connected and Attribution & Spend
+in the app table. Apple requires no postbacks. The other four
+showed Off despite generic setup banners. No player traffic, budget or
+campaign changes.
 Record channel spend only after the first successful sync. Reconcile a
 completed date with the source dashboard in the same currency and time
 zone. Do not interpret an empty import as zero cost or add imported cost
@@ -54,11 +59,17 @@ to native spend. Limit reporting to Trinket campaigns.
 
 - Reddit: authorized read-only ad reporting. Selected only the Trinket!
   advertiser and excluded Alchemy. Tenjin showed Active, Never Updated.
+  Linked the app but the wizard explicitly says Reddit has no iOS
+  postbacks yet. No tracking URLs applied to live ads. Do not assume
+  the channel badge enables install optimization.
   [Reddit Business Tool Terms](https://business.reddithelp.com/s/article/Reddit-Business-Tool-Terms)
   prohibit using campaign data to build user profiles.
 - Meta: granted business management for the current Trinket RPG business
   only, plus the required ad management and insights permissions. Selected
   the Trinket RPG advertiser for cost import. Active, Never Updated at setup.
+  Linked the existing Trinket! Meta App ID after profile confirmation.
+  Meta listed the app in development mode. Left re-engagement and event
+  forwarding off and the optional AMM agreement unsigned.
   Use Meta’s account time zone for reconciliation.
 - Google Ads: Trinket RPG only, including YouTube. Active, Never Updated
   at setup. Use the Google Ads account time zone for cost reconciliation.
