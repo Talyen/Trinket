@@ -60,6 +60,27 @@ and disjoint native Reddit CSV filenames in the export folder. Include
 date ranges and zones in DATES. Keep retired previews. Check filters,
 originals and zoom. The snapshot is private and static.
 
+### R25 shared hand, Dec 25 Pacific
+
+Published one US iOS Reddit traffic campaign. Reddit confirmed creation,
+then Processing. Check actual delivery on the next requested pass. Auto
+targeting with StrategyRpg, StrategyGames and JRPG suggestions, automatic
+placements, 93% editor score. Dec 25 2:30 pm to Dec 28 1:30 pm Pacific.
+$20.83 lifetime plus Reddit’s 20% allowance, maximum $25. CPC cost cap
+targets a $0.20 average versus the suggested $0.45–1.11. Watch for low
+delivery. Do not raise the target to force impressions.
+
+R25 A uses original wizard and frost whelp art in Card. Compact and
+Conversation use the app icon. Reviewed all three and both AI labels.
+“Two allies share one hand of cards. Who plays next? Try three chapters
+free.” Download links directly to the US store with `trinket-r25-pair`.
+
+Aim for about $1 per Apple first download. At 20 cents a click that takes
+one download in five clicks. Divide actual spend by first downloads after
+reporting settles. Compare the whole offer and bidding approach with R4 A
+directionally. Multiple variables changed. No extra logo funding. If Apple
+suppresses the result, inspect sheet traffic before deciding on a repeat.
+
 ### Apple campaign evidence, Dec 25 Pacific
 
 On each requested review, open App Store Connect → Analytics → Metrics.

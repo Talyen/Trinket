@@ -111,11 +111,15 @@ for (const [id,label] of [['Default','Search results · images'],['Pad','Search 
    images?(pad?'The battle and Fox portrait fit. Use a distinct lead image for a future page comparison.':'Whelp, battle and Fox read clearly. The two search treatments look alike, so avoid claiming a creative winner.'):'The icon and Get button remain visible. Apple controls the surrounding layout.');
 }
 for(const [platform,file,name,copy] of [
-  ['Reddit','Reddit-Pair.png','Wizard and Whelp · Feed','One hand of cards. Two allies. Play three chapters free.'],
   ['Google','Google-Pick.png','Companion trio · Landscape','Choose your companion in an offline turn-based RPG.'],
   ['Meta','Meta-Shared.png','Rogue and Fox · Square','Plan your turns together. Try three chapters free, then unlock the rest for $4.99 in the US.'],
 ])add(platform,name,'Original art · Local draft','Original-Art/'+file,null,'Draft',copy);
 
+for(const [mode,height] of [['Card',494],['Compact',268],['Conversation',272]]){
+  add('Reddit','Wizard and Whelp · Shared hand','R25A · '+mode,'QA-Pair'+mode,[1728,699,366,height],'Clear',
+    mode==='Card'?'Both characters and the caption fit. The headline explains the shared hand.':
+      'Reddit shows the app icon here. The headline carries the gameplay choice and free offer.');
+}
 for(const [i,name] of ['Fox','Rogue','Bear','Wizard'].entries()){
   for(const [mode,height] of [['Card',620],['Compact',242],['Conversation',270]]){
     const top=['Fox','Bear'].includes(name)?702:678;
