@@ -67,6 +67,52 @@ campaign eligibility are separate checks. An owner event cannot supply
 ongoing player measurement. Keep T5 isolated until the install objective
 is selectable and has a viable signal.
 
+### Private Tenjin owner diagnostic
+
+Use only with explicit device and sharing authorization. Generate the
+[separate project](../../Attribution/TenjinOwner.yml) with
+`xcodegen generate -s Attribution/TenjinOwner.yml -r . -p .` after
+standard generation. This and TikTokOwner.yml produce the same private
+project name. Use the matching spec and a clean output directory.
+Debug iPhone only. Never archive, distribute or add to the public target.
+Launch with `-disable-cloud-sync -store-name TenjinOwner`.
+
+The [owner form](../../Attribution/TenjinOwner.swift) takes the existing
+SDK key privately. No key in source, arguments or logs. Only Connect once
+with authorized ATT can initialize Tenjin. Disable purchase and
+subscription collection. The attempt flag prevents a second manual
+connection. Keep the simulator idle and outside this workflow. Enable
+TikTok Install alone for the immediate test, then save Off and verify
+after refresh, including on failure. Tenjin Live Event Tool is limited
+to registered test devices. An empty Postbacks Health error report
+cannot establish delivery. Check TikTok's MMP status directly. Exclude
+owner traffic from acquisition totals. Never reset the attempt flag or
+reinstall to create more installs.
+
+### Owner result, December 24 evening Pacific
+
+Installed the signed private Debug 1.2.2 (20) on the authorized iPhone
+14 Pro, with cloud sync disabled and a separate store. The standard
+project excludes the SDK, owner source and ATT usage description.
+Confirmed TikTok Install alone saved as one active postback, then saved
+Off and confirmed Off again after refresh. No other callbacks enabled.
+
+The developer saw no new dialog. The permission-gated attempt flag
+was true and Tenjin recorded initialization and last connect at 8:47:05 pm
+Pacific. Tenjin User Acquisition for **December 25 UTC** reported one
+install under Organic and one active user. Exclude the owner from growth
+and campaign results. No postback errors displayed. No timestamped
+outbound receipt was available to match the local connect to the switch
+window. TikTok Events Manager, Measurement Partner, **December 24 Pacific**
+still showed Pending verification and no event data on refresh.
+
+At the next requested review, check that original day and the current
+MMP badge, then the dedicated picker if verified. Leave postbacks off.
+[Tenjin’s troubleshooting guidance](https://tenjin.com/docs/tiktok-for-business-setup/)
+describes 3–5 attributed installs for three consecutive days. The single
+organic device event proves SDK ingestion only. No player deployment,
+payment or ad activation followed this test.
+
 ### Ad account imports
 
 Dec 24 Pacific. Verified one account each in [Tenjin Channels](https://dashboard.tenjin.com/dashboard/integrations)

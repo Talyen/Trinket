@@ -1,0 +1,27 @@
+# Private physical iPhone diagnostic. The normal project never links Tenjin.
+include:
+  - path: project.yml
+    relativePaths: false
+name: TrinketOwner
+packages:
+  TenjinSDK:
+    url: https://github.com/tenjin/tenjin-ios-sdk.git
+    exactVersion: 1.21.0
+targets:
+  Trinket:
+    sources:
+      - path: Attribution/TenjinOwner.swift
+    dependencies:
+      - package: TenjinSDK
+        product: TenjinSDK
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SUPPORTED_PLATFORMS: iphoneos
+        CLOUDKIT_SYNC_ENABLED: "NO"
+        OTHER_LDFLAGS: "$(inherited) -ObjC"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TRINKET_OWNER TRINKET_TENJIN_OWNER"
+    info:
+      path: Attribution/Local/TenjinOwnerInfo.plist
+      properties:
+        NSUserTrackingUsageDescription: "Allow Tenjin to send this developer device’s first connection to TikTok for ad measurement."
