@@ -63,13 +63,21 @@ def apple_campaigns(root):
 
 
 def snapshot(root, reddit, period):
+    network = list(rows(root / 'reconciled.csv'))
+    imported = {r['campaign'].strip() for r in network
+                if r['level'] == 'campaign' and r['network'] == 'Reddit'}
+    unmatched = defaultdict(Decimal)
     ads = defaultdict(lambda: [Decimal(0), 0, 0])
     for name in reddit:
         for r in rows(root / name):
             if r['Currency'] != 'USD':
                 raise ValueError('Expected USD')
             values = ads[r['Ad Name']]
-            values[0] += Decimal(r['Amount Spent (USD)'])
+            spend = Decimal(r['Amount Spent (USD)'])
+            group = r['Ad Group Name'].strip()
+            if group not in imported:
+                unmatched[group] += spend
+            values[0] += spend
             values[1] += int(r['Impressions'])
             values[2] += int(r['Clicks'])
     views = defaultdict(int)
@@ -77,7 +85,9 @@ def snapshot(root, reddit, period):
         if r['campaign'] and r['views'].isdigit():
             views[r['campaign'], r['surface']] += int(r['views'])
     return dict(period=period, apple=apple_campaigns(root),
-                network=list(rows(root / 'reconciled.csv')),
+                network=network,
+                missingGroups=[[group, float(cost)] for group, cost in
+                               sorted(unmatched.items(), key=lambda pair: -pair[1]) if cost > 0],
                 ads=[[k, float(v), i, c] for k, (v, i, c) in sorted(ads.items())],
                 views=[[k, s, v] for (k, s), v in sorted(views.items())])
 

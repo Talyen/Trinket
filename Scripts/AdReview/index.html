@@ -227,6 +227,13 @@ function metrics([label,cost,impressions,clicks,installs,tracked]){
     impressions>0?(100*clicks/impressions).toFixed(2)+'%':'—',clicks>0?money(cost/clicks):'—',
     installs>0?installs:'—',installs>0?money(cost/installs):'—',tracked>0?tracked:'—'];
 }
+// Only join verified destinations. A replacement can keep its group and change its link.
+const tags={
+  R3D:'trinket-r3-whelp-art',R4A:'trinket-r4-free',R4D:'trinket-r4-bear-art',
+  R21B:'trinket-r21-fox-art',R22B:'trinket-r22-rogue-art',
+  R23B:'trinket-r23-bear-art',R24B:'trinket-r24-wizard-art',
+  R25A:'trinket-r25-pair',R26A:'trinket-r26-mx',R27A:'trinket-r27-br'
+};
 function results(){
   if(!report)return;
   const panel=$('#results');
@@ -242,6 +249,17 @@ function results(){
     }
     panel.append(wrap);
   }
+  const redditVisible=['All','Reddit'].includes(platform);
+  if(redditVisible && report.missingGroups?.length){
+    const amount=report.missingGroups.reduce((sum,[,cost])=>sum+cost,0);
+    panel.append(el('strong','Check Reddit coverage · '+money(amount)+' in groups absent by name from this Tenjin export'));
+    panel.append(el('p','Check dates, renamed groups and Tenjin Health before comparing costs. Allow time for linked groups to appear. Never add these amounts to Tenjin spend.'));
+    table('Check these groups',report.missingGroups.map(([name,cost])=>[name,money(cost)]),['Reddit ad group','Reddit spend']);
+  }
+  const channels=report.network.filter(r=>r.level==='channel');
+  if(channels.length && !channels.some(r=>Number(r['Tenjin installs'])>0)){
+    panel.append(el('p','No paid installs confirmed by Tenjin in this export. Use Apple first downloads for tagged links. Network installs can include returning players.'));
+  }
   if(report.apple){
     table('Apple campaign links · All territories · '+report.apple.period+' UTC',report.apple.rows,
       ['Campaign tag','Page views','First downloads','In-app purchases'],true);
@@ -253,25 +271,31 @@ function results(){
     table(level==='channel'?'Channel totals':'Campaigns and ad groups',rows.sort((a,b)=>b.USD-a.USD).map(r=>metrics([
       r.network+(r.campaign?' · '+r.campaign:''),r.USD,r.impressions,r['network clicks'],r['network installs'],r['Tenjin installs']])),columns,level==='channel');
   }
-  if(['All','Reddit'].includes(platform))table('Reddit native export',report.ads.map(a=>metrics(a).slice(0,6)),columns.slice(0,6));
+  if(redditVisible)table('Reddit native export',report.ads.map(a=>metrics(a).slice(0,6)),columns.slice(0,6));
   table('US App Store views across channels',report.views,['Campaign tag','Surface','Views']);
-  panel.append(el('p','Imports can lag. Dashes mean no confirmed positive count or insufficient data. Network installs may include redownloads. Tenjin paid attribution is unconfirmed. Apple views can repeat or be suppressed. Keep these sources separate.'));
+  panel.append(el('p','Imports can lag. Dashes mean no confirmed positive count or insufficient data. Network installs may include redownloads. Apple views can repeat or be suppressed. Keep these sources separate.'));
 }
 function evidence(r){
   if(!report)return '';
   if(r.platform==='Reddit'){
-    const id=r.layout.split(' ')[0];
-    const ad=report.ads.find(([label])=>{
-      const [a,b,c]=label.split(' | ');
-      return (b==='Video'?a+'-'+c.split(/[ -]/)[0]:a.replace(/ (\d)/,'-$1').replace(' ',''))===id;
-    });
-    if(!ad)return 'No matching ad results in this export';
-    const [,cost,impr,clicks,,cpc]=metrics(ad);
-    const apple=id==='R4A' && report.apple?.rows.find(row=>row[0]==='trinket-r4-free');
-    const outcome=apple?'Apple · '+apple[2]+' first downloads · In-app purchases '+apple[3]+' · '+report.apple.period+' UTC':'installs unknown';
-    return 'Ad total across placements · '+cost+' · '+impr+(impr==='1'?' impression · ':' impressions · ')+clicks+(clicks===1?' click · ':' clicks · ')+cpc+' CPC · '+outcome;
+    const ids=r.layout.startsWith('R26 / R27 · ')?['R26A','R27A']:[r.layout.split(' ')[0]];
+    return ids.map(id=>redditEvidence(id)).join(' • ');
   }
   return 'See channel results above · no verified creative breakdown';
+}
+function redditEvidence(id){
+  const tag=tags[id];
+  const apple=tag && report.apple?.rows.find(row=>row[0]===tag);
+  const outcome=apple?'Apple · '+apple[2]+' first downloads · In-app purchases '+apple[3]+' · '+report.apple.period+' UTC':'Downloads unknown';
+  const prefix=tag?tag+' · ':'';
+
+  const ad=report.ads.find(([label])=>{
+    const [a,b,c]=label.split(' | ');
+    return (b==='Video'?a+'-'+c.split(/[ -]/)[0]:a.replace(/ (\d)/,'-$1').replace(' ',''))===id;
+  });
+  if(!ad)return prefix+'No spend row in this export · '+outcome;
+  const [,cost,impr,clicks,,cpc]=metrics(ad);
+  return prefix+'Ad total across placements · '+cost+' · '+impr+(impr==='1'?' impression · ':' impressions · ')+clicks+(clicks===1?' click · ':' clicks · ')+cpc+' CPC · '+outcome;
 }
 function render(){
   results();
