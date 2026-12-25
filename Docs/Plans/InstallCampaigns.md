@@ -190,6 +190,32 @@ describes 3–5 attributed installs for three consecutive days. The single
 organic device event proves SDK ingestion only. No player deployment,
 payment or ad activation followed this test.
 
+### Dec 25 afternoon attribution audit
+
+Check [Health](https://dashboard.tenjin.com/dashboard/health) before
+each cost comparison, especially after adding Reddit groups. Match names
+and advertiser first. Linked 14 new Trinket Reddit groups (R9–20, R22,
+R23) with $17.25 displayed spend. Thirty days clear after confirmation.
+Allow for backfill. Recheck the channel and campaign exports before
+reporting a revised total. Never add the queue to an import manually.
+
+Nov 25–Dec 25 UTC partial. All five channels connected. The $483.16
+snapshot still lacked those new Reddit rows. The sole tracked install
+was Organic, consistent with the private test. Exclude it. Apple Ads
+reported one separate network install. Neither establishes paid player
+attribution in Tenjin. Apple requires no outbound callback. Google,
+TikTok, Meta and Reddit postbacks confirmed off.
+
+Apple still listed 1.2.1 for distribution and 1.2.3 waiting for review.
+Tenjin showed Verified, SKAN Features disabled/off and no SKAN rows.
+Support was waiting for a teammate. Once 1.2.3 is public, check overlap
+with a signed install campaign, then compare network and Apple SKAN
+columns after the first reporting window. Look for first postbacks before
+interpreting conversion values. A hidden value cannot disprove a purchase.
+Keep [Apple campaign links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
+for direct destinations. Allow 24 hours and a threshold of five per
+metric. Keep tag-level and referrer figures separate.
+
 ### Ad account imports
 
 Dec 24 Pacific. Verified one account each in [Tenjin Channels](https://dashboard.tenjin.com/dashboard/integrations)
