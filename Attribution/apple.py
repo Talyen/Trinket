@@ -10,7 +10,8 @@ from pathlib import Path
 
 APP = '6811284921'
 UNLOCK = '6811501717'
-SOURCES = {'com.zhiliaoapp.musically': 'TikTok', 'com.google.ios.youtube': 'YouTube',
+SOURCES = {'com.zhiliaoapp.musically': 'TikTok', 'com.ss.iphone.ugc.tiktok.pro': 'TikTok Pro - Events',
+           'com.google.ios.youtube': 'YouTube',
            'com.reddit.Reddit': 'Reddit', 'com.facebook.Facebook': 'Facebook',
            'com.burbn.instagram': 'Instagram'}
 

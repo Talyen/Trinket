@@ -92,6 +92,27 @@ are separate from source G6. Check the four approvals together before Dec 26.
   The app destination and click count cannot establish a sheet opening.
   See [dedicated install campaign checks](InstallCampaigns.md).
 
+### December 24, 4:16 pm Pacific
+
+- T5 active, $3.54 of $25 lifetime, 121 impressions, 19 destination
+  clicks, $0.19 per click and 15.70% CTR. Other groups paused. Retain
+  T5 through its scheduled end without adding funds. TikTok's zero
+  conversions cannot measure installs with SDK verification pending.
+- Google Ads preview returned zero Firebase iOS or GA4 actions. The
+  Analytics picker also remained empty. G8 stays paused through the
+  [link processing check](InstallCampaigns.md#google).
+- Refreshed Apple data through Dec 23 UTC only. Pre-T5 US iPhone
+  baseline for that day, all app referrals combined, 141 sheet views
+  and five first downloads versus 630 product views and one first
+  download. Detailed untagged sheet views included 40 from TikTok
+  and 32 from [TikTok Pro - Events](https://itunes.apple.com/lookup?bundleId=com.ss.iphone.ugc.tiktok.pro&country=US).
+  Preserve separate referrers. Neither row identifies a campaign.
+- Check Dec 24 and 25 UTC separately. T5's scheduled window spans
+  20:03 UTC Dec 24 to 20:03 UTC Dec 25. Both daily rows include time
+  outside the test. Compare the two referrers and surfaces with the
+  same device filter. Keep cost per first download unknown when no
+  matching campaign download is reported.
+
 ### Native store destinations
 
 For new, resumed and replacement ads, use the native iOS store sheet whenever
