@@ -28,6 +28,37 @@ do not imply zero sales. Keep sales files (`salesYYYY-MM-DD.tsv` or `salesDD`)
 and results outside Git. The separate Pacific sales ledger includes
 refund adjustments and uses per-unit proceeds, not retail price.
 
+## Tenjin via Apple report copies
+
+Candidate only. [Tenjin’s iOS guide](https://tenjin.com/docs/mmp-sdk-ios/)
+documents the following one-line addition under
+`targets.Trinket.info.properties` in `project.yml` for SKAdNetwork.
+
+```yaml
+NSAdvertisingAttributionReportEndpoint: https://tenjin-skan.com
+```
+
+Keep [AcquisitionConversion](../Packages/TrinketAppState/Sources/TrinketAppState/Purchases/AcquisitionConversion.swift)
+as the only writer. First open uses 0/low and a verified new paid unlock
+uses 1/high. Apple controls eligibility, delay and suppression. An omitted
+value is unknown. No SDK key, Tenjin connect call, advertising ID, account
+callback, custom server or second conversion writer is needed to configure
+this Apple destination. Keep the separate [AdAttributionKit copy key](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app)
+unset until Tenjin confirms support and the URL for that protocol.
+
+Before rollout, confirm SDK-free report access and retention with Tenjin,
+reconcile [privacy disclosures](https://developer.apple.com/app-store/app-privacy-details/)
+and name the receiver in the localized policy. Run `./Scripts/generate.sh`.
+Inspect the archived app's Info.plist and privacy report. Verify the
+SKAN origin, no tracking purpose string, no partner SDK and a single
+conversion writer. After distribution, check a qualifying campaign in
+Analyze → SKAdNetwork by channel and conversion window. Reconcile first
+postbacks with Apple totals separately. Keep developer traffic out of
+results. Do not use organic first opens to validate ad attribution.
+Remove the key and regenerate for a rollback build. Disabling Tenjin’s
+outgoing callbacks cannot recall an endpoint in installed copies.
+See [account status and activation criteria](../Docs/Plans/InstallCampaigns.md#tenjin-support-and-prompt-free-reporting).
+
 ## Optional signed reports, disconnected
 
 No domain, production deployment or receiver key is configured. No network

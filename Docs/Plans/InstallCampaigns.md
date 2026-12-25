@@ -181,6 +181,37 @@ StoreKit conversion writer (open 0/low, paid 1/high).
 [Tenjin's Apple setup](https://tenjin.com/docs/skadnetwork-apple-ads/)
 describes an optional endpoint. Do not repeat the ownership request.
 
+### Tenjin support and prompt-free reporting
+
+Dec 24 Pacific. Sent one signed-in support request for the 04:47:05 UTC
+Dec 25 organic install. Intercom showed Waiting for a teammate and a
+typical one-day reply. Requested the actual postback switch state at
+processing time, delivery timestamp and redacted response or suppression
+reason, plus clarification of the attributed-install guidance. Also asked
+about SDK-free SKAN and AdAttributionKit copies on Free, dashboard access,
+and what a restricted SDK still sends. Check that thread before another
+request. Keep partner postbacks off. No human answer yet.
+
+**Preferred route.** Validated the [Apple report copy configuration](../../Attribution/README.md#tenjin-via-apple-report-copies)
+in an isolated checkout. Generation added only the SKAN receiver key.
+No SDK or tracking prompt was added. Restored, regenerated and compared
+the default plist byte for byte. No production reports sent. Account UI
+showed Verified and a disabled SKAN Features switch set to Off. Confirm
+whether the report works without that switch and whether Tenjin retains
+transport metadata or matches reports to device records. Verify disclosures
+before enabling. [Apple supports prompt-free ad attribution](https://developer.apple.com/app-store/ad-attribution/).
+
+**Limits.** [Tenjin’s SDK](https://tenjin.com/docs/mmp-sdk-ios/) requires
+developer_device_id to record an event. Full opt-out stops requests.
+[Apple permits vendor analytics](https://developer.apple.com/support/user-privacy-and-data-use/)
+within the same provider, but cross-company device matching for advertising
+measurement needs authorization. Fingerprinting is prohibited. Suppressing
+IDFA alone does not establish compliance. Keep the SDK private unless the
+actual data flow and regional consent requirements support the public use.
+[Tenjin’s TikTok guide](https://tenjin.com/docs/skadnetwork-tiktok/) assumes
+an SDK integration and a verified app. Receiving Apple copies alone has
+no demonstrated path to completing TikTok verification or Google first_open.
+
 ## Google
 
 ### December 24 evening import check
