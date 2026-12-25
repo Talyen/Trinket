@@ -25,6 +25,20 @@ and [verification policy](../Platform/Verification.md).
 
 ## Trailer comparisons
 
+Dec 25 QA. V2/V3 still scheduled. Reopened all four enabled Illustrated
+logo image ads and verified distinct Apple page IDs and the tokens below.
+The copied video ads are paused. Google showed pending campaigns.
+Eligibility after start remains unverified.
+
+Separate G5 hold supersedes the earlier schedule. Paused both campaigns
+at $0 and verified in the experiment and account tables after reload
+despite a partial bulk warning. Experiment sync was on. The 50/50
+Dec 29–Jan 4 configuration showed $5/day each and $10/day combined.
+Google rejected $0.85/day. The control had one 20s video, the treatment
+had 20s and 16s videos. Both used trinket-g5-pair. Do not restart this
+as a head-to-head test. Rebuild with one distinct asset and tag per arm,
+matched settings and $12.50 total per arm if Shorts merits another test.
+
 On December 24 Pacific, Google showed **Scheduled** for
 `Trinket CPP V2 and V3 | iPhone trailers | Dec 26-27`. The four Demand Gen
 campaigns showed Enabled and Pending, December 26–27, 2026. Each receives

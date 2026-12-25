@@ -31,11 +31,17 @@ Both traffic campaigns paused before funding. Confirmed $25 available
 after one manual payment. Auto recharge off.
 
 Six existing vertical clips, Short, Staff, Companion, Wizard, Treant
-and Countess. No automatic addition of new media. Ads only. Caption
-“Pick a companion. Play three chapters free. Unlock the rest with one
-purchase. AI-assisted art.” The AI checkbox reset on draft navigation.
-Checked the disclosure and selected all six assets in its separate
-picker. Verified six labeled before submission.
+and Countess. No automatic addition of new media. Ads only. Removed the duplicate AI wording from ad copy. Checked
+all six videos in the separate disclosure picker and verified the native
+AI label in preview after reopening. Confirm after navigation because the
+draft checkbox reset. Use platform disclosure controls wherever applicable.
+Five saved text options, up to 30 combinations. Last read Under review, $0.
+
+1. Pick a companion. Play three chapters free. Unlock the rest with one purchase.
+2. A fox, a bear, and a world of trouble. Which companion would you bring?
+3. Block the next hit or go for the win? Take your time. It’s your turn.
+4. A turn-based fantasy RPG you can play offline. Try three chapters free.
+5. No ads. No subscription. Play the first three chapters of Trinket! free.
 
 One pooled test with uneven allocation. Record spend, impressions,
 destination clicks and reported installs by placement and clip where

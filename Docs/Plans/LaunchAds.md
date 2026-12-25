@@ -22,6 +22,77 @@ owns review dates. Keep private evidence, contacts and account details out of Gi
 [Store conversion tests](StoreConversion.md) owns approvals, matched ad
 settings, attribution and results. Keep platform experiments separate.
 
+## December 25 campaign QA, late morning Pacific
+
+This pass supersedes the earlier bid, status and review decisions below.
+Use first downloads where attributable. Today's early stops use cost per
+click as a screening measure. They establish no install or purchase winner.
+No new funding. Recheck delayed outcomes before reusing any paused concept.
+
+### Apple Ads
+
+Reviewed 20 campaigns. Twelve running manual campaigns, four running
+automated campaigns, two paused and two ended. Read back 106 manual
+keyword bids after edits. Group changes left existing overrides intact.
+
+| Active manual targeting | Previous maximum per tap | Verified maximum |
+| --- | --- | --- |
+| US Competitor Exact, Super Auto Pets and Cookie Run Kingdom | $3.60 and $2.20 | $1 each by owner request, both running after brief pause |
+| Other four competitors | $1.50 | $0.75 each. Group default remains $0.45 |
+| A11 (39), A12 (12), A16 broad (8) | $1.50 | $1 at group and keyword levels |
+| A13 (22), A14 (13) | $2 and $2.50 | $1 at both levels |
+| A18–20 (two each) | $1.65 | $1 at both levels |
+| A15 Search Match on, US Search Tab | $1.50 and $2 | $1 each |
+| A17 Canada similar categories | $1 | Unchanged |
+
+Use $0.50–0.75 for exploratory competitors and $0.75–1 for genre terms.
+Reserve up to $1.50 for very high intent. Require demonstrated downstream
+performance above that. Never chase recommended bids just to trigger spend.
+US, UK, CA and AU target CPA $2.50, $2.60, $2.25 and $2.20 respectively
+are acquisition targets. They impose no hard tap ceiling. Left unchanged.
+Search Tab supplied the only attributed install. Compare its new cost
+against the $19.46 baseline. Reassess A16 after cheaper taps. Keep US
+Product Pages and Today Tab paused. Check inactive bids before any restart.
+
+### Cross-platform decisions
+
+- Reddit Dec 1–24 plus Dec 25 partial. Removed the R17-only report
+  selection. Verified all 47 ad IDs have the right Apple app and a tag.
+  Six legacy rows share one token. R3 $22.35/42 clicks and R4 $22.01/50
+  before placement changes. Apple Dec 23 UTC reports 12 and 14 tagged
+  sheet views respectively. No newer detailed event day at refresh.
+  R5 $18.24/27 ($0.68) paused and verified inactive. R6 $16.23/29
+  retained. R7/8 groups inactive. No evidence to cut R9–24 at this spend.
+- Adopted Reddit's Feed plus Conversations on R3 and R4. Score 74 to 92.
+  Start a new reporting period after the change, retaining R3 automatic
+  and R4 manual targeting. R3 US iOS verified with desktop and Android
+  excluded. R9–24 show lowest-cost CPC and $20.83 lifetime each. R17–20
+  cover targeting, placements and shorter text. R21–24 cover four creative
+  variants. Check delivery before duplicating. No web pixel for store links.
+- Meta maximum through Dec 25. Paused Gameplay and verified Off on reload.
+  41 link clicks / 1,134 impressions, 3.62% CTR, $0.45 CPC vs Price
+  56 / 812, 6.90%, $0.26. Both had cleared $10. Early termination affects
+  the formal split. Keep Price, M1 Three Free and M2 Pay Once active.
+  All had blank installs on one-day click. Score 94 after change.
+  Incremental attribution is a future comparison when viable, locked on
+  the current offer split. Owner verification warning remains. Left drafts alone.
+- Google Dec 1–25 partial. Paused G7 $10.13/80 clicks vs G2 $24.41/331
+  and G6 $33.33/477. Verified G6 actual total budget $40 despite stale
+  $265 name. Both alternatives have tagged Apple arrivals. No increase
+  for learning or low-budget warnings. G1/G4 off, G3 ended, G8 off.
+  Score 86.1%, measurement +11 points. Tenjin link Active but app setup
+  reports no connected third party. Only YouTube subscriptions and
+  follow-on views in All actions. Do not use these as downloads.
+  See [trailer QA and G5 hold](StoreConversion.md#trailer-comparisons).
+- [TikTok T6](InstallCampaigns.md#december-25-tiktok-verification) under
+  review at $0. Five captions by six videos, install goal, no extra spend.
+
+For each launch inspect the live account, filters, budget type, overage,
+end date, OS, market, objective, signal availability, placement, each URL
+and tag, actual media and text, native disclosures and final preview.
+Reopen after saving. Record deviations from the control and actual spend.
+Do not infer native presentation from a direct App Store link.
+
 ## December 25 morning Pacific
 
 See the
@@ -430,7 +501,7 @@ Compare the deepest reliable outcome using the repeat decision below.
 | Channel | What to check next |
 | --- | --- |
 | Apple Ads | Today Tab paused. US, Canada, Australia and UK automated search started December 22 and end December 29 at midnight Pacific. Daily averages are $75, $67.50, $66 and $75 respectively. A10 runs at $75 daily until December 25 at midnight Pacific. Check overlap with manual campaigns, actual credit and custom page fallback. Daily averages and CPA targets can be exceeded. |
-| Google and YouTube | G1 paused at $20.45 for 48 clicks. G7 enabled at $25 total through December 27 with offer copy. Compare qualifying spend with the January 25 offer deadline and check the January 5 verification prompt. Subscription and follow-on view conversions cannot measure game purchases. |
+| Google and YouTube | G1 paused at $20.45 for 48 clicks. G7 paused Dec 25 after $10.13. Compare qualifying spend with the January 25 offer deadline and check the January 5 verification prompt. Subscription and follow-on view conversions cannot measure game purchases. |
 | Reddit | Split comparisons at the price and buy-once edits. Preserve campaign tokens. Treat observational comparisons separately. |
 | TikTok | Separate the shared chapters token from the Countess and Wizard tokens. Read creative performance in TikTok when Apple pools variants. Check ad group state before interpreting Treant results. |
 | Meta | Check the Mobile App Install campaigns for gameplay and price. Both were active December 23 with $8.92 and $1.65 spent respectively and no install count shown. Confirm delivery and install signals before judging results. Keep the earlier Sales draft separate. |
@@ -570,7 +641,9 @@ Separate credits, cash charges and balance from gross media spend.
 2. At $20–50 per independent test, retain efficient performers even at a loss.
    Pause clear laggards individually and replace on the same platform, changing
    one audience or creative variable. Give starved variants a separate turn.
-   Preserve randomized comparisons through close. Never force an arm to $20.
+   After more than $10 spent, stop clear underperformers early when
+   comparable alternatives are stronger. Record early stops as inconclusive
+   for formal split tests. Missing attribution alone cannot justify a cut.
    Check eligibility and delivery before funding more. Keep all platforms in
    rotation. Use at most $25 total per new experiment across its arms, with
    no aggregate experiment count limit. No top-ups or uncapped daily spend.
