@@ -95,9 +95,10 @@ are separate from source G6. Check the four approvals together before Dec 26.
 
 Keep the current app icon throughout. Show new creative in chat with the
 test ID, without waiting for signoff. Reuse existing media. No new trailer.
-The $400 round covers 16 tests at up to $25 each. $250 submitted, $150
-reserved. R17–19 take the three slots previously planned for A18–20.
-Do not count existing campaigns or the reserve as new spend.
+No overall campaign budget ceiling. Allow up to $25 per new experiment.
+Keep fixed end dates. Review each test on performance. Separate payments
+and top-ups from campaign settings. R10–20 have $275 in combined maximum
+exposure. Record actual spend separately.
 
 Reddit US iOS manual feed. Each group shares $20.83 lifetime across both
 R9 ads ($25 ceiling including the displayed 20% allowance). Dec 24 at
@@ -133,7 +134,7 @@ for exclusions. Keep iOS, native store routing, privacy and spend caps.
 Do not dismiss recommendations for points. Judge by cost per first
 download, then sheet arrival when download reporting is sparse.
 
-Dec 24 evening Pacific. Reddit accepted R13–19, one ad per campaign,
+Dec 24 evening Pacific. Reddit accepted R13–20, one ad per campaign,
 $20.83 lifetime each plus up to 20% overage, under $25 total each.
 Dec 24 8 pm to Dec 28 1:30 pm Pacific. Check delivery after processing.
 Same Ranger and Fox press image, existing thumbnail, both AI disclosures,
@@ -144,6 +145,7 @@ The Canadian comparisons overlap and are not randomized.
 | Reddit test | Audience | Placement | Editor score | Apple token |
 | --- | --- | --- | --- | --- |
 | R17 CA baseline | Auto | Auto | 93% | trinket-r17-ca |
+| R20 CA short headline | Auto | Auto | 95% | trinket-r20-ca |
 | R18 CA | Auto | Feed | 73% | trinket-r18-ca |
 | R19 CA | Manual | Feed and Conversations checked explicitly | 88% | trinket-r19-ca |
 | R13 CA | Manual | Feed | Unrecorded | trinket-r13-ca |
@@ -151,10 +153,17 @@ The Canadian comparisons overlap and are not randomized.
 | R15 AU | Manual | Feed | 68% | trinket-r15-au |
 | R16 DE | Manual | Feed | Unrecorded | trinket-r16-de |
 
+At 8:01 pm R20 showed Processing, R13–19 Not delivering and R10–12
+Active. R17's ad was Active but its group still said Ad group not started.
+Reopened the saved group and confirmed automatic targeting, both Feed
+and Conversations, Canada, $20.83 and the scheduled dates. Verify actual
+impressions on the next review before reacting to the start status.
+
 R19's name says Auto placements. The selector reverted when switching
 panels, so both boxes were verified before Save. Inspect actual delivery
 by placement. Reddit's 26% lower cost estimate is unverified for Trinket.
-Test headlines under 50 characters next. R10–12 already have two ads.
+R20 uses “Three chapters free. One purchase for the rest.” Compare with
+R17 for Reddit’s under-50-character suggestion. R10–12 already have two ads.
 Compare campaign budget optimization when groups can share a cap.
 
 | Platform | Evening check and next comparison |
@@ -162,7 +171,7 @@ Compare campaign budget optimization when groups can share a cap.
 | Apple | No recommendations. Four Maximize Conversions campaigns running with zero impressions US, UK, CA and AU. A15 Search Match two impressions. Month to date UTC $55.91, 7,270 impressions, 41 taps and one tap-through install from US Search Tab ($19.46, 11 taps). A16 $8.94/8 taps. A17 $3.35/4. Recheck automated delivery before new exact terms. |
 | Meta | Opportunity score 93. Incremental attribution suggested for a new campaign. Check iOS app objective eligibility before testing. Keep current split intact. |
 | Google | 84.9%. Conversion tracking +11 points. Verify first opens before bidding. Test image optimization and existing alternate orientations outside matched store splits. Skip customer list imports. |
-| TikTok | Optimization 92%. Budget and more creatives +4 each. $22.86 today, $2.14 available. No top-up. Use multiple existing clips in the next funded automatic app test where supported. |
+| TikTok | Optimization 92%. Budget and more creatives +4 each. $22.86 today, $2.14 available. No top-up. TikTok still showed Pending verification for the Tenjin connection after Tenjin verified ownership. Use multiple existing clips in the next funded automatic app test where supported. |
 
 R13–16 submitted before the new baseline policy. English
 “Play three chapters free. Unlock the rest with one purchase.” German “Spiele drei Kapitel kostenlos. Schalte den Rest
@@ -187,7 +196,7 @@ at $20 to $25 per test. Keep suppressed download rows unknown.
   (pet rpg, animal companions), A19 short sessions (casual turn based rpg,
   bite sized rpg), A20 offline travel (airplane games offline, travel rpg).
   Skip duplicates and exclude new exact terms from overlapping discovery.
-  Deferred outside this round.
+  These remain planned independently of Reddit spend.
 - Next English listing candidate “Turn-Based Fantasy RPG”. Keep icon and
   other metadata fixed during the screenshot and trailer comparisons.
   Reserve featuring and event submissions for a real qualifying update.
