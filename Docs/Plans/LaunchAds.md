@@ -22,6 +22,41 @@ owns review dates. Keep private evidence, contacts and account details out of Gi
 [Store conversion tests](StoreConversion.md) owns approvals, matched ad
 settings, attribution and results. Keep platform experiments separate.
 
+## December 25 follow-up, after 10 am Pacific
+
+Reddit R5 replacement. Both new ads enabled and Processing at 10:12.
+Verified 49 ads and distinct destinations in View Setup. Download CTA,
+AI image and thumbnail disclosures, 4:5 smart crop. No new funding.
+Both use the existing US iOS Feed plus Conversations groups through Dec 28.
+
+| Group and audience | Press image and headline | Apple campaign token |
+| --- | --- | --- |
+| R3 C automatic | [Frost Whelp](../../Website/press/previews/frost-whelp.jpg) · Bring a dragon. Play three chapters free. | `trinket-r3-whelp` |
+| R4 C RPG communities | [Bear](../../Website/press/previews/bear.jpg) · Fight beside a bear. $4.99 unlocks the game. | `trinket-r4-bear` |
+
+Compare C to A/B within each group after delivery starts. Media and copy
+both changed. Allocation is automatic. Compare spend per tagged Apple
+arrival and first download, retaining missing values as unknown. Check
+each ad for delivery before adding more. Use the >$10 early stop only
+for clear underperformance against a comparable control.
+
+- Meta owner reported individual verification in progress. Await review.
+  Leave Price and M1/M2 running. Preserve the offer comparison.
+- Google G7 replacement coverage comes from the four scheduled V2/V3
+  ads based on G6. Preserve those matched comparisons. For G8 see the
+  [Google event check](InstallCampaigns.md#google-event-check).
+- TikTok T6 ad still Under review, campaign Not delivered, $0. Check
+  effective time left before Dec 26 at 08:25 Pacific. No extra funding.
+- Apple last seven completed days. All four Automated groups Running
+  with Search Match On, $0 and zero impressions. CA, AU and UK also
+  have running exact groups. Apple recommends [two weeks before CPA changes](https://ads.apple.com/app-store/help/campaigns/0095-maximize-conversions).
+  The original week is shorter. Preserve end dates. Auction competitiveness
+  remains a hypothesis. No evidence of a disabled group or exhausted budget.
+  Of 141 unique keyword and country suggestions only three were at or below
+  $1, none a strong fit. UK strategy games $14 and CA strategy game $19
+  exceed our limits. Keep A16 broad, A15 Search Match and A17 similar
+  categories as alternatives to restarting weak placements.
+
 ## December 25 campaign QA, late morning Pacific
 
 This pass supersedes the earlier bid, status and review decisions below.

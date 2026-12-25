@@ -111,6 +111,35 @@ campaign eligibility are separate checks. An owner event cannot supply
 ongoing player measurement. Keep T5 isolated until the install objective
 is selectable and has a viable signal.
 
+### Google event check
+
+Dec 25 Pacific. Google Ads → Data manager → Third-party app analytics →
+Manage showed Owner, Active, Tenjin and iOS 6811284921. Compared the
+Link ID directly with Trinket → Channels → Google Ads. Exact match.
+View stats listed Trinket iOS, **0 hits and 0 unique events in seven days**.
+Tenjin Install off, All users, inherited Link ID. Revenue and trial switches
+off. Empty Postbacks Health only rules out displayed errors. Tenjin support
+still waiting for a teammate. Do not recreate the link.
+
+1. Keep G8 paused. The public app lacks a Tenjin SDK event source.
+   Apple postback copies in 1.2.3 do not create partner first opens.
+   The previous private device already counted as installed. Never
+   relabel a repeat session or use owner events for bidding.
+2. Pending support and approval of player data handling, assess
+   [Tenjin Google Ads ICM](https://tenjin.com/docs/google-ads-setup/)
+   and its [native instructions](https://docs.google.com/document/d/1msE3Pmo80pNbaxMEchELPcPwxZ-PLUtKzGe8M0kzZGw/edit).
+   They add GoogleAdsOnDeviceConversion and suggest 1–3 seconds between
+   initialization and connect. Verify actual SDK collection separately.
+   The Google Install switch would cover **all users**. Keep it off
+   until an approved event source and scope are ready.
+3. For an authorized genuine first open enable only Install, check Tenjin
+   receipt and outbound status, then Google View stats and Goals → Download.
+   If Tenjin confirms delivery but Google still shows zero after processing,
+   escalate with timestamps and redacted status. Check for an
+   [automatically enabled secondary action](https://support.google.com/google-ads/answer/17086025?hl=en).
+   Promote only one validated player source to Primary. Recheck the
+   schedule and total spend limit before enabling a new pilot.
+
 ### Private Tenjin owner diagnostic
 
 Use only with explicit device and sharing authorization. Generate the
