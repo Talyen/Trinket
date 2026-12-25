@@ -87,10 +87,67 @@ are separate from source G6. Check the four approvals together before Dec 26.
   verified the corrected group before switching it back on. Recheck for
   delayed spend. Treat Duplicate → Save as submission. Edit the group
   and ads before saving any future copy.
-- Hold additional audience spend until R9's sheet route can be assessed.
-  Split casual strategy and fantasy RPG into separate follow-ups if useful.
+- The Dec 24 round below supersedes the initial hold on more audiences.
   The app destination and click count cannot establish a sheet opening.
   See [dedicated install campaign checks](InstallCampaigns.md).
+
+### December 24 staged round
+
+Keep the current app icon throughout. Show new creative in chat with the
+test ID, without waiting for signoff. Reuse existing media. No new trailer.
+The round covers 16 tests at up to $25 each. $75 submitted, $325 reserved.
+Do not count existing campaigns or the reserve as new spend.
+
+Reddit US iOS manual feed. Each group shares $20.83 lifetime across both
+R9 ads ($25 ceiling including the displayed 20% allowance). Dec 24 at
+7:30 pm to Dec 28 at 1:30 pm Pacific. All six ads showed Active before
+start. Campaigns showed Not delivering. Verify impressions after start.
+R10 A's interim missing-group warning cleared. Do not duplicate.
+
+| Campaign | Communities | Apple campaign tokens |
+| --- | --- | --- |
+| R10 | StrategyGames, Polytopia, IntoTheBreach | trinket-r10-free, trinket-r10-once |
+| R11 | FinalFantasy, dragonquest, octopathtraveler | trinket-r11-free, trinket-r11-once |
+| R12 | darkestdungeon, AcrossTheObelisk | trinket-r12-free, trinket-r12-once |
+
+Compare combined group cost per first download, then cost per sheet view.
+Check delivery by ad before interpreting copy differences. Reddit allocates
+the split. R10 overlaps R9 on StrategyGames. Avoid causal claims.
+
+US iPhone App Store Connect baseline, latest standard revisions, UTC.
+Search recorded 63 views and 6 first downloads Dec 22, then 29 and 3
+Dec 23. Browse recorded 67 and 0, then 58 and 1. Count product and sheet
+views, exclude preorders and redownloads. These totals include paid
+exposure. Compare daily counts alongside Apple Ads spend and rating count
+after the round. Do not subtract taps or attribute organic lift to paid ads.
+
+Next stages, unsubmitted. Use distinct tokens and fixed end dates. Review
+at $20 to $25 per test. Keep suppressed download rows unknown.
+
+- C1–C4. Test one concept at a time with the same US feed audience after
+  the audience read. Compare complete image and headline pairs.
+  [C1](../../Website/press/previews/fox.jpg) “Who would you take into a dungeon? I’d take the fox.”
+  [C2](../../Website/press/previews/rogue.jpg) “One hand of cards. Two characters. How would you play the Rogue?”
+  [C3](../../Website/press/previews/knight-bear.jpg) “My Knight brought a bear. They share a hand of cards.”
+  [C4](../../Website/press/previews/wizard.jpg) “A turn-based RPG for the train ride home. Play offline, even in the tunnel.”
+- International. Hold the winning creative and audience fixed across CA,
+  UK, AU and DE. Omit US pricing. English “Play three chapters free. Unlock
+  the rest once.” German “Spiele drei Kapitel kostenlos. Schalte den Rest
+  mit einem einzigen Kauf frei.” Dec 24 Apple lookup confirmed
+  German copy in DE and English in CA, GB and AU. All four listed 1.2.1
+  with zero ratings each. US listed 1.2.1 with four ratings.
+- Meta. Finish the current price split before testing two US headlines
+  on identical gameplay. M1 “Three chapters free. $4.99 unlocks the rest.”
+  M2 “Pay once, play offline. Try three chapters free, then unlock the rest for $4.99.”
+- Apple Search Results. After A12–A16, check existing keywords and queries
+  before adding exact tests with Search Match off. A18 companion intent
+  (pet rpg, animal companions), A19 short sessions (casual turn based rpg,
+  bite sized rpg), A20 offline travel (airplane games offline, travel rpg).
+  Skip duplicates and exclude new exact terms from overlapping discovery.
+  Apple Ads sign-in requires the owner.
+- Next English listing candidate “Turn-Based Fantasy RPG”. Keep icon and
+  other metadata fixed during the screenshot and trailer comparisons.
+  Reserve featuring and event submissions for a real qualifying update.
 
 ### December 24, 4:16 pm Pacific
 
