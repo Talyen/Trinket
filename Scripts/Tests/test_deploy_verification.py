@@ -15,7 +15,26 @@ DEPLOY = load_script('deploy_verification_test', 'deploy-verification.py')
 
 
 class DeployVerificationTests(unittest.TestCase):
-    def test_local_release_requires_ten_minutes_without_assignment_and_no_real_failure(self):
+    def test_standard_testflight_uses_local_journeys_and_waits_for_ci_before_upload(self):
+        from types import SimpleNamespace
+        args = SimpleNamespace(focused_only=True)
+        client = SimpleNamespace(state=Path('/unused/verification.json'))
+        identity = dict(build=dict(commit='abc'))
+        with patch.dict(os.environ, {'TRINKET_RELEASE_FALLBACK': '1', 'TRINKET_DEPLOY_HOSTED': '0'}), \
+                patch.object(DEPLOY, 'local_release') as local, patch.object(DEPLOY, 'verify_remote') as remote, \
+                patch.object(DEPLOY, 'wait_for_beta_ci') as wait:
+            DEPLOY.verify_beta(args, client, identity)
+            local.assert_called_once_with(client, identity)
+            wait.assert_not_called()
+            args.focused_only = False
+            DEPLOY.verify_beta(args, client, identity)
+            wait.assert_called_once_with('abc')
+            remote.assert_not_called()
+            os.environ['TRINKET_DEPLOY_HOSTED'] = '1'
+            DEPLOY.verify_beta(args, client, identity)
+            remote.assert_called_once_with(args, client, identity)
+
+    def test_hosted_fallback_requires_ten_minutes_without_assignment_and_no_real_failure(self):
         from datetime import datetime, timezone
         now = datetime(2026, 12, 24, 9, 10, tzinfo=timezone.utc)
         job = dict(id=12, name='Qualified release journeys', labels=['xcode-27'], status='queued',
@@ -90,8 +109,14 @@ class DeployVerificationTests(unittest.TestCase):
             self.assertEqual(changed.changed_cases(['TrinketUITests/Smoke/ShopTests.swift']), ['ShopTests'])
             self.assertEqual(changed.changed_cases(['TrinketUITests/README.md']), [])
             self.assertEqual(changed.changed_cases(['TrinketUITests/README.md', 'TrinketUITests/Smoke/ShopTests.swift']), ['ShopTests'])
+            _, app_change = self.commit_inputs(root, **{'Trinket/App.swift': 'let app = 2'})
+            self.assertEqual(changed.key('unit:BattleEngine'), app_change.key('unit:BattleEngine'))
+            self.assertNotEqual(changed.key('ui:ShopTests'), app_change.key('ui:ShopTests'))
+            self.commit_inputs(root, **{'Trinket/App.swift': 'let app = 1\n'})
             _, package_test = self.commit_inputs(root, **{'Packages/Engine/Tests/EngineTests.swift': 'let test = 2'})
             self.assertEqual(changed.key('ui:AudioTests/testMusic'), package_test.key('ui:AudioTests/testMusic'))
+            self.assertEqual(inputs.key('unit:BattleEngine'), changed.key('unit:BattleEngine'))
+            self.assertNotEqual(changed.key('unit:BattleEngine'), package_test.key('unit:BattleEngine'))
             for field in ('build', 'profile'):
                 altered = copy.deepcopy(identity2)
                 altered[field]['changed'] = 'new'
@@ -438,6 +463,12 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
             with patch.object(DEPLOY.REUSE, 'api', side_effect=[[dict(workflow_runs=runs)], [dict(jobs=selected)]]):
                 return DEPLOY.beta_ci_status('owner/repo', 'abc', 'main')
         self.assertTrue(status([run])['smoke'])
+        push = dict(run, display_title='Linux push (verified)')
+        portable = dict(id=3, name='portable / Portable checks', conclusion='success')
+        self.assertFalse(status([push], [portable])['smoke'])
+        for result in ('skipped', 'failure'):
+            with self.assertRaisesRegex(ValueError, 'no successful CI OK'):
+                status([push], [dict(portable, conclusion=result)])
         self.assertNotIn('needs_full_ci', status([run]))
         with self.assertRaisesRegex(ValueError, 'Release CI lacks'):
             status([{**run, 'event': 'workflow_dispatch', 'display_title': 'Trinket CI (release)'}])

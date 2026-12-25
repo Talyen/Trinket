@@ -187,5 +187,5 @@ belong to [Verification.md](Verification.md).
 ## UI execution notes
 
 Frame pacing and app-journey metrics are outside smoke and routine push CI.
-Manual hosted performance diagnostics and expressly requested local measurements
+Manual hosted performance diagnostics and task-related local measurements
 follow the [performance playbook](PerformanceInvestigationPlaybook.md).

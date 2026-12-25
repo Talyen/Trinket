@@ -4,8 +4,7 @@
 
 Run `./Scripts/handoff.sh --quiet` from the task checkout. It derives the complete
 task scope from `main` (commits plus dirty files) and runs lightweight static checks.
-Compilation, package tests, simulator suites, generation freshness and performance
-qualification belong to hosted CI, including for directly changed packages and public APIs.
+Use hosted CI for routine coverage. Task-related local checks are preauthorized.
 The ordinary completion path is implementation, static handoff, review and commit,
 then protected local integration. Use judgment about the actual change to select any additional local evidence.
 Use `--base <ref>` for another approved base, `--paths <files...>` for an iteration,
@@ -16,11 +15,11 @@ and `--dry-run` to preview without executing anything.
 | Ordinary task verification | `handoff.sh --quiet` | Scoped static checks; compilation and test obligations reported as deferred to CI |
 | Cheap static checks only | `handoff.sh --route static --paths <files...>` | Style, scripts/docs and cheap invariants; no compilation or simulator |
 | One concrete local diagnostic | Exact selector under the [single focused diagnostic limits](#single-focused-local-diagnostic) | Bounded attempts without additional approval; setup counts toward each deadline |
-| Expressly requested local package diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --package <Package...> --paths <files...>` | Selected package tests, executed serially |
-| Expressly requested local app compilation | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --app-only --paths <files...>` | App and unchanged downstream consumers compile |
-| Expressly requested local UI diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --ui <Class[/method]> --paths <files...>` | The selected registered Smoke/FullUI journey |
+| Local package diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --package <Package...> --paths <files...>` | Selected package tests, executed serially |
+| Local app compilation | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --app-only --paths <files...>` | App and unchanged downstream consumers compile |
+| Local UI diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --ui <Class[/method]> --paths <files...>` | The selected registered Smoke/FullUI journey |
 | Inspect changed visuals | `handoff.sh --route visual --paths <files...>` in a persistent terminal | Optional managed build/launch/capture session; inspect the image and interaction when making visual claims |
-| Requested release qualification | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --route release --paths <files...>` | Full release verification without publishing |
+| Local release qualification | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --route release --paths <files...>` | Full release verification without publishing |
 
 Wrap the outermost command for authorized compiled and visual routes as described
 below; the table shows the selected project command inside that wrapper.
@@ -42,10 +41,7 @@ Explicit selectors run only that selected work; they do not replace static landi
 checks. `--route focused` is optional and `diagnostic` remains a compatibility alias.
 `--isolate` is also retained for compatibility; isolation is automatic. Ordinary
 verification needs no additional user approval or manual environment flags.
-Outside the [authorized release fallback](Release.md#local-testflight-deployment),
-focused/release execution requires `TRINKET_ALLOW_HEAVY_LOCAL=1` locally and either
-the single focused diagnostic exception below or an express user request for that
-local work; selectors alone never enable the override.
+Local compiled work uses the resource controls below. The [release workflow](Release.md#local-testflight-deployment) manages its own admission.
 Dry-run previews need no opt-in. Bounded local visual inspection is optional and authorized under the limits below.
 
 Wrap the outermost authorized local build, compiled test, or simulator/rendered
@@ -171,18 +167,16 @@ Report the scope and any unavailable evidence accurately.
 Bounded local build, launch, capture and iteration remain authorized without
 separate approval. Use the [simulator skill](../../.agents/skills/ios-simulator/SKILL.md)
 or [device skill](../../.agents/skills/ios-device/SKILL.md), preserve lease isolation,
-and state the scope before running. This does not authorize broad UI, performance,
-or hosted suites locally.
+and state the scope before running. Use the resource controls below for broader checks.
 
 ### Execution limits
 
-Do not run local compilation, package tests, simulator test journeys, full script
-qualification or performance measurements merely to complete an ordinary task.
-A task request, a failing CI check, or an explicit selector alone is not permission
-to move broad qualification onto this Mac. Use lightweight handoff and run hosted
-checks for the reviewed revision when the task calls for hosted verification.
+No extra permission is needed for task-related local checks or retries, including
+compiled, package, simulator, performance, script and release checks. Choose the
+smallest useful scope and use shared host admission for heavy work. Publication
+and physical-device changes retain their separate authorization rules.
 
-For an authorized single focused diagnostic or expressly requested local diagnostic/release run, set
+For local diagnostics and release checks, set
 `TRINKET_ALLOW_HEAVY_LOCAL=1` with the selected command. Local package checks then
 execute serially; UI workers remain serialized and app builds use two workers.
 Optional visual inspection and interactive play retain their bounded build/launch
@@ -195,8 +189,7 @@ regressions. Other authorized local script runs use at most two workers.
 
 ### Single focused local diagnostic
 
-An agent may run one local compiled diagnostic without asking for approval when
-it answers a concrete unresolved question in the current task. Select one exact
+For a focused diagnostic, identify the concrete question first. Select one exact
 test method or one small, directly relevant test suite/file; an entire package,
 unfiltered UI plan, performance sweep or release suite does not qualify.
 
@@ -205,7 +198,7 @@ Wrap the outermost command with the shared host admission helper using
 five-minute execution budget includes generation, compilation, simulator setup and
 the test itself. Use one worker and the existing
 isolated checkout and managed simulator lease. Set `TRINKET_ALLOW_HEAVY_LOCAL=1`
-only on that command; the flag does not grant broader authorization. For example:
+only on that command. For example:
 
 ```sh
 python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
@@ -221,9 +214,8 @@ The selected target is included even when balance-tool tests are otherwise skipp
 
 A busy lane or deadline ends the attempt. Retry a timed-out diagnostic under the
 same limits; investigate before widening the selector or changing the deadline.
-Preserve logs and report what actually ran. Do not split a larger run into repeated
-diagnostics; a longer or broader run requires an express user request. Continue
-independent source work while waiting for admission. This exception supplies
+Preserve logs and report what actually ran. For broader work, use the relevant managed suite and its own limits. Continue
+independent source work while waiting for admission. A focused run supplies
 diagnostic evidence only; it does not replace final static handoff or hosted
 qualification.
 

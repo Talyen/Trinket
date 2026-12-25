@@ -1,4 +1,4 @@
-"""Content-scoped local UI evidence; never substitutes for exact-commit hosted CI."""
+"""Content-scoped local verification evidence; never substitutes for exact-commit hosted CI."""
 from __future__ import annotations
 
 import hashlib
@@ -59,6 +59,13 @@ class Inputs:
         self.product = digest(product)
 
     def key(self, phase):
+        if phase in ('unit:TrinketPersistence', 'unit:TrinketAppState', 'unit:BattleEngine'):
+            # test-package.sh builds standalone schemes from Packages/, independent
+            # of the app project, marketing version, UI sources and release notes.
+            files = {path: blob for path, blob in self.files.items()
+                     if not path.startswith(('Docs/', 'ReleaseNotes/', 'Trinket/', 'TrinketUITests/'))
+                     and path not in ('project.yml', 'CHANGELOG.md')}
+            return digest(dict(schema=1, phase=phase, environment=self.environment, files=files))
         if not phase.startswith('ui:'):
             return None
         selector = phase.removeprefix('ui:')

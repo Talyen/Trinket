@@ -148,6 +148,7 @@ case "$WATCHDOG_CASE" in
     echo "Example.swift:12: error: XCTAssertEqual failed" ;;
   growing)
     while true; do echo "compiling..."; sleep 0.2; done ;;
+  release-hang) echo "    t = 16.50s     Wait for com.example.Game to idle" ;;
   silent|verbose-silent) echo "compiling..." ;;
 esac
 while true; do sleep 60; done
@@ -300,6 +301,11 @@ run_watchdog_case() (
       export TRINKET_XCODE_WALL_TIMEOUT_SECONDS=15
       export TRINKET_XCODE_IDLE_TIMEOUT_SECONDS=3
       completion=process-exit ;;
+    release-hang)
+      export TRINKET_DEPLOY_EXPECTED_CASES='["Game/testLaunch"]'
+      export TRINKET_DEPLOY_UI_STALL_SECONDS=2 TRINKET_XCODE_WALL_TIMEOUT_SECONDS=12
+      expected=124
+      completion=watchdog-timeout ;;
     mixed-incomplete)
       export TRINKET_XCODE_WALL_TIMEOUT_SECONDS=3
       expected=124
@@ -340,6 +346,7 @@ if sys.argv[4] in {"success", "selected", "mixed-incomplete"}:
     assert manifest["test_execution_proven"] and not manifest["result_bundle_complete"], manifest
 PY_MANIFEST
   case "$mode" in
+    release-hang) grep -F "release XCTest stuck waiting for idle" "$results/terminal.log" || return 1 ;;
     selected) ! grep -F -- "** TEST SUCCEEDED **" "$XCODE_RUNNER_LOG_PATH" || return 1 ;;
     zero|zero-options|mixed-incomplete|swift-summary)
       grep -F -- "treating as timeout (exit 124)" "$results/terminal.log" || return 1 ;;
@@ -347,7 +354,7 @@ PY_MANIFEST
   esac
 )
 
-watchdog_cases=(finalization success selected zero zero-options mixed-active mixed-incomplete swift-summary failure late-failure silent verbose-silent growing)
+watchdog_cases=(release-hang finalization success selected zero zero-options mixed-active mixed-incomplete swift-summary failure late-failure silent verbose-silent growing)
 watchdog_pids=()
 for mode in "${watchdog_cases[@]}"; do
   mkdir -p "$TMP_DIR/watchdog-$mode"

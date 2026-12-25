@@ -128,7 +128,7 @@ gates and the machinery used by explicit diagnostic/release routes.
 | `ci-gate.sh` | Verifies pinned tools, checks generated outputs and idempotence, runs full-tree style and script checks, then runs the remaining [registry checks](../../Scripts/config/cheap-slices.txt). The FeatureSupport package tests cover the compiled artwork budget |
 | `ci-gate.sh --fast` | Only the ordered commands in [the cheap-slice registry](../../Scripts/config/cheap-slices.txt) |
 | `ci-assets-gate.sh` | Check committed prepared assets and manifest/resource integrity without source masters |
-| `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while `--mode beta` consumes hosted proof without a local heavy run. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |
+| `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while TestFlight uses local checks and exact-commit CI. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |
 | Main CI | One Linux job on every main push checks localization, portable script regressions and selected Core Swift tests |
 | Clean analysis | Explicit local `lint-analyze.sh [SwiftPath ...]` cleanup using a clean app build; unused imports fail the command; never part of CI or handoff |
 | Device Release compilation | Weekly and standard manual CI run unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`, ordinary pushes skip it. Signing/export/upload remain TestFlight responsibilities. |
@@ -388,7 +388,7 @@ The release Mac starts without waiting for a push artifact, checks for compatibl
 existing products and builds on a miss. Qualified journeys supply Smoke when
 the push has none. Manual `scope=release` still requires every package, both
 gates, asset integrity and device compilation. See the [local release path](Release.md#local-testflight-deployment)
-for the smaller set of packages required during a Mac allocation delay.
+for the smaller set of packages required on the signing Mac.
 
 Routine beta verification uses green exact-commit CI, actual Smoke, and qualified
 high-risk journeys selected against the last available beta. FullUI remains
@@ -402,7 +402,13 @@ An explicitly identified screenshot-only FullUI failure can coexist with indepen
 the deployment receipt retains the workflow's failure and the separate standard
 proof rather than reporting the advisory portfolio as passed.
 
-Successful journey inputs and failed-class markers are retained in a hosted cache.
+Local qualification retains passed package inputs and UI results separately
+from hosted evidence. Standalone package keys include package source, tests, tooling and runtime
+settings. App-only changes, version bumps, release notes, Docs and UI tests
+leave these keys unchanged. A matching UI portfolio
+skips simulator compilation. A release XCTest with no log growth for 180 seconds
+ending in a wait for app idle stops as a timeout. This does not apply to quiet
+builds, boot, or ordinary test runs.
 Reuse compares committed app, resources, configuration, tooling, shared helpers,
 selected tests, Xcode/SDK, architecture, simulator profile, and verification
 settings. Every expected UI case must execute once and pass before evidence is
@@ -411,7 +417,7 @@ on the next candidate. Pending selectors share one invocation per test plan;
 complete passed selectors remain checkpointed if another selector fails.
 Unknown shared helpers invalidate conservatively.
 
-Deployment consumes an exact-commit workflow assessment and proof artifact.
+Optional hosted qualification consumes an exact-commit workflow assessment and proof artifact.
 Adaptive schema-two receipts match the release commit, identify the actual runner
 compiler, SDK, architecture and iOS 26+ profile, and account for every critical
 selector as completed or explicitly unavailable. The owner's November 7 policy
@@ -423,7 +429,7 @@ guest OS build; an installed runtime listing alone does not establish execution.
 Hosted verification requires successful CI for that commit. Smoke requires completed hosted classes or actual standard CI execution. Standard reuse requires completed execution markers; a green
 job containing a capability gap cannot certify full coverage. Missing, failed, cancelled, unreadable, expired, or mismatched proof
 blocks hosted proof. The [release allocation policy](Release.md#local-testflight-deployment)
-allows independent local proof only for documented Mac capacity delays. Resume retains signed
+uses qualified local checks by default for TestFlight. Resume retains signed
 artifacts while awaiting CI. Signing keys and App Store Connect credentials stay
 on the Mac; simulator CI needs no Apple distribution credentials.
 

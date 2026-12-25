@@ -107,6 +107,7 @@ xcode_runner_execute_watched() {
   local cmd_pid=0
   local started_at last_growth last_size size
   local saw_terminal=false
+  local ui_stall="${TRINKET_DEPLOY_UI_STALL_SECONDS:-180}"
   local kill_reason=""
   local wait_status=0
   local inferred=124
@@ -169,6 +170,14 @@ xcode_runner_execute_watched() {
       esac
     fi
     scanned_offset=$size
+    # A release XCTest can hang mid-tap, long before the finalization watchdog.
+    # Require a frozen XCTest idle wait, never just a quiet compiler or boot.
+    if [[ -n "${TRINKET_DEPLOY_EXPECTED_CASES:-}" && "$ui_stall" =~ ^[1-9][0-9]*$ ]] &&
+       (( SECONDS - last_growth >= ui_stall )) &&
+       tail -n 1 "$log_file" | grep -Eq 'Wait for .* to idle[[:space:]]*$'; then
+      kill_reason="release XCTest stuck waiting for idle ${ui_stall}s"
+      break
+    fi
     if [[ "$saw_terminal" == "true" ]] && (( idle > 0 && SECONDS - last_growth >= idle )); then
       kill_reason="idle log ${idle}s after terminal marker"
       break
@@ -183,7 +192,9 @@ xcode_runner_execute_watched() {
       xcode_runner_force_kill_tree "$cmd_pid"
     fi
     wait "$cmd_pid" 2>/dev/null || true
-    inferred="$(xcode_runner_infer_exit_from_log "$log_file")"
+    if [[ "$kill_reason" != "release XCTest stuck"* ]]; then
+      inferred="$(xcode_runner_infer_exit_from_log "$log_file")"
+    fi
     if [[ "$inferred" -eq 124 ]]; then
       echo "xcode-runner: no TEST/BUILD result in log; treating as timeout (exit 124)." >&2
       XCODE_RUNNER_COMPLETION_SOURCE="watchdog-timeout"

@@ -57,7 +57,7 @@ gap; real assertions and unknown failures still fail its aggregate. CI OK remain
 and FullUI aggregates.
 
 [Verification](Verification.md#execution-limits) owns local authorization, selectors
-and resource limits, including its single focused diagnostic exception. The
+and resource limits, including the focused diagnostic workflow. The
 following commands select hosted portfolios:
 
 ```sh

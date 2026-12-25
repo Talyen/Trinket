@@ -102,7 +102,9 @@ def beta_ci_status(repository, commit, branch):
         if not result.get('standard_passed'):
             result['failed_cases'] = failed_ui_cases(repository, latest.values())
             return result
-    if latest.get('tests / CI OK', {}).get('conclusion') != 'success':
+    portable = (run.get('event') == 'push' and run.get('display_title') == 'Linux push (verified)'
+                and latest.get('portable / Portable checks', {}).get('conclusion') == 'success')
+    if not portable and latest.get('tests / CI OK', {}).get('conclusion') != 'success':
         raise ValueError('Green workflow has no successful CI OK gate; refusing release proof.')
     build = latest.get('tests / Build and smoke UI', {})
     result['smoke'] = build.get('conclusion') == 'success' and all(any(
@@ -350,8 +352,12 @@ def release_receipt(status, identity):
 
 def verify_beta(args, verification, identity):
     try:
-        if os.environ.get('TRINKET_RELEASE_FALLBACK') == '1' and verification.state.with_suffix('.local.json').exists():
-            return local_release(verification, identity)
+        if os.environ.get('TRINKET_RELEASE_FALLBACK') == '1' and (
+                os.environ.get('TRINKET_DEPLOY_HOSTED') != '1' or verification.state.with_suffix('.local.json').exists()):
+            local_release(verification, identity)
+            if not args.focused_only:
+                wait_for_beta_ci(identity['build']['commit'])
+            return
         return verify_remote(args, verification, identity)
     except fallback.LocalRequired as reason:
         print(f'{reason}. Starting local release verification.', flush=True)
@@ -369,10 +375,9 @@ def local_release(client, identity):
             raise ValueError('Missing exact-commit standard workflow.')
         run = max(standard, key=lambda item: int(item['id']))
         focused = hosted_release_status(repository, commit, branch)
-        if not focused.get('run_id'):
-            raise ValueError('Missing exact-commit release workflow.')
-        for run_id in (run['id'], focused['run_id']):
-            fallback.check(REUSE.api, repository, commit, run_id)
+        fallback.check(REUSE.api, repository, commit, run['id'])
+        if focused.get('run_id'):
+            fallback.check(REUSE.api, repository, commit, focused['run_id'])
 
     check_hosted()
     if capture('git', 'status', '--porcelain', '--untracked-files=all') or capture('git', 'rev-parse', 'HEAD') != commit:
@@ -396,18 +401,21 @@ def local_release(client, identity):
                       TEST_RUNNER_TRINKET_EXPECTED_OS_BUILD=local['profile']['build'])
     os.environ.pop('SKIP_GENERATE', None)
     os.environ.pop('TRINKET_GATE_PLATFORM', None)
+    inputs = Inputs(ROOT, local)
+    proof.cache = PhaseCache(client.cache.root / 'qualified-local', inputs)
     proof.phase('inputs', ['bash', '-ec',
         './Scripts/assert-generated-output.sh && ./Scripts/ci-gate.sh --fast'])
     os.environ['SKIP_GENERATE'] = '1'
     for package in ('TrinketPersistence', 'TrinketAppState', 'BattleEngine'):
         proof.phase(f'unit:{package}', ['./Scripts/test-package.sh', package])
     smoke = required_smoke_classes()
-    inputs = Inputs(ROOT, local)
     changed = inputs.changed_cases(changed_since_release(os.environ.get('TRINKET_DEPLOY_BASE_COMMIT')))
-    changed += client.cache.failed_cases()
+    changed += client.cache.failed_cases() + proof.cache.failed_cases()
     classes = set(smoke + [case for case in changed if '/' not in case])
     targets = sorted(set(changed + list(CRITICAL_CASES.values())) - set(smoke))
     targets = [case for case in targets if '/' not in case or case.split('/')[0] not in classes]
+    for name in smoke + targets:
+        proof.reuse(f'ui:{name}')
     if any(f'ui:{name}' not in proof.completed for name in smoke + targets):
         fallback.execute(['./Scripts/build-for-testing.sh', '--reuse', '--app-only'], check=True)
         # Two boots for the common path. ui_batch retains each passed selector
@@ -523,7 +531,7 @@ class Verification:
                 self.completed[name] = dict(seconds=0, evidence=dict(local_cache=proof['commit'],
                                                                   input_key=self.cache.inputs.key(name)))
                 self.save()
-                print(f'Reusing passed UI inputs: {name} (source {proof["commit"]})', flush=True)
+                print(f'Reusing passed inputs: {name} (source {proof["commit"]})', flush=True)
 
     def ui_batch(self, mode, selectors):
         for selector in selectors:

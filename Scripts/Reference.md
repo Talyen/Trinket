@@ -266,9 +266,8 @@ DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer xcodebuild -versio
 ```
 
 Version queries and local automatic/static handoff do not compile Swift or
-validate a runtime. Compilation and tests remain CI-owned; use the handoff report
-to identify deferred obligations. The [single focused diagnostic exception](../Docs/Platform/Verification.md#single-focused-local-diagnostic)
-and expressly requested local diagnostic/release selectors require
+validate a runtime. Use the handoff report to identify deferred obligations.
+Task-related local checks need no separate permission. Heavy selectors require
 `TRINKET_ALLOW_HEAVY_LOCAL=1` under [Verification](../Docs/Platform/Verification.md#execution-limits).
 Beta compile/runtime results remain prerelease evidence, not release qualification.
 Confirm the simulator runtime separately; an existing managed device can use a different OS

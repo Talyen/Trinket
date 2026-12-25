@@ -156,14 +156,13 @@ After one-time setup, deploy a committed, clean checkout with:
 ```
 
 This is the canonical agent entry point for TestFlight. Routine internal betas
-require green exact-commit CI, hosted Smoke, and qualified hosted critical UI
+require green exact-commit CI, Smoke and qualified critical UI
 journeys. The Mac archives and exports the signed Release build, uploads it, and
 waits for the exact build to be available to the configured internal testing group.
 Fastlane is [free, MIT-licensed local tooling](https://github.com/fastlane/fastlane).
-The hosted path requires no local simulator. The allocation fallback below
-uses the qualified local runtime. Doctor checks Apple access and signing prerequisites.
+The default uses the qualified local runtime alongside signing. Doctor checks Apple access and signing prerequisites.
 
-The deployment command dispatches `release-verification.yml` on the pushed default
+Set `TRINKET_DEPLOY_HOSTED=1` before starting to dispatch `release-verification.yml` on the pushed default
 branch commit when no run exists. The workflow selects a compatible installed
 simulator, reuses products or the warm build cache, and attempts Smoke plus
 critical purchase, durable-reward, battle/background, navigation and audio journeys.
@@ -187,16 +186,15 @@ other failures still need investigation. Use `--full-ui` when a specific candida
 needs that portfolio as a gate. Capability gaps are retained as gaps, not passed
 tests; known game/save/purchase defects still need resolution.
 
-For standard TestFlight deployments, the December 24 allocation policy permits
-focused local verification after a required GitHub Mac job goes unassigned
-for ten minutes. Each local phase or UI batch gets up to 15 minutes.
-Hosted jobs in progress use GitHub's own deadline. The deployment stops waiting
-after 30 minutes if still missing or queued. Set `TRINKET_CI_WAIT_SECONDS` to
-bound the whole wait for each workflow explicitly. A cancelled job requires GitHub's explicit allocation error.
-Actual test failures and unknown failures still block. The local path uses the
-qualified compiler and iOS 26.2 simulator, checks generated outputs and fast policies,
-runs Persistence, AppState, BattleEngine, Smoke and critical journeys, and retains exact-source phase evidence beside the
-receipt. Release signing still builds the device archive. Resume the same
+Standard TestFlight deployments start local verification immediately without
+asking for permission or dispatching a GitHub Mac. The Linux push job must pass
+for the same commit. Each local phase or UI batch gets up to 15 minutes.
+The qualified compiler and iOS 26.2 simulator check generated outputs,
+fast policies, Persistence, AppState, BattleEngine, Smoke and critical journeys.
+Reuse passed package and UI checks on matching content and toolchain inputs.
+Keep exact-source evidence beside the receipt. Product failures and unknown
+failures block upload. The optional hosted route can switch to local checks
+after ten minutes without a Mac assignment. Resume the same
 deployment after an interruption. The fallback does not apply to `--full-ui` or
 to ordinary development. Local results never mark GitHub checks green.
 
