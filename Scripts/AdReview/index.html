@@ -77,7 +77,7 @@ reddit('R3D','Frost Whelp art','Clear','Clean standalone image. The chapter offe
 reddit('R4D','Bear art','Clear','Complete portrait with a clear one-time price. No adjacent image.');
 reddit('R6-5','Frost Whelp square','Clear','The dragon is distinct at feed size. Keep the headline short.');
 reddit('R6-6','Blood Countess square','Clear','Strong central face. Use the headline to explain turn-based play.');
-reddit('R3A','Illustrated logo','Clear','The logo is legible, but gives little sense of gameplay. Keep as the brand control against the clean Whelp and Bear portraits.',[1712,694,398,425]);
+reddit('R4A','Illustrated logo · Free start','Clear','R4A represents the shared logo layout used by R3A. The full price and free start fit above the logo. Results here cover R4A only.',[1726,696,370,466]);
 reddit('R5A','Conversation thumbnail','Retired','The thumbnail replaces the main art. Put the game and offer first to avoid truncation.',[1712,694,398,330]);
 for (const id of ['R1','R6-Countess','R6-Feature','R6-Short','R6-Treant','R6-Wizard'])
   reddit(id,id==='R1'?'R1 / R2 · Shared hand':id.slice(3)+' video','Retired','Vertical video in a wide player. The black bars make gameplay too small. Use a feed still.',[1712,694,398,500]);
@@ -230,6 +230,11 @@ function results(){
     }
     panel.append(wrap);
   }
+  if(report.apple){
+    table('Apple campaign links · All territories · '+report.apple.period+' UTC',report.apple.rows,
+      ['Campaign tag','Page views','First downloads','In-app purchases'],true);
+    panel.append(el('p','Apple credits these outcomes to links. Views can repeat. Missing tags and counts are unknown. Daily US detail below overlaps this report. Do not add them.'));
+  }
   const columns=['Source','Spend','Impr.','Clicks','CTR','CPC','Reported installs','CPI','Tenjin installs'];
   for(const level of ['channel','campaign']){
     const rows=report.network.filter(r=>r.level===level && (platform==='All'||r.network.replace(/ Ads$/,'')===platform.replace(/ Ads$/,'')));
@@ -250,7 +255,9 @@ function evidence(r){
     });
     if(!ad)return 'No matching ad results in this export';
     const [,cost,impr,clicks,,cpc]=metrics(ad);
-    return 'Ad total across placements · '+cost+' · '+impr+(impr==='1'?' impression · ':' impressions · ')+clicks+(clicks===1?' click · ':' clicks · ')+cpc+' CPC · installs unknown';
+    const apple=id==='R4A' && report.apple?.rows.find(row=>row[0]==='trinket-r4-free');
+    const outcome=apple?'Apple · '+apple[2]+' first downloads · In-app purchases '+apple[3]+' · '+report.apple.period+' UTC':'installs unknown';
+    return 'Ad total across placements · '+cost+' · '+impr+(impr==='1'?' impression · ':' impressions · ')+clicks+(clicks===1?' click · ':' clicks · ')+cpc+' CPC · '+outcome;
   }
   return 'See channel results above · no verified creative breakdown';
 }

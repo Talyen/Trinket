@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from collections import defaultdict
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -10,6 +11,55 @@ from pathlib import Path
 def rows(path):
     with path.open(encoding='utf-8-sig', newline='') as stream:
         yield from csv.DictReader(stream)
+
+
+def apple_campaigns(root):
+    """Join same-window Metrics > By Campaign exports without adding daily detail."""
+    period = None
+    totals = defaultdict(dict)
+    metrics = ['Product Page Views', 'First-Time Downloads', 'In-App Purchases']
+    for metric in metrics:
+        stem = metric.lower().replace('-', '_').replace(' ', '_')
+        files = list(root.glob(f'trinket!-{stem}-*.csv'))
+        if not files:
+            continue
+        if len(files) != 1:
+            raise ValueError(f'Expected one {metric} export')
+        with files[0].open(encoding='utf-8-sig', newline='') as stream:
+            reader = csv.reader(stream)
+            if next(reader) != ['Name', 'Trinket!']:
+                raise ValueError('Unexpected app')
+            start, end = (datetime.strptime(next(reader)[1], '%m/%d/%y').date()
+                          for _ in range(2))
+            if end < start or (period and period != (start, end)):
+                raise ValueError('Apple campaign periods must match')
+            period = start, end
+            headers = next(row for row in reader if row)
+            if headers[0] != 'Date' or len(set(headers)) != len(headers):
+                raise ValueError('Expected unique daily campaign columns')
+            data = [row for row in reader if row]
+            days = {datetime.strptime(row[0], '%m/%d/%y').date() for row in data}
+            if (len(days) != len(data) or len(days) != (end - start).days + 1
+                    or min(days) != start or max(days) != end
+                    or any(len(row) != len(headers) for row in data)):
+                raise ValueError('Incomplete or repeated Apple campaign dates')
+            for i, column in enumerate(headers[1:], 1):
+                if not column.endswith(' ' + metric):
+                    raise ValueError(f'Unexpected metric column {column}')
+                tag = column.removesuffix(' ' + metric)
+                values = [row[i] for row in data]
+                if any(v in ('', '-', '—') for v in values):
+                    continue
+                total = sum(map(Decimal, values))
+                if not total.is_finite() or total != int(total) or total < 0:
+                    raise ValueError('Expected a nonnegative campaign count')
+                if total:
+                    totals[tag][metric] = int(total)
+    if not period:
+        return None
+    return dict(period=' to '.join(map(str, period)),
+                rows=[[tag, *(counts.get(m, '—') for m in metrics)]
+                      for tag, counts in sorted(totals.items())])
 
 
 def snapshot(root, reddit, period):
@@ -26,7 +76,8 @@ def snapshot(root, reddit, period):
     for r in rows(root / 'detailed.csv'):
         if r['campaign'] and r['views'].isdigit():
             views[r['campaign'], r['surface']] += int(r['views'])
-    return dict(period=period, network=list(rows(root / 'reconciled.csv')),
+    return dict(period=period, apple=apple_campaigns(root),
+                network=list(rows(root / 'reconciled.csv')),
                 ads=[[k, float(v), i, c] for k, (v, i, c) in sorted(ads.items())],
                 views=[[k, s, v] for (k, s), v in sorted(views.items())])
 

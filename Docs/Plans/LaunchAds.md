@@ -60,13 +60,40 @@ and disjoint native Reddit CSV filenames in the export folder. Include
 date ranges and zones in DATES. Keep retired previews. Check filters,
 originals and zoom. The snapshot is private and static.
 
-Dec 25 Pacific. Tenjin Nov 25 to Dec 25 UTC imported $468.39 across
-five networks. Only Apple Search Tab reported an install ($19.46).
-Paid attribution remains incomplete. Apple Sales Dec 20–24 Pacific
-showed 111 US app units and 12 US unlocks across all sources. Never
-divide these by paid spend. Reddit R3 B cost $19.29 for 34 clicks,
-R4 A $14.44 for 37. Both have tagged Apple views. Neither is a clear
-install loser. Leave capped and compare to the new art after reporting.
+### Apple campaign evidence, Dec 25 Pacific
+
+On each requested review, open App Store Connect → Analytics → Metrics.
+Select By Campaign, all territories and the same date range for Product
+Page Views, First-Time Downloads and In-App Purchases. Export each as CSV
+from See More into the private export folder with its original filename.
+Use one set per folder. The dashboard reads these alongside the US detail.
+Check the separate Campaigns summary for total downloads. Never substitute
+total downloads for first downloads or add overlapping sources.
+
+Only `trinket-r4-free` appeared for Sep 26–Dec 24 UTC. Confirmed the tag
+was unique to active Reddit R4 A among 55 ad records. Apple showed 32
+page views, six first downloads (one Dec 23, five Dec 24) and one in-app
+purchase Dec 24. Unique devices unavailable. US detailed export showed
+25 store sheet views and no download rows for this tag. Prefer the aggregate
+for link outcomes. It covers more territory and has different suppression.
+
+Reddit Dec 1–24 Pacific showed R4 A $13.02 for 33 clicks. Roughly $2.17
+per Apple first download, with an eight-hour cutoff mismatch and possible
+attribution lag. Keep the illustrated logo, developer voice, free start and
+$4.99 price as the control. R4 has remaining lifetime budget through Dec 28.
+Compare R9–12 on their distinct tags before duplicating audiences. Neither
+a missing campaign nor the single purchase proves a creative winner.
+
+Apple App Referrer, Dec 18–24 UTC across territories, showed Reddit 196
+views / 16 first downloads / 2 purchases and Facebook 19 / 5 / 1. Web
+Referrer reddit.com showed 45 views and six first downloads. These include
+possible organic traffic and overlap campaign evidence. AppRaven showed
+29 first downloads and two purchases. Check that source on the next pass.
+
+Tenjin Nov 25–Dec 25 UTC imported $468.39 across five networks. Only
+Apple Search Tab reported an install ($19.46) in that export. Paid
+attribution remains incomplete. Apple Sales Dec 20–24 Pacific showed 111
+US app units and 12 US unlocks across all sources. Keep separate.
 
 December 25 Pacific, superseding the earlier launch notes. Keep native
 previews private. The local Ad-Review gallery includes historical ads.
@@ -88,8 +115,8 @@ Record each ad, placement, device, creative and disposition before launch.
   five R6 videos after seeing portrait footage in wide players. Verified
   inactive. Keep R6 stills. R21–24 A, R3 C and R4 C off for screenshot
   defects. Published B in each existing US iOS group at $20.83 lifetime.
-  Verified Card, Compact and Conversation. Fox and Rogue Active, Bear
-  and Wizard Processing. Tags use `trinket-r21-fox-art` through
+  Verified Card, Compact and Conversation. All four B ads verified Active
+  after processing. Tags use `trinket-r21-fox-art` through
   `trinket-r24-wizard-art` with rogue and bear in the middle.
   Verified R3 D Frost Whelp and R4 D Bear standalone art active
   on existing budgets. Tokens trinket-r3-whelp-art and trinket-r4-bear-art.
