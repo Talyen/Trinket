@@ -123,6 +123,33 @@ That does not guarantee a usable default goal or iOS delivery. Google
 
 ## TikTok
 
+### Private owner connection
+
+The developer authorized ATT on the developer's iPhone only. Keep the
+public game prompt-free. [TikTok verification](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en)
+requires a real SDK event outside test mode. Acceptance of an owner
+session and later eligibility for SKAN bidding are separate unknowns.
+
+- Generate [the owner project](../../Attribution/TikTokOwner.yml) with
+  `xcodegen generate -s Attribution/TikTokOwner.yml -r . -p .` after
+  standard generation. Debug on the authorized physical iPhone only.
+  Never distribute this build. It replaces the installed game because
+  the bundle identifier must match. Confirm device and save scope first.
+- Launch with `-disable-cloud-sync -store-name TikTokOwner`. Supply
+  `TRINKET_TIKTOK_APP_ID` from Events Manager or enter the TikTok App ID
+  manually. The developer enters the App Secret in the secure field on
+  the phone. Never put it in chat, launch arguments, source or logs.
+- Only an explicit Continue and authorized ATT status enable SDK startup.
+  The SDK receives device identifiers and diagnostics. The only requested
+  event is a genuine OwnerSession. Disable automatic tracking, purchases,
+  install, launch, retention, enhanced postbacks and SDK SKAN updates.
+  Do not count owner activity in any acquisition or revenue report.
+- Check receipt and app status in Events Manager. Queuing is not proof
+  of delivery. Do not manufacture installs. If verified, check dedicated
+  install eligibility, SKAN support and budget before any delivery.
+  Keep Apple's conversion writer in the public game. Restore the public
+  app through an App Store update without deleting the player's data.
+
 ### No-prompt evidence, Dec 24
 
 - TikTok SDK collaborators [confirm installs can be reported without ATT

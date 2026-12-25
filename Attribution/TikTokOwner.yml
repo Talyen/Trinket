@@ -1,0 +1,27 @@
+# Private owner device only. Never archive or distribute.
+include:
+  - path: project.yml
+    relativePaths: false
+name: TrinketOwner
+packages:
+  TikTokBusinessSDK:
+    url: https://github.com/tiktok/tiktok-business-ios-sdk.git
+    exactVersion: 1.7.2
+targets:
+  Trinket:
+    sources:
+      - path: Attribution/Owner
+    dependencies:
+      - package: TikTokBusinessSDK
+        product: TikTokBusinessSDK
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SUPPORTED_PLATFORMS: iphoneos
+        CLOUDKIT_SYNC_ENABLED: "NO"
+        OTHER_LDFLAGS: "$(inherited) -ObjC -lz -lc++"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TRINKET_OWNER"
+    info:
+      path: Attribution/Local/OwnerInfo.plist
+      properties:
+        NSUserTrackingUsageDescription: "Allow TikTok to match this developer session with ad activity across apps for ad measurement."

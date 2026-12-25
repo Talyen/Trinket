@@ -100,6 +100,9 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, newPhase in
             appState.reconcileShellState(.scenePhaseChanged, scenePhase: newPhase)
         }
+        #if TRINKET_OWNER
+        .modifier(OwnerConnection())
+        #endif
     }
 
     private func resumeAudioAfterMediaServicesReset() {
