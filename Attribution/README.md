@@ -135,3 +135,11 @@ xcodegen generate -s Attribution/FirstOpen.yml -r . -p .
    under Download once. Check G8's bidding warning clears and verify
    attributed results separately. Keep first opens distinct from Apple's
    first downloads. A reinstall can cause a new first open.
+
+For the optional on-device measurement comparison, substitute
+`Attribution/OnDevice.yml` in the XcodeGen command. This generates the
+same diagnostic project with GoogleAdsOnDeviceConversion linked. Use
+a separate clean simulator with the same privacy settings. Check for
+[I-ACS023278 and _psmvalue_gads](https://firebase.google.com/docs/tutorials/ads-ios-on-device-measurement-event-data/step-2).
+Record only presence, never the property value. This checks SDK behavior.
+Check conversion availability separately in Ads.

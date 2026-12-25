@@ -1,0 +1,13 @@
+# Optional simulator comparison with the same consent defaults as FirstOpen.
+include:
+  - path: Attribution/FirstOpen.yml
+    relativePaths: false
+packages:
+  GoogleAdsOnDeviceConversion:
+    url: https://github.com/googleads/google-ads-on-device-conversion-ios-sdk.git
+    exactVersion: 3.8.0
+targets:
+  Trinket:
+    dependencies:
+      - package: GoogleAdsOnDeviceConversion
+        product: GoogleAdsOnDeviceConversion

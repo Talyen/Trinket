@@ -36,17 +36,21 @@ and verify the actual handoff. Never infer device behavior from the CTA.
   Never manufacture first opens. [Reinstalls also count](https://support.google.com/analytics/answer/9234069?hl=en).
   Keep player builds unchanged pending review of processing, disclosures
   and regional consent requirements.
-- Separate experiment, independent of import eligibility. Google’s
-  [capability matrix](https://firebase.google.com/docs/tutorials/ads-ios-on-device-measurement)
-  supports Analytics Core plus GoogleAdsOnDeviceConversion for event
-  data without IDFA, email or phone. The earlier build omitted this
-  framework. Its ad-storage warning concerned first-party data. Neither
-  result proves how event data behaves under the same restrictions.
-  In an isolated US simulator check, keep ad storage, ad user data and
-  personalization denied. [Verify linking and the event-data signal](https://firebase.google.com/docs/tutorials/ads-ios-on-device-measurement-event-data/step-2)
-  via I-ACS023278 and presence of _psmvalue_gads. Never record its
-  value. Review transmitted fields before considering any rollout.
-  [Google excludes the EEA, UK and Switzerland](https://support.google.com/google-ads/answer/12119136).
+- At 4:03 pm Pacific on Dec 24 the preview still returned zero Firebase
+  iOS or GA4 actions. G8 remains paused. Even after a successful import,
+  [denied ad user data limits click-based bidding signals](https://support.google.com/analytics/answer/13802165).
+  Do not treat imported first opens as attributed downloads.
+- Google's [on-device event measurement](https://firebase.google.com/docs/tutorials/ads-ios-on-device-measurement)
+  supports Analytics Core plus GoogleAdsOnDeviceConversion without IDFA,
+  email or phone. [Google excludes the EEA, UK and Switzerland](https://support.google.com/google-ads/answer/12119136).
+  In the Dec 24 [simulator comparison](../../Attribution/README.md#google-first-open),
+  Firebase 13.3.0 plus GoogleAdsOnDeviceConversion 3.8.0 logged
+  I-ACS023278 (linked), first_open and successful upload. No
+  _psmvalue_gads appeared during the 48-second launch. I-ACS023307
+  explicitly cited denied ad storage for first-party data. That warning
+  does not explain the missing event-data signal. No confirmed benefit
+  from the extra module. Keep the simpler diagnostic as the baseline.
+  Both runs are developer traffic. Exclude them from campaign results.
 - Keep the existing Apple writer. Google supports [manual SKAN setup](https://support.google.com/google-ads/answer/10384955?hl=en).
   Keep [modeled conversions](https://support.google.com/google-ads/answer/12442973)
   separate from Apple downloads and SKAN. Never sum these sources.
@@ -141,6 +145,16 @@ That does not guarantee a usable default goal or iOS delivery. Google
   ruling. Check for a corrected SDK and a documented restriction on
   matching before shipping. A simulator inspection alone cannot prove
   server-side behavior.
+- Dec 24, 4:13 pm Pacific. Isolated simulator, stock SDK 1.7.2 with
+  placeholder credentials. Enabled debug and Limited Data Use, disabled
+  launch, retention, purchases, enhanced postbacks and SDK SKAN. Called
+  only local request builders without starting SDK reporting. ATT stayed
+  undetermined. No nonzero IDFA. Event device fields included nonempty
+  IDFV and IP strings. The startup builder populated boot time and the
+  user builder returned an anonymous ID. Recorded presence only. This
+  does not establish a public IP, transmission or backend matching.
+  No TikTok verification event. Events Manager still showed pending
+  verification at 4:03 pm. Keep this SDK outside the player build.
 
 ### Current fallback
 
