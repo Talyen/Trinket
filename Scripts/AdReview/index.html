@@ -37,8 +37,8 @@ dialog video,dialog .stage>img{max-height:69vh}.stage strong{padding:14px}
 <p>One example per creative and layout. Select a preview to inspect it. Meta’s Placements button opens a sheet of 20 examples. Open the original for the full platform screen, including private account details.</p>
 <details><summary>Review rules and coverage</summary>
 <p>Clear applies to the pictured layout only. Review means a known concern or missing evidence. Retired means keep this version out of rotation. Drafts use original game art and have no platform preview yet. These labels describe QA, not real-time delivery.</p>
-<p>Require compatible iPhones and iPads. Confirm targeting separately from mockup chrome. Check every scene at phone size, including overlays, hands, faces, text, edges, pricing and the destination. Never place vertical video in a wide player.</p>
-<p>Saved examples cannot predict every dynamic combination. Reddit uses the editor’s Card or Conversation preview. Meta includes advanced sheets for five videos. The three iOS ad sets lock manual placement edits under Advantage+. Placement reporting showed in-app and mobile web, including 27 mobile web impressions, with device reporting disabled. TikTok T6 is iOS dedicated with partner inventory eligible. All 24 Reddit ad groups showed iOS. Device targeting is separate from the mockup. Apple Product Pages A17 exposed no saved preview. The screenshots cover the reviewed Meta campaigns, not unrelated drafts or every historical account object.</p>
+<p>Require compatible iPhones and iPads. Confirm targeting separately from mockup chrome. Judge the whole ad at phone size. Native overlays are expected. Keep the action, offer and important text understandable. Use existing game trailers only in vertical video slots. Reject slideshows, square crops and wide players.</p>
+<p>Saved examples cannot predict every dynamic combination. Reddit uses the editor’s Card or Conversation preview. Meta includes advanced sheets for five videos. Price, M1 and M2 now allow only Facebook and Instagram Stories and Reels on iOS. All three sets reopened with four included placements and zero limited-spend exceptions. Saved sheets include historical formats. Placement reporting showed in-app and mobile web, including 27 mobile web impressions, with device reporting disabled. TikTok T6 is iOS dedicated with partner inventory eligible. All 24 Reddit ad groups showed iOS. Device targeting is separate from the mockup. Apple Product Pages A17 exposed no saved preview. The screenshots cover the reviewed Meta campaigns, not unrelated drafts or every historical account object.</p>
 </details>
 <nav id="filters" aria-label="Preview filters"></nav>
 <div id="count" aria-live="polite"></div><main id="grid"></main>
@@ -52,13 +52,13 @@ function add(platform, title, layout, file, box, status, note, before='') {
 }
 const phone=[2346,584,260,560], legacy=[2350,544,270,570];
 for(const [id,name,issue] of [
-  ['Staff','Twin Casting','The left edge loses the T. Replace the entire scene with centered original art.'],
+  ['Staff','Twin Casting','The left edge loses the T. Keep paused until the full trailer fits the narrow player.'],
   ['Companion','Bear opening','The bear reads well. The later Staff scene clips its title. Replace that sequence.'],
   ['Short','Rogue opening','The character name now clears the caption. The shared Staff scene still fails.'],
   ['Wizard','Frost Whelp opening','Readable opening, then the same left-edge crop. Keep this edit out.'],
-  ['Treant','Blight Treant','Damage reads clearly. Bottom cards compete with the CTA. Keep decisions higher in the next cut.'],
-  ['Countess','Blood Countess','The boss and damage are legible. Bottom controls compete with the hand. Test a higher combat composition.']
-]) add('TikTok',name,'T6 · In-feed','After-'+id,phone,['Treant','Countess'].includes(id)?'Review':'Retired',issue,'TikTok-'+id);
+  ['Treant','Blight Treant','Damage reads clearly. The attack, party and offer read together. The button over the card effects is fine.'],
+  ['Countess','Blood Countess','The boss and damage are legible. The boss, damage and offer read clearly. Keep the full-size battle behind the native controls.']
+]) add('TikTok',name,'T6 · In-feed','After-'+id,phone,['Treant','Countess'].includes(id)?'Clear':'Retired',issue,'TikTok-'+id);
 for(const [n,name] of [['01','T5 · Rogue with long caption'],['04','T1 · Feature'],['12','T3 · Companion picker'],['14','T3 · Countess title']])
   add('TikTok',name,'Legacy in-feed','Legacy-'+n,legacy,'Retired','Old overlays compete with the game UI. Keep paused and use short platform captions.');
 const card=[1712,694,398,640];
@@ -67,8 +67,8 @@ reddit('R3D','Frost Whelp art','Clear','Clean standalone image. The chapter offe
 reddit('R4D','Bear art','Clear','Complete portrait with a clear one-time price. No adjacent image.');
 reddit('R6-5','Frost Whelp square','Clear','The dragon is distinct at feed size. Keep the headline short.');
 reddit('R6-6','Blood Countess square','Clear','Strong central face. Use the headline to explain turn-based play.');
-reddit('R3A','Illustrated logo','Review','The logo is legible, but gives little sense of gameplay. Test the companion trio.',[1712,694,398,425]);
-reddit('R5A','Conversation thumbnail','Review','The thumbnail replaces the main art. Put the game and offer first to avoid truncation.',[1712,694,398,330]);
+reddit('R3A','Illustrated logo','Clear','The logo is legible, but gives little sense of gameplay. Keep as the brand control against the clean Whelp and Bear portraits.',[1712,694,398,425]);
+reddit('R5A','Conversation thumbnail','Retired','The thumbnail replaces the main art. Put the game and offer first to avoid truncation.',[1712,694,398,330]);
 for (const id of ['R1','R6-Countess','R6-Feature','R6-Short','R6-Treant','R6-Wizard'])
   reddit(id,id==='R1'?'R1 / R2 · Shared hand':id.slice(3)+' video','Retired','Vertical video in a wide player. The black bars make gameplay too small. Use a feed still.',[1712,694,398,500]);
 for(const [id,label,why] of [
@@ -77,19 +77,19 @@ for(const [id,label,why] of [
   ['R23A','Mud Elemental','Battle cards end abruptly. Recapture a complete turn.'],['R24A','Wizard','Partial health row below the portrait. Use original art.']
 ]) reddit(id,label+' screenshot','Retired',why);
 for (const [n,label] of [['01','Feature'],['02','Wizard'],['03','Treant'],['07','Countess'],['08','Short'],['16','Treant still']])
-  add('Meta',label,'Facebook Feed + carousel','Meta-'+n,[1070,545,810,845],n==='16'?'Retired':'Review',
-    n==='16'?'All three stills off. The bottom of the hand is cut.':'The generated carousel crops battle art. Check the store source and disable this enhancement where possible. Reserve vertical video for vertical placements.');
+  add('Meta',label,'Facebook Feed + carousel','Meta-'+n,[1070,545,810,845],'Retired',
+    n==='16'?'All three stills off. The bottom of the hand is cut.':'Feed and carousel removed from Price, M1 and M2. Open Placements to inspect the four retained vertical samples.');
 for (const [n,label,network] of [['02','Wizard','Shorts'],['06','Countess','Shorts'],['10','Treant','Shorts'],['12','Gameplay set','YouTube Home'],['17','Illustrated set','YouTube'],['22','Image set','Discover'],['24','App install','G8']]){
   const shorts=network==='Shorts';
   const box=shorts?[625,360,410,750]:n==='24'?[60,392,1180,718]:[630,360,1150,750];
-  const note=shorts?'Portrait is appropriate here. Shorten copy and protect the lower third from the CTA.':
+  const note=shorts?'Held. The CTA obscures the lower hand. Use a trailer with room below the action and restrict it to Shorts.':
     n==='12'?'Vertical gameplay is tiny in landscape thumbnails. Keep off and use dedicated widescreen art.':
-    n==='24'?'App assets populate three formats. Check the small screenshot strip before resuming.':
+    n==='24'?'Hold G8. The screenshot strip is too small for gameplay text. Require a clean store source and verified install measurement.':
     'Faces are visible. Check landscape and square separately. Keep essential details away from the edges.';
   if(n==='17'){
     for(const [i,id] of ['Whelp','Countess','Logo'].entries())
       add('Google',id+' · Home and Watch','G2 / G6 · YouTube','Google-17',[635+750*i,360,750,755],'Clear',note);
-  }else add('Google',label,network,'Google-'+n,box,n==='12'?'Retired':'Review',note);
+  }else add('Google',label,network,'Google-'+n,box,shorts||n==='12'||n==='24'?'Retired':'Clear',note);
 }
 for (const [id,label] of [['Default','Search results · images'],['Pad','Search results · images'],['Text','Search results · text'],['PadText','Search results · text'],['SearchTab','Search tab'],['SearchPad','Search tab'],['Today','Today tab']]){
   const pad=id.includes('Pad'), images=label.includes('images');
@@ -100,7 +100,6 @@ for(const [platform,file,name,copy] of [
   ['Reddit','Reddit-Pair.png','Wizard and Whelp · Feed','One hand of cards. Two allies. Play three chapters free.'],
   ['Google','Google-Pick.png','Companion trio · Landscape','Choose your companion in an offline turn-based RPG.'],
   ['Meta','Meta-Shared.png','Rogue and Fox · Square','Plan your turns together. Try three chapters free, then unlock the rest for $4.99 in the US.'],
-  ['TikTok','TikTok-Pick.mp4','Companion sequence · 9:16','Three free chapters. Silent 7.2-second sequence. Lower space reserved for the native caption and button.']
 ])add(platform,name,'Original art · Local draft','Original-Art/'+file,null,'Draft',copy);
 
 const $=s=>document.querySelector(s);
@@ -154,7 +153,7 @@ function stage(r,big=false){
 }
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a}
 function placementSheet(r){
-  if(r.platform!=='Meta'||!r.box||r.status==='Retired')return;
+  if(r.platform!=='Meta'||!r.box||r.file==='Meta-16')return;
   return r.title==='Feature'?'QA-AdvancedSmall':'QA-Grid-'+r.title;
 }
 function showSheet(r){
@@ -162,19 +161,27 @@ function showSheet(r){
   const area=$('#large'), controls=el('div'), label=$('dialog strong');
   const back=el('button','Previous'), next=el('button','Next');
   const offset=['Countess','Wizard'].includes(r.title);
-  const names=['Facebook Feed','Carousel','Instagram Feed','Instagram Stories','Facebook Stories','Marketplace','Instagram Reels','Instagram profile','Facebook Reels','Rewarded video','WhatsApp Status','Threads','Reel overlay','Facebook profile','In-stream','Search','Business Explore','Instagram Explore','Instagram Search','Audience Network'];
+  const names=['Facebook Feed','Carousel','Instagram Feed','Instagram Stories','Facebook Stories','Marketplace','Instagram Reels','Instagram profile','Facebook Reels','Rewarded video','WhatsApp Status','Threads','Reel overlay','Facebook profile','In-stream','Search','Business Explore','Instagram Explore home','Instagram Search','Audience Network'];
   if(offset){names.splice(2,0,'Feed adaptation');names.pop()}
   const columns=10;
-  let i=0;
+  const live=['Instagram Stories','Facebook Stories','Instagram Reels','Facebook Reels'];
+  let i=names.indexOf('Instagram Stories');
   controls.append(back,next,link('Full sheet ↗',file+'.jpg'));
   controls.className='bar';
   const draw=()=>{
     const x=22+266*(i%columns),y=i<columns?456:990;
     label.textContent=r.title+' · '+names[i]+' · '+(i+1)+' / '+names.length;
     area.replaceChildren(stage({...r,file,box:[x,y,265,527]},true),controls);
-    $('dialog p').textContent=['Marketplace','Search','Instagram Explore','Reel overlay'].includes(names[i])?
-      'Small or cropped format. Use a separate still designed for this slot.':
-      'Check the game text against placement controls. This is a sample frame.';
+    const slot=names[i];
+    const note=slot==='Carousel'?'Cropped game panels. Use independent square art for each tile.':
+      ['Marketplace','Search','Instagram Explore home','Reel overlay','In-stream','Audience Network','Rewarded video'].includes(slot)?
+      'Unreliable crop or small player. Require a dedicated still or exclude the slot.':
+      'Use separate feed art with the offer in the first line.';
+    $('dialog p').textContent=live.includes(slot)?
+      'Eligible on iOS · Saved sample. '+(r.title==='Feature'?'The Reels caption competes with item text. Check the full sequence.':
+      ['Treant','Countess'].includes(r.title)?'Combat reads above the button. Keep the hand clear of the CTA.':
+      'Check title margins throughout the trailer, especially Twin Casting.'):
+      'Outside the four allowed placements · '+note;
   };
   back.onclick=()=>{i=(i+names.length-1)%names.length;draw()};
   next.onclick=()=>{i=(i+1)%names.length;draw()};
@@ -194,6 +201,7 @@ function render(){
     if(placementSheet(r)){
       const inspect=el('button','Placements');inspect.onclick=()=>showSheet(r);foot.append(inspect);
     }
+    if(['After-Countess','After-Treant'].includes(r.file))foot.append(link('Lower overlay ↗','QA-Original'+r.file.slice(6)+'.jpg'));
     if(r.before)foot.append(link('Earlier caption ↗',r.before+'.jpg'));
     card.append(bar,stage(r),info,foot);grid.append(card);
   }

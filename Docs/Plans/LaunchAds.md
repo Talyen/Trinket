@@ -8,10 +8,31 @@ expires: 2027-01-20
 
 # Launch ads and attribution
 
-Existing experiments are running. The November pilot caps, sequencing and
-credit offers in earlier revisions are historical. Read actual settings and
-the owner's current decisions before evaluating changes. This plan grants
-no spending authority. Keep sponsored creator placements on hold.
+## How to make decisions
+
+Grow the audience by getting more first downloads per dollar. Find the
+biggest measurable loss between ad, store and install. Fix that first.
+Paid unlocks are a quality check. Breaking even is optional. When attribution
+is thin, show what is known and what would change the decision.
+
+Start here, then [creative review](#creative-review) and [repeat or stop](#repeat-or-stop).
+Dated entries are evidence of past decisions. Consult only the relevant
+experiment when needed. Check current delivery before acting. This document
+grants no spending authority. Keep creator sponsorships on hold.
+
+Use judgment within the owner's spend, device, privacy, rights and brand
+limits. Choose experiments for their expected impact and what they can
+teach us. Keep a strong control. Skip redundant variants, avoid splitting
+a small budget too thinly and explain material tradeoffs. Protect matched
+tests from unrelated changes. Fix an obvious defect immediately and mark
+a new measurement period if the change breaks comparability.
+
+Watch the ad as a player at normal speed and phone size. Can someone
+understand the choice, see its consequence and tell what to try? Compare
+any adaptation with the original in the same placement. Judge the whole composition.
+Native overlays are expected. Use safe-zone guides to diagnose problems. Obscured
+decisions, misleading crops and unreadable promises are reasons to change
+the asset or placement. Prefer the original when an edit weakens it.
 
 Follow the [workspace workflow](../../AGENTS.md#workspace-and-workflow) and
 [verification policy](../Platform/Verification.md). The [launch calendar](LaunchMarketing.md)
@@ -30,8 +51,8 @@ sign-in, approval step or scheduled polling. On each marketing pass, save
 raw Safari previews beside that local file, never in Git. Group copy-only
 duplicates. Add distinct artwork, player shapes and platform overlays
 to the source inventory with dated notes, actual status, original filename
-and preview bounds in pixels for a 2940 × 1656 capture. Check the first
-and last tiles of each advanced sheet when a platform changes its grid.
+and preview bounds in pixels for a 2940 × 1656 capture. Check every tile
+against its placement name and saved eligibility after grid changes.
 Copy the source HTML to the private folder, reopen and test filters,
 originals and zoom. Keep the original evidence for retired variants.
 
@@ -41,6 +62,7 @@ Record each ad, placement, device, creative and disposition before launch.
 
 - Require eligible iPhone/iPad only. Verify saved OS and inventory
   settings separately from preview chrome. Check delivered device reports.
+  Use existing trailers only for vertical video. No slideshows.
   Never use portrait video in a nonportrait player. Exclude incompatible
   automatic placements or supply a separate native composition.
 - Inspect full-size edges and actual mobile-size preview. Read every
@@ -61,8 +83,18 @@ Record each ad, placement, device, creative and disposition before launch.
   hand. / Ad-free battles. Paused Staff, Companion, Short and Wizard
   after finding the edge-clipped Twin Casting scene in the shared edits.
   Verified Countess and Treant active. Do not restore prior traffic copy.
-- Meta verified all three Blight Treant stills off. Check automatic
-  carousel crops separately from feed video. Preserve unrelated drafts.
+  The two blurred uploads with names containing `-safe_` were rejected
+  before submission. T6 reopened with the six original sources. Keep
+  those uploads out of auto-selection. The full-size battles read better.
+- Meta verified all three Blight Treant stills off. Reviewed all 100
+  placement samples. Price, M2 and M1 each went from 19 placements to
+  Facebook and Instagram Stories and Reels only. Published individually
+  and reopened each in Processing with iOS, four included and zero
+  limited-spend exceptions. No budget change. Use the individual ad set
+  under Placements → Show more settings. Bulk editing was misleading.
+  Draft count rose from 23 to 40. Never bulk publish or discard. Treat
+  results before and after this change separately. Recheck delivery
+  and overlays after processing. Saved previews predate the exclusions.
 - Google reviewed 24 ad rows. Use illustrated stills in wide feeds.
   Hold portrait video copies and the [store trials](StoreConversion.md).
   Apple search images inherit store artwork. Product Pages A17 showed
@@ -70,7 +102,7 @@ Record each ad, placement, device, creative and disposition before launch.
 
 ## December 25 follow-up, after 10 am Pacific
 
-Reddit R5 replacement. Both new ads enabled and Processing at 10:12.
+Historical R5 replacement. Both C ads were subsequently retired.
 Verified 49 ads and distinct destinations in View Setup. Download CTA,
 AI image and thumbnail disclosures, 4:5 smart crop. No new funding.
 Both use the existing US iOS Feed plus Conversations groups through Dec 28.
@@ -305,14 +337,11 @@ after the round. Do not subtract taps or attribute organic lift to paid ads.
 
 ### Recommendation-first baseline on every platform
 
-Start every new comparison with the platform's recommended automated
-setup. Target 90–100% where scored. Test new recommendations promptly.
-At each review check for an active automatic baseline before manual
-variants. Compare like dates, objective, market, budget, creative and
-destination. Change one setting per challenger. Record scores and reasons
-for exclusions. Keep iOS, native store routing, privacy and spend caps.
-Do not dismiss recommendations for points. Judge by cost per first
-download, then sheet arrival when download reporting is sparse.
+Evaluate platform recommendations early. Prefer an automated baseline
+where it can reach eligible players with appropriate creative. Treat
+90–100% as a diagnostic target. Skip suggestions that undermine quality,
+measurement or cost per install. Record the tradeoff once. Compare like
+dates, objective, audience and destination when estimating an effect.
 
 Dec 24 evening Pacific. Reddit accepted R13–20, one ad per campaign,
 $20.83 lifetime each plus up to 20% overage, under $25 total each.
@@ -720,8 +749,9 @@ Separate credits, cash charges and balance from gross media spend.
    Missing, delayed or suppressed conversions stay unknown. Do not allocate
    app-wide sales to a network or treat raw clicks as arrivals.
 2. At $20–50 per independent test, retain efficient performers even at a loss.
-   Pause clear laggards individually and replace on the same platform, changing
-   one audience or creative variable. Give starved variants a separate turn.
+   Pause clear laggards individually. Replace on the same platform when
+   there is a useful hypothesis. Isolate one variable for a causal test.
+   Give promising low-delivery variants a fair chance before judging them.
    After more than $10 spent, stop clear underperformers early when
    comparable alternatives are stronger. Record early stops as inconclusive
    for formal split tests. Missing attribution alone cannot justify a cut.
