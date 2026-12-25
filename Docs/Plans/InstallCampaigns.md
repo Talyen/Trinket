@@ -74,8 +74,11 @@ Under [Health](https://dashboard.tenjin.com/dashboard/health) linked
 16 unassigned records to Trinket (7 Reddit, 3 TikTok, 6 Google).
 The generic Reddit groups matched $12.38/28 clicks and $14.57/23.
 Verified no unlinked rows across 30 days. The overview still showed
-$71.77 immediately afterwards. Recheck costs after processing. Check
-Health again as R9 and the trailer tests deliver.
+$71.77 immediately afterwards and $392.54 on refresh around 6:50 pm
+Pacific. Only three channel rows were visible under the app. The change
+reflects historical cost imports. Keep platform totals separate until
+a completed day reconciles. Check Health again as R9 and the trailer
+tests deliver.
 
 - Reddit: authorized read-only ad reporting. Selected only the Trinket!
   advertiser and excluded Alchemy. Tenjin showed Active, Never Updated.
