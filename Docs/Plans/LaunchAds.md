@@ -24,6 +24,17 @@ settings, attribution and results. Keep platform experiments separate.
 
 ## Creative review
 
+[Dashboard source](../../Scripts/AdReview/index.html). Open the private
+`~/.local/share/trinket/AdReview/index.html` on the launch Mac. No server,
+sign-in, approval step or scheduled polling. On each marketing pass, save
+raw Safari previews beside that local file, never in Git. Group copy-only
+duplicates. Add distinct artwork, player shapes and platform overlays
+to the source inventory with dated notes, actual status, original filename
+and preview bounds in pixels for a 2940 × 1656 capture. Check the first
+and last tiles of each advanced sheet when a platform changes its grid.
+Copy the source HTML to the private folder, reopen and test filters,
+originals and zoom. Keep the original evidence for retired variants.
+
 December 25 Pacific, superseding the earlier launch notes. Keep native
 previews private. The local Ad-Review gallery includes historical ads.
 Record each ad, placement, device, creative and disposition before launch.

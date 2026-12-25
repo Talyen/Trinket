@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Trinket! · Creative review</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101517;color:#f7f3ea;font:16px/1.5 system-ui;margin:0 auto;max-width:1600px;padding:clamp(16px,3vw,50px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+h1{font: bold clamp(34px,4vw,60px) Georgia;margin:6px 0}
+small,summary,a{color:#efc884}small{letter-spacing:1px;font-weight:600}
+p{color:#c4cfd1;max-width:80ch;margin:8px 0}a{text-decoration:underline;text-underline-offset:3px}
+nav{position:sticky;top:0;z-index:2;background:#101517f7;padding:14px 0;display:flex;gap:8px;flex-wrap:wrap}
+button,input,select{border:1px solid #465256;background:#1c2427;color:inherit;padding:10px 13px;font:inherit;border-radius:9px;min-width:0}
+input{flex:1;min-width:145px}button,summary,select{cursor:pointer}
+button[aria-pressed=true]{background:#efc884;color:#1b2020;border-color:#efc884}
+button:hover,a:hover{filter:brightness(1.25)}details{margin:14px 0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,322px),1fr));gap:18px}
+article{background:#1c2427;border:1px solid #303d3e;border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
+.info{padding:16px 18px;flex:1}.info p{font-size:15px}
+h2{font: bold 23px Georgia;margin:12px 0 5px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;font-size:14px}
+em{background:#303942;color:#dce4eb;padding:3px 9px;border-radius:6px;font:600 13px system-ui}
+.Retired{color:#ffbcad;background:#492e2d}.Review{color:#f8da8d;background:#4b402e}.Clear{color:#9de2c2;background:#1c4339}.Draft{color:#cfc0fd;background:#363256}
+.stage{height:365px;--height:365px;display:grid;place-items:center;background:#0b1011;overflow:hidden}
+.frame{position:relative;overflow:hidden;width:min(100%,var(--max));aspect-ratio:var(--ar)}
+.frame img{position:absolute}.stage video,.stage>img{width:100%;height:100%;max-height:365px;object-fit:contain}
+footer{padding:0 18px 16px;font-size:14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#count{margin:0 0 15px;color:#9eb2b6}#count strong{color:white}
+dialog{border:1px solid #4f575b;border-radius:18px;background:#171f22;color:inherit;width:min(1200px,96vw);padding:18px}
+dialog::backdrop{background:#000c}dialog .stage{height:69vh;--height:69vh}dialog .bar{padding:0 0 12px}
+dialog video,dialog .stage>img{max-height:69vh}.stage strong{padding:14px}
+@media(max-width:700px){nav{position:static}button,select,input{padding:8px;font-size:14px}.stage{height:325px;--height:325px}.stage video,.stage>img{max-height:325px}}
+</style>
+<header><div><small>TRINKET! &nbsp; / &nbsp; PRIVATE WORKSPACE</small><h1>Creative review</h1></div><span id="date"></span></header>
+<p>One example per creative and layout. Select a preview to inspect it. Meta’s Placements button opens a sheet of 20 examples. Open the original for the full platform screen, including private account details.</p>
+<details><summary>Review rules and coverage</summary>
+<p>Clear applies to the pictured layout only. Review means a known concern or missing evidence. Retired means keep this version out of rotation. Drafts use original game art and have no platform preview yet. These labels describe QA, not real-time delivery.</p>
+<p>Require compatible iPhones and iPads. Confirm targeting separately from mockup chrome. Check every scene at phone size, including overlays, hands, faces, text, edges, pricing and the destination. Never place vertical video in a wide player.</p>
+<p>Saved examples cannot predict every dynamic combination. Reddit uses the editor’s Card or Conversation preview. Meta includes advanced sheets for five videos. The three iOS ad sets lock manual placement edits under Advantage+. Placement reporting showed in-app and mobile web, including 27 mobile web impressions, with device reporting disabled. TikTok T6 is iOS dedicated with partner inventory eligible. All 24 Reddit ad groups showed iOS. Device targeting is separate from the mockup. Apple Product Pages A17 exposed no saved preview. The screenshots cover the reviewed Meta campaigns, not unrelated drafts or every historical account object.</p>
+</details>
+<nav id="filters" aria-label="Preview filters"></nav>
+<div id="count" aria-live="polite"></div><main id="grid"></main>
+<dialog><div class="bar"><strong></strong><button>Close</button></div><div id="large"></div><p></p></dialog>
+<script>
+const reviewed = '2026-12-25';
+const records = [];
+// Crop boxes focus on the platform example. Original captures stay unchanged.
+function add(platform, title, layout, file, box, status, note, before='') {
+  records.push({platform,title,layout,file,box,status,note,before});
+}
+const phone=[2346,584,260,560], legacy=[2350,544,270,570];
+for(const [id,name,issue] of [
+  ['Staff','Twin Casting','The left edge loses the T. Replace the entire scene with centered original art.'],
+  ['Companion','Bear opening','The bear reads well. The later Staff scene clips its title. Replace that sequence.'],
+  ['Short','Rogue opening','The character name now clears the caption. The shared Staff scene still fails.'],
+  ['Wizard','Frost Whelp opening','Readable opening, then the same left-edge crop. Keep this edit out.'],
+  ['Treant','Blight Treant','Damage reads clearly. Bottom cards compete with the CTA. Keep decisions higher in the next cut.'],
+  ['Countess','Blood Countess','The boss and damage are legible. Bottom controls compete with the hand. Test a higher combat composition.']
+]) add('TikTok',name,'T6 · In-feed','After-'+id,phone,['Treant','Countess'].includes(id)?'Review':'Retired',issue,'TikTok-'+id);
+for(const [n,name] of [['01','T5 · Rogue with long caption'],['04','T1 · Feature'],['12','T3 · Companion picker'],['14','T3 · Countess title']])
+  add('TikTok',name,'Legacy in-feed','Legacy-'+n,legacy,'Retired','Old overlays compete with the game UI. Keep paused and use short platform captions.');
+const card=[1712,694,398,640];
+function reddit(id,name,status,note,box=card){add('Reddit',name,id,'Reddit-'+id,box,status,note)}
+reddit('R3D','Frost Whelp art','Clear','Clean standalone image. The chapter offer is visible above it.');
+reddit('R4D','Bear art','Clear','Complete portrait with a clear one-time price. No adjacent image.');
+reddit('R6-5','Frost Whelp square','Clear','The dragon is distinct at feed size. Keep the headline short.');
+reddit('R6-6','Blood Countess square','Clear','Strong central face. Use the headline to explain turn-based play.');
+reddit('R3A','Illustrated logo','Review','The logo is legible, but gives little sense of gameplay. Test the companion trio.',[1712,694,398,425]);
+reddit('R5A','Conversation thumbnail','Review','The thumbnail replaces the main art. Put the game and offer first to avoid truncation.',[1712,694,398,330]);
+for (const id of ['R1','R6-Countess','R6-Feature','R6-Short','R6-Treant','R6-Wizard'])
+  reddit(id,id==='R1'?'R1 / R2 · Shared hand':id.slice(3)+' video','Retired','Vertical video in a wide player. The black bars make gameplay too small. Use a feed still.',[1712,694,398,500]);
+for(const [id,label,why] of [
+  ['R3C','Frost Whelp','Stray stats at the bottom. See R3D.'],['R4C','Bear','Adjacent panel on the right. See R4D.'],
+  ['R21A','Fox','Partial interface below the portrait. Use original art.'],['R22A','Rogue','Cut-off interface below the character. Use original art.'],
+  ['R23A','Mud Elemental','Battle cards end abruptly. Recapture a complete turn.'],['R24A','Wizard','Partial health row below the portrait. Use original art.']
+]) reddit(id,label+' screenshot','Retired',why);
+for (const [n,label] of [['01','Feature'],['02','Wizard'],['03','Treant'],['07','Countess'],['08','Short'],['16','Treant still']])
+  add('Meta',label,'Facebook Feed + carousel','Meta-'+n,[1070,545,810,845],n==='16'?'Retired':'Review',
+    n==='16'?'All three stills off. The bottom of the hand is cut.':'The generated carousel crops battle art. Check the store source and disable this enhancement where possible. Reserve vertical video for vertical placements.');
+for (const [n,label,network] of [['02','Wizard','Shorts'],['06','Countess','Shorts'],['10','Treant','Shorts'],['12','Gameplay set','YouTube Home'],['17','Illustrated set','YouTube'],['22','Image set','Discover'],['24','App install','G8']]){
+  const shorts=network==='Shorts';
+  const box=shorts?[625,360,410,750]:n==='24'?[60,392,1180,718]:[630,360,1150,750];
+  const note=shorts?'Portrait is appropriate here. Shorten copy and protect the lower third from the CTA.':
+    n==='12'?'Vertical gameplay is tiny in landscape thumbnails. Keep off and use dedicated widescreen art.':
+    n==='24'?'App assets populate three formats. Check the small screenshot strip before resuming.':
+    'Faces are visible. Check landscape and square separately. Keep essential details away from the edges.';
+  if(n==='17'){
+    for(const [i,id] of ['Whelp','Countess','Logo'].entries())
+      add('Google',id+' · Home and Watch','G2 / G6 · YouTube','Google-17',[635+750*i,360,750,755],'Clear',note);
+  }else add('Google',label,network,'Google-'+n,box,n==='12'?'Retired':'Review',note);
+}
+for (const [id,label] of [['Default','Search results · images'],['Pad','Search results · images'],['Text','Search results · text'],['PadText','Search results · text'],['SearchTab','Search tab'],['SearchPad','Search tab'],['Today','Today tab']]){
+  const pad=id.includes('Pad'), images=label.includes('images');
+  add('Apple',label,pad?'iPad':'iPhone','Apple-'+id,pad?[950,187,1040,735]:[1190,412,560,1088],images?'Review':'Clear',
+   images?'Default and Shared Hand look alike here. Recapture clipped game UI before further tests.':'The icon and Get button remain visible. Apple controls the surrounding layout.');
+}
+for(const [platform,file,name,copy] of [
+  ['Reddit','Reddit-Pair.png','Wizard and Whelp · Feed','One hand of cards. Two allies. Play three chapters free.'],
+  ['Google','Google-Pick.png','Companion trio · Landscape','Choose your companion in an offline turn-based RPG.'],
+  ['Meta','Meta-Shared.png','Rogue and Fox · Square','Plan your turns together. Try three chapters free, then unlock the rest for $4.99 in the US.'],
+  ['TikTok','TikTok-Pick.mp4','Companion sequence · 9:16','Three free chapters. Silent 7.2-second sequence. Lower space reserved for the native caption and button.']
+])add(platform,name,'Original art · Local draft','Original-Art/'+file,null,'Draft',copy);
+
+const $=s=>document.querySelector(s);
+const el=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e};
+const nav=$('#filters'), grid=$('#grid'), modal=$('dialog');
+let platform='All';
+const choices=['All',...new Set(records.map(r=>r.platform))];
+const status=el('select'), query=el('input');
+status.setAttribute('aria-label','QA status');
+for(const name of ['All statuses','Review','Clear','Retired','Draft'])status.add(new Option(name,name));
+query.placeholder='Find artwork or placement';query.type='search';query.setAttribute('aria-label','Search');
+function state(){
+  const params=new URLSearchParams(location.hash.slice(1));
+  platform=choices.find(x=>x===params.get('platform')||x===location.hash.slice(1))||'All';
+  status.value=params.get('status')||'All statuses';
+  if(!status.value)status.selectedIndex=0;
+  query.value=params.get('q')||'';
+  render();
+}
+function update(){
+  const params=new URLSearchParams({platform,status:status.value,q:query.value});
+  history.replaceState(null,'','#'+params);
+  render();
+  scrollTo(0,0);
+}
+for(const p of choices){
+  const b=el('button',p);b.onclick=()=>{platform=p;update()};nav.append(b);
+}
+nav.append(status,query);status.onchange=query.oninput=update;
+function stage(r,big=false){
+  const wrap=el('div');wrap.className='stage';
+  const video=r.file.endsWith('.mp4'),media=el(video?'video':'img');
+  if(video){media.controls=true;media.muted=true;media.playsInline=true;media.preload='metadata'}
+  else{media.alt=r.title;media.loading=big||grid.childElementCount<6?'eager':'lazy'}
+  media.onerror=()=>wrap.replaceChildren(el('strong','Local capture unavailable'));
+  media.src=r.box?r.file+'.jpg':r.file;
+  if(r.box){
+    const [x,y,w,h]=r.box,frame=el('div');frame.className='frame';
+    frame.style.setProperty('--ar',w+'/'+h);
+    frame.style.setProperty('--max','calc(var(--height) * '+(w/h)+')');
+    Object.assign(media.style,{width:294000/w+'%',top:-100*y/h+'%',left:-100*x/w+'%'});
+    frame.append(media);wrap.append(frame);
+  }else wrap.append(media);
+  if(!big&&!video){
+    wrap.tabIndex=0;wrap.role='button';wrap.style.cursor='zoom-in';
+    wrap.setAttribute('aria-label','Inspect '+r.title);
+    wrap.onclick=()=>{$('dialog strong').textContent=r.platform+' / '+r.title;$('#large').replaceChildren(stage(r,true));$('dialog p').textContent=r.note;modal.showModal()};
+    wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wrap.click()}};
+  }
+  return wrap;
+}
+function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a}
+function placementSheet(r){
+  if(r.platform!=='Meta'||!r.box||r.status==='Retired')return;
+  return r.title==='Feature'?'QA-AdvancedSmall':'QA-Grid-'+r.title;
+}
+function showSheet(r){
+  const file=placementSheet(r);
+  const area=$('#large'), controls=el('div'), label=$('dialog strong');
+  const back=el('button','Previous'), next=el('button','Next');
+  const offset=['Countess','Wizard'].includes(r.title);
+  const names=['Facebook Feed','Carousel','Instagram Feed','Instagram Stories','Facebook Stories','Marketplace','Instagram Reels','Instagram profile','Facebook Reels','Rewarded video','WhatsApp Status','Threads','Reel overlay','Facebook profile','In-stream','Search','Business Explore','Instagram Explore','Instagram Search','Audience Network'];
+  if(offset){names.splice(2,0,'Feed adaptation');names.pop()}
+  const columns=10;
+  let i=0;
+  controls.append(back,next,link('Full sheet ↗',file+'.jpg'));
+  controls.className='bar';
+  const draw=()=>{
+    const x=22+266*(i%columns),y=i<columns?456:990;
+    label.textContent=r.title+' · '+names[i]+' · '+(i+1)+' / '+names.length;
+    area.replaceChildren(stage({...r,file,box:[x,y,265,527]},true),controls);
+    $('dialog p').textContent=['Marketplace','Search','Instagram Explore','Reel overlay'].includes(names[i])?
+      'Small or cropped format. Use a separate still designed for this slot.':
+      'Check the game text against placement controls. This is a sample frame.';
+  };
+  back.onclick=()=>{i=(i+names.length-1)%names.length;draw()};
+  next.onclick=()=>{i=(i+1)%names.length;draw()};
+  draw();modal.showModal();
+}
+function render(){
+  for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===platform));
+  const shown=records.filter(r=>(platform==='All'||platform===r.platform)&&(!status.selectedIndex||r.status===status.value)&&
+    [r.title,r.layout,r.platform,r.note].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()));
+  $('#count').textContent=shown.length+' of '+records.length+' layouts  ·  '+shown.filter(x=>x.status==='Review').length+' to review  ·  '+shown.filter(x=>x.status==='Retired').length+' retired  ·  '+shown.filter(x=>x.status==='Draft').length+' draft'+(shown.filter(x=>x.status==='Draft').length===1?'':'s');
+  grid.replaceChildren();
+  for(const r of shown.sort((a,b)=>['Review','Clear','Draft','Retired'].indexOf(a.status)-['Review','Clear','Draft','Retired'].indexOf(b.status))){
+    const card=el('article'),bar=el('div'),badge=el('em',r.status),info=el('div'),foot=el('footer');
+    bar.className='bar';badge.className=r.status;bar.append(el('strong',r.platform),badge);
+    info.className='info';info.append(el('small',r.layout),el('h2',r.title),el('p',r.note));
+    foot.append(link(r.box?'Original screen ↗':'Open asset ↗',r.box?r.file+'.jpg':r.file));
+    if(placementSheet(r)){
+      const inspect=el('button','Placements');inspect.onclick=()=>showSheet(r);foot.append(inspect);
+    }
+    if(r.before)foot.append(link('Earlier caption ↗',r.before+'.jpg'));
+    card.append(bar,stage(r),info,foot);grid.append(card);
+  }
+  if(!shown.length)grid.append(el('p','No matching layouts. Clear search or select All statuses.'));
+}
+$('dialog button').onclick=()=>modal.close();
+$('#date').textContent='Last review · '+reviewed;
+window.onhashchange=state;
+state();
+</script>
+</html>
