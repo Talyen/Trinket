@@ -214,6 +214,31 @@ actual data flow and regional consent requirements support the public use.
 an SDK integration and a verified app. Receiving Apple copies alone has
 no demonstrated path to completing TikTok verification or Google first_open.
 
+### Combined 1.2.3 release
+
+December 24 Pacific. Converted the unsubmitted 1.2.2 draft into 1.2.3
+and preserved all nine localized release notes. Automatic release after
+approval. Apple processed build 22 for Personal Testing. Submitted
+the app alone and verified Waiting for Review on December 24 Pacific.
+Public availability and live attribution remain unverified.
+
+Published the [App Privacy disclosures](https://developer.apple.com/app-store/app-privacy-details/).
+Purchase History, Product Interaction and Advertising Data are unlinked,
+for Analytics and Developer’s Advertising or Marketing, without tracking.
+Signed archive and export for build 22 at `1419e8781` verified
+production iCloud sync and the Tenjin SKAN destination. No ATT purpose
+string or Tenjin, TikTok or Firebase SDK files appeared in the exported
+app. The separate private owner build is unrelated to that upload.
+Exclude owner events. Verify report receipt only after a qualifying
+install of the distributed build.
+
+The Linux push passed. The hosted Mac stalled waiting for idle after
+companion confirmation. Qualified local iOS 26.2 checks passed in about
+11 minutes with 1,829 package tests passed, one skipped and ten UI tests
+passed, including new career, purchases and durable rewards. Stopped the
+redundant GitHub retry after submission. The local result is independent
+of the hosted timeout.
+
 ## Google
 
 ### December 24 evening import check

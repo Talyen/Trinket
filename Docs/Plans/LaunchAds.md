@@ -336,7 +336,11 @@ December 24 Pacific routing audit:
 
 ### Install and purchase tests without a measurement partner
 
-December 24. Build 24 of 1.2.2 reached TestFlight. App Review submission awaits a free slot. No live postbacks verified. Keep third-party SDK sharing off.
+December 24 Pacific. Build 24 of 1.2.2 reached TestFlight only. Both
+App Review slots were occupied by product pages. The developer chose
+one combined 1.2.3 release. Preserve the nine-page batch and prioritize
+the app ahead of the six caption pages. See [release evidence](InstallCampaigns.md#combined-123-release).
+No live postbacks verified. Keep third-party SDK sharing off.
 See the [referral baseline](StoreConversion.md#us-referral-baseline-before-the-split)
 for the Dec 22–23 Apple exports. Meta arrival remains unconfirmed.
 [AcquisitionConversion](../../Packages/TrinketAppState/Sources/TrinketAppState/Purchases/AcquisitionConversion.swift)

@@ -3,15 +3,19 @@ type: execution-plan
 status: blocked
 reason: Fox, Rogue and Control are waiting for Apple review.
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 expires: 2027-01-20
 ---
 
 # Trinket US store conversion tests
 
-**December 24, 2026 UTC.** App Store Connect API checks verified all five
+**December 25, 2026 UTC.** App Store Connect API checks verified all five
 trailer pages approved, including Short Trailer. All nine original screenshot
-pages and six caption pages still await review. Safari verification completed.
+pages remain queued. To free a slot for 1.2.3 (22), withdrew the newer
+six caption pages and rebuilt them as a separate verified draft. Apple
+confirmed both slots occupied by the app and original nine. The temporary
+six-hour check will resubmit the same six versions when capacity opens.
+Keep those pages out of paid tests until approved.
 S1 and V1 remain on hold. V2 and V3 are scheduled separately.
 The four older approved pages have different assets or copy.
 No substitution. Recheck every six hours through December 30 at 4:30 pm
