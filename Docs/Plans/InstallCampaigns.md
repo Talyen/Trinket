@@ -54,6 +54,19 @@ three consecutive days with 3–5 attributed installs. Do not count the
 sandbox open or assume waiting alone enables bidding. A production test
 needs a reviewed event path and an enabled install postback.
 
+### December 24 evening connection check
+
+Tenjin Channels showed Connected and Postbacks Off for both networks.
+TikTok's App ID matched. Customize names & user filters offered Install
+for **All users**, with no audience selector on that row even with the
+unsaved switch on. Reverted it and verified Off. IAP, ad revenue,
+subscriptions and re-engagement remain off. TikTok still showed pending
+MMP verification. [TikTok’s verification instructions](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en)
+allow attributed or unattributed MMP events. The connection status and
+campaign eligibility are separate checks. An owner event cannot supply
+ongoing player measurement. Keep T5 isolated until the install objective
+is selectable and has a viable signal.
+
 ### Ad account imports
 
 Dec 24 Pacific. Verified one account each in [Tenjin Channels](https://dashboard.tenjin.com/dashboard/integrations)
@@ -123,6 +136,23 @@ StoreKit conversion writer (open 0/low, paid 1/high).
 describes an optional endpoint. Do not repeat the ownership request.
 
 ## Google
+
+### December 24 evening import check
+
+GA4 showed traffic within 48 hours on the Trinket iOS stream. Recent
+events included first_open, session_start and user_engagement. The
+first open was a permanent key event marked non-personalized. No active
+developer filter. Treat all of this as developer evidence. Analytics
+conversion management still returned zero events for the linked Ads
+account. Google Ads All conversions, Status All, returned only YouTube
+subscriptions and follow-on views. App-only setup locked Analytics on,
+then required setup again and blocked Continue. No import or activation.
+
+Check the [preview](../../Attribution/google-install-preview.js) for
+hidden and enabled iOS partner actions too. The saved Ads Scripts copy
+predates that change. [Google's partner import](https://support.google.com/google-ads/answer/17086025?hl=en)
+can create secondary actions once events flow. Select a single install
+source for bidding. The active Tenjin link alone supplies no player events.
 
 ### Next decision after the December 24 link
 
@@ -335,7 +365,7 @@ not strip identifiers. TikTok [describes this feature](https://ads.tiktok.com/bu
 for specific US state opt-outs. No verified global no-matching mode.
 
 
-Events Manager showed TikTok SDK as preferred connection, pending verification.
+Before the switch to Tenjin, Events Manager showed TikTok SDK pending verification.
 TikTok [documents standalone SDK setup](https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk).
 [Verification](https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id)
 needs real events. Test events and Apple's postbacks do not complete that step.

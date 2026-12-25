@@ -11,12 +11,12 @@ function main() {
   let found = 0;
   for (const row of actions) {
     const action = row.conversionAction;
-    if (/FIREBASE_IOS|GOOGLE_ANALYTICS_4/.test(action.type)) {
+    if (/FIREBASE_IOS|GOOGLE_ANALYTICS_4|THIRD_PARTY_APP_ANALYTICS_IOS/.test(action.type)) {
       console.log([action.type, action.status, action.name, action.appId].join(' | '));
       found++;
     }
   }
-  console.log('Firebase iOS or GA4 actions: ' + found);
+  console.log('Firebase iOS, GA4 or iOS partner actions: ' + found);
   const customer = account.getCustomerId().replace(/-/g, '');
   const budget = 'customers/' + customer + '/campaignBudgets/-1';
   const name = 'Trinket iOS install validation ' + Date.now();

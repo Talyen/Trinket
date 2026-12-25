@@ -179,24 +179,59 @@ mit einem einzigen Kauf frei.” Dec 24 Apple lookup confirmed
 German copy in DE and English in CA, GB and AU. All four listed 1.2.1
 with zero ratings each. US listed 1.2.1 with four ratings.
 
-Next stages, unsubmitted. Use distinct tokens and fixed end dates. Review
-at $20 to $25 per test. Keep suppressed download rows unknown.
+### December 24 evening submissions, Pacific
 
-- C1–C4. Test one concept at a time with the same US feed audience after
-  the audience read. Compare complete image and headline pairs.
-  [C1](../../Website/press/previews/fox.jpg) “Who would you take into a dungeon? I’d take the fox.”
-  [C2](../../Website/press/previews/rogue.jpg) “One hand of cards. Two characters. How would you play the Rogue?”
-  [C3](../../Website/press/previews/knight-bear.jpg) “My Knight brought a bear. They share a hand of cards.”
-  [C4](../../Website/press/previews/wizard.jpg) “A turn-based RPG for the train ride home. Play offline, even in the tunnel.”
-- Meta. Finish the current price split before testing two US headlines
-  on identical gameplay. M1 “Three chapters free. $4.99 unlocks the rest.”
-  M2 “Pay once, play offline. Try three chapters free, then unlock the rest for $4.99.”
-- Apple Search Results. After A12–A16, check existing keywords and queries
-  before adding exact tests with Search Match off. A18 companion intent
-  (pet rpg, animal companions), A19 short sessions (casual turn based rpg,
-  bite sized rpg), A20 offline travel (airplane games offline, travel rpg).
-  Skip duplicates and exclude new exact terms from overlapping discovery.
-  These remain planned independently of Reddit spend.
+No aggregate experiment ceiling. Retain the $25 limit per new test and
+review after $20. Compare measured costs, keep suppressed rows unknown
+and separate approval, delivery and actual spend.
+
+**Reddit US iOS.** R10–20 showed Active on the later check. R21–24
+all showed Active by 8:39 pm. Delivery volume unconfirmed. Scheduled
+Dec 24 8:30 pm to Dec 28 1:30 pm. Each scored 95% with
+R20's suggestions, automated targeting and automatic Feed and
+Conversations. Same thumbnail, AI labels and Download CTA. $20.83
+lifetime each plus up to 20% overage. Compare the whole image and
+headline pair. Overlapping auctions make results directional.
+
+| Campaign | Press image | Headline | Apple token |
+| --- | --- | --- | --- |
+| R21 / C1 | [fox](../../Website/press/previews/fox.jpg) | Who’s coming to the dungeon? I’d take the fox. | trinket-r21-us |
+| R22 / C2 | [rogue](../../Website/press/previews/rogue.jpg) | One hand. One Rogue. Who’s your companion? | trinket-r22-us |
+| R23 / C3 | [knight-bear](../../Website/press/previews/knight-bear.jpg) | My Knight brought a bear. They share one hand. | trinket-r23-us |
+| R24 / C4 | [wizard](../../Website/press/previews/wizard.jpg) | A turn-based RPG for the train. Play offline. | trinket-r24-us |
+
+**Meta.** Published A/B test, Dec 25 midnight to Dec 29 midnight.
+Cost per mobile app install, $25 lifetime per campaign, US iOS 14+,
+broad, highest volume, Advantage+ app and placements. The editor
+reported recommended setup with no further recommendations. Standard
+attribution was locked. Both use the same six assets and $4.99 full
+unlock headline. Compare the primary text strategies including Meta's
+automated edits and media allocation. Use Experiments for the split
+window since M1 was published first. The separate Gameplay ($15.83
+for 994 impressions) and Price ($10.31 for 603) campaigns overlap.
+Neither showed an install figure. Leave unrelated drafts untouched.
+
+- M1 “Three chapters free. $4.99 unlocks the rest.”
+- M2 “Pay once, play offline. Try three chapters free, then unlock the rest for $4.99.”
+
+**Apple US Search Results.** Confirmed scheduled Dec 25 midnight to
+Dec 30 midnight, $4.15 daily average each for five days. Default page,
+all eligible users, manual exact, $1.65 max CPT, Search Match off.
+All six keywords showed one popularity dot out of five. Compare
+delivery and tap-through installs to A15, A16 and Maximize Conversions.
+Discovery exclusions unchanged. Check search-term overlap before
+attributing differences to targeting.
+
+| Campaign | Exact terms |
+| --- | --- |
+| A18 Companion | pet rpg, animal companions |
+| A19 Short Sessions | casual turn based rpg, bite sized rpg |
+| A20 Offline Travel | airplane games offline, travel rpg |
+
+App Store preflight at 8:37 pm verified five approved trailers. Nine
+pages still waiting for review, including Fox, Rogue and Control. Hold
+S1 and V1. Preserve the scheduled V2 and V3 splits.
+
 - Next English listing candidate “Turn-Based Fantasy RPG”. Keep icon and
   other metadata fixed during the screenshot and trailer comparisons.
   Reserve featuring and event submissions for a real qualifying update.
