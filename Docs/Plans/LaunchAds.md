@@ -157,7 +157,7 @@ another event source. Only eligible signed ads can generate postbacks.
 | 0 / low | First observed open | Start attribution. Count installs from first postbacks, including installs subsequently upgraded to paid. An app update alone is no evidence of a new install. |
 | 1 / high | Original paid Full Game delivery after that open | Production, verified, positive price, no offer, revocation or family share. Count once. No dollar estimate. Reconcile refunds and proceeds with Apple. |
 
-No IDs or receipt data go to an ad SDK. Never infer zero sales from delayed
+The public build sends no IDs or receipt data to an ad SDK. Never infer zero sales from delayed
 or suppressed values. Do not add postback counts to App Store downloads.
 Before rollout, check production eligibility, privacy disclosures, the
 mapping and a signed-ad test on device. Record the first shipping build and date. Keep older traffic out of the
@@ -369,12 +369,11 @@ Separate credits, cash charges and balance from gross media spend.
 Use Apple exports first. Refresh [local exports](../../Attribution/README.md) on request. Keep campaign-only visits separate from named
 referrers. Compare detailed and standard figures without adding them.
 
-December 24 signup check. [Singular](https://app.singular.net/react/freesignup/)
-rejected Gmail and lists 15,000 free conversions valid for one year.
-[Tenjin](https://dashboard.tenjin.com/signup) requires manual assistance for
-free email domains. [AppsFlyer](https://www.appsflyer.com/start/zero/) asks
-for work email. Continue Apple reporting until a self-service option is
-verified for individual developers with personal email and no commitment.
+Dec 24 Pacific. [Tenjin pilot](InstallCampaigns.md#tenjin) supersedes
+the signup comparison. The free account uses the developer’s custom
+domain with iCloud Mail. Check that inbox for access and billing notices.
+The simulator event is excluded from player results. Keep Apple reports
+as the download baseline even once network cost imports are available.
 
 Singular's [TikTok setup](https://support.singular.net/hc/en-us/articles/7175569172891-TikTok-Ads-Attribution-Integration)
 requires sending unattributed installs too. Review data flows against the

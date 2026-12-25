@@ -33,11 +33,45 @@ Keep both the app key and test-device ID out of Git.
   Keep the SDK out of releases pending a review of actual partner data
   flows, disclosures and [Apple’s tracking rules](https://developer.apple.com/app-store/user-privacy-and-data-use/).
 - No network callbacks enabled. [TikTok](https://tenjin.com/docs/tiktok-for-business-setup/)
-  needs a separate app integration key, connection verification and
-  callback setup. [Google](https://tenjin.com/docs/google-ads-setup/)
+  accepted the Tenjin integration key in the app setup guide for the
+  existing Trinket source. Tenjin confirmed one TikTok channel and
+  Postbacks Off. TikTok still showed Pending verification and preferred
+  TikTok SDK. Check the partner status separately before bidding.
+  Account authorization for spend import does not verify the app.
+- [Google](https://tenjin.com/docs/google-ads-setup/)
   requires an iOS Link ID and more device parameters than this pilot.
   Avoid counting a Firebase and Tenjin open twice. Keep the current
   Apple conversion writer and measure first downloads separately.
+
+### Ad account imports
+
+Dec 24 Pacific. Verified one account each in [Tenjin Channels](https://dashboard.tenjin.com/dashboard/integrations)
+for all five platforms. No player traffic, budget or campaign changes.
+Record channel spend only after the first successful sync. Reconcile a
+completed date with the source dashboard in the same currency and time
+zone. Do not interpret an empty import as zero cost or add imported cost
+to native spend. Limit reporting to Trinket campaigns.
+
+- Reddit: authorized read-only ad reporting. Selected only the Trinket!
+  advertiser and excluded Alchemy. Tenjin showed Active, Never Updated.
+  [Reddit Business Tool Terms](https://business.reddithelp.com/s/article/Reddit-Business-Tool-Terms)
+  prohibit using campaign data to build user profiles.
+- Meta: granted business management for the current Trinket RPG business
+  only, plus the required ad management and insights permissions. Selected
+  the Trinket RPG advertiser for cost import. Active, Never Updated at setup.
+  Use Meta’s account time zone for reconciliation.
+- Google Ads: Trinket RPG only, including YouTube. Active, Never Updated
+  at setup. Use the Google Ads account time zone for cost reconciliation.
+  The reporting login alone does not create a Download conversion.
+- Apple Ads: the authorized organization was added successfully. No
+  conversion overrides. Tenjin advises up to four hours for aggregation.
+- TikTok: matched the advertiser to the existing Events Manager account.
+  Active, Never Updated at setup. The grant includes ad management.
+  This is separate from the pending app verification above.
+
+Complete one OAuth round trip at a time. Concurrent returns produced
+`csrf_detected`. Restart from Channels and attach the intended ad
+account from the saved login. Check Active separately from data freshness.
 
 ## Google
 
