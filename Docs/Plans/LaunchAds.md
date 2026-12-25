@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-25
 expires: 2027-01-20
 ---
 
@@ -21,6 +21,22 @@ owns review dates. Keep private evidence, contacts and account details out of Gi
 
 [Store conversion tests](StoreConversion.md) owns approvals, matched ad
 settings, attribution and results. Keep platform experiments separate.
+
+## December 25 morning Pacific
+
+Current review. No top-up, budget increase or new live ads. See the
+[store read](StoreConversion.md#december-24-apple-reconciliation)
+and [dedicated TikTok draft](InstallCampaigns.md#december-25-tiktok-verification).
+Keep R3/R4 and G2/G6 through the next matched store report. Each has
+cleared $20 and shown store arrivals. None has a verified campaign CPI.
+
+| Source and reporting window | Evidence | Decision |
+| --- | --- | --- |
+| Google Dec 1–25 partial | G6 $32.56/463 clicks, G2 $23.74/325, both 86.1%. G4 paused $20.11/171, G7 $9.51/75. G3 ended $6.40 for one click in five impressions. | Let G6 finish Dec 25. Avoid repeating Discover unchanged. G8 paused. Google still prompts for conversion setup. Recheck after link propagation. |
+| Reddit Dec 1–24 | R4 $20.98/47 clicks, R3 $22.06/41, R6 $15.68/27, R5 $17.60/25. | R4 cheapest at 45 cents. Check R5 at $20 against R3 using sheet views. |
+| Reddit Dec 25 partial | R16 Germany $0.93/5 clicks, R20 $0.54/2, R17 $0.28/1, R9 $0.80/2. R18 and R19 had 5 and 31 impressions. R10–12 one each. US R21–24 active with blank metrics. | Keep automated baselines. Check delivery before judging the US creatives. R17 was selected in the dashboard, so top totals were filtered. Use individual rows. |
+| Meta maximum through Dec 25 partial | Score 96. Gameplay $18.23/1,114 impressions, Price $14.34/799. M1 one impression at $0, M2 preparing at $0. Install results blank. | Keep split intact. Review Gameplay at $20. Check advertiser verification notice before it becomes mandatory. |
+| TikTok Nov 26–Dec 25 partial | T5 $19.32/181 destination clicks, 10.7 cents each. Old traffic $145.68/1,876. $0 balance. | No T5 attribution established. Keep spend isolated from old traffic before funding T6. |
 
 ## December 24 decisions
 

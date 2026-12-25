@@ -164,6 +164,25 @@ December 24 Safari check of the default test showed 613 original impressions
 at 0.97% and 606 screenshots-only at 2.61%. Apple showed 1.3% confidence.
 Keep collecting. No winner or individual trailer conclusion yet.
 
+### December 24 Apple reconciliation
+
+Dec 25 morning refresh. Sales and Trends Pacific had 23 first units
+worldwide, 19 US (18 iPhone, one iPad), no paid unlock rows. Excluded
+two updates and one redownload. Standard UTC Analytics showed two US
+iPhone purchases on Dec 24. One belonged to a preorder, leaving one
+non-preorder purchase ($3.50 proceeds) from an app-referral store sheet.
+Keep calendars and cohorts separate. Never add these counts.
+
+US iPhone first downloads from app-referral sheets rose from five on
+Dec 23 to 11 on Dec 24 UTC. One additional iPad makes 12 across devices.
+No Dec 24 engagement denominator or detailed campaign breakdown yet.
+Do not assign the increase to T5 or Reddit. Recheck matched UTC days.
+
+Google Experiments confirmed V2/V3 Scheduled Dec 26–27 with all four
+campaigns at 25% each. Per-ad approval unverified. G5 separately
+scheduled Dec 29–Jan 4. App and nine pages still waiting. Six-page
+draft still ready for the next slot.
+
 ### US referral baseline before the split
 
 December 22–23 UTC, refreshed December 24. Standard engagement

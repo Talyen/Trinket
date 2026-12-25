@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 expires: 2027-01-20
 ---
 
@@ -13,6 +13,35 @@ tracking and ATT prompts out of the player build. Keep campaign
 eligibility, attribution, delivery and the Apple store sheet as four separate
 checks. Use [device-filtered Apple reports](../../Attribution/README.md#click-to-first-download)
 and verify the actual handoff. Never infer device behavior from the CTA.
+
+## December 25 TikTok verification
+
+Events Manager lists Trinket iOS as Verified. Only OwnerSession appeared
+in the checked event table. Exclude it. Neither the cause of verification
+nor a player install was established. Tenjin support still showed its
+automated acknowledgment. Keep SDK integration and partner callbacks off.
+
+T6 is an unpublished US 18+ dedicated App Install draft. The picker
+accepted Trinket and showed real-time eligibility. SKAN checked.
+Optimization Install, Maximum results, automatic targeting, eligible
+placements including TikTok Ad Network, Apple App Store. Recommended
+setup scored 100. One day accepted $25 lifetime at group level. Reset
+the start and end before launch and revalidate the cap. Never accept
+the inherited 14-day budget. T5 can consume credit until noon Pacific.
+
+Six existing vertical clips, Short, Staff, Companion, Wizard, Treant
+and Countess. No automatic addition of new media. Ads only. Caption
+“Pick a companion. Play three chapters free. Unlock the rest with one
+purchase. AI-assisted art.” The AI checkbox reset on draft navigation.
+Check it on the final screen and verify before publishing.
+
+[TikTok's guidance](https://ads.tiktok.com/resources/help/article/how-to-set-up-attribution-source-selection)
+recommends MMP attribution and MMP signals for SKAN users and calls
+for complete signal postbacks. Restored those defaults after checking
+SAN, which selected App Events SDK signals. Neither receives ongoing
+player events in our current setup. SKAN reporting is separate. Check
+actual delivery, Apple first downloads and delayed SKAN results before
+scaling. Treat the score as setup guidance only.
 
 ## Tenjin
 
