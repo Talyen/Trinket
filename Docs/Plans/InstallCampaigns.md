@@ -150,6 +150,31 @@ session and later eligibility for SKAN bidding are separate unknowns.
   Keep Apple's conversion writer in the public game. Restore the public
   app through an App Store update without deleting the player's data.
 
+### Owner session, Dec 24 Pacific
+
+- Installed private 1.2.2 (20) over 1.2.1 (21) with permission. Verified
+  development signing, cloud sync off, and launched with a separate save.
+  This is a local build unrelated to the TestFlight release candidate.
+- The developer saw OwnerSession queued around 4:39 pm. The SDK's local
+  event table recorded one insertion and zero outstanding rows. A drained
+  queue can also mean a nonretryable [data error](https://github.com/tiktok/tiktok-business-ios-sdk/blob/2a3a35560c2c0547f74869c58160946e29c0932c/TikTokBusinessSDK/Core/TikTokRequestHandler.m#L534-L544).
+  Do not infer verification from local delivery. Exclude the event from
+  paid performance.
+- Checked Dec 24 explicitly in Pacific time. Events Manager defaults to
+  yesterday. No active diagnostics. At 4:45 pm the refreshed dedicated
+  campaign picker still rejected Trinket as unverified. Exited with an
+  inactive autosaved draft. At 4:49 pm both the SDK and app badges
+  remained pending. No paid change. Check the badge and dedicated
+  picker independently. Do not repeat the event to force verification.
+- If accepted, prefer a single manual US 18+ iOS App Install ad group
+  with TikTok placement only, the existing 32s Short and its disclosure,
+  install optimization, Apple destination, automatic enhancements off.
+  Keep the lifetime maximum at $25 including any platform allowance.
+  Check T5 and the balance first. Avoid overlap, shared budget changes,
+  payment and any switch that pauses other delivery. Check Apple first
+  downloads separately. SDK verification alone does not prove that
+  public SKAN installs are arriving.
+
 ### No-prompt evidence, Dec 24
 
 - TikTok SDK collaborators [confirm installs can be reported without ATT
