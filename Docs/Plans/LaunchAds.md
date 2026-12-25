@@ -95,13 +95,14 @@ are separate from source G6. Check the four approvals together before Dec 26.
 
 Keep the current app icon throughout. Show new creative in chat with the
 test ID, without waiting for signoff. Reuse existing media. No new trailer.
-The round covers 16 tests at up to $25 each. $75 submitted, $325 reserved.
+The $400 round covers 16 tests at up to $25 each. $250 submitted, $150
+reserved. R17–19 take the three slots previously planned for A18–20.
 Do not count existing campaigns or the reserve as new spend.
 
 Reddit US iOS manual feed. Each group shares $20.83 lifetime across both
 R9 ads ($25 ceiling including the displayed 20% allowance). Dec 24 at
 7:30 pm to Dec 28 at 1:30 pm Pacific. All six ads showed Active before
-start. Campaigns showed Not delivering. Verify impressions after start.
+start. All three campaigns showed Active after start. Check impressions.
 R10 A's interim missing-group warning cleared. Do not duplicate.
 
 | Campaign | Communities | Apple campaign tokens |
@@ -121,6 +122,54 @@ views, exclude preorders and redownloads. These totals include paid
 exposure. Compare daily counts alongside Apple Ads spend and rating count
 after the round. Do not subtract taps or attribute organic lift to paid ads.
 
+### Recommendation-first baseline on every platform
+
+Start every new comparison with the platform's recommended automated
+setup. Target 90–100% where scored. Test new recommendations promptly.
+At each review check for an active automatic baseline before manual
+variants. Compare like dates, objective, market, budget, creative and
+destination. Change one setting per challenger. Record scores and reasons
+for exclusions. Keep iOS, native store routing, privacy and spend caps.
+Do not dismiss recommendations for points. Judge by cost per first
+download, then sheet arrival when download reporting is sparse.
+
+Dec 24 evening Pacific. Reddit accepted R13–19, one ad per campaign,
+$20.83 lifetime each plus up to 20% overage, under $25 total each.
+Dec 24 8 pm to Dec 28 1:30 pm Pacific. Check delivery after processing.
+Same Ranger and Fox press image, existing thumbnail, both AI disclosures,
+Download CTA and direct App Store links. StrategyRpg, StrategyGames and
+JRPG were suggestions for auto targeting and constraints for manual.
+The Canadian comparisons overlap and are not randomized.
+
+| Reddit test | Audience | Placement | Editor score | Apple token |
+| --- | --- | --- | --- | --- |
+| R17 CA baseline | Auto | Auto | 93% | trinket-r17-ca |
+| R18 CA | Auto | Feed | 73% | trinket-r18-ca |
+| R19 CA | Manual | Feed and Conversations checked explicitly | 88% | trinket-r19-ca |
+| R13 CA | Manual | Feed | Unrecorded | trinket-r13-ca |
+| R14 UK | Manual | Feed | Unrecorded | trinket-r14-uk |
+| R15 AU | Manual | Feed | 68% | trinket-r15-au |
+| R16 DE | Manual | Feed | Unrecorded | trinket-r16-de |
+
+R19's name says Auto placements. The selector reverted when switching
+panels, so both boxes were verified before Save. Inspect actual delivery
+by placement. Reddit's 26% lower cost estimate is unverified for Trinket.
+Test headlines under 50 characters next. R10–12 already have two ads.
+Compare campaign budget optimization when groups can share a cap.
+
+| Platform | Evening check and next comparison |
+| --- | --- |
+| Apple | No recommendations. Four Maximize Conversions campaigns running with zero impressions US, UK, CA and AU. A15 Search Match two impressions. Month to date UTC $55.91, 7,270 impressions, 41 taps and one tap-through install from US Search Tab ($19.46, 11 taps). A16 $8.94/8 taps. A17 $3.35/4. Recheck automated delivery before new exact terms. |
+| Meta | Opportunity score 93. Incremental attribution suggested for a new campaign. Check iOS app objective eligibility before testing. Keep current split intact. |
+| Google | 84.9%. Conversion tracking +11 points. Verify first opens before bidding. Test image optimization and existing alternate orientations outside matched store splits. Skip customer list imports. |
+| TikTok | Optimization 92%. Budget and more creatives +4 each. $22.86 today, $2.14 available. No top-up. Use multiple existing clips in the next funded automatic app test where supported. |
+
+R13–16 submitted before the new baseline policy. English
+“Play three chapters free. Unlock the rest with one purchase.” German “Spiele drei Kapitel kostenlos. Schalte den Rest
+mit einem einzigen Kauf frei.” Dec 24 Apple lookup confirmed
+German copy in DE and English in CA, GB and AU. All four listed 1.2.1
+with zero ratings each. US listed 1.2.1 with four ratings.
+
 Next stages, unsubmitted. Use distinct tokens and fixed end dates. Review
 at $20 to $25 per test. Keep suppressed download rows unknown.
 
@@ -130,12 +179,6 @@ at $20 to $25 per test. Keep suppressed download rows unknown.
   [C2](../../Website/press/previews/rogue.jpg) “One hand of cards. Two characters. How would you play the Rogue?”
   [C3](../../Website/press/previews/knight-bear.jpg) “My Knight brought a bear. They share a hand of cards.”
   [C4](../../Website/press/previews/wizard.jpg) “A turn-based RPG for the train ride home. Play offline, even in the tunnel.”
-- International. Hold the winning creative and audience fixed across CA,
-  UK, AU and DE. Omit US pricing. English “Play three chapters free. Unlock
-  the rest once.” German “Spiele drei Kapitel kostenlos. Schalte den Rest
-  mit einem einzigen Kauf frei.” Dec 24 Apple lookup confirmed
-  German copy in DE and English in CA, GB and AU. All four listed 1.2.1
-  with zero ratings each. US listed 1.2.1 with four ratings.
 - Meta. Finish the current price split before testing two US headlines
   on identical gameplay. M1 “Three chapters free. $4.99 unlocks the rest.”
   M2 “Pay once, play offline. Try three chapters free, then unlock the rest for $4.99.”
@@ -144,7 +187,7 @@ at $20 to $25 per test. Keep suppressed download rows unknown.
   (pet rpg, animal companions), A19 short sessions (casual turn based rpg,
   bite sized rpg), A20 offline travel (airplane games offline, travel rpg).
   Skip duplicates and exclude new exact terms from overlapping discovery.
-  Apple Ads sign-in requires the owner.
+  Deferred outside this round.
 - Next English listing candidate “Turn-Based Fantasy RPG”. Keep icon and
   other metadata fixed during the screenshot and trailer comparisons.
   Reserve featuring and event submissions for a real qualifying update.

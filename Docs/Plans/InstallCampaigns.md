@@ -111,17 +111,16 @@ account from the saved login. Check Active separately from data freshness.
 
 ### SKAdNetwork access
 
-Dec 24 Pacific. Analyze → SKAdNetwork showed No App and disabled
-Trinket. Configure → Apps → Trinket! → SKAdNetwork showed Unverified,
-a disabled switch and an account manager ownership requirement for
-CSV upload and SKAN data. Treat the empty report as inaccessible.
-The developer sent the support request and used Verify Ownership.
-At 7:19 pm Pacific the app still showed Requested. Check for Verified
-before relying on reports. No endpoint change or partner callback. Keep Apple's
-existing StoreKit conversion writer (open 0/low, paid 1/high).
+Dec 24 Pacific. Ownership moved from Requested at 7:19 pm to Verified
+by 7:55 pm after the support request and Verify Ownership. Analyze →
+SKAdNetwork now selects Trinket! across all channels. Nov 24 to Dec 24
+showed no conversion distribution or network install data. Configure still
+displayed the disabled SKAN Features switch off. Verification does not
+establish postback receipt, TikTok verification or an active SDK in the
+public game. No endpoint or callback changes. Keep Apple's existing
+StoreKit conversion writer (open 0/low, paid 1/high).
 [Tenjin's Apple setup](https://tenjin.com/docs/skadnetwork-apple-ads/)
-describes an optional postback endpoint. It cannot clear the account
-requirement or verify TikTok. Do not submit a duplicate request.
+describes an optional endpoint. Do not repeat the ownership request.
 
 ## Google
 
