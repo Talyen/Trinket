@@ -8,11 +8,36 @@ expires: 2027-01-20
 
 # Dedicated iOS install campaigns
 
-Prioritize [cost per first download](LaunchAds.md#repeat-or-stop). No MMP,
-cross-app tracking or ATT prompt. Prefer no extra SDK. Keep campaign
+Prioritize [cost per first download](LaunchAds.md#repeat-or-stop). Keep cross-app
+tracking and ATT prompts out of the player build. Keep campaign
 eligibility, attribution, delivery and the Apple store sheet as four separate
 checks. Use [device-filtered Apple reports](../../Attribution/README.md#click-to-first-download)
 and verify the actual handoff. Never infer device behavior from the CTA.
+
+## Tenjin
+
+Dec 24 Pacific. Registered Trinket! (Apple 6811284921) on the free plan.
+Check account usage before scaling beyond 2,000 monthly conversions.
+Keep both the app key and test-device ID out of Git.
+
+- [Simulator pilot](../../Attribution/README.md#tenjin-simulator-pilot):
+  SDK 1.21.0 in a minimal XCTest host with the game bundle ID. Missing
+  credentials and the wrong IDFV skipped initialization. Registered the
+  simulator as a test device before connecting. Tenjin verified one
+  sandbox open. ATT remained unauthorized and unchanged. No paid
+  attribution, first download, channel eligibility or purchase was proven.
+- The event displayed Limit ad tracking true, developer device ID,
+  IP address, country and app metadata. The [iOS SDK](https://github.com/tenjin/tenjin-ios-sdk/tree/1.21.0)
+  requires IDFV and declares tracking in its manifest. Restricting device
+  parameters does not establish that partner matching is safe without ATT.
+  Keep the SDK out of releases pending a review of actual partner data
+  flows, disclosures and [Apple’s tracking rules](https://developer.apple.com/app-store/user-privacy-and-data-use/).
+- No network callbacks enabled. [TikTok](https://tenjin.com/docs/tiktok-for-business-setup/)
+  needs a separate app integration key, connection verification and
+  callback setup. [Google](https://tenjin.com/docs/google-ads-setup/)
+  requires an iOS Link ID and more device parameters than this pilot.
+  Avoid counting a Firebase and Tenjin open twice. Keep the current
+  Apple conversion writer and measure first downloads separately.
 
 ## Google
 

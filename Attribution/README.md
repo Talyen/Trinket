@@ -143,3 +143,29 @@ a separate clean simulator with the same privacy settings. Check for
 [I-ACS023278 and _psmvalue_gads](https://firebase.google.com/docs/tutorials/ads-ios-on-device-measurement-event-data/step-2).
 Record only presence, never the property value. This checks SDK behavior.
 Check conversion availability separately in Ads.
+
+## Tenjin simulator pilot
+
+The standard project has no Tenjin dependency. Generate the opt-in variant
+after normal project generation with the pinned XcodeGen:
+
+```sh
+mkdir -p Attribution/Local
+xcodegen generate -s Attribution/Tenjin.yml -r . -p .
+```
+
+Use the Trinket scheme in TrinketTenjin.xcodeproj, Debug simulator only.
+Register the simulator's current vendor ID under Apps → Trinket! → Integrate
+SDK → Test device → IDFV. Confirm the sandbox registration before setting
+`TRINKET_TENJIN_TEST_IDFV` and `TRINKET_TENJIN_SDK_KEY` in the private
+launch environment. Use the app SDK key, never the reporting API key. Keep
+both values out of shared schemes, logs and source control. A missing key
+or mismatched vendor ID skips initialization. Registration is a server
+setting and must be checked again if the simulator or account changes.
+
+Confirm a sandbox open in Tenjin and unchanged ATT status. The allowlist
+requests only the required vendor ID among optional device parameters.
+It cannot suppress transport metadata or guarantee partner-side behavior.
+No purchase observer, user ID, advertising consent, channel callback or
+conversion update is added by this pilot. The game owns Apple conversion
+values. See the [campaign plan](../Docs/Plans/InstallCampaigns.md#tenjin).

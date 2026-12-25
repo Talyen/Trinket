@@ -26,6 +26,9 @@ final class CloudNotificationDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil,
     ) -> Bool {
+        #if TRINKET_TENJIN
+        TenjinPilot.connect()
+        #endif
         #if TRINKET_FIRST_OPEN
         // Let Analytics generate first_open on a fresh install. Never synthesize a conversion.
         if ProcessInfo.processInfo.arguments.contains("-FIRDebugEnabled") {

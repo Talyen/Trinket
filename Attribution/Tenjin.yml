@@ -1,0 +1,25 @@
+# Private simulator pilot. The normal project never links Tenjin.
+include:
+  - path: project.yml
+    relativePaths: false
+name: TrinketTenjin
+packages:
+  TenjinSDK:
+    url: https://github.com/tenjin/tenjin-ios-sdk.git
+    exactVersion: 1.21.0
+targets:
+  Trinket:
+    sources:
+      - path: Attribution/Tenjin.swift
+    dependencies:
+      - package: TenjinSDK
+        product: TenjinSDK
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SUPPORTED_PLATFORMS: iphonesimulator
+        CLOUDKIT_SYNC_ENABLED: "NO"
+        OTHER_LDFLAGS: "$(inherited) -ObjC"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TRINKET_TENJIN"
+    info:
+      path: Attribution/Local/TenjinInfo.plist
