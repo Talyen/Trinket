@@ -75,9 +75,11 @@ Under [Health](https://dashboard.tenjin.com/dashboard/health) linked
 The generic Reddit groups matched $12.38/28 clicks and $14.57/23.
 Verified no unlinked rows across 30 days. The overview still showed
 $71.77 immediately afterwards and $392.54 on refresh around 6:50 pm
-Pacific. Only three channel rows were visible under the app. The change
-reflects historical cost imports. Keep platform totals separate until
-a completed day reconciles. Check Health again as R9 and the trailer
+Pacific. The direct Channel and Campaign CSVs then matched across all
+five channels. The initial app breakdown lagged. Use the
+[export check](../../Attribution/README.md#reconcile-tenjin-costs)
+and [evening snapshot](LaunchAds.md#tenjin-spend-check). Keep native
+reports for live decisions. Check Health again as R9 and the trailer
 tests deliver.
 
 - Reddit: authorized read-only ad reporting. Selected only the Trinket!
@@ -106,6 +108,18 @@ tests deliver.
 Complete one OAuth round trip at a time. Concurrent returns produced
 `csrf_detected`. Restart from Channels and attach the intended ad
 account from the saved login. Check Active separately from data freshness.
+
+### SKAdNetwork access
+
+Dec 24 Pacific. Analyze → SKAdNetwork showed No App and disabled
+Trinket. Configure → Apps → Trinket! → SKAdNetwork showed Unverified,
+a disabled switch and an account manager ownership requirement for
+CSV upload and SKAN data. Treat the empty report as inaccessible.
+No outreach, endpoint change or partner callback. Keep Apple's
+existing StoreKit conversion writer (open 0/low, paid 1/high).
+[Tenjin's Apple setup](https://tenjin.com/docs/skadnetwork-apple-ads/)
+describes an optional postback endpoint. It cannot clear the account
+requirement or verify TikTok. Revisit only if self-service access opens.
 
 ## Google
 

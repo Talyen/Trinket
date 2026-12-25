@@ -144,6 +144,26 @@ a separate clean simulator with the same privacy settings. Check for
 Record only presence, never the property value. This checks SDK behavior.
 Check conversion availability separately in Ads.
 
+## Reconcile Tenjin costs
+
+From Analyze → User Acquisition, select Trinket iOS and the same USD
+period, countries and channels for both CSVs. Group by Channel for the
+first export, then Campaign for the second. Include Spend, Installs,
+Network Impressions, Network Clicks and Network Installs. Save outside Git.
+
+```sh
+python3 -B Attribution/tenjin.py "$EXPORTS/channels.csv" "$EXPORTS/campaigns.csv" > "$EXPORTS/reconciled.csv"
+```
+
+The CSVs omit the reporting dates. Check the filters before exporting.
+The command rejects missing columns, mixed apps, duplicate channel totals
+and mismatched cost totals. Use one output level at a time. Keep repeated
+ad group names separate. A blank field stays unknown. A network zero can
+also mean the campaign cannot measure installs. Check the platform before
+acting. Neither field is Apple first downloads. Compare network click costs
+within the same objective and platform. Prefer the native dashboard for
+current spend. If a channel is missing, check Diagnose → Health first.
+
 ## Tenjin simulator pilot
 
 The standard project has no Tenjin dependency. Generate the opt-in variant

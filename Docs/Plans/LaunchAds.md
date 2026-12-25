@@ -134,6 +134,33 @@ are separate from source G6. Check the four approvals together before Dec 26.
   17 US and four paid US unlocks. Apple Ads requested Touch ID.
   Tenjin's $36.74 Apple spend cannot establish A17 installs or delivery.
 
+### Tenjin spend check
+
+Nov 24–Dec 24, exported about 7 pm Pacific. Matched all five channel
+totals to 26 rows including six with zero cost. The $392.54 is historic
+spend already reflected in platform reports. The import lags native
+dashboards. Network installs displayed zero and tracked installs were
+blank. Neither establishes zero Apple downloads.
+
+| Channel | USD | Network clicks or taps | Readout |
+| --- | ---: | ---: | --- |
+| Apple Ads | 36.74 | 29 | A17 Canada $2.35 for 3 taps on 56 impressions. A16 $8.24 for 7. Keep separate. |
+| Google Ads | 94.54 | 979 | G4 paused after this reporting window began. G6 still leads on click cost among active tests. |
+| Meta | 24.76 | 75 | Price $9.65/42 vs Gameplay $15.11/33. Price has half the click cost. Keep both through review. |
+| Reddit | 80.55 | 147 | Preserve both generic ad group rows. Use native totals above for thresholds. |
+| TikTok | 155.95 | 1,944 | T5 $10.27/68 here versus $13.47 in Ads Manager. Never combine snapshots. |
+
+US iPhone app referrals Dec 22–23 UTC. Only 3 of 1,425 product page
+views and none of 210 sheet views were below iOS 18. All visible
+detailed TikTok and YouTube product rows met the OS minimum. This
+rules out an old OS as the main explanation among recorded arrivals.
+It says nothing about clicks that never reached Apple. Summing Apple's
+row-level Unique Counts gives 1,166 and 202 respectively. Those sums
+can repeat people across rows. Repeated views alone look unlikely to
+explain the gap between two product and nine sheet first downloads.
+Keep the [surface comparison](StoreConversion.md#us-referral-baseline-before-the-split)
+observational.
+
 ### Native store destinations
 
 For new, resumed and replacement ads, use the native iOS store sheet whenever
