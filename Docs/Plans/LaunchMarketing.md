@@ -13,6 +13,40 @@ chapters are free. Full Game is a single purchase (US$4.99 in the U.S.).
 Verify local pricing and availability before quoting them. The U.S.
 lookup showed 1.2.1 on December 22. That lookup cannot verify purchases.
 
+## Marketing handoff
+
+Dec 25, 2026 evening Pacific. Last checked, not live. Verify delivery,
+eligibility and approval before changes. Optimize cost per first download.
+iOS only. Prefer native store sheets and automated baselines. No public
+tracking prompt. Keep missing data unknown and platform counts separate.
+
+- Store: 1.2.3 live. 1.2.4 and nine pages waiting. Submit the six staged
+  pages when a slot opens. Preserve the running trailer comparison.
+- Apple Ads: check A17 Canada spend and A21 Mexico queries. No bid raises planned.
+- TikTok: T6 $15.22/$25, 26 clicks, zero SKAN so far. Ends Dec 26 08:25 PT. Allow for lag.
+- Google: check G8 import eligibility Dec 26 afternoon. Four trailer arms Dec 26–27.
+- Compare Meta M1/M6 and Reddit R16/R28 after Apple reporting catches up.
+- Outreach: email first. Check private send and code records before any pitch.
+
+## Working from evidence
+
+Replace the handoff above when decisions change. Keep detailed numbers in
+their owning plan. Start a fresh chat for a new workstream if useful.
+Run `python3 Scripts/marketing.py T6` for matching paragraphs or add
+`--report 2026-12-25` with a tag like `reddit` for cached US arrivals.
+Use the printed file and line for more detail. Check export freshness,
+market and attribution window before drawing conclusions.
+
+In Safari, reuse the selected app and tab. Group related reads in one
+call. Filter the accessibility text locally to relevant rows with headers,
+dates and units. Keep full results local and report only changes on
+rechecks. Wait for meaningful state changes. Inspect each distinct layout
+visually, including surrounding UI for cropping. Reuse verified previews
+for identical layouts. Never skip checking the destination, device, budget
+or final saved state to save context.
+
+## Work by topic
+
 | Work | Where to start |
 | --- | --- |
 | Release, support, purchase and restore | [App Store launch checks](AppStoreLaunch.md#5-complete-the-app-store-launch) |
@@ -81,10 +115,7 @@ archive folder. Confirm the current listing before reusing older screenshots.
 
 ### Discovery decisions and release gates
 
-Dec 25 evening Pacific. 1.2.3 (22) ready for sale. Nine approved custom
-pages, nine waiting alongside 1.2.4 (24). Six caption pages are staged.
-At the next requested review, [resubmit the six](StoreConversion.md)
-if a slot has opened. No scheduled changes.
+See [store conversion](StoreConversion.md) for the page queue. No scheduled changes.
 
 - **Search now.** Published only `turn based` on the approved en-US
   [Shared hand page](https://apps.apple.com/us/app/trinket/id6811284921?ppid=58515726-afbe-4226-a8c6-d54d8d88fd23).
