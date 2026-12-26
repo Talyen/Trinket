@@ -61,7 +61,7 @@ def main():
         text = (PLANS / "LaunchMarketing.md").read_text(encoding="utf-8")
         print(text.split("## Marketing handoff\n", 1)[1].split("\n## ", 1)[0].strip())
         print("History: marketing.py T6 | Cached US: marketing.py reddit --report 2026-12-25")
-        print("Live: node Scripts/marketing-live.mjs store | downloads | status (ad access)")
+        print("Live: node Scripts/marketing-live.mjs all YYYY-MM-DD [end] (Tenjin) | store | downloads | status")
         return
     if not args.term or not args.term.strip() or args.offset < 0:
         parser.error("Supply a search term and a nonnegative offset.")

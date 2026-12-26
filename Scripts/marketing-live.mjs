@@ -181,21 +181,100 @@ async function campaigns(name, start, end) {
       [label ?? '?', (spend ?? '?') + ' ' + (currency ?? '?'), impressions ?? '?', clicks ?? '?'].join(' | '))]
 }
 
+const tenjinFile = config + 'tenjin-token'
+const hasTenjin = () => Boolean(process.env.TRINKET_TENJIN_TOKEN || existsSync(tenjinFile))
+const channels = { apple: 'Apple Ads', google: 'Google Ads', meta: 'Meta', reddit: 'Reddit', tiktok: 'TikTok' }
+const dimensions = new Map([
+  ['channel', 'channel,app'], ['campaign', 'campaign'], ['country', 'channel,app,country'],
+  ['creative', 'creative'], ['skan-apple', 'channel,app'], ['skan-network', 'channel,app'],
+])
+
+async function tenjin(start, end, group, daily, network) {
+  const token = process.env.TRINKET_TENJIN_TOKEN || readFileSync(tenjinFile, 'utf8').trim()
+  const skan = group.startsWith('skan-')
+  const report = skan ? (group === 'skan-apple' ? 'skan_apple' : 'skan_ad_network') : 'spend'
+  const metrics = skan ? 'first_download_count,redownload_count,conversion_value_count'
+    : 'spend,impressions,clicks,installs,tracked_installs'
+  const granularity = daily ? 'daily' : 'totals-daily'
+  const rows = []
+  let count
+  for (let page = 1; ; page++) {
+    const url = 'https://api.tenjin.com/v2/reports/' + report + params({
+      start_date: start, end_date: end, group_by: dimensions.get(group), granularity, metrics, page, per_page: 1000,
+    })
+    const { data, meta } = await request(url, { Authorization: 'Bearer ' + token })
+    check(meta.start_date === start && meta.end_date === end && meta.granularity === granularity,
+      'Unexpected Tenjin reporting window')
+    count ??= meta.count
+    rows.push(...data.map(r => r.attributes))
+    check(Number.isSafeInteger(count) && count === meta.count && rows.length <= count &&
+      (rows.length === count || data.length > 0), 'Incomplete Tenjin report')
+    if (rows.length === count) break
+  }
+  const selected = rows.filter(r => String(r.store_id) === app && r.platform === 'ios' &&
+    r.ad_network_name !== 'Organic' && (!network || r.ad_network_name === network))
+  check(!rows.length || rows.some(r => r.store_id && r.platform), 'Missing Tenjin app identifiers')
+  const title = ['Tenjin', start, end, 'UTC', group, daily ? 'daily' : 'total'].join(' ')
+  const columns = skan ? 'first | redownload | CV count (postbacks, do not add sources)'
+    : 'USD | impressions | clicks/taps | network installs | Tenjin installs'
+  const notices = []
+  if (group === 'channel' && !network) {
+    const absent = Object.values(channels).filter(name => !selected.some(r => r.ad_network_name === name))
+    if (absent.length) notices.push('No rows: ' + absent.join(', '))
+  }
+  if (!selected.length) notices.push('No paid rows, installs unknown')
+  if (group === 'creative') notices.push('Partial creative coverage')
+  if (group === 'channel' && !network && !daily && selected.length && selected.every(r => Number.isFinite(r.spend))) {
+    notices.push('reported USD ' + selected.reduce((sum, r) => sum + r.spend, 0).toFixed(2))
+  }
+  selected.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || (b.spend ?? -1) - (a.spend ?? -1))
+  return [[title, columns, ...notices].join(' | '), ...selected.map(r => {
+    const label = [r.date, r.ad_network_name, r.country, r.name].filter(Boolean).join(' / ')
+      .replaceAll('|', '/').slice(0, 240)
+    const values = skan ? [r.first_download_count, r.redownload_count, r.conversion_value_count]
+      : [r.spend == null ? null : Number(r.spend).toFixed(2), r.impressions, r.clicks, r.installs, r.tracked_installs]
+    return [label, ...values.map(n => n ?? '?')].join(' | ')
+  })]
+}
+
 function validDate(date) {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
     new Date(date).toISOString().startsWith(date)
 }
 
+function printPage(lines, match, offset) {
+  const matches = lines.filter(line => line.toLowerCase().includes((match ?? '').toLowerCase()))
+  for (const line of matches.slice(offset, offset + 5)) console.log(line.replace(/[\x00-\x1f]/g, ' ').slice(0, 400))
+  if (matches.length <= offset) console.log('No matching rows on this page')
+  if (matches.length > offset + 5) console.log(matches.length, 'matches, next --offset', offset + 5)
+}
+
 async function main() {
   const { positionals: [source, start, end = start, extra], values } = parseArgs({
-    args: process.argv.slice(2), allowPositionals: true, options: { match: { type: 'string' }, offset: { type: 'string', default: '0' } },
+    args: process.argv.slice(2), allowPositionals: true, options: {
+      group: { type: 'string' }, daily: { type: 'boolean' }, direct: { type: 'boolean' },
+      match: { type: 'string' }, offset: { type: 'string', default: '0' } },
   })
-  const usage = 'Use status | store | downloads | ' + networks.join('/') + '/all YYYY-MM-DD [YYYY-MM-DD] [--match text] [--offset N]'
+  const usage = 'Use status | store | downloads | tenjin/' + networks.join('/') + '/all YYYY-MM-DD [YYYY-MM-DD] [--match text] [--offset N] [--group ' +
+    [...dimensions.keys()].join('/') + '] [--daily] [--direct]'
   const offset = Number(values.offset)
   check(Number.isSafeInteger(offset) && offset >= 0 && !extra, usage)
-  const ads = networks.includes(source) || source === 'all'
+  const ads = networks.includes(source) || source === 'all' || source === 'tenjin'
+  const consolidated = source === 'tenjin' || (ads && !values.direct && hasTenjin())
+  const group = values.group ?? (networks.includes(source) ? 'campaign' : 'channel')
+  check(dimensions.has(group) && (!values.direct || (ads && source !== 'tenjin')) &&
+    (consolidated || (!values.daily && !values.group)), usage)
   check(ads ? validDate(start) && validDate(end) && start <= end :
     ['store', 'downloads', 'status'].includes(source) && !start, usage)
+  if (source === 'status') console.log('Tenjin', hasTenjin() ? 'configured (unverified), default for all five' : 'needs token')
+  if (consolidated) {
+    check(hasTenjin(), 'Missing Tenjin token')
+    const rows = await tenjin(start, end, group, values.daily, channels[source])
+    console.log(rows.shift())
+    if (rows.length) printPage(rows, values.match, offset)
+    return
+  }
+  if (source === 'status') console.log('Optional direct connections:')
   for (const name of ['all', 'status'].includes(source) ? networks : [source]) {
     try {
       if (source === 'status') {
@@ -205,10 +284,7 @@ async function main() {
       }
       const lines = ads ? await campaigns(name, start, end) : source === 'store' ? await store(values.match) : await downloads()
       if (ads || source === 'downloads') console.log(name, lines.shift())
-      const matches = lines.filter(line => line.toLowerCase().includes((values.match ?? '').toLowerCase()))
-      for (const line of matches.slice(offset, offset + 5)) console.log(line.replace(/[\x00-\x1f]/g, ' ').slice(0, 400))
-      if (matches.length <= offset) console.log('No matching rows on this page')
-      if (matches.length > offset + 5) console.log(matches.length, 'matches, next --offset', offset + 5)
+      printPage(lines, values.match, offset)
     } catch (error) {
       console.log(name, error instanceof ReportError ? error.message : 'Check local configuration, network or response schema')
       if (source !== 'status') process.exitCode = 1
@@ -217,6 +293,6 @@ async function main() {
 }
 
 main().catch(error => {
-  console.error(error instanceof ReportError ? error.message : 'Invalid options')
+  console.error(error instanceof ReportError ? error.message : 'Check options, local credentials, network or report schema')
   process.exitCode = 1
 })

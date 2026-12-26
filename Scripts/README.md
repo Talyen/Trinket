@@ -43,10 +43,25 @@ with one of these arguments.
 | `store` | Two recent iOS versions and counts by latest custom page review state. Add `--match waiting` for names. Approval alone does not establish visibility. |
 | `downloads` | Latest processing batch of [App Downloads Standard](https://developer.apple.com/documentation/appstoreconnectapi/downloading-analytics-reports). Activity dates can overlap older batches. Never sum batches. |
 | `status` | Check ad settings locally without sending requests. |
-| `reddit 2026-12-22 2026-12-24` | Campaign delivery for inclusive dates. Use any network below or `all`. Omit the second date for one day. |
+| `all 2026-12-21 2026-12-25` | Tenjin paid channels for inclusive UTC dates. Omit the end for one day. |
+| `reddit 2026-12-25 --match R28` | Filter campaign delivery within one network. |
+| `tenjin 2026-12-25 --group country --daily` | Group by channel, country, campaign or creative. Creative data can be incomplete. |
+| `tenjin 2026-12-25 --group skan-apple` | Apple postbacks. Query `skan-network` separately. Never sum the two sources. |
 
 Store reads use the local TestFlight key and existing ongoing analytics request.
-Ad reads require separate OAuth access. Use an already authorized read token
+
+[Tenjin reporting](https://api-docs.tenjin.com/reporting-metrics-api) is the
+default for all five networks when `~/.config/trinket/tenjin-token` (mode 600)
+or `TRINKET_TENJIN_TOKEN` is available. Tokens inherit the user's role. Use
+only reporting GETs. Reports select Trinket iOS, omit Organic, and preserve
+missing values as `?`. Use `--match` and `--offset` after fetching all API
+pages. Check [Health](https://dashboard.tenjin.com/dashboard/health) for
+unlinked spend. Imports lag. Confirm current delivery and changes at source.
+Keep network installs, Tenjin installs, SKAN and Apple downloads separate.
+A reported zero can reflect unavailable measurement.
+
+Optional direct ad reads (`--direct` or no Tenjin configured) require
+separate OAuth access. Use an already authorized read token
 in `TRINKET_<NETWORK>_TOKEN` and the numeric account ID in
 `TRINKET_<NETWORK>_ACCOUNT` (uppercase network, no separators or prefixes).
 Alternatively use a private `~/.config/trinket/marketing.json` (mode 600),
@@ -60,7 +75,7 @@ Keep credentials out of chat, command arguments, logs and Git.
 - [reddit](https://ads-api.reddit.com/docs/v3/) needs ads reporting access. Campaign rows use IDs and UTC dates.
 - [tiktok](https://business-api.tiktok.com/portal/docs/) uses an authorized Business API advertiser token for auction reporting.
 
-Ad summaries show spend and traffic, not attributed installs. Other networks
+Direct summaries show spend and traffic only. Other networks
 use account dates. Check reporting lag. A missing result is unknown. Use
 `--match text` or `--offset 5` within the first API page. If marked partial,
 use a full export for coverage. For remaining dashboard checks, filter within

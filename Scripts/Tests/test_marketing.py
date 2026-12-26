@@ -14,6 +14,31 @@ from AdReview import gallery, performance
 
 
 class MarketingTests(unittest.TestCase):
+    def test_tenjin_filters_app_and_network_across_pages_and_preserves_unknowns(self):
+        stub = """
+        globalThis.fetch = async (url, options) => {
+          const {origin, pathname, searchParams: q} = new URL(url)
+          if (origin !== 'https://api.tenjin.com' || pathname !== '/v2/reports/spend' ||
+              options.method !== 'GET' || options.headers.Authorization !== 'Bearer synthetic' ||
+              q.get('group_by') !== 'campaign') throw Error('unexpected request')
+          const row = {platform:'ios', store_id:'6811284921', ad_network_name:'Reddit',
+            name:'R28', spend:0.56, impressions:200, clicks:2, installs:0, tracked_installs:null}
+          const records = q.get('page') === '1'
+            ? [{...row, store_id:'other'}, {...row, ad_network_name:'Meta'}] : [row]
+          return {ok:true, json:async () => ({
+            meta:{count:3, start_date:'2026-12-25', end_date:'2026-12-25', granularity:'totals-daily'},
+            data:records.map(attributes => ({attributes}))
+          })}
+        }
+        process.argv = ['node','report','reddit','2026-12-25']
+        await import('./Scripts/marketing-live.mjs')
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_captured(['node', '--input-type=module', '-e', stub], cwd=ROOT, expected=0,
+                                  env=dict(PATH=os.environ['PATH'], HOME=tmp, TRINKET_TENJIN_TOKEN='synthetic'))
+        self.assertEqual(result.stdout.splitlines()[1:], ['Reddit / R28 | 0.56 | 200 | 2 | 0 | ?'])
+        self.assertNotIn('synthetic', result.stdout + result.stderr)
+
     def test_campaign_reports_isolate_tokens_units_and_missing_metrics(self):
         stub = """
         const responses = {
