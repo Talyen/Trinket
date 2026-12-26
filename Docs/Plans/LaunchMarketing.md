@@ -64,6 +64,15 @@ archive folder. Confirm the current listing before reusing older screenshots.
 
 ## Launch day and the first month
 
+### Website acquisition, Dec 25
+
+Home and press request a [Safari Smart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners)
+on eligible devices. Verify display separately on iPhone. The three store
+buttons share [campaign link](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links)
+`trinket-site` to pool low traffic. Apple requires at least five first
+downloads for reporting. Do not assign banner opens to this button tag
+or interpret an absent row as zero.
+
 ### Discovery follow-up, Dec 25
 
 Mobile Game Report confirmed the free editorial submission in queue,

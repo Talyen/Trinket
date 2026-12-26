@@ -60,6 +60,30 @@ and disjoint native Reddit CSV filenames in the export folder. Include
 date ranges and zones in DATES. Keep retired previews. Check filters,
 originals and zoom. The snapshot is private and static.
 
+### Dec 25, 5:18 pm Pacific
+
+- Reddit accepted R28 Germany (Processing, score 93%). Dec 25 5:30 pm
+  to Dec 28 1:30 pm Pacific. iOS only, lowest cost clicks, $20.83 lifetime
+  plus up to 20% ($25 maximum). R16's German three-chapter offer, same
+  Ranger and Fox Card and icon in Compact and Conversation. Both AI labels
+  enabled. All three previews readable. Download opens the Apple link
+  tagged trinket-r28-de. Auto targeting with StrategyGames, StrategyRpg
+  and JRPG suggestions. Auto placements reverted to Feed when switching
+  panels. Explicitly selected Feed and Conversations and verified both
+  on review. Compare with R16 manual Feed during overlapping delivery.
+  Timing and two delivery changes preclude isolating a single cause.
+- Dec 25 through 5:11 pm. R16 $3.05 / 11 clicks ($0.28 vs $0.49–0.51
+  UK, AU and CA manual Feed). MX $0.64 / 5 and BR $0.33 / 3. Too early
+  to scale. R6 cumulative $20.61 / 39. Recheck Apple first downloads per
+  dollar by Dec 28. Missing campaign tags remain unknown.
+- Clear selected ad groups as well as campaigns before exporting Ads.
+  R27 alone returned $0.33. Unfiltered export matched $65.90, 10,673
+  impressions and 154 clicks for Dec 25 partial.
+- Rechecked six withdrawn caption pages (Fox, Rogue, Combat with Offer
+  and Tactics). All Ready for Review, 120 positions verified including
+  36 caption checksums. Reviewed 12 phone and tablet compositions.
+  Single lines, clear faces. Requeue when an Apple review slot opens.
+
 ### Dec 25, 5 pm Pacific
 
 - TikTok T6 Active, $7.16 / 810 impressions / 10 destination clicks.
