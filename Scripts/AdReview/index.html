@@ -35,6 +35,8 @@ dialog video,dialog .stage>img{max-height:69vh}.stage strong{padding:14px}
 #results details{overflow:auto}#results table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 #results td,#results th{padding:8px;text-align:right;border-bottom:1px solid #8884;white-space:nowrap}
 #results :is(td,th):first-child{text-align:left;white-space:normal;min-width:9rem}
+#results details:first-of-type :is(td,th):first-child{position:sticky;left:0;background:#101517;z-index:1}
+#results details:first-of-type td:nth-child(2){color:#efc884}
 #results details:first-of-type td:last-child{text-align:left;white-space:normal;min-width:18em}
 #results summary{cursor:pointer;padding:6px 0}
 </style>
@@ -262,24 +264,20 @@ function results(){
     panel.append(wrap);
   }
   const redditVisible=['All','Reddit'].includes(platform);
-  const decisions=[
-    ['TikTok','T6 · US','100','Continue','$7.16 / 810 impressions / 10 clicks · check after Dec 26, 08:25 PT'],
-    ['Meta','M1 vs M6 · US','—','Continue','Free-first vs price-first · verify installs by Dec 28'],
-    ['Meta','M5 · DE','—','Continue','German feed offer · verify delivery and installs'],
-    ['Google','V2 / V3 · US','—','Continue','Dec 26–27 · hold a pair if delivery is unmatched'],
-    ['Google','G8 · US','—','Paused','Confirm iOS first_open before bidding'],
-    ['Google','G2 / G6 · US','86.1','Hold funding','Compare store outcomes after reporting lag'],
-    ['Apple','Search Tab · US','—','Review','One install at $19.46 · reassess after $3–5 more at lower bid'],
-    ['Apple','A16 · US','—','Review','Evaluate incremental taps after exact negatives and $0.50 bids'],
-    ['Apple','A17 · CA','—','Review','$7.71 / 9 taps · no reported installs'],
-    ['Reddit','R6 · US','93 account','Review','$20.61 / 39 clicks · check store arrivals before replacing'],
-    ['Reddit','R5 · US','93 account','Paused','Keep off · compare localized replacements'],
-    ['Reddit','R4 A · US','—','Continue','Control · $13.02 / 33 clicks / 32 views / 6 first downloads / 1 purchase'],
-    ['Reddit','R26 / R27 · MX / BR','93','Continue','MX $0.64 / 5 clicks · BR $0.33 / 3 · check Apple by Dec 28'],
-    ['Reddit','R28 · DE','93','Processing','Auto audience and both placements vs R16 manual Feed · compare first downloads']
-  ].filter(row=>platform==='All'||row[0]===platform);
-  table('Dec 25 decisions · manual snapshot',decisions,['Platform','Experiment','Score / 100','Decision','Evidence or next check'],true);
-  if(redditVisible)panel.append(el('p','R4 A through Dec 24 · estimated '+money(13.02/6)+' per first download. Reddit Pacific and Apple UTC cutoffs differ. Use as a directional control.'));
+  const decisions=(report.decisions||[]).filter(r=>platform==='All'||r.platform===platform);
+  if(decisions.length){
+    const cost=(spend,count)=>spend!=null&&count>0 ? money(spend/count) : '—';
+    const rows=decisions.map(r=>[
+      r.platform+' · '+r.experiment,r.action,r.spend==null?'—':money(r.spend),
+      r.first??'—',cost(r.spend,r.first),r.purchases??'—',r.views??'—',
+      r.impressions??'—',r.clicks??'—',cost(r.spend,r.clicks),r.score||'—',
+      r.period,r.source||'Unattributed',r.reason
+    ]);
+    panel.append(el('p','First downloads are separate from network installs. A dash means unknown or unavailable. Zero means the source explicitly reported zero. Rows can overlap and must not be added.'));
+    table('Campaign decisions',rows,
+      ['Experiment','Action','Spend','First','Cost / first','IAP','Views','Impr.','Clicks or taps','CPC','Score','Window','Evidence','Next check'],true);
+    panel.append(el('p','Review at $20–50, or above $10 for clear underperformance. Aim below $2 per first download. Check reporting lag and sample size before scaling.'));
+  }
   if(report.search?.rows.length && ['All','Apple'].includes(platform)){
     const coverage=Object.entries(report.search.days).map(([key,days])=>({14:'Discovery',3:'Downloads',12:'Purchases'}[key]+' '+days[0]+' to '+days.at(-1)));
     panel.append(el('p','Apple search combines paid and organic. iPhone and iPad · UTC. '+coverage.join(' · ')+'. Missing counts are unknown. Downloads can happen without a page visit.'));
@@ -318,10 +316,10 @@ function results(){
       ['Campaign tag','Page views','First downloads','In-app purchases'],true);
     panel.append(el('p','Apple credits these outcomes to links. Views can repeat. Missing tags and counts are unknown. Daily US detail below overlaps this report. Do not add them.'));
   }
-  const columns=['Source','Spend','Impr.','Clicks','CTR','CPC','Reported installs','CPI','Tenjin installs'];
+  const columns=['Source','Spend','Impr.','Clicks','CTR','CPC','Reported installs','Network CPI','Tenjin installs'];
   for(const level of ['channel','campaign']){
     const rows=report.network.filter(r=>r.level===level && (platform==='All'||r.network.replace(/ Ads$/,'')===platform.replace(/ Ads$/,'')));
-    table(level==='channel'?'Channel totals':'Campaigns and ad groups',rows.sort((a,b)=>b.USD-a.USD).map(r=>metrics([
+    table(level==='channel'?'Tenjin export · channel totals':'Tenjin export · campaigns and ad groups',rows.sort((a,b)=>b.USD-a.USD).map(r=>metrics([
       r.network+(r.campaign?' · '+r.campaign:''),r.USD,r.impressions,r['network clicks'],r['network installs'],r['Tenjin installs']])),columns,level==='channel');
   }
   if(redditVisible)table('Reddit native export',report.ads.map(a=>metrics(a).slice(0,6)),columns.slice(0,6));

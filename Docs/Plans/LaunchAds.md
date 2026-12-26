@@ -60,6 +60,39 @@ and disjoint native Reddit CSV filenames in the export folder. Include
 date ranges and zones in DATES. Keep retired previews. Check filters,
 originals and zoom. The snapshot is private and static.
 
+Optional private `decisions.csv` columns in the same folder are
+`platform,experiment,action,spend,impressions,clicks,views,first,purchases,score,period,source,reason`.
+Use one row per platform and experiment. Leave unknown counts empty.
+Keep distinct time zones and source labels. Never sum overlapping rows.
+
+### Dec 25, 6:55 pm Pacific
+
+- Apple Ads December to 6:25 pm, 7,800 impressions, 50 taps, $65.06,
+  one new download and zero redownloads. Paused US Search Tab ($19.46,
+  11 taps, one new) and A16 US Broad ($12.75, 11 taps, zero). Recheck
+  A17 Canada ($8.69, 10 taps, zero) above $10 with reporting lag.
+  Four automated campaigns still had zero impressions. No bid increases.
+- Verified A21 Mexico Search Results and group running. Search Match on,
+  all eligible users, no copied keywords or custom ads. $0.60 max CPT,
+  $3 daily average through Dec 31 00:00 Pacific. Check Spanish queries
+  before adding exact terms. [Fixed end budget](https://ads.apple.com/app-store/help/bids-and-budget/0016-manage-budgets).
+- TikTok T6 interim $12.28, 1,478 impressions, 17 destination clicks.
+  Three Chapters $12.11/16 vs Choices $0.17/1. Asset rows refresh
+  separately. Short and Treant drew 13 clicks combined. Zero SKAN
+  conversions reported so far. Wait for delayed results after Dec 26
+  08:25 Pacific. If installs justify a repeat, use Short in both arms
+  with equal spend and the same audience. Test “Play three chapters
+  free” against “One hand. Which hero gets the next move?” Avoid
+  inferring a copy winner from automatic allocation.
+- Linked Reddit R21, R24, R26 and R27 to Trinket in Tenjin. Seven-day
+  unlinked queue empty after confirmation. Re-export before comparing
+  spend. This fixes cost mapping only. Support reply still pending.
+- G8 stays paused pending the [Google import check](InstallCampaigns.md#google)
+  after Dec 26 afternoon. Four Google trailer arms scheduled Dec 26–27.
+  Compare Apple views and first downloads by tag after reporting catches
+  up. Keep Meta M1/M6 and Reddit R16/R28 comparisons at current budgets.
+  1.2.3 still waiting for review. No public partner SDK changes.
+
 ### Dec 25, 5:18 pm Pacific
 
 - Reddit accepted R28 Germany (Processing, score 93%). Dec 25 5:30 pm

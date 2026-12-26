@@ -93,6 +93,29 @@ def search_sources(root):
                       for (day, country), values in sorted(counts.items(), reverse=True)])
 
 
+def decisions(root):
+    """Optional private, manually reconciled reporting windows. Blank counts stay unknown."""
+    path = root / 'decisions.csv'
+    if not path.exists():
+        return []
+    result = []
+    seen = set()
+    for row in rows(path):
+        key = row['platform'], row['experiment']
+        if key in seen or not all(x.strip() for x in (*key, row['period'], row['action'], row['reason'])):
+            raise ValueError(f'Incomplete or duplicate decision: {key}')
+        seen.add(key)
+        for field in ('spend', 'impressions', 'clicks', 'views', 'first', 'purchases'):
+            value = row[field].strip()
+            row[field] = None if not value else float(value) if field == 'spend' else int(value)
+            if row[field] is not None and row[field] < 0:
+                raise ValueError(f'Invalid {field} for {key}')
+        if row['first'] is not None and not row['source'].strip():
+            raise ValueError(f'Missing first download evidence: {key}')
+        result.append(row)
+    return result
+
+
 def snapshot(root, reddit, period):
     network = list(rows(root / 'reconciled.csv'))
     imported = {r['campaign'].strip() for r in network
@@ -116,7 +139,7 @@ def snapshot(root, reddit, period):
         if r['campaign'] and r['views'].isdigit():
             views[r['campaign'], r['surface']] += int(r['views'])
     return dict(period=period, search=search_sources(root), apple=apple_campaigns(root),
-                network=network,
+                network=network, decisions=decisions(root),
                 missingGroups=[[group, float(cost)] for group, cost in
                                sorted(unmatched.items(), key=lambda pair: -pair[1]) if cost > 0],
                 ads=[[k, float(v), i, c] for k, (v, i, c) in sorted(ads.items())],
