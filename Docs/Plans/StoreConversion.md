@@ -11,8 +11,10 @@ expires: 2027-01-20
 **December 25, 8:08 pm Pacific.** Apple marked 1.2.3 build 22 Ready
 for Sale. Requeued the six caption pages and verified Waiting for Review.
 The nine original pages retained their place. Both slots are occupied.
-Prepare 1.2.4 in parallel. Submit once verified and a slot opens, with
-automatic release authorized. Keep S1 and V1 on hold until approved
+
+**8:50 pm Pacific.** Apple blocked submission of 1.2.4 because both review
+slots were occupied. The app-only draft is Ready for Review. Submit when
+a slot opens. Keep S1 and V1 on hold until approved
 and checked against [creative review](LaunchAds.md#creative-review).
 Preserve the four scheduled Dec 26–27 trailer arms.
 
@@ -20,11 +22,9 @@ Preserve the four scheduled Dec 26–27 trailer arms.
 
 Dec 25 readback. Versions 1.2.1 and 1.2.3 had nine localized listings,
 but only en-US supplied screenshots (10 per device). Both used Fantasy
-Card Battles and the older 86-character US field. Update the 1.2.4 draft using
-[reviewed metadata](../../Localization/Generated/AppStore/) and native
-localized screenshots by default. Keep existing trailers. Check subtitle
-on app info and keywords on the version separately. Verify all nine
-locales from Apple after saving. Preserve custom page tests independently.
+Card Battles and the older 86-character US field. Compare discovery by locale after release
+against the same weekdays, separating search, browse and paid traffic.
+Keep custom page tests independent.
 
 **1.2.4 draft verified, Dec 25.** `~/.local/share/trinket/StoreGallery/1.2.4/`
 contains the review index, JSON checksums, nine subtitle and keyword pairs,
@@ -32,9 +32,11 @@ and 80 screenshot positions (70 distinct source positions, Spanish reused).
 Apple accepted the nine subtitles, keyword sets and localized notes.
 All 80 new positions processed with matching checksums and order.
 Twenty en-US screenshots and the Countess trailer match 1.2.3.
-Automatic release selected. Bind only the verified 1.2.4 build.
+[Build 24](https://appstoreconnect.apple.com/apps/6811284921/testflight/ios/53cc9df2-e541-4b17-a3a2-5db516ed5e56)
+is attached with automatic release selected. Local release checks and
+[Linux CI](https://github.com/Talyen/Trinket/actions/runs/51896836829)
+passed at `4c033f8aa`. Rechecked all 18 screenshot sets after attachment.
 Rebuild from source if gameplay, screenshots or reviewed text change.
-Do not withdraw 1.2.3 to apply these edits.
 
 - Rebuild the private review manifest with
   `python3 Scripts/AdReview/gallery.py "$HOME/.local/share/trinket/StoreGallery/Dec25"`.
