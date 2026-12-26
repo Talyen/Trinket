@@ -1,6 +1,11 @@
 import Foundation
 import TrinketCore
 
+#if os(Linux)
+// The generated catalog accessors only import Foundation, which lacks this type on Linux.
+public typealias LocalizedStringResource = TrinketCore.LocalizedStringResource
+#endif
+
 /// Resources remain unresolved until the player-facing surface supplies its locale.
 enum BattleCopy {
     static func list(_ resources: [LocalizedStringResource]) -> LocalizedStringResource {

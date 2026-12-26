@@ -22,7 +22,7 @@ public struct LocalizedStringResource: Sendable, Hashable, ExpressibleByStringLi
         }
 
         public mutating func appendInterpolation(_ value: Int) {
-            output += String(value)
+            output += value.formatted(.number.locale(Locale(identifier: "en")))
         }
 
         public mutating func appendInterpolation(_ value: String) {
@@ -82,7 +82,7 @@ public extension String {
             }
 
             public mutating func appendInterpolation(_ value: Int) {
-                output += String(value)
+                output += value.formatted(.number.locale(Locale(identifier: "en")))
             }
 
             public mutating func appendInterpolation(_ value: String) {
