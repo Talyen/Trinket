@@ -216,7 +216,14 @@ reported one separate network install. Neither establishes paid player
 attribution in Tenjin. Apple requires no outbound callback. Google,
 TikTok, Meta and Reddit postbacks confirmed off.
 
-Apple still listed 1.2.1 for distribution and 1.2.3 waiting for review.
+Update Dec 25, 8:17 pm Pacific. Apple web storefronts in all 12 sampled
+territories listed 1.2.3 with release time Dec 26 04:07 UTC. Lookup still
+returned 1.2.1 at the first check. US 4 ratings, Brazil 1. T6 active at
+$15.22, 1,868 impressions, 26 destination clicks and zero SKAN conversions
+reported across both ads. The totals include pre-release traffic. Tenjin
+had no Dec 26 UTC rows yet. Check after reporting lag. No player callbacks.
+
+Before release,
 Tenjin showed Verified, SKAN Features disabled/off and no SKAN rows.
 Support was waiting for a teammate. Once 1.2.3 is public, check overlap
 with a signed install campaign, then compare network and Apple SKAN

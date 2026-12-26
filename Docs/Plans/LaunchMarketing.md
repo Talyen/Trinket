@@ -230,8 +230,10 @@ from the randomized default-page test below.
   submission `3b5c3d7e-6681-4832-b38c-737d2a0b9ec7` entered review November
   23. The test started November 24 and was Collecting Data on November 26.
   [App preview vs screenshots](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/096be046-6cae-414b-9c6a-4e14eb1b65a8)
-- [ ] **Agents · read the randomized storefront test.** Record eligible
-  unique impressions, conversions, estimated lift and confidence. Apple
+- [x] **Dec 25, 8:17 pm Pacific.** Still running after 1.2.3. Original
+  trailer 808 unique impressions at 1.13% conversion, screenshots 802 at
+  2.20%. Apple reports +93.79% improvement but only 3.1% confidence.
+  Keep collecting. Do not derive exact downloads from modeled percentages. Apple
   includes pre-orders in its conversion metric. Log the December 1 switch to build 15, the later update to
   build 19 and the change from pre-orders to live downloads. Compare the
   periods separately where data permits. Keep the underlying assets stable.

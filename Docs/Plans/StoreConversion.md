@@ -26,11 +26,13 @@ localized screenshots by default. Keep existing trailers. Check subtitle
 on app info and keywords on the version separately. Verify all nine
 locales from Apple after saving. Preserve custom page tests independently.
 
-**1.2.4 local staging, Dec 25.** `~/.local/share/trinket/StoreGallery/1.2.4/`
+**1.2.4 draft verified, Dec 25.** `~/.local/share/trinket/StoreGallery/1.2.4/`
 contains the review index, JSON checksums, nine subtitle and keyword pairs,
 and 80 screenshot positions (70 distinct source positions, Spanish reused).
-Draft created with automatic release. Reconfirm the candidate build and check Apple accepts
-each field before release. Keep the live English images and existing videos.
+Apple accepted the nine subtitles, keyword sets and localized notes.
+All 80 new positions processed with matching checksums and order.
+Twenty en-US screenshots and the Countess trailer match 1.2.3.
+Automatic release selected. Bind only the verified 1.2.4 build.
 Rebuild from source if gameplay, screenshots or reviewed text change.
 Do not withdraw 1.2.3 to apply these edits.
 
