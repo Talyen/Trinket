@@ -269,14 +269,16 @@ function results(){
     const cost=(spend,count)=>spend!=null&&count>0 ? money(spend/count) : '—';
     const rows=decisions.map(r=>[
       r.platform+' · '+r.experiment,r.action,r.spend==null?'—':money(r.spend),
-      r.first??'—',cost(r.spend,r.first),r.purchases??'—',r.views??'—',
+      r.first??'—',cost(r.spend,r.first),r.spend>0?Math.ceil(r.spend):'—',
+      r.spend>0&&r.clicks>0?(100*Math.ceil(r.spend)/r.clicks).toFixed(1)+'%':'—',
+      r.purchases??'—',r.views??'—',
       r.impressions??'—',r.clicks??'—',cost(r.spend,r.clicks),r.score||'—',
       r.period,r.source||'Unattributed',r.reason
     ]);
     panel.append(el('p','First downloads are separate from network installs. A dash means unknown or unavailable. Zero means the source explicitly reported zero. Rows can overlap and must not be added.'));
     table('Campaign decisions',rows,
-      ['Experiment','Action','Spend','First','Cost / first','IAP','Views','Impr.','Clicks or taps','CPC','Score','Window','Evidence','Next check'],true);
-    panel.append(el('p','Review at $20–50, or above $10 for clear underperformance. Aim below $2 per first download. Check reporting lag and sample size before scaling.'));
+      ['Experiment','Action','Spend','First','Cost / first','First needed at $1','Needed / clicks','IAP','Views','Impr.','Clicks or taps','CPC','Score','Window','Evidence','Next check'],true);
+    panel.append(el('p','Target $1 per first download. Required downloads use total spend so far, rounded up. Needed / clicks is a feasibility check only. Require matched first downloads and check paid unlocks before increasing spend.'));
   }
   if(report.search?.rows.length && ['All','Apple'].includes(platform)){
     const coverage=Object.entries(report.search.days).map(([key,days])=>({14:'Discovery',3:'Downloads',12:'Purchases'}[key]+' '+days[0]+' to '+days.at(-1)));

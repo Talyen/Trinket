@@ -14,6 +14,33 @@ from AdReview import gallery, performance
 
 
 class MarketingTests(unittest.TestCase):
+    def test_quarantine_invalid_and_reused_campaign_links(self):
+        base = 'https://apps.apple.com/us/app/trinket/id6811284921?pt=129447770&mt=8&ct='
+        link = base + 'tr-v2-short'
+        command = ['node', 'Scripts/marketing-live.mjs', 'links', link]
+        result = run_captured(command + [base + 'trinket-r26-mx'], cwd=ROOT, expected=0)
+        self.assertIn('tr-v2-short | default page', result.stdout)
+        for invalid in [link, base + 'tr-a&ct=tr-b', base.replace('129447770', '123') + 'tr-a',
+                        base.replace('apps.apple.com', 'example.com') + 'tr-a']:
+            run_captured(command + [invalid], cwd=ROOT, expected=1)
+
+    def test_build_coverage_excludes_preorders_revisions_and_usage_from_first_downloads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            header = ('Date\tApp Apple Identifier\tSource Type\tApp Version\tPre-Order\tDownload Type\tCounts\tEvent\n')
+            row = '2026-12-25\t6811284921\tApp referrer\t1.2.3\t\tFirst-time download\t8\tInstall\n'
+            (folder / '3-2026-12-25-0.tsv').write_text(header + row)
+            revised = row.replace('1.2.3', '1.2.1') + row.replace('\t\tFirst', '\tPre-order\tFirst')
+            (folder / '3-2026-12-26-0.tsv').write_text(header + revised)
+            (folder / '5-2026-12-26-0.tsv').write_text(header + row)
+            cmd = ['python3', '-B', 'Attribution/measurement.py', tmp]
+            result = run_captured(cmd, cwd=ROOT, expected=0)
+            self.assertIn('HOLD:', result.stdout)
+            self.assertIn('1.2.3 | ? | 8 | ?', result.stdout)
+            self.assertIn('App referrer | 8 | 8 | ? | ?', result.stdout)
+            (folder / '3-2026-12-27-0.tsv').write_text(header + row)
+            self.assertIn('Copy build observed', run_captured(cmd, cwd=ROOT, expected=0).stdout)
+
     def test_tenjin_filters_app_and_network_across_pages_and_preserves_unknowns(self):
         stub = """
         globalThis.fetch = async (url, options) => {

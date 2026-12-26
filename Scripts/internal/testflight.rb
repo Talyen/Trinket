@@ -361,6 +361,7 @@ module TrinketTestFlight
       signed_path = File.join(artifacts, 'signed-entitlements.plist')
       File.write(signed_path, entitlements)
       validate_export(info, plist(signed_path))
+      validate_attribution(info, plist(File.join(app, 'PrivacyInfo.xcprivacy')))
       File.write(File.join(artifacts, 'inspection.json'), JSON.pretty_generate({
         'ipa_sha256' => Digest::SHA256.file(artifact_path('ipa', 'Trinket.ipa')).hexdigest,
         'verified_at' => Time.now.utc.iso8601, 'identity' => info,
@@ -372,6 +373,17 @@ module TrinketTestFlight
         FileUtils.remove_entry_secure(unpacked)
       end
       puts "Verified exported identity, version, signature, Production entitlements, and cloud sync=#{@receipt['cloud_sync']}."
+    end
+
+    # Check the signed app rather than trusting a generated project or a pilot.
+    def validate_attribution(info, privacy)
+      unless info['NSAdvertisingAttributionReportEndpoint'] == 'https://tenjin-skan.com'
+        raise Failure, 'Check the exported Apple attribution report destination.'
+      end
+      if info.key?('NSUserTrackingUsageDescription') || privacy['NSPrivacyTracking'] != false ||
+         !Array(privacy['NSPrivacyTrackingDomains']).empty?
+        raise Failure, 'Export differs from the no-tracking configuration.'
+      end
     end
 
     def validate_export(info, entitlements)

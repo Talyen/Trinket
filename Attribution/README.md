@@ -1,4 +1,35 @@
-# Apple acquisition reporting for 1.2.3
+# Apple acquisition reporting
+
+## Before spending
+
+Run `python3 Attribution/measurement.py` from the checkout. Pass an export
+folder for offline Apple results only. Check which releases actually received
+downloads. [Installation](https://developer.apple.com/documentation/analytics-reports/app-installs)
+and session counts cover sharing users and can include repeat activity.
+Do not use these samples as the cost denominator. Only add versions to
+`COPY_VERSIONS` after checking the archived report destination.
+
+- For direct App Store tests run `node Scripts/marketing-live.mjs links 'URL1' 'URL2'`
+  on the original tagged destinations. Check the saved mobile path too.
+  Give each independent audience or page test one fresh token. Pool creatives
+  when volume is limited. [Apple](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links)
+  credits first downloads within 24 hours and applies reporting thresholds.
+  Compare Apple Metrics campaigns and custom pages separately. Require a
+  matched cost window, first downloads and a later purchase check before scaling.
+- Use Apple Ads New Downloads, separating tap and view. For Google trailer
+  tests use Apple tags and pages. For Google app ads separate observed SKAN
+  from redistributed values. Keep the Google schema aligned with StoreKit.
+  Its export switch also enables SDK writing if a compatible SDK is installed.
+- For TikTok and Meta require a signed app promotion path and an isolated
+  result before another expansion. Keep TikTok's direct schema stable.
+  [Reddit](https://business.reddithelp.com/articles/Knowledge/app-install-ads)
+  requires partner events for optimization. Tagged traffic tests can measure
+  downloads independently but do not train its install bidding.
+- Until receipt is proven, use Tenjin for spend and separate Apple and network
+  reports. Never infer a missed sale from hidden values. Do not enable the
+  [SDK schema upload](https://tenjin.com/docs/upload-conversion-value-schema/)
+  or callbacks in this configuration. The [SDK](https://github.com/tenjin/tenjin-ios-sdk)
+  needs a vendor identifier for event processing. Keep private pilots isolated.
 
 ## Default path without hosting
 
@@ -18,7 +49,7 @@ python3 Attribution/apple.py "$EXPORTS" --sales > "$EXPORTS/sales.csv"
 
 The export helper names daily segments `number-YYYY-MM-DD-part.tsv` by
 processing date, starting at part 0. Include every segment. First downloads
-use 3/4, purchases 12/13 and page views 14/15 (standard/detailed).
+use 3/4, installations and deletions 5/6, sessions 7/8, purchases 12/13 and page views 14/15 (standard/detailed).
 The latest revision for each event date replaces earlier revisions.
 Do not add the scopes. Repeated views, suppressed cells, daily noise
 and 24-hour campaign windows prevent a click-to-install reconciliation.

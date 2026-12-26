@@ -36,6 +36,44 @@ function storeHeaders() {
   return { Authorization: 'Bearer ' + data + '.' + signature.toString('base64url') }
 }
 
+// Verify URL-based tests against the actual public App Store destinations.
+// This checks the supplied links only. Recheck saved ads after platform rewriting.
+async function destinations(links) {
+  check(links.length, 'Provide the final App Store URL for each test arm')
+  const tags = new Set()
+  const parsed = links.map(link => {
+    const url = new URL(link)
+    const q = url.searchParams
+    check(url.origin === 'https://apps.apple.com' && !url.username && !url.password &&
+      /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6811284921\/?$/.test(url.pathname) && !url.hash,
+    'Expected a direct Trinket App Store link')
+    check([...q.keys()].every(k => ['pt', 'ct', 'mt', 'ppid'].includes(k) && q.getAll(k).length === 1) &&
+      q.get('pt') === '129447770' && q.get('mt') === '8', 'Check provider, media type and extra or repeated parameters')
+    const tag = q.get('ct')
+    check(/^(?:trinket|tr)-[a-z0-9-]{1,32}$/.test(tag ?? '') && !tags.has(tag),
+      'Use a distinct lowercase trinket- or tr- campaign token for each independent test')
+    tags.add(tag)
+    return [tag, q.get('ppid')]
+  })
+  let pages = []
+  if (parsed.some(([, id]) => id !== null)) {
+    const response = await request(asc + 'apps/' + app +
+      '/appCustomProductPages?include=appCustomProductPageVersions&limit=200', storeHeaders())
+    check(!response.links?.next, 'Incomplete custom page list')
+    const approved = new Set(response.included?.filter(v => v.attributes.state === 'APPROVED').map(v => v.id))
+    pages = response.data.filter(page => page.attributes.visible &&
+      page.relationships.appCustomProductPageVersions.data.some(v => approved.has(v.id)))
+  }
+  const lines = parsed.map(([tag, id]) => {
+    if (id === null) return tag + ' | default page'
+    const match = pages.find(p => id && new URL(p.attributes.url).searchParams.get('ppid') === id)
+    check(match, 'Missing, hidden or unapproved page for ' + tag)
+    return tag + ' | ' + match.attributes.name
+  })
+  console.log(lines.join('\n'))
+  console.log('Link check only. Verify saved destination, territory and measurement route before spending.')
+}
+
 async function store(showNames) {
   const headers = storeHeaders()
   const [versions, pages] = await Promise.all([
@@ -264,7 +302,8 @@ async function main() {
       group: { type: 'string' }, daily: { type: 'boolean' }, direct: { type: 'boolean' },
       match: { type: 'string' }, offset: { type: 'string', default: '0' } },
   })
-  const usage = 'Use status | store | downloads | tenjin/' + networks.join('/') + '/all YYYY-MM-DD [YYYY-MM-DD] [--match text] [--offset N] [--group ' +
+  if (source === 'links') return destinations(process.argv.slice(3))
+  const usage = 'Use links URL... | status | store | downloads | tenjin/' + networks.join('/') + '/all YYYY-MM-DD [YYYY-MM-DD] [--match text] [--offset N] [--group ' +
     [...dimensions.keys()].join('/') + '] [--daily] [--direct]'
   const offset = Number(values.offset)
   check(Number.isSafeInteger(offset) && offset >= 0 && !extra, usage)

@@ -16,6 +16,8 @@ mkdirSync(root, { recursive: true })
 const output = mkdtempSync(join(root, 'apple-'))
 const reports = new Map([
   ['App Downloads Standard', 3], ['App Downloads Detailed', 4],
+  ['App Store Installation and Deletion Standard', 5], ['App Store Installation and Deletion Detailed', 6],
+  ['App Sessions Standard', 7], ['App Sessions Detailed', 8],
   ['App Store Purchases Standard', 12], ['App Store Purchases Detailed', 13],
   ['App Store Discovery and Engagement Standard', 14], ['App Store Discovery and Engagement Detailed', 15]
 ])
@@ -51,7 +53,7 @@ async function save(response, name) {
   writeFileSync(join(output, name), data, { flag: 'wx', mode: 0o600 })
 }
 const ongoing = (await all('apps/6811284921/analyticsReportRequests'))
-  .filter(r => r.attributes.accessType === 'ONGOING')
+  .filter(r => r.attributes.accessType === 'ONGOING' && !r.attributes.stoppedDueToInactivity)
 if (ongoing.length !== 1) throw Error('Expected one ongoing Analytics request')
 const available = await all('analyticsReportRequests/' + ongoing[0].id + '/reports?limit=200')
 const dates = Array.from({ length: 8 }, (_, i) => new Date(Date.now() - i * 86400000).toISOString().slice(0, 10))

@@ -21,15 +21,17 @@ def read(file):
         yield from csv.DictReader(stream, delimiter='\t')
 
 
-def latest(folder):
+def latest(folder, *, usage=False):
     # Select the latest revision for each event date before filtering territory.
     revisions = defaultdict(lambda: defaultdict(list))
     parts = defaultdict(set)
     for file in sorted(folder.glob('*.tsv')):
-        match = re.fullmatch(r'(3|4|12|13|14|15)-(\d{4}-\d\d-\d\d)-(\d+)\.tsv', file.name)
+        match = re.fullmatch(r'([3-8]|12|13|14|15)-(\d{4}-\d\d-\d\d)-(\d+)\.tsv', file.name)
         if not match:
             continue
         number, processed, segment = match.groups()
+        if not usage and 5 <= int(number) <= 8:
+            continue
         parts[number, processed].add(int(segment))
         for row in read(file):
             if row['App Apple Identifier'] == APP:

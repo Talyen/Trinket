@@ -160,7 +160,12 @@ begin
           original.call(*args)
         end
       end
-      deploy.define_singleton_method(:plist) { |_path| {} }
+      info = { 'NSAdvertisingAttributionReportEndpoint' => 'https://tenjin-skan.com' }
+      privacy = { 'NSPrivacyTracking' => false }
+      deploy.define_singleton_method(:plist) { |path| path.end_with?('PrivacyInfo.xcprivacy') ? privacy : info }
+      rejects('destination') { deploy.validate_attribution({}, privacy) }
+      rejects('no-tracking') { deploy.validate_attribution(info.merge('NSUserTrackingUsageDescription' => 'ask'), privacy) }
+      rejects('no-tracking') { deploy.validate_attribution(info, { 'NSPrivacyTracking' => true }) }
       deploy.define_singleton_method(:validate_export) { |_info, _entitlements| nil }
       deploy.inspect_ipa(artifacts)
       assert(Dir.glob(File.join(artifacts, 'inspection-*')).empty?, 'successful inspection must release its unpacked IPA')

@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-25
+updated: 2026-12-26
 expires: 2027-01-20
 ---
 
@@ -15,17 +15,17 @@ lookup showed 1.2.1 on December 22. That lookup cannot verify purchases.
 
 ## Marketing handoff
 
-Dec 25, 2026 evening Pacific. Last checked, not live. Verify delivery,
-eligibility and approval before changes. Optimize cost per first download.
-iOS only. Prefer native store sheets and automated baselines. No public
-tracking prompt. Keep missing data unknown and platform counts separate.
+Dec 26, 2026 noon Pacific. Target about $1 per attributed first download.
+Run `python3 Attribution/measurement.py` before spending. Verify the
+[measurement route](../../Attribution/README.md#before-spending) first.
+No tracking prompt or analytics setting. Never treat missing as zero.
 
-- Store: 1.2.3 live. 1.2.4 and nine pages waiting. Submit the six staged
-  pages when a slot opens. Preserve the running trailer comparison.
-- Apple Ads: check A17 Canada spend and A21 Mexico queries. No bid raises planned.
-- TikTok: T6 $15.22/$25, 26 clicks, zero SKAN so far. Ends Dec 26 08:25 PT. Allow for lag.
-- Google: check G8 import eligibility Dec 26 afternoon. Four trailer arms Dec 26–27.
-- Compare Meta M1/M6 and Reddit R16/R28 after Apple reporting catches up.
+- Store: 1.2.3 live. 1.2.4 and nine pages waiting. Preserve the trailer comparison.
+- Apple Ads: A21B Mexico exact, $0.15 tap ceiling. Require New Downloads.
+- Reddit: R4 off. R26 Mexico and R27 Brazil have separate tags. No expansion on clicks.
+- Google: G2 and G8 off. Compare V2 and V3 within pairs after Dec 27 and reporting lag.
+- Meta: M9 paused before confirmed delivery. Keep native tests off without isolated results.
+- TikTok: T6 ended. Mapping changed Dec 26. Allow 72 hours before app advertising.
 - Outreach: email first. Check private send and code records before any pitch.
 
 ## Working from evidence
