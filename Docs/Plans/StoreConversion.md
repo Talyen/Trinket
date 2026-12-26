@@ -8,13 +8,13 @@ expires: 2027-01-20
 
 # Trinket store conversion tests
 
-**December 25, 8:08 pm Pacific.** Apple marked 1.2.3 build 22 Ready
-for Sale. Requeued the six caption pages and verified Waiting for Review.
-The nine original pages retained their place. Both slots are occupied.
-
-**8:50 pm Pacific.** Apple blocked submission of 1.2.4 because both review
-slots were occupied. The app-only draft is Ready for Review. Submit when
-a slot opens. Keep S1 and V1 on hold until approved
+**December 25, 8:53 pm Pacific.** 1.2.3 (22) is live. Apple accepted
+1.2.4 (24) into the queue with automatic release after approval.
+It and the original nine pages are Waiting for Review. The nine retained
+their place. We withdrew the newer six caption pages to prioritize the app.
+At the next requested check, submit the verified six-page draft
+`39802970-deca-463c-8451-40d1a9766857` when either slot opens.
+Keep S1 and V1 on hold until approved
 and checked against [creative review](LaunchAds.md#creative-review).
 Preserve the four scheduled Dec 26–27 trailer arms.
 

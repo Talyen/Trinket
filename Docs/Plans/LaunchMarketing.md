@@ -82,8 +82,9 @@ archive folder. Confirm the current listing before reusing older screenshots.
 ### Discovery decisions and release gates
 
 Dec 25 evening Pacific. 1.2.3 (22) ready for sale. Nine approved custom
-pages, fifteen waiting across two batches. Preserve both submissions. Check at the next
-requested review. No scheduled changes.
+pages, nine waiting alongside 1.2.4 (24). Six caption pages are staged.
+At the next requested review, [resubmit the six](StoreConversion.md)
+if a slot has opened. No scheduled changes.
 
 - **Search now.** Published only `turn based` on the approved en-US
   [Shared hand page](https://apps.apple.com/us/app/trinket/id6811284921?ppid=58515726-afbe-4226-a8c6-d54d8d88fd23).
