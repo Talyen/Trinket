@@ -32,6 +32,40 @@ owns integration recovery and cleanup.
 | Diagnostics | [Failures, timings, performance, and cleanup](Reference.md#diagnostics) |
 | Tooling maintenance | [Internal helpers](Reference.md#internal-helpers) and [toolchain requirements](Reference.md#toolchain-ladder) |
 
+## Marketing reports
+
+Start with `python3 Scripts/marketing.py`. Look up one campaign or dated export
+before reading plan histories. For live reads use `node Scripts/marketing-live.mjs`
+with one of these arguments.
+
+| Arguments | Output |
+| --- | --- |
+| `store` | Two recent iOS versions and counts by latest custom page review state. Add `--match waiting` for names. Approval alone does not establish visibility. |
+| `downloads` | Latest processing batch of [App Downloads Standard](https://developer.apple.com/documentation/appstoreconnectapi/downloading-analytics-reports). Activity dates can overlap older batches. Never sum batches. |
+| `status` | Check ad settings locally without sending requests. |
+| `reddit 2026-12-22 2026-12-24` | Campaign delivery for inclusive dates. Use any network below or `all`. Omit the second date for one day. |
+
+Store reads use the local TestFlight key and existing ongoing analytics request.
+Ad reads require separate OAuth access. Use an already authorized read token
+in `TRINKET_<NETWORK>_TOKEN` and the numeric account ID in
+`TRINKET_<NETWORK>_ACCOUNT` (uppercase network, no separators or prefixes).
+Alternatively use a private `~/.config/trinket/marketing.json` (mode 600),
+keyed by lowercase network with uppercase string settings like `ACCOUNT` and
+`TOKEN`. Environment overrides file. Refresh expired tokens outside the tool.
+Keep credentials out of chat, command arguments, logs and Git.
+
+- [apple](https://developer.apple.com/documentation/apple-ads-platform-api/access-overview) uses Apple Ads Platform ad account access.
+- [google](https://developers.google.com/google-ads/api/docs/api-policy/access-levels) also needs `DEVELOPER_TOKEN` with production access and optionally `MANAGER` for manager login.
+- [meta](https://developers.facebook.com/docs/marketing-api/insights/) needs `ads_read` and `VERSION` set to the app's Graph version (such as `v24.0`).
+- [reddit](https://ads-api.reddit.com/docs/v3/) needs ads reporting access. Campaign rows use IDs and UTC dates.
+- [tiktok](https://business-api.tiktok.com/portal/docs/) uses an authorized Business API advertiser token for auction reporting.
+
+Ad summaries show spend and traffic, not attributed installs. Other networks
+use account dates. Check reporting lag. A missing result is unknown. Use
+`--match text` or `--offset 5` within the first API page. If marked partial,
+use a full export for coverage. For remaining dashboard checks, filter within
+the browser before returning results. Avoid repeated page trees and full logs.
+
 ## Script regression ownership
 
 Use the three questions in [Testing.md](../Docs/Platform/Testing.md#coverage-decision-new-and-changed-behavior)

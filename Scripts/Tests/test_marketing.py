@@ -1,18 +1,54 @@
 """Exercise private marketing reports using only synthetic fixtures."""
 
 import io
+import os
 from contextlib import redirect_stdout
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from script_test_support import ROOT
+from script_test_support import ROOT, run_captured
 import marketing
 from AdReview import gallery, performance
 
 
 class MarketingTests(unittest.TestCase):
+    def test_campaign_reports_isolate_tokens_units_and_missing_metrics(self):
+        stub = """
+        const responses = {
+          'api.ads.apple.com': { result: { rows: [{metadata:{name:'A'}, totalMetrics:{taps:0}}] },
+            pagination:{totalCount:1} },
+          'googleads.googleapis.com': { results: [{campaign:{name:'G'}, customer:{currencyCode:'USD'},
+            metrics:{costMicros:'1200000', impressions:'50', clicks:'0'}}] },
+          'graph.facebook.com': { data: [{campaign_name:'M', spend:'0', clicks:'0'}], paging:{next:'private'} },
+          'ads-api.reddit.com': { data: {metrics:[{campaign_id:'R', spend:30000, currency:'CAD'}]}, pagination:{} },
+          'business-api.tiktok.com': { code:0, data:{list:[{metrics:{campaign_name:'T',clicks:'2'}}],
+            page_info:{total_page:1}} }
+        }
+        globalThis.fetch = async (url, options) => {
+          const host = new URL(url).hostname
+          const token = options.headers.Authorization || options.headers['Access-Token']
+          if (!token.endsWith('secret-' + host)) throw Error('wrong credential')
+          return {ok:true, json:async () => responses[host]}
+        }
+        process.argv = ['node','report','all','2026-12-24']
+        await import('./Scripts/marketing-live.mjs')
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(PATH=os.environ['PATH'], HOME=tmp, TRINKET_META_VERSION='v24.0',
+                       TRINKET_GOOGLE_DEVELOPER_TOKEN='private')
+            for name, host in zip(('APPLE', 'GOOGLE', 'META', 'REDDIT', 'TIKTOK'),
+                                  ('api.ads.apple.com', 'googleads.googleapis.com', 'graph.facebook.com',
+                                   'ads-api.reddit.com', 'business-api.tiktok.com')):
+                env[f'TRINKET_{name}_ACCOUNT'] = '123'
+                env[f'TRINKET_{name}_TOKEN'] = 'secret-' + host
+            result = run_captured(['node', '--input-type=module', '-e', stub], env=env, cwd=ROOT, expected=0)
+        for row in ('A | ? ? | ? | 0', 'G | 1.2 USD | 50 | 0', 'M | 0 ? | ? | 0',
+                    'R | 0.03 CAD | ? | ?', 'T | ? ? | ? | 2', 'PARTIAL'):
+            self.assertIn(row, result.stdout)
+        self.assertNotRegex(result.stdout + result.stderr, 'private|secret')
+
     def test_cached_report_keeps_scope_unknown_and_exact_campaign(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(marketing, 'REPORTS', Path(tmp)):
             folder = Path(tmp) / '2026-12-25'
