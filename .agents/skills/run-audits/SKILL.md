@@ -15,6 +15,10 @@ excluding `README.md`, `Proposals.md`, and the linked playbook row.
 
 - Follow [the audit policy](../../../Docs/Audits/README.md) for sizing, approval
   boundaries, proposal memory, and reporting.
+- Confirm every candidate finding against the live implementation and callers
+  before editing or reporting it; never act on or report an unverified search
+  hit. Group confirmed fixes by root cause rather than making piecemeal edits
+  for the same underlying issue.
 - Route confirmed target paths through
   `python3 Scripts/agent-brief.py --status --read --paths <files...>` before
   editing; add a durable plan only if resumption needs one.

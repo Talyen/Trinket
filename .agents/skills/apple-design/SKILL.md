@@ -12,7 +12,8 @@ sense, improve the layout instead.
 Start from the player's action and the state they need to understand, and reuse
 [TrinketDesignSystem](../../../Packages/TrinketDesignSystem/README.md) controls,
 roles, and motion recipes where they fit. Scale the design pass to the task: a
-localized fix can rely on existing screenshots or source context without turning
+localized fix can rely on existing screenshots or source context and should
+preserve unmarked layout, spacing, and surrounding chrome rather than turning
 into a redesign, while visual composition and polish work benefit from
 [Foundations and process](foundations-and-process.md) and optional
 [visual inspection](../../../Docs/Platform/Verification.md#visual-inspection).

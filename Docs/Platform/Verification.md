@@ -295,8 +295,10 @@ checks can pass without Xcode and prove only their static scope.
 Classify failures using the assertion and a bounded reproduction: task regression,
 pre-existing defect, unrelated work, or environment/tooling failure. Fix confirmed
 in-scope defects; never weaken checks, omit task paths, or overwrite unrelated work
-to obtain a pass. Report the command, known cause and remaining verification when
-blocked. Rerun affected checks after a fix; broaden only when new evidence warrants it.
+to obtain a pass. When a run reports multiple failures, fix all confirmed causes
+together before rerunning rather than cycling one error at a time. Report the command,
+known cause and remaining verification when blocked. Rerun affected checks after a
+fix; broaden only when new evidence warrants it.
 
 Test additions/retirement follow [Testing](Testing.md#consolidation-and-retirement).
 Read structured invocation reports before raw build logs; use

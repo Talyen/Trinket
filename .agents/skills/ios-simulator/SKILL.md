@@ -46,6 +46,9 @@ Once `Inspection ready` prints, send commands to that same terminal's stdin:
   second native session alongside the controller's. See
   [native session recovery](../../../Docs/Platform/SimulatorOperations.md#native-session-recovery)
   if a start looks stuck.
+- **Diagnose before retrying**: if `capture`, `native`, or a launch fails or
+  times out, inspect `status` and logs and stop cleanly rather than spawning a
+  second launcher or retrying blindly.
 - **Computer Use / Device Hub**: if native tools aren't available, use Computer
   Use against the printed device UI path, confirming the leased simulator is
   selected in Device Hub's sidebar (Xcode 27) or Simulator (older Xcode).
