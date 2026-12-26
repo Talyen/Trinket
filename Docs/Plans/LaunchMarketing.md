@@ -34,17 +34,19 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
   yet. $64 on the others brought one new download.
 - TikTok: T6 ended. $190 with no download shown by tag, about $146 of it on
   full store pages.
-- Next TikTok test: T7, saved as a draft. Store sheet, US iOS 18+, TikTok
-  placement only, $25 lifetime. Treant, Countess and Iron Bear fights with their
-  own boss music. Waiting for the owner to approve added credit. Reset its
-  one-day window before publishing: TikTok wants $50 for two days or more.
+- TikTok test: T7, published Dec 26 and in review. Store sheet, US iOS 18+,
+  $25 lifetime, runs Dec 27 2:14 PM to Dec 28 2:14 PM Pacific. Treant, Countess
+  and Iron Bear fights with their own boss music. The owner approved $25 of
+  credit, now added. TikTok wants $50 for two days or more.
+  Treat it as a first check. If it looks promising, propose a 7-day run of the
+  best clip with a budget the owner approves first.
 - TikTok copies turn on Music refresh, which replaces the soundtrack. Keep all
   automatic enhancements off. Whether T6 ran with it on is unconfirmed.
 - Creative direction from the owner: boss fights with boss music, showing hero
   and companion play, across TikTok, Reels and Shorts. Seven boss clips exist.
 - Store: 1.2.3 live, 1.2.4 waiting for review. The video-versus-screenshots test keeps running.
 - Next store test: captioned Ranger and Wolf order, prepared and not uploaded.
-- Treant combat-first cut: in the T7 draft, not posted organically.
+- Treant combat-first cut: in T7, not posted organically.
 - Outreach: replies and close fits only. No second mass send.
 - Playtests: complete, feedback already in the game. No content update planned
   until Trinket shows potential, so no Apple featuring nomination either.
