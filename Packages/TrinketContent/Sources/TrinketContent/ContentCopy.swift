@@ -2,7 +2,7 @@ import Foundation
 import TrinketCore
 
 #if os(Linux)
-// The generated catalog accessors only import Foundation, which lacks this type on Linux.
+/// The generated catalog accessors only import Foundation, which lacks this type on Linux.
 public typealias LocalizedStringResource = TrinketCore.LocalizedStringResource
 #endif
 
