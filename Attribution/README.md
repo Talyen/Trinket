@@ -88,7 +88,7 @@ postbacks with Apple totals separately. Keep developer traffic out of
 results. Do not use organic first opens to validate ad attribution.
 Remove the key and regenerate for a rollback build. Disabling Tenjin’s
 outgoing callbacks cannot recall an endpoint in installed copies.
-See [account status and activation criteria](../Docs/Plans/InstallCampaigns.md#tenjin-support-and-prompt-free-reporting).
+See the [current measurement policy](../Docs/Plans/LaunchMarketing.md#ad-rules).
 
 ## Optional signed reports, disconnected
 
@@ -283,4 +283,4 @@ requests only the required vendor ID among optional device parameters.
 It cannot suppress transport metadata or guarantee partner-side behavior.
 No purchase observer, user ID, advertising consent, channel callback or
 conversion update is added by this pilot. The game owns Apple conversion
-values. See the [campaign plan](../Docs/Plans/InstallCampaigns.md#tenjin).
+values. Private measurement builds are [on hold](../Docs/Plans/LaunchMarketing.md#ad-rules).

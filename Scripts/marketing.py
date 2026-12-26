@@ -6,17 +6,20 @@ import re
 from pathlib import Path
 
 PLANS = Path(__file__).resolve().parents[1] / "Docs/Plans"
-TOPICS = ("LaunchAds", "InstallCampaigns", "StoreConversion", "LaunchMarketing", "LaunchOutreach")
+TOPICS = ("LaunchMarketing", "LaunchOutreach")
 REPORTS = Path.home() / ".local/share/trinket/launch-reporting"
 
 
 def evidence(pattern):
     print("Historical matches by file, not chronological. Check the dated handoff first.")
     results = []
-    for topic in TOPICS:
+    sources = [PLANS / (topic + ".md") for topic in TOPICS]
+    sources += sorted((REPORTS / "history").glob("*/*.md"), reverse=True)
+    for source in sources:
         heading = ""
-        lines = (PLANS / (topic + ".md")).read_text(encoding="utf-8").splitlines()
+        lines = source.read_text(encoding="utf-8").splitlines()
         rank = 0
+        label = source.name if source.parent == PLANS else f"history/{source.parent.name}/{source.name}"
         for index, line in enumerate(lines):
             if line.startswith("#"):
                 heading = line.lstrip("# ")
@@ -30,7 +33,7 @@ def evidence(pattern):
                 excerpt = ("…" if start else "") + snippet[start:end]
                 if end < len(snippet):
                     excerpt += "…"
-                results.append((rank, f"{topic}.md:{index + 1} [{heading}] {excerpt}"))
+                results.append((rank, f"{label}:{index + 1} [{heading}] {excerpt}"))
                 rank += 1
     # Surface each matching plan before paging through a long campaign log.
     return [row for _, row in sorted(results, key=lambda item: item[0])]
