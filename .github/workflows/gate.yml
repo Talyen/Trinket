@@ -101,6 +101,7 @@ jobs:
           sparse-checkout: |
             /Scripts/
             /.github/
+            /Attribution/
             /Performance/Baselines/
             /TrinketUITests/
             /Packages/TrinketCore/
