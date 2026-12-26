@@ -317,6 +317,16 @@ budget cap and reporting rules as S1 for each pair.
 
 ## Next comparisons
 
+After the preview test, compare the US English default order with a
+Ranger and Wolf sequence. Both are free starters. The current second
+image shows Fox, a paid choice. The next test asks if showing a playable
+pair in battle and then their abilities improves conversion. Use the
+existing ten positions in order 6,3,10,1,2,4,5,7,8,9 on iPhone and
+1,3,10,6,2,4,5,7,8,9 on iPad. Recheck images against the approved store
+before setup. Keep preview state, text and icon equal and leave other
+locales alone. This tests the sequence as a whole. Compare purchase
+quality separately, since Apple does not assign our sales to these arms.
+
 - Compare the stronger S1 order against Combat (combat, Rogue, Fox).
   Wolf with Ranger and Blood Countess first are separate
   lineup tests.

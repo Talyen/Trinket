@@ -68,7 +68,7 @@ def report(folder):
         print('Copy build observed. Signed campaign eligibility and postback delivery still need evidence.')
     if not any(k == 'campaign' and v['unlocks'] for (k, _), v in detail.items()):
         print('Tagged purchase counts unavailable in detailed API data. Check Apple Metrics campaign exports.')
-    print('Do not scale without a matched spend window and attributable first downloads near $1.')
+    print('Compare acquisition cost with net proceeds at equal cohort age. $1 per first is a reference only.')
     return min(dates['first'])
 
 

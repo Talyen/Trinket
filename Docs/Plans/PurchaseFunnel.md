@@ -63,6 +63,14 @@ Static source review, without live checkout timing or player telemetry.
   already uses the first victory and return to the campaign list. Keep
   purchase requests away from that moment.
 
+## Dec 26 simulator checks
+
+A fresh career reached Play after both starter choices and retained
+progress across relaunch. Simulated StoreKit tests passed the chapter 4
+offer dismissal, Options purchase, Warlock access and chapter 4 battle,
+plus a failed restore followed by successful purchase. No live purchase
+or paid conversion was generated. These tests do not exercise Fox selection.
+
 ## Deferred checks and tests
 
 1. On a clean sandbox profile compare Rogue and Fox selection. Cancel,

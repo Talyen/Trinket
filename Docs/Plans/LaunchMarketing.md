@@ -15,7 +15,8 @@ lookup showed 1.2.1 on December 22. That lookup cannot verify purchases.
 
 ## Marketing handoff
 
-Dec 26, 2026 noon Pacific. Target about $1 per attributed first download.
+Dec 26, 2026 Pacific. Use $1 per first download as a reference only.
+Compare net proceeds and cost per first download at the same cohort age.
 Run `python3 Attribution/measurement.py` before spending. Verify the
 [measurement route](../../Attribution/README.md#before-spending) first.
 No tracking prompt or analytics setting. Never treat missing as zero.
@@ -201,9 +202,11 @@ Confirmed the Dec 25 Iron Bear [Instagram Reel](https://www.instagram.com/trinke
 [TikTok post](https://www.tiktok.com/@trinketrpg/video/7722229204321963295)
 and [YouTube Short](https://youtube.com/shorts/UPAFSHNE2b0) at their public
 URLs. Facebook publication unconfirmed.
-AppRaven Dec 20–24 UTC first downloads were 7, 14, 4, 4, 0. No Trinket
-match in the Dec 25 public Hot Games or latest reviews sample. No verified
-collection. Recheck the app referrer after updates before buying placement.
+AppRaven had 52 views Nov 23–24 and 21 first downloads Dec 20–21 UTC
+on one view. Another eight first downloads came Dec 22–23, none Dec 24–25.
+Preorders may explain the timing. Two purchase events are separate.
+No verified collection or Dec 26 public Hot Games or recent review match.
+The giveaway inquiry was sent Dec 25 Pacific. Avoid duplicate contact.
 [AppsHunter](https://appshunter.io/ios/app/trinket/id6811284921) already
 lists Trinket. Check for fresh metadata and referral traffic after 1.2.4. Avoid repeating the launch
 posts in r/playmygame and r/IndieGame. For r/MobileGaming, read the
@@ -262,9 +265,9 @@ from the randomized default-page test below.
   submission `3b5c3d7e-6681-4832-b38c-737d2a0b9ec7` entered review November
   23. The test started November 24 and was Collecting Data on November 26.
   [App preview vs screenshots](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/096be046-6cae-414b-9c6a-4e14eb1b65a8)
-- [x] **Dec 25, 8:17 pm Pacific.** Still running after 1.2.3. Original
-  trailer 808 unique impressions at 1.13% conversion, screenshots 802 at
-  2.20%. Apple reports +93.79% improvement but only 3.1% confidence.
+- [x] **Dec 26 Pacific.** Still running after 1.2.3. Original
+  trailer 931 unique impressions at 1.10% conversion, screenshots 911 at
+  1.92%. Apple reports +74.46% improvement but only 6.1% confidence.
   Keep collecting. Do not derive exact downloads from modeled percentages. Apple
   includes pre-orders in its conversion metric. Log the December 1 switch to build 15, the later update to
   build 19 and the change from pre-orders to live downloads. Compare the
