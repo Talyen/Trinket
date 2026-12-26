@@ -23,7 +23,8 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
 - Reddit: best results so far. R4 A about $2.47 and R5 A about $3.65 per
   tagged download, both recorded off. R26 Mexico and R27 Brazil recorded on.
 - Meta: Installs 2 recorded on. M7 to M10 recorded launched at $25 each. Run one at a time.
-- Apple Ads: A21B Mexico exact recorded on at a $0.15 tap ceiling. Others off.
+- Apple Ads: A21B Mexico exact recorded on at a $0.15 tap ceiling. An Apple
+  email on Dec 26 says A15 US is ending soon, so it may still be running. Turn it off.
 - TikTok: T6 ended. $185 with no download shown by tag. Leave off.
 - Store: 1.2.3 live, 1.2.4 waiting for review. The video-versus-screenshots test keeps running.
 - Next store test: captioned Ranger and Wolf order, prepared and not uploaded.
