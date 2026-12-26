@@ -1,16 +1,7 @@
 {
-  "version": "27.3",
-  "build": "27C47",
+  "version": "27.1",
+  "build": "27A9275",
   "qualified_builds": [
-    {
-      "version": "27.3",
-      "build": "27C47",
-      "native_packages": [
-        "BattleEngine",
-        "TrinketCore",
-        "TrinketContent"
-      ]
-    },
     {
       "version": "27.1",
       "build": "27A9275",
