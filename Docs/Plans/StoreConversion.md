@@ -6,7 +6,7 @@ updated: 2026-12-25
 expires: 2027-01-20
 ---
 
-# Trinket US store conversion tests
+# Trinket store conversion tests
 
 **December 25, 2026 UTC.** App Store Connect API checks verified all five
 trailer pages approved, including Short Trailer. All nine original screenshot
@@ -15,6 +15,45 @@ six caption pages and rebuilt them as a separate verified draft. Apple
 confirmed both slots occupied by the app and original nine. The temporary
 requeue is paused. Hold the six drafts, S1 and V1 until screenshots pass
 [creative review](LaunchAds.md#creative-review) and destinations are approved.
+
+## Localized storefronts
+
+Dec 25 readback. Live 1.2.1 and queued 1.2.3 had nine localized listings,
+but only en-US supplied screenshots (10 per device). Both used Fantasy
+Card Battles and the older 86-character US field. Preserve 1.2.3 and its
+automatic release. Update the next editable version using
+[reviewed metadata](../../Localization/Generated/AppStore/) and native
+localized screenshots by default. Keep existing trailers. Check subtitle
+on app info and keywords on the version separately. Verify all nine
+locales from Apple after saving. Preserve custom page tests independently.
+
+- Rebuild the private review manifest with
+  `python3 Scripts/AdReview/gallery.py "$HOME/.local/share/trinket/StoreGallery/Dec25"`.
+  Candidate order is Fox, combat, Rogue, Ranger, Wolf. The store uses
+  the same Spanish game strings in Spain and Mexico. The shop was excluded
+  because of baked-in English signage and variable item cropping. Preserve
+  the approved English gallery. Capture on the release candidate and compare
+  full-size files before submission. Never use loading frames or resize
+  across device families.
+- [Apple search guidance](https://developer.apple.com/app-store/search/)
+  allows 100 characters per keyword field. Count commas, avoid repetition,
+  trademarks and unsupported genres. Lead with offline turn-based role
+  playing. Keep cards as a secondary term. No claims of keyword volume.
+- Dec 25 Apple Search API software samples, limit 50 per query. US Trinket!
+  first, fantasy card battles 28/43, absent for offline turn based rpg
+  (47 results) and turn based strategy rpg (46). Germany rundenbasiertes
+  rollenspiel 15/42, absent for offline rpg. No match for the other 12
+  probes across ES, MX, BR, FR, JP, KR and TW. Preserve the German phrase.
+  The private query log is alongside the gallery. These samples do not
+  establish on-device rank. Repeat the same queries after indexing.
+- Dec 21–24 UTC standard iPhone and iPad search, latest Apple revisions.
+  US 3,165 impressions / 207 product page views / 22 reported first
+  downloads / four unlock units. BR 131 / 11 / 2, DE 60 / 10 / 1, ES
+  27 / 6 / 1, FR 24 / 2 / 1. MX four impressions with no download row.
+  [Search includes ads](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/).
+  Compare equal seven-day windows by market before and after publication,
+  tracking spend and placement changes. Log impressions and first downloads
+  separately. Bundled changes cannot isolate individual keyword effects.
 
 ## Trailer comparisons
 

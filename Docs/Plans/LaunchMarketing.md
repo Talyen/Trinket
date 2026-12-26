@@ -64,6 +64,31 @@ archive folder. Confirm the current listing before reusing older screenshots.
 
 ## Launch day and the first month
 
+### Discovery follow-up, Dec 25
+
+Mobile Game Report confirmed the free editorial submission in queue,
+tag trinket-mgr. No email or developer name supplied. Check the site
+before following up. PlayTestBoard listing exists, newsletter unconfirmed.
+Confirmed the Dec 25 Iron Bear [Instagram Reel](https://www.instagram.com/trinketrpg/reel/DhYvVR8u4lQ/),
+[TikTok post](https://www.tiktok.com/@trinketrpg/video/7722229204321963295)
+and [YouTube Short](https://youtube.com/shorts/UPAFSHNE2b0) at their public
+URLs. Facebook publication unconfirmed.
+No verified collection behind AppRaven's spike. Check a sustained referral
+increase separately from the launch window. Avoid repeating the launch
+posts in r/playmygame and r/IndieGame. For r/MobileGaming, read the
+current promotional thread rules first. No new community posts sent.
+
+[Apple featuring](https://developer.apple.com/app-store/getting-featured/)
+draft for a future player-facing update, at least two weeks ahead.
+Tie it to a confirmed new feature and date before filing. Do not claim
+new content for an attribution update.
+
+> In Trinket!, a hero and a companion share a single hand. Pair a Rogue
+> with a fox, then bring a dragon to the same fight and see how your
+> options change. Play one-handed offline on iPhone or on iPad. The first
+> three chapters are free, with a one-time unlock and no advertising.
+> Illustrations include AI-assisted artwork.
+
 ### Organic video
 
 The platforms accepted seven native schedules each for December 23–29 on

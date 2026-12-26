@@ -60,6 +60,27 @@ and disjoint native Reddit CSV filenames in the export folder. Include
 date ranges and zones in DATES. Keep retired previews. Check filters,
 originals and zoom. The snapshot is private and static.
 
+### Dec 25, 5 pm Pacific
+
+- TikTok T6 Active, $7.16 / 810 impressions / 10 destination clicks.
+  No positive result displayed. Allow reporting lag. Recheck after Dec 26
+  08:25 PT. No duplicate or payment. Meta M5 and M6 showed Preparing in
+  the loading grid, delivery unconfirmed. No comparable install evidence.
+- Reddit 93%. Web pixel advice cannot measure the App Store transaction.
+  R27 Brazil $0.19 / two clicks and R26 Mexico $0.53 / four. R3 $26.70 /
+  51 clicks, R4 $26.84 / 60, R6 $20.27 / 38 from Dec 1–24 plus today's
+  partial. R5 paused. Check Apple arrivals and first downloads before
+  replacing R6. Do not join a Brazil-only export to the account totals.
+- Apple 20 campaigns, same spend since prior read on Search Tab, A16
+  and A17. No post-change signal. Actual keyword recommendations panel
+  now offers 141 suggestions across markets. Many unrelated titles and
+  brands. No blanket application or bid increases. See
+  [organic search baseline](StoreConversion.md#localized-storefronts).
+- The dashboard separates daily iPhone and iPad search by territory
+  from paid results. Refresh the dated decision table on review. Raw
+  Apple standard TSV sets 3, 12 and 14 supply search, with latest
+  revisions per date and preorders excluded. Never add it to ad reports.
+
 ### Dec 25, 4:35 pm Pacific
 
 - Meta published M5 and M6, each $25 lifetime through Dec 28, Apple
@@ -85,9 +106,9 @@ originals and zoom. The snapshot is private and static.
   These source totals overlap campaigns. Never assign them to individual
   ads or treat a missing row as zero. Prefer native installs and measure
   downloads. Clicks and views have different dates and counting rules.
-- Organic follow-up prepared for [Mobile Game Report](https://www.mobilegamereport.com/submit)
+- Organic follow-up for [Mobile Game Report](https://www.mobilegamereport.com/submit)
   using the developer pitch below and a [dedicated store link](https://apps.apple.com/us/app/trinket/id6811284921?pt=129447770&ct=trinket-mgr&mt=8).
-  No submission sent. Pocket Gamer already contacted. Keep AppRaven
+  Submitted Dec 25. The site confirmed queue entry. No contact details. Pocket Gamer already contacted. Keep AppRaven
   referrals separate and check again after the update.
 
 ### Dec 25 afternoon, Pacific

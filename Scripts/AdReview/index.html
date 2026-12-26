@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
-<title>Trinket! · Creative review</title>
+<title>Trinket! · Acquisition &amp; creative review</title>
 <style>
 *{box-sizing:border-box}
 body{background:#101517;color:#f7f3ea;font:16px/1.5 system-ui;margin:0 auto;max-width:1600px;padding:clamp(16px,3vw,50px)}
@@ -35,9 +35,10 @@ dialog video,dialog .stage>img{max-height:69vh}.stage strong{padding:14px}
 #results details{overflow:auto}#results table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 #results td,#results th{padding:8px;text-align:right;border-bottom:1px solid #8884;white-space:nowrap}
 #results :is(td,th):first-child{text-align:left;white-space:normal;min-width:9rem}
+#results details:first-of-type td:last-child{text-align:left;white-space:normal;min-width:18em}
 #results summary{cursor:pointer;padding:6px 0}
 </style>
-<header><div><small>TRINKET! &nbsp; / &nbsp; PRIVATE WORKSPACE</small><h1>Creative review</h1></div><span id="date"></span></header>
+<header><div><small>TRINKET! &nbsp; / &nbsp; PRIVATE WORKSPACE</small><h1>Acquisition &amp; creative review</h1></div><span id="date"></span></header>
 <p>One example per creative and layout. Select a preview to inspect it. Meta’s Placements button opens a sheet of 20 examples. Open the original for the full platform screen, including private account details.</p>
 <details><summary>Review rules and coverage</summary>
 <p>Clear applies to the pictured layout only. Review means a known concern or missing evidence. Retired means keep this version out of rotation. Drafts use original game art and have no platform preview yet. These labels describe QA, not real-time delivery.</p>
@@ -254,6 +255,28 @@ function results(){
     panel.append(wrap);
   }
   const redditVisible=['All','Reddit'].includes(platform);
+  const decisions=[
+    ['TikTok','T6 · US','100','Continue','$7.16 / 810 impressions / 10 clicks · check after Dec 26, 08:25 PT'],
+    ['Meta','M1 vs M6 · US','—','Continue','Free-first vs price-first · verify installs by Dec 28'],
+    ['Meta','M5 · DE','—','Continue','German feed offer · verify delivery and installs'],
+    ['Google','V2 / V3 · US','—','Continue','Dec 26–27 · hold a pair if delivery is unmatched'],
+    ['Google','G8 · US','—','Paused','Confirm iOS first_open before bidding'],
+    ['Google','G2 / G6 · US','86.1','Hold funding','Compare store outcomes after reporting lag'],
+    ['Apple','Search Tab · US','—','Review','One install at $19.46 · reassess after $3–5 more at lower bid'],
+    ['Apple','A16 · US','—','Review','Evaluate incremental taps after exact negatives and $0.50 bids'],
+    ['Apple','A17 · CA','—','Review','$7.71 / 9 taps · no reported installs'],
+    ['Reddit','R6 · US','93 account','Review','$20.27 / 38 clicks · check store arrivals before replacing'],
+    ['Reddit','R5 · US','93 account','Paused','Keep off · compare localized replacements'],
+    ['Reddit','R4 A · US','—','Continue','Control · $13.02 / 33 clicks / 32 views / 6 first downloads / 1 purchase'],
+    ['Reddit','R26 / R27 · MX / BR','93','Continue','MX $0.53 / 4 clicks · BR $0.19 / 2 · check Apple by Dec 28']
+  ].filter(row=>platform==='All'||row[0]===platform);
+  table('Dec 25 decisions · manual snapshot',decisions,['Platform','Experiment','Score / 100','Decision','Evidence or next check'],true);
+  if(redditVisible)panel.append(el('p','R4 A through Dec 24 · estimated '+money(13.02/6)+' per first download. Reddit Pacific and Apple UTC cutoffs differ. Use as a directional control.'));
+  if(report.search?.rows.length && ['All','Apple'].includes(platform)){
+    const coverage=Object.entries(report.search.days).map(([key,days])=>({14:'Discovery',3:'Downloads',12:'Purchases'}[key]+' '+days[0]+' to '+days.at(-1)));
+    panel.append(el('p','Apple search combines paid and organic. iPhone and iPad · UTC. '+coverage.join(' · ')+'. Missing counts are unknown. Downloads can happen without a page visit.'));
+    table('Search by day and territory',report.search.rows,['Date','Market','Impressions','Page views','First downloads','Unlock units']);
+  }
   if(redditVisible && report.missingGroups?.length){
     const amount=report.missingGroups.reduce((sum,[,cost])=>sum+cost,0);
     panel.append(el('strong','Check Reddit coverage · '+money(amount)+' in groups absent by name from this Tenjin export'));

@@ -62,6 +62,37 @@ def apple_campaigns(root):
                       for tag, counts in sorted(totals.items())])
 
 
+def search_sources(root):
+    """Use one standard revision per day. Do not add detailed or paid totals."""
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location('apple_reports', Path(__file__).resolve().parents[2] / 'Attribution/apple.py')
+    reports = module_from_spec(spec)
+    spec.loader.exec_module(reports)
+    counts = defaultdict(lambda: defaultdict(int))
+    dates = defaultdict(set)
+    for number, day, r in reports.latest(root):
+        if number not in (14, 3, 12) or r.get('Pre-Order', '').strip():
+            continue
+        dates[number].add(day)
+        if r['Source Type'] != 'App Store search' or r['Device'] not in ('iPhone', 'iPad'):
+            continue
+        if number == 14 and r['Event'] == 'Impression':
+            key, value = 'impressions', int(r['Counts'])
+        elif number == 14 and r['Event'] == 'Page view' and r['Page Type'] == 'Product page':
+            key, value = 'views', int(r['Counts'])
+        elif number == 3 and r['Download Type'] == 'First-time download':
+            key, value = 'downloads', int(r['Counts'])
+        elif number == 12 and r['Content Apple Identifier'] == reports.UNLOCK:
+            key, value = 'units', int(r['Purchases'])
+        else:
+            continue
+        counts[day, r['Territory']][key] += value
+    return dict(days={str(k): sorted(v) for k, v in dates.items()},
+                rows=[[day, country, *(values.get(k, '—') for k in
+                       ('impressions', 'views', 'downloads', 'units'))]
+                      for (day, country), values in sorted(counts.items(), reverse=True)])
+
+
 def snapshot(root, reddit, period):
     network = list(rows(root / 'reconciled.csv'))
     imported = {r['campaign'].strip() for r in network
@@ -84,7 +115,7 @@ def snapshot(root, reddit, period):
     for r in rows(root / 'detailed.csv'):
         if r['campaign'] and r['views'].isdigit():
             views[r['campaign'], r['surface']] += int(r['views'])
-    return dict(period=period, apple=apple_campaigns(root),
+    return dict(period=period, search=search_sources(root), apple=apple_campaigns(root),
                 network=network,
                 missingGroups=[[group, float(cost)] for group, cost in
                                sorted(unmatched.items(), key=lambda pair: -pair[1]) if cost > 0],

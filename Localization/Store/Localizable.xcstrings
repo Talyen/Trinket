@@ -47,14 +47,14 @@
       "comment": "App Store keywords. Maximum 100 characters. Trinket is the unchanged game brand; Full Game is the permanent, one-time non-consumable purchase. No subscriptions or paid random loot.",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Rollenspiel,Deckbuilder,rundenbasiert,Roguelike,Roguelite,Strategie,Taktik,Helden,Gefährten,offline"}},
-        "en": {"stringUnit": {"state": "translated", "value": "rpg,deckbuilder,turn based,roguelike,roguelite,strategy,tactical,battler,heroes,companions,offline"}},
-        "es": {"stringUnit": {"state": "translated", "value": "rpg,deckbuilder,turnos,roguelike,roguelite,estrategia,táctico,mazos,héroes,compañeros,sin conexión"}},
-        "fr": {"stringUnit": {"state": "translated", "value": "rpg,deckbuilder,tour par tour,roguelike,roguelite,stratégie,tactique,héros,compagnons,hors ligne"}},
-        "ja": {"stringUnit": {"state": "translated", "value": "RPG,デッキ構築,ターン制,ローグライク,ローグライト,戦略,タクティカル,カードゲーム,バトル,ヒーロー,仲間,オフライン,ソロ,冒険,ダンジョン,ファンタジー,インディー"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "롤플레잉,덱빌딩,턴제,로그라이크,로그라이트,전략,전술,카드게임,카드배틀,영웅,동료,오프라인,싱글플레이,인디게임,던전,모험,판타지,RPG"}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "rpg,deckbuilder,turnos,roguelike,roguelite,estratégia,tático,baralho,heróis,companheiros,offline"}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "角色扮演,牌組構築,回合制,Roguelike,Roguelite,策略,戰術,卡牌對戰,英雄,夥伴,離線,單機,獨立遊戲,地牢,冒險,牌組,奇幻,RPG"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Taktik,Fantasy,Helden,offline,Dungeon,Beute,Solo,RPG,Karten,Kampf,Quests,Monster,Drache,Ausrüstung"}},
+        "en": {"stringUnit": {"state": "translated", "value": "tactics,fantasy,heroes,pets,dungeon,loot,solo,party,card,battle,combat,quests,monsters,dragon,gear"}},
+        "es": {"stringUnit": {"state": "translated", "value": "táctica,fantasía,héroes,mascota,mazmorra,botín,solo,grupo,cartas,lucha,misión,monstruo,dragón,equipo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "tactique,fantasy,héros,familiers,donjon,butin,solo,équipe,cartes,combat,quêtes,monstres,dragon,armes"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "戦術,ファンタジー,ヒーロー,ペット,ダンジョン,戦利品,ソロ,パーティー,カード,バトル,戦略,クエスト,モンスター,ドラゴン,装備,職業,仲間,スキル,無限迷宮,ボス,収集,冒険,騎士,剣と魔法"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "전술,판타지,영웅,펫,던전,전리품,전략,파티,카드,기사,전투,퀘스트,몬스터,드래곤,장비,캐릭터,여우,동료,스킬,미궁,보스,수집,모험,싱글플레이,마법,검,무기,궁수,도적,직업,마법사"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "tática,fantasia,herói,pets,masmorra,loot,solo,grupo,cartas,batalha,missão,monstro,dragão,equipamento"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "戰術,奇幻,英雄,寵物,地下城,戰利品,單人,隊伍,卡牌,策略,戰鬥,任務,怪物,龍,裝備,劍,夥伴,技能,無盡迷宮,首領,收集,冒險,單機,魔法,道具,狐狸,職業,法師,武器,弓箭手,騎士,盜賊"}}
       }
     },
     "store.name": {
@@ -89,14 +89,14 @@
       "comment": "App Store subtitle. Maximum 30 characters. Trinket is the unchanged game brand; Full Game is the permanent, one-time non-consumable purchase. No subscriptions or paid random loot.",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Fantasy-Kartenkämpfe"}},
-        "en": {"stringUnit": {"state": "translated", "value": "Fantasy Card Battles"}},
-        "es": {"stringUnit": {"state": "translated", "value": "Batallas de cartas de fantasía"}},
-        "fr": {"stringUnit": {"state": "translated", "value": "Combats de cartes fantastiques"}},
-        "ja": {"stringUnit": {"state": "translated", "value": "幻想カードバトル"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "판타지 카드 전투"}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "Batalhas de cartas de fantasia"}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "奇幻卡牌戰鬥"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Rundenbasiertes Rollenspiel"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Offline Turn-Based RPG"}},
+        "es": {"stringUnit": {"state": "translated", "value": "RPG por turnos sin conexión"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "RPG hors ligne, tour par tour"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "オフラインで遊べるターン制RPG"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "오프라인 턴제 RPG"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "RPG offline por turnos"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "離線回合制角色扮演遊戲"}}
       }
     }
   },
