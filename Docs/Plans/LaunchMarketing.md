@@ -26,21 +26,25 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
 - Meta: all 12 campaigns off, verified. $73 spent in total. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each. Installs 2 has $26.20 left and ends Dec 28.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
-- Next Meta test: M11, published but switched off for the owner's review. US iOS
-  18+, Reels and Stories, $25 lifetime, ends Jan 2. Three different openings:
-  Treant battle, Wizard party choice, Countess price. Move the end date if it
-  starts late. Judge by Apple's Facebook and Instagram referrers, since Meta
+- Meta test: M11, switched on Dec 26 at the owner's request after a placement
+  review. US iOS 18+, Reels and Stories, $25 lifetime, ends Jan 2. Three openings:
+  Treant battle, Wizard party choice, Countess price. Judge by Apple's Facebook and Instagram referrers, since Meta
   app ads carry no Apple tag.
 - Apple Ads: only A21 Mexico Search Match is on, verified, with no impressions
   yet. $64 on the others brought one new download.
 - TikTok: T6 ended. $190 with no download shown by tag, about $146 of it on
   full store pages.
-- Next TikTok test: T7, approved by the owner and not built yet. Store sheet,
-  US iOS 18+, TikTok placement only, Treant battle first, $25 lifetime. Needs a
-  sign-in and the owner's approval for any added credit.
+- Next TikTok test: T7, saved as a draft. Store sheet, US iOS 18+, TikTok
+  placement only, $25 lifetime. Treant, Countess and Iron Bear fights with their
+  own boss music. Waiting for the owner to approve added credit. Reset its
+  one-day window before publishing: TikTok wants $50 for two days or more.
+- TikTok copies turn on Music refresh, which replaces the soundtrack. Keep all
+  automatic enhancements off. Whether T6 ran with it on is unconfirmed.
+- Creative direction from the owner: boss fights with boss music, showing hero
+  and companion play, across TikTok, Reels and Shorts. Seven boss clips exist.
 - Store: 1.2.3 live, 1.2.4 waiting for review. The video-versus-screenshots test keeps running.
 - Next store test: captioned Ranger and Wolf order, prepared and not uploaded.
-- Next video: Treant combat-first cut, prepared and not published.
+- Treant combat-first cut: in the T7 draft, not posted organically.
 - Outreach: replies and close fits only. No second mass send.
 - Playtests: complete, feedback already in the game. No content update planned
   until Trinket shows potential, so no Apple featuring nomination either.
