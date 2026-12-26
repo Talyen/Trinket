@@ -29,6 +29,11 @@ ROOT = Path(__file__).resolve().parents[2]
 MUSIC = "Trinket/Media/Music"
 SITE_INPUTS = (
     "Website",
+    "Localization/Web",
+    "Localization/Generated/AppStore",
+    "Scripts/PressKit/guide.py",
+    "Scripts/PressKit/guide_data.py",
+    "Scripts/PressKit/guide-requirements.txt",
     MUSIC,
     "Scripts/PressKit/package_site.py",
     "Scripts/PressKit/site_launch.py",

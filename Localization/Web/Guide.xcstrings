@@ -1,0 +1,244 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "guide.affixes": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Affixe"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Affixes"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Afijos"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Affixes d’équipement"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "装備の付加効果"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "장비 접사"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Afixos"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "裝備詞綴"}}
+      }
+    },
+    "guide.art": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Einige Illustrationen wurden mit KI-Unterstützung erstellt."}},
+        "en": {"stringUnit": {"state": "translated", "value": "Illustrations include AI-assisted artwork."}},
+        "es": {"stringUnit": {"state": "translated", "value": "Algunas ilustraciones se crearon con ayuda de la IA."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Certaines illustrations ont été réalisées avec l’aide de l’IA."}},
+        "ja": {"stringUnit": {"state": "translated", "value": "一部のイラストはAIの支援を受けて制作されています。"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "일부 일러스트는 AI의 도움을 받아 제작되었습니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Algumas ilustrações foram criadas com o auxílio de IA."}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "部分插畫由 AI 輔助創作。"}}
+      }
+    },
+    "guide.bosses": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Bosse"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Bosses"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Jefes"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Boss"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "ボス"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "보스"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Chefes"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "首領"}}
+      }
+    },
+    "guide.download": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Im App Store ansehen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "View on the App Store"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Ver en el App Store"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Voir sur l’App Store"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "App Storeで見る"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "App Store에서 보기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ver na App Store"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "在 App Store 查看"}}
+      }
+    },
+    "guide.effects0": {
+      "comment": "Trinket! RPG card effects, one independent card per line, preserve line breaks and • separators, exact quantities and targets. In order: Apple, Bash, Blackjack, Block, Caustic Jab, Fangs, Fire Arrow, Ice Shot, Kindling, Mana Berries",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Stelle 3 Gesundheit wieder her\nVerursache 3 Betäubungsschaden\nVerursache 3 Betäubungsschaden • Stiehl 3 Gold, wenn der Gegner betäubt ist\nErhalte 3 Block\nVerursache 1 Blutungs- oder Giftschaden\nVerursache 1 Blutungsschaden • Lebensraub\nVerursache 3 Brandschaden\nVerursache 2 Frostschaden • Doppelter Schaden gegen eingefrorene Gegner\nVerursache 2 Brandschaden • Doppelter Schaden, wenn der Gegner zuvor nicht brannte\nStelle 2 Gesundheit wieder her • Stelle 2 Mana wieder her"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Restore 3 Health\nDeal 3 Stun damage\nDeal 3 Stun damage • Steal 3 Gold if the enemy is Stunned\nGain 3 Block\nDeal 1 Bleed or Poison damage\nDeal 1 Bleed damage • Leech\nDeal 3 Burn damage\nDeal 2 Freeze damage • Doubled against Frozen enemies\nDeal 2 Burn damage • Doubled if enemy was not Burning\nRestore 2 Health • Restore 2 Mana"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Recupera 3 de Salud\nInflige 3 de daño de Aturdimiento\nInflige 3 de daño de Aturdimiento • Roba 3 de Oro si el enemigo está aturdido\nObtén 3 de Bloqueo\nInflige 1 de daño de Sangrado o Veneno\nInflige 1 de daño de Sangrado • Robo de vida\nInflige 3 de daño de Quemadura\nInflige 2 de daño de Congelación • Daño doble contra enemigos congelados\nInflige 2 de daño de Quemadura • Daño doble si el enemigo no estaba ardiendo\nRecupera 2 de Salud • Recupera 2 de Maná"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Restaurez 3 points de Santé\nInfligez 3 dégâts d’Étourdissement\nInfligez 3 dégâts d’Étourdissement • Volez 3 pièces d’Or si l’ennemi est étourdi\nGagnez 3 points de Blocage\nInfligez 1 dégât de Saignement ou de Poison\nInfligez 1 dégât de Saignement • Vol de vie\nInfligez 3 dégâts de Brûlure\nInfligez 2 dégâts de Gel • Dégâts doublés contre les ennemis gelés\nInfligez 2 dégâts de Brûlure • Dégâts doublés si l’ennemi ne brûlait pas déjà\nRestaurez 2 points de Santé • Restaurez 2 points de Mana"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "体力を3回復する\nスタンダメージを3与える\nスタンダメージを3与える • 敵がスタン状態なら3ゴールドを盗む\nブロックを3得る\n出血または毒のダメージを1与える\n出血ダメージを1与える • 吸収\n炎上ダメージを3与える\n凍結ダメージを2与える • 凍結状態の敵にはダメージが2倍になる\n炎上ダメージを2与える • 攻撃前に敵が炎上していなければダメージが2倍になる\n体力を2回復する • マナを2回復する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "체력 3 회복\n기절 피해 3 주기\n기절 피해 3 주기 • 적이 기절 상태라면 3골드 훔치기\n방어도 3 획득\n출혈 또는 독 피해 1 주기\n출혈 피해 1 주기 • 흡혈\n화상 피해 3 주기\n빙결 피해 2 주기 • 빙결 상태인 적에게는 피해 2배\n화상 피해 2 주기 • 공격 전에 적이 화상 상태가 아니었다면 피해 2배\n체력 2 회복 • 마나 2 회복"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Recupere 3 de Vida\nCause 3 de dano de Atordoamento\nCause 3 de dano de Atordoamento • Roube 3 de Ouro se o inimigo estiver atordoado\nGanhe 3 de Bloqueio\nCause 1 de dano de Sangramento ou Veneno\nCause 1 de dano de Sangramento • Roubo de vida\nCause 3 de dano de Queimadura\nCause 2 de dano de Congelamento • Dano dobrado contra inimigos congelados\nCause 2 de dano de Queimadura • Dano dobrado se o inimigo não estava em chamas antes do ataque\nRecupere 2 de Vida • Recupere 2 de Mana"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "恢復 3 點生命值\n造成 3 點暈眩傷害\n造成 3 點暈眩傷害 • 若敵人處於暈眩狀態，偷取 3 枚金幣\n獲得 3 點格擋\n造成 1 點流血或中毒傷害\n造成 1 點流血傷害 • 吸血\n造成 3 點燃燒傷害\n造成 2 點冰凍傷害 • 對處於冰凍狀態的敵人造成雙倍傷害\n造成 2 點燃燒傷害 • 若敵人原先未處於燃燒狀態，傷害加倍\n恢復 2 點生命值 • 恢復 2 點魔力"}}
+      }
+    },
+    "guide.effects1": {
+      "comment": "Trinket! RPG card effects, one independent card per line, preserve line breaks and • separators, exact quantities and targets. In order: Maul, Pixie Dust, Ray of Frost, Rend, Shield Bash, Slash, Sniff Out, Stab, Stargaze, Venom Arrow",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Verursache 3 Blutungsschaden • Verursache gegen Gegner mit Block stattdessen Betäubungsschaden\nVerursache 1 Brandschaden • Stelle 1 Mana wieder her\nVerursache zweimal 1 Frostschaden\nVerursache 2 Blutungsschaden\nErhalte 1 Block • Verursache Betäubungsschaden in Höhe der Hälfte deines Blocks\nVerursache 3 physischen Schaden\nVerursache 1 Blutungsschaden • Die nächste Karte deines Partners, die Schaden verursacht, fügt 1 zusätzlichen Schaden zu\nVerursache 2 physischen Schaden • Lande bei Gegnern mit voller Gesundheit einen kritischen Treffer\nVerursache 1 Frostschaden • Stelle 1 Mana wieder her\nVerursache 2 Giftschaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Deal 3 Bleed damage • Deal Stun instead against enemies with Block\nDeal 1 Burn damage • Restore 1 Mana\nDeal 1 Freeze damage, twice\nDeal 2 Bleed damage\nGain 1 Block • Deal Stun damage equal to half your Block\nDeal 3 Physical damage\nDeal 1 Bleed damage • Your partner’s next damaging card deals 1 additional damage\nDeal 2 Physical damage • Critically Hit enemies at full Health\nDeal 1 Freeze damage • Restore 1 Mana\nDeal 2 Poison damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Inflige 3 de daño de Sangrado • Contra enemigos con Bloqueo, inflige daño de Aturdimiento en su lugar\nInflige 1 de daño de Quemadura • Recupera 1 de Maná\nInflige 1 de daño de Congelación dos veces\nInflige 2 de daño de Sangrado\nObtén 1 de Bloqueo • Inflige daño de Aturdimiento equivalente a la mitad de tu Bloqueo\nInflige 3 de daño físico\nInflige 1 de daño de Sangrado • La próxima carta de tu compañero que cause daño infligirá 1 de daño adicional\nInflige 2 de daño físico • Asesta un golpe crítico a los enemigos con la Salud al máximo\nInflige 1 de daño de Congelación • Recupera 1 de Maná\nInflige 2 de daño de Veneno"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Infligez 3 dégâts de Saignement • Contre les ennemis ayant du Blocage, infligez à la place des dégâts d’Étourdissement\nInfligez 1 dégât de Brûlure • Restaurez 1 point de Mana\nInfligez deux fois 1 dégât de Gel\nInfligez 2 dégâts de Saignement\nGagnez 1 point de Blocage • Infligez des dégâts d’Étourdissement égaux à la moitié de votre Blocage\nInfligez 3 dégâts physiques\nInfligez 1 dégât de Saignement • La prochaine carte de votre partenaire qui inflige des dégâts inflige 1 dégât supplémentaire\nInfligez 2 dégâts physiques • Portez un coup critique aux ennemis qui ont toute leur Santé\nInfligez 1 dégât de Gel • Restaurez 1 point de Mana\nInfligez 2 dégâts de Poison"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "出血ダメージを3与える • ブロックがある敵には代わりにスタンダメージを与える\n炎上ダメージを1与える • マナを1回復する\n凍結ダメージを1ずつ2回与える\n出血ダメージを2与える\nブロックを1得る • 自分のブロックの半分に相当するスタンダメージを与える\n物理ダメージを3与える\n出血ダメージを1与える • 相棒が次に使うダメージカードの与えるダメージが1増える\n物理ダメージを2与える • 体力が満タンの敵には必ずクリティカルヒットする\n凍結ダメージを1与える • マナを1回復する\n毒ダメージを2与える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "출혈 피해 3 주기 • 방어도가 있는 적에게는 대신 기절 피해 주기\n화상 피해 1 주기 • 마나 1 회복\n빙결 피해 1씩 두 번 주기\n출혈 피해 2 주기\n방어도 1 획득 • 내 방어도의 절반만큼 기절 피해 주기\n물리 피해 3 주기\n출혈 피해 1 주기 • 동료가 다음에 사용하는 피해 카드의 피해량 1 증가\n물리 피해 2 주기 • 체력이 가득 찬 적에게 반드시 치명타 적중\n빙결 피해 1 주기 • 마나 1 회복\n독 피해 2 주기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cause 3 de dano de Sangramento • Contra inimigos com Bloqueio, cause dano de Atordoamento em vez disso\nCause 1 de dano de Queimadura • Recupere 1 de Mana\nCause 1 de dano de Congelamento duas vezes\nCause 2 de dano de Sangramento\nGanhe 1 de Bloqueio • Cause dano de Atordoamento igual à metade do seu Bloqueio\nCause 3 de dano físico\nCause 1 de dano de Sangramento • A próxima carta do seu parceiro que causar dano dará 1 ponto de dano adicional\nCause 2 de dano físico • Acerte um golpe crítico em inimigos com a Vida cheia\nCause 1 de dano de Congelamento • Recupere 1 de Mana\nCause 2 de dano de Veneno"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "造成 3 點流血傷害 • 對有格擋的敵人改為造成暈眩傷害\n造成 1 點燃燒傷害 • 恢復 1 點魔力\n造成兩次冰凍傷害，每次 1 點\n造成 2 點流血傷害\n獲得 1 點格擋 • 造成相當於自身格擋一半的暈眩傷害\n造成 3 點物理傷害\n造成 1 點流血傷害 • 夥伴下一張能造成傷害的卡牌額外造成 1 點傷害\n造成 2 點物理傷害 • 對生命值全滿的敵人必定暴擊\n造成 1 點冰凍傷害 • 恢復 1 點魔力\n造成 2 點中毒傷害"}}
+      }
+    },
+    "guide.effects2": {
+      "comment": "Trinket! RPG card effects, one independent card per line, preserve line breaks and • separators, exact quantities and targets. In order: Acid Potion, Blood Offering, Bounty Shot, Briar Shield, Cinderbloom, Cleanse, Cold Snap, Dark Pact, Feint, Fireball",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Verursache 3 Giftschaden • Halbiere den Block des Gegners\nVerliere 1 Gesundheit • Verursache 1 Blutungsschaden • Ziehe eine Karte\nVerursache 3 Betäubungsschaden • 30 %% Chance, 1 Gold zu stehlen\nErhalte 1 Block • Erhalte 3 Dornen\nVerursache zufällig 3 Brand- oder Giftschaden\nEntferne durch Reinigen einen negativen Effekt • Stelle 3 Gesundheit wieder her\nVerursache 1 Frostschaden • Ziehe eine Karte, wenn der Gegner eingefroren ist\nVerursache 1 Brandschaden • Verliere 1 Gesundheit • Ziehe 2 Karten\nErhalte bis zu deinem nächsten Zug +40 %% auf Ausweichen • Ziehe 2 Karten\nVerursache 2 bis 6 Brandschaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Deal 3 Poison damage • Halve the enemy’s Block\nLose 1 Health • Deal 1 Bleed damage • Draw a card\nDeal 3 Stun damage • 30%% chance to steal 1 Gold\nGain 1 Block • Gain 3 Thorns\nDeal 3 Burn or Poison damage at random\nCleanse a debuff • Restore 3 Health\nDeal 1 Freeze damage • Draw a card if the enemy is Frozen\nDeal 1 Burn damage • Lose 1 Health • Draw 2 cards\nGain +40%% Dodge until your next turn • Draw 2 cards\nDeal 2 to 6 Burn damage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Inflige 3 de daño de Veneno • Reduce a la mitad el Bloqueo del enemigo\nPierde 1 de Salud • Inflige 1 de daño de Sangrado • Roba una carta\nInflige 3 de daño de Aturdimiento • 30 %% de probabilidad de robar 1 de Oro\nObtén 1 de Bloqueo • Obtén 3 de Espinas\nInflige al azar 3 de daño de Quemadura o Veneno\nPurifica un efecto negativo • Recupera 3 de Salud\nInflige 1 de daño de Congelación • Roba una carta si el enemigo está congelado\nInflige 1 de daño de Quemadura • Pierde 1 de Salud • Roba 2 cartas\nObtén +40 %% de Evasión hasta tu próximo turno • Roba 2 cartas\nInflige entre 2 y 6 puntos de daño de Quemadura"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Infligez 3 dégâts de Poison • Réduisez de moitié le Blocage de l’ennemi\nPerdez 1 point de Santé • Infligez 1 dégât de Saignement • Piochez une carte\nInfligez 3 dégâts d’Étourdissement • 30 %% de chances de voler 1 pièce d’Or\nGagnez 1 point de Blocage • Gagnez 3 points d’Épines\nInfligez aléatoirement 3 dégâts de Brûlure ou de Poison\nSupprimez un malus par Purification • Restaurez 3 points de Santé\nInfligez 1 dégât de Gel • Piochez une carte si l’ennemi est gelé\nInfligez 1 dégât de Brûlure • Perdez 1 point de Santé • Piochez 2 cartes\nGagnez +40 %% d’Esquive jusqu’à votre prochain tour • Piochez 2 cartes\nInfligez de 2 à 6 dégâts de Brûlure"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "毒ダメージを3与える • 敵のブロックを半減させる\n体力を1失う • 出血ダメージを1与える • カードを1枚引く\nスタンダメージを3与える • 30%%の確率で1ゴールドを盗む\nブロックを1得る • 棘を3得る\n炎上か毒のどちらかをランダムに選び、そのダメージを3与える\n弱体効果を1つ浄化する • 体力を3回復する\n凍結ダメージを1与える • 敵が凍結状態ならカードを1枚引く\n炎上ダメージを1与える • 体力を1失う • カードを2枚引く\n自分の次のターンまで回避率+40%% • カードを2枚引く\n炎上ダメージを2～6与える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "독 피해 3 주기 • 적의 방어도를 절반으로 줄이기\n체력 1 잃기 • 출혈 피해 1 주기 • 카드 1장 뽑기\n기절 피해 3 주기 • 30%% 확률로 1골드 훔치기\n방어도 1 획득 • 가시 3 획득\n무작위로 화상 또는 독 피해 3 주기\n약화 효과 1개 정화 • 체력 3 회복\n빙결 피해 1 주기 • 적이 빙결 상태라면 카드 1장 뽑기\n화상 피해 1 주기 • 체력 1 잃기 • 카드 2장 뽑기\n내 다음 턴까지 회피율 +40%% • 카드 2장 뽑기\n화상 피해 2~6 주기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cause 3 de dano de Veneno • Reduza o Bloqueio do inimigo pela metade\nPerca 1 de Vida • Cause 1 de dano de Sangramento • Compre uma carta\nCause 3 de dano de Atordoamento • 30%% de chance de roubar 1 de Ouro\nGanhe 1 de Bloqueio • Ganhe 3 de Espinhos\nCause aleatoriamente 3 de dano de Queimadura ou Veneno\nPurifique um efeito negativo • Recupere 3 de Vida\nCause 1 de dano de Congelamento • Compre uma carta se o inimigo estiver congelado\nCause 1 de dano de Queimadura • Perca 1 de Vida • Compre 2 cartas\nGanhe +40%% de Esquiva até seu próximo turno • Compre 2 cartas\nCause de 2 a 6 pontos de dano de Queimadura"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "造成 3 點中毒傷害 • 使敵人的格擋減半\n失去 1 點生命值 • 造成 1 點流血傷害 • 抽一張牌\n造成 3 點暈眩傷害 • 有 30%% 機率偷取 1 枚金幣\n獲得 1 點格擋 • 獲得 3 點荊棘\n隨機造成 3 點燃燒或中毒傷害\n淨化一項減益效果 • 恢復 3 點生命值\n造成 1 點冰凍傷害 • 若敵人處於冰凍狀態，抽一張牌\n造成 1 點燃燒傷害 • 失去 1 點生命值 • 抽 2 張牌\n閃避率 +40%%，持續至你的下個回合 • 抽 2 張牌\n造成 2 至 6 點燃燒傷害"}}
+      }
+    },
+    "guide.effects3": {
+      "comment": "Trinket! RPG card effects, one independent card per line, preserve line breaks and • separators, exact quantities and targets. In order: Frostbolt, Glacial Ward, Heal, Mana Potion, Mana Shield, Poison Dagger, Pounce, Predator's Focus, Serrated Edge, Smite",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Verursache 4 Frostschaden\nErhalte 2 Block • Verursache 2 Frostschaden, wenn du das nächste Mal getroffen wirst\nStelle 6 Gesundheit wieder her\nStelle 3 Mana wieder her • Ziehe 1 Karte\nErhalte 1 Block • Erhalte Block in Höhe der Hälfte deines Manas\nVerursache 2 Giftschaden\nVerursache 3 Betäubungsschaden, im ersten Zug des Kampfes doppelt so viel\nVerursache 1 Blutungsschaden • Dein nächster Angriff erhält Lebensraub\nVerursache 3 Blutungsschaden • Verringere die von Gegnern wiederhergestellte Gesundheit für 3 Züge um 50 %%\nVerursache 4 heiligen Schaden • Entferne durch Entzaubern einen positiven Effekt des Gegners"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Deal 4 Freeze damage\nGain 2 Block • Deal 2 Freeze damage next time you are hit\nRestore 6 Health\nRestore 3 Mana • Draw 1 card\nGain 1 Block • Gain Block equal to half your Mana\nDeal 2 Poison damage\nDeal 3 Stun damage, doubled on the first combat turn\nDeal 1 Bleed damage • Your next attack has Leech\nDeal 3 Bleed damage • Reduces Health restored by enemies by 50%% for 3 turns\nDeal 4 Holy damage • Purge a buff from the enemy"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Inflige 4 de daño de Congelación\nObtén 2 de Bloqueo • Inflige 2 de daño de Congelación la próxima vez que recibas un golpe\nRecupera 6 de Salud\nRecupera 3 de Maná • Roba 1 carta\nObtén 1 de Bloqueo • Obtén una cantidad de Bloqueo equivalente a la mitad de tu Maná\nInflige 2 de daño de Veneno\nInflige 3 de daño de Aturdimiento, el doble en el primer turno del combate\nInflige 1 de daño de Sangrado • Tu próximo ataque tiene Robo de vida\nInflige 3 de daño de Sangrado • Durante 3 turnos, reduce un 50 %% la Salud que restauran los enemigos\nInflige 4 de daño sagrado • Disipa un efecto positivo del enemigo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Infligez 4 dégâts de Gel\nGagnez 2 points de Blocage • Infligez 2 dégâts de Gel la prochaine fois que vous subissez un coup\nRestaurez 6 points de Santé\nRestaurez 3 points de Mana • Piochez 1 carte\nGagnez 1 point de Blocage • Gagnez un nombre de points de Blocage égal à la moitié de votre Mana\nInfligez 2 dégâts de Poison\nInfligez 3 dégâts d’Étourdissement, doublés au premier tour du combat\nInfligez 1 dégât de Saignement • Votre prochaine attaque bénéficie du Vol de vie\nInfligez 3 dégâts de Saignement • Pendant 3 tours, réduisez de 50 %% la Santé restaurée par les ennemis\nInfligez 4 dégâts sacrés • Supprimez un bonus de l’ennemi par Dissipation"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "凍結ダメージを4与える\nブロックを2得る • 次に攻撃が自分に命中したとき、凍結ダメージを2与える\n体力を6回復する\nマナを3回復する • カードを1枚引く\nブロックを1得る • 自分のマナの半分に相当するブロックを得る\n毒ダメージを2与える\nスタンダメージを3与える。戦闘の最初のターンならダメージが2倍になる\n出血ダメージを1与える • 自分の次の攻撃に吸収を付与する\n出血ダメージを3与える • 3ターンの間、敵が回復する体力の量を50%%減らす\n聖ダメージを4与える • 敵の強化効果を1つ解除する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "빙결 피해 4 주기\n방어도 2 획득 • 다음에 공격에 맞으면 빙결 피해 2 주기\n체력 6 회복\n마나 3 회복 • 카드 1장 뽑기\n방어도 1 획득 • 내 마나의 절반만큼 방어도 획득\n독 피해 2 주기\n기절 피해 3 주기, 전투 첫 턴에는 피해 2배\n출혈 피해 1 주기 • 내 다음 공격에 흡혈 부여\n출혈 피해 3 주기 • 3턴 동안 적이 회복시키는 체력량 50%% 감소\n신성 피해 4 주기 • 적의 강화 효과 1개 해제"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cause 4 de dano de Congelamento\nGanhe 2 de Bloqueio • Cause 2 de dano de Congelamento na próxima vez que sofrer um golpe\nRecupere 6 de Vida\nRecupere 3 de Mana • Compre 1 carta\nGanhe 1 de Bloqueio • Ganhe uma quantidade de Bloqueio igual à metade da sua Mana\nCause 2 de dano de Veneno\nCause 3 de dano de Atordoamento, o dobro no primeiro turno do combate\nCause 1 de dano de Sangramento • Seu próximo ataque terá Roubo de vida\nCause 3 de dano de Sangramento • Por 3 turnos, reduza em 50%% a Vida restaurada pelos inimigos\nCause 4 de dano sagrado • Dissipe um efeito positivo do inimigo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "造成 4 點冰凍傷害\n獲得 2 點格擋 • 下次被攻擊命中時，造成 2 點冰凍傷害\n恢復 6 點生命值\n恢復 3 點魔力 • 抽 1 張牌\n獲得 1 點格擋 • 獲得相當於自身魔力一半的格擋\n造成 2 點中毒傷害\n造成 3 點暈眩傷害，戰鬥首回合傷害加倍\n造成 1 點流血傷害 • 你的下次攻擊附帶吸血效果\n造成 3 點流血傷害 • 敵人恢復的生命值減少 50%%，持續 3 回合\n造成 4 點神聖傷害 • 驅散敵人的一項增益效果"}}
+      }
+    },
+    "guide.effects4": {
+      "comment": "Trinket! RPG card effects, one independent card per line, preserve line breaks and • separators, exact quantities and targets. In order: Spiked Shield, Steal, Stoneskin Potion, Sunder, Tithe, Venom Fangs, Astral Arrow, Avatar, Blessed Aegis, Blizzard",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Verursache 2 physischen Schaden • Erhalte zufällig 3 Block oder 3 Dornen\nVerursache 3 physischen Schaden • Stiehl 1 Gold\nErhalte 5 Block\nHalbiere den Block des Gegners • Verursache 4 physischen Schaden\nVerursache 2 heiligen Schaden • 10 %% Chance, 4 Gold zu stehlen\nVerursache 2 Giftschaden • Lebensraub\nVerursache 7 Brand-, Frost- oder Blutungsschaden\nVerursache 6 heiligen Schaden • Dein nächster Angriff verursacht heiligen Schaden • Erhalte 6 Block\nErhalte 4 Block • Stelle beim Verbündeten mit der geringsten Gesundheit 4 Gesundheit wieder her • Verursache 5 heiligen Schaden\nVerursache in diesem und im nächsten Zug jeweils 6 Frostschaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Deal 2 Physical damage • Gain 3 Block or Thorns at random\nDeal 3 Physical damage • Steal 1 Gold\nGain 5 Block\nHalve enemy Block • Deal 4 Physical damage\nDeal 2 Holy damage • 10%% chance to steal 4 Gold\nDeal 2 Poison damage • Leech\nDeal 7 Burn, Freeze, or Bleed damage\nDeal 6 Holy damage • Your next attack deals Holy damage • Gain 6 Block\nGain 4 Block • Restore 4 Health to the lowest-Health ally • Deal 5 Holy damage\nDeal 6 Freeze damage this turn and next"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Inflige 2 de daño físico • Obtén al azar 3 de Bloqueo o 3 de Espinas\nInflige 3 de daño físico • Roba 1 de Oro\nObtén 5 de Bloqueo\nReduce a la mitad el Bloqueo del enemigo • Inflige 4 de daño físico\nInflige 2 de daño sagrado • 10 %% de probabilidad de robar 4 de Oro\nInflige 2 de daño de Veneno • Robo de vida\nInflige 7 de daño de Quemadura, Congelación o Sangrado\nInflige 6 de daño sagrado • Tu próximo ataque inflige daño sagrado • Obtén 6 de Bloqueo\nObtén 4 de Bloqueo • Restaura 4 de Salud al aliado con menos Salud • Inflige 5 de daño sagrado\nInflige 6 de daño de Congelación este turno y otros 6 en el siguiente"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Infligez 2 dégâts physiques • Gagnez au hasard 3 points de Blocage ou d’Épines\nInfligez 3 dégâts physiques • Volez 1 pièce d’Or\nGagnez 5 points de Blocage\nRéduisez de moitié le Blocage de l’ennemi • Infligez 4 dégâts physiques\nInfligez 2 dégâts sacrés • 10 %% de chances de voler 4 pièces d’Or\nInfligez 2 dégâts de Poison • Vol de vie\nInfligez 7 dégâts de Brûlure, de Gel ou de Saignement\nInfligez 6 dégâts sacrés • Votre prochaine attaque inflige des dégâts sacrés • Gagnez 6 points de Blocage\nGagnez 4 points de Blocage • Rendez 4 points de Santé à l’allié qui en a le moins • Infligez 5 dégâts sacrés\nInfligez 6 dégâts de Gel ce tour-ci et autant au tour suivant"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "物理ダメージを2与える • ブロックか棘のどちらかをランダムに3得る\n物理ダメージを3与える • 1ゴールドを盗む\nブロックを5得る\n敵のブロックを半減させる • 物理ダメージを4与える\n聖ダメージを2与える • 10%%の確率で4ゴールドを盗む\n毒ダメージを2与える • 吸収\n炎上、凍結、出血のいずれかのダメージを7与える\n聖ダメージを6与える • 自分の次の攻撃が聖ダメージを与える • ブロックを6得る\nブロックを4得る • 体力が最も少ない味方の体力を4回復する • 聖ダメージを5与える\nこのターンと次のターンに凍結ダメージを6ずつ与える"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "물리 피해 2 주기 • 무작위로 방어도 3 또는 가시 3 획득\n물리 피해 3 주기 • 1골드 훔치기\n방어도 5 획득\n적의 방어도를 절반으로 줄이기 • 물리 피해 4 주기\n신성 피해 2 주기 • 10%% 확률로 4골드 훔치기\n독 피해 2 주기 • 흡혈\n화상, 빙결 또는 출혈 피해 7 주기\n신성 피해 6 주기 • 내 다음 공격이 신성 피해를 줌 • 방어도 6 획득\n방어도 4 획득 • 체력이 가장 낮은 아군의 체력 4 회복 • 신성 피해 5 주기\n이번 턴과 다음 턴에 빙결 피해 6씩 주기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cause 2 de dano físico • Ganhe aleatoriamente 3 de Bloqueio ou 3 de Espinhos\nCause 3 de dano físico • Roube 1 de Ouro\nGanhe 5 de Bloqueio\nReduza o Bloqueio do inimigo pela metade • Cause 4 de dano físico\nCause 2 de dano sagrado • 10%% de chance de roubar 4 de Ouro\nCause 2 de dano de Veneno • Roubo de vida\nCause 7 de dano de Queimadura, Congelamento ou Sangramento\nCause 6 de dano sagrado • Seu próximo ataque causará dano sagrado • Ganhe 6 de Bloqueio\nGanhe 4 de Bloqueio • Restaure 4 de Vida ao aliado com menos Vida • Cause 5 de dano sagrado\nCause 6 de dano de Congelamento neste turno e mais 6 no próximo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "造成 2 點物理傷害 • 隨機獲得 3 點格擋或 3 點荊棘\n造成 3 點物理傷害 • 偷取 1 枚金幣\n獲得 5 點格擋\n使敵人的格擋減半 • 造成 4 點物理傷害\n造成 2 點神聖傷害 • 有 10%% 機率偷取 4 枚金幣\n造成 2 點中毒傷害 • 吸血\n造成 7 點燃燒、冰凍或流血傷害\n造成 6 點神聖傷害 • 你的下次攻擊造成神聖傷害 • 獲得 6 點格擋\n獲得 4 點格擋 • 為生命值最低的友方恢復 4 點生命值 • 造成 5 點神聖傷害\n本回合與下回合各造成 6 點冰凍傷害"}}
+      }
+    },
+    "guide.effects5": {
+      "comment": "Trinket! RPG card effects, one independent card per line, preserve line breaks and • separators, exact quantities and targets. In order: Bloodthorn, Combustion, Earthquake, Faustian Bargain, Golden Plate, Hemorrhage, Luck Potion, Meteor, Molten Bulwark, Pack Tactics",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Verursache 3 Blutungs- oder Giftschaden • Lebensraub\nVerursache 6 Brandschaden • Bringe alle Brandeffekte des Gegners zur Explosion\nVerursache in diesem und im nächsten Zug jeweils 6 Betäubungsschaden\nVerliere 1 Gesundheit • Verursache 4 Brandschaden • Ziehe 1 Karte\nErhalte 8 Block • Ziehe eine Karte, wenn du in diesem Zug Gold erhalten hast\nVerursache 6 Blutungsschaden • Bringe alle Blutungen zur Explosion\nWirf einen 8-seitigen Würfel • Erhalte Block und Dornen jeweils in Höhe der gewürfelten Zahl • Ziehe eine Karte\nVerursache 6 Brandschaden • Gib zusätzliches Mana aus, um den Brandschaden zu erhöhen\nVerursache 3 Brandschaden • Erhalte 4 Block und 4 Dornen\nVerursache 5 physischen Schaden • Ziehe eine Karte aus dem Deck deines Verbündeten • Ist das nicht möglich, ziehe eine Karte aus deinem eigenen Deck"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Deal 3 Bleed or Poison damage • Leech\nDeal 6 Burn damage • Detonate all enemy Burn\nDeal 6 Stun damage this turn and next\nLose 1 Health • Deal 4 Burn damage • Draw 1 card\nGain 8 Block • Draw a card if you gained Gold this turn\nDeal 6 Bleed damage • Detonate all Bleed\nRoll an 8-sided die • Gain that much Block and Thorns • Draw a card\nDeal 6 Burn damage • Spend additional Mana to increase Burn damage\nDeal 3 Burn damage • Gain 4 Block and Thorns\nDeal 5 Physical damage • Draw a card from your ally's deck • If unavailable, draw from your deck"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Inflige 3 de daño de Sangrado o Veneno • Robo de vida\nInflige 6 de daño de Quemadura • Detona todas las acumulaciones de Quemadura del enemigo\nInflige 6 de daño de Aturdimiento este turno y otros 6 en el siguiente\nPierde 1 de Salud • Inflige 4 de daño de Quemadura • Roba 1 carta\nObtén 8 de Bloqueo • Roba una carta si has obtenido Oro este turno\nInflige 6 de daño de Sangrado • Detona todas las acumulaciones de Sangrado\nLanza un dado de 8 caras • Obtén tantos puntos de Bloqueo como indique el dado y la misma cantidad de Espinas • Roba una carta\nInflige 6 de daño de Quemadura • Gasta Maná adicional para aumentar el daño de Quemadura\nInflige 3 de daño de Quemadura • Obtén 4 de Bloqueo y 4 de Espinas\nInflige 5 de daño físico • Roba una carta del mazo de tu aliado • Si no es posible, roba una carta de tu propio mazo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Infligez 3 dégâts de Saignement ou de Poison • Vol de vie\nInfligez 6 dégâts de Brûlure • Faites exploser tous les effets de Brûlure de l’ennemi\nInfligez 6 dégâts d’Étourdissement ce tour-ci et autant au tour suivant\nPerdez 1 point de Santé • Infligez 4 dégâts de Brûlure • Piochez 1 carte\nGagnez 8 points de Blocage • Piochez une carte si vous avez gagné de l’Or ce tour-ci\nInfligez 6 dégâts de Saignement • Faites exploser tous les effets de Saignement\nLancez un dé à 8 faces • Gagnez autant de points de Blocage que le résultat du dé et autant de points d’Épines • Piochez une carte\nInfligez 6 dégâts de Brûlure • Dépensez du Mana supplémentaire pour augmenter les dégâts de Brûlure\nInfligez 3 dégâts de Brûlure • Gagnez 4 points de Blocage et 4 points d’Épines\nInfligez 5 dégâts physiques • Piochez une carte dans le paquet de votre allié • Si c’est impossible, piochez une carte dans votre paquet"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "出血または毒のダメージを3与える • 吸収\n炎上ダメージを6与える • 敵の炎上をすべて爆発させる\nこのターンと次のターンにスタンダメージを6ずつ与える\n体力を1失う • 炎上ダメージを4与える • カードを1枚引く\nブロックを8得る • このターンにゴールドを獲得していればカードを1枚引く\n出血ダメージを6与える • すべての出血を爆発させる\n8面ダイスを振る • 出た目の数だけブロックと棘をそれぞれ得る • カードを1枚引く\n炎上ダメージを6与える • マナを追加で消費して炎上ダメージを増やす\n炎上ダメージを3与える • ブロックと棘を4ずつ得る\n物理ダメージを5与える • 味方のデッキからカードを1枚引く • 引けない場合は自分のデッキから引く"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "출혈 또는 독 피해 3 주기 • 흡혈\n화상 피해 6 주기 • 적의 화상 효과 모두 폭발시키기\n이번 턴과 다음 턴에 기절 피해 6씩 주기\n체력 1 잃기 • 화상 피해 4 주기 • 카드 1장 뽑기\n방어도 8 획득 • 이번 턴에 골드를 획득했다면 카드 1장 뽑기\n출혈 피해 6 주기 • 출혈 효과 모두 폭발시키기\n8면체 주사위 굴리기 • 나온 눈만큼 방어도와 가시를 각각 획득 • 카드 1장 뽑기\n화상 피해 6 주기 • 마나를 추가로 소모해 화상 피해 증가\n화상 피해 3 주기 • 방어도와 가시 각각 4 획득\n물리 피해 5 주기 • 아군의 덱에서 카드 1장 뽑기 • 뽑을 수 없으면 내 덱에서 뽑기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Cause 3 de dano de Sangramento ou Veneno • Roubo de vida\nCause 6 de dano de Queimadura • Detone todos os acúmulos de Queimadura do inimigo\nCause 6 de dano de Atordoamento neste turno e mais 6 no próximo\nPerca 1 de Vida • Cause 4 de dano de Queimadura • Compre 1 carta\nGanhe 8 de Bloqueio • Compre uma carta se tiver ganhado Ouro neste turno\nCause 6 de dano de Sangramento • Detone todos os acúmulos de Sangramento\nRole um dado de 8 lados • Ganhe tantos pontos de Bloqueio quanto o resultado do dado e a mesma quantidade de Espinhos • Compre uma carta\nCause 6 de dano de Queimadura • Gaste Mana adicional para aumentar o dano de Queimadura\nCause 3 de dano de Queimadura • Ganhe 4 de Bloqueio e 4 de Espinhos\nCause 5 de dano físico • Compre uma carta do baralho do seu aliado • Se não for possível, compre uma carta do seu próprio baralho"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "造成 3 點流血或中毒傷害 • 吸血\n造成 6 點燃燒傷害 • 引爆敵人身上的所有燃燒效果\n本回合與下回合各造成 6 點暈眩傷害\n失去 1 點生命值 • 造成 4 點燃燒傷害 • 抽 1 張牌\n獲得 8 點格擋 • 若你在本回合獲得過金幣，抽一張牌\n造成 6 點流血傷害 • 引爆所有流血效果\n擲一顆 8 面骰 • 分別獲得等同於骰子點數的格擋與荊棘 • 抽一張牌\n造成 6 點燃燒傷害 • 額外消耗魔力以提高燃燒傷害\n造成 3 點燃燒傷害 • 獲得 4 點格擋和 4 點荊棘\n造成 5 點物理傷害 • 從友方的牌庫抽一張牌 • 若無法從該牌庫抽牌，則改從自己的牌庫抽一張牌"}}
+      }
+    },
+    "guide.effects6": {
+      "comment": "Trinket! RPG card effects, one independent card per line, preserve line breaks and • separators, exact quantities and targets. In order: Panacea Potion, Phoenix Feather, Shadowstep, Sunburst, Thorn Mail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Reinige den Verbündeten mit den meisten negativen Effekten • Stelle 6 Gesundheit wieder her • Ziehe 1 Karte\nVerursache 3 Brandschaden • Belebe einen Verbündeten mit 1 Gesundheit wieder\nVerursache 4 physischen Schaden • Ziehe 1 Karte\nVerursache 6 heiligen Schaden oder 6 Brandschaden • Stelle bei jedem Verbündeten 3 Gesundheit wieder her\nErhalte 6 Block • Erhalte Dornen in Höhe der Hälfte deines Blocks"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Cleanse the ally with the most debuffs • Restore 6 Health • Draw 1 card\nDeal 3 Burn damage • Revive an ally to 1 Health\nDeal 4 Physical damage • Draw 1 card\nDeal 6 Holy or Burn damage • Restore 3 Health to each ally\nGain 6 Block • Gain Thorns equal to half your Block"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Purifica al aliado con más efectos negativos • Recupera 6 de Salud • Roba 1 carta\nInflige 3 de daño de Quemadura • Revive a un aliado con 1 de Salud\nInflige 4 de daño físico • Roba 1 carta\nInflige 6 de daño sagrado o de Quemadura • Restaura 3 de Salud a cada aliado\nObtén 6 de Bloqueo • Obtén una cantidad de Espinas equivalente a la mitad de tu Bloqueo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Appliquez la Purification à l’allié qui a le plus de malus • Restaurez 6 points de Santé • Piochez 1 carte\nInfligez 3 dégâts de Brûlure • Ressuscitez un allié avec 1 point de Santé\nInfligez 4 dégâts physiques • Piochez 1 carte\nInfligez 6 dégâts sacrés ou de Brûlure • Rendez 3 points de Santé à chaque allié\nGagnez 6 points de Blocage • Gagnez un nombre de points d’Épines égal à la moitié de votre Blocage"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "弱体効果が最も多い味方を浄化する • 体力を6回復する • カードを1枚引く\n炎上ダメージを3与える • 味方1人を体力1で復活させる\n物理ダメージを4与える • カードを1枚引く\n聖または炎上のダメージを6与える • 味方全員の体力を3ずつ回復する\nブロックを6得る • 自分のブロックの半分に相当する棘を得る"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "약화 효과가 가장 많은 아군 정화 • 체력 6 회복 • 카드 1장 뽑기\n화상 피해 3 주기 • 아군 한 명을 체력 1로 부활시키기\n물리 피해 4 주기 • 카드 1장 뽑기\n신성 또는 화상 피해 6 주기 • 모든 아군의 체력 3씩 회복\n방어도 6 획득 • 내 방어도의 절반만큼 가시 획득"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Purifique o aliado com mais efeitos negativos • Recupere 6 de Vida • Compre 1 carta\nCause 3 de dano de Queimadura • Reviva um aliado com 1 de Vida\nCause 4 de dano físico • Compre 1 carta\nCause 6 de dano sagrado ou de Queimadura • Restaure 3 de Vida a cada aliado\nGanhe 6 de Bloqueio • Ganhe uma quantidade de Espinhos igual à metade do seu Bloqueio"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "淨化身上減益效果最多的友方 • 恢復 6 點生命值 • 抽 1 張牌\n造成 3 點燃燒傷害 • 復活一名友方，使其擁有 1 點生命值\n造成 4 點物理傷害 • 抽 1 張牌\n造成 6 點神聖或燃燒傷害 • 為每名友方恢復 3 點生命值\n獲得 6 點格擋 • 獲得相當於自身格擋一半的荊棘"}}
+      }
+    },
+    "guide.gear": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ausrüstung"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Equipment"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Equipamiento"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Équipement"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "装備"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "장비"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Equipamentos"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "裝備"}}
+      }
+    },
+    "guide.guide": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Spielleitfaden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Game Guide"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Guía del juego"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Guide du jeu"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "ゲームガイド"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "게임 가이드"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Guia do jogo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "遊戲指南"}}
+      }
+    },
+    "guide.modes": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Spielmodi"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Game modes"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Modos de juego"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Modes de jeu"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "ゲームモード"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "게임 모드"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Modos de jogo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "遊戲模式"}}
+      }
+    },
+    "guide.none": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Keine Treffer"}},
+        "en": {"stringUnit": {"state": "translated", "value": "No matches"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Sin resultados"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Aucun résultat"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "該当する結果はありません"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "검색 결과 없음"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Nenhum resultado"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "找不到相符的結果"}}
+      }
+    },
+    "guide.random": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Zufallskampf"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Random battle"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Combate aleatorio"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Combat aléatoire"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "ランダムバトル"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "무작위 전투"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Batalha aleatória"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "隨機戰鬥"}}
+      }
+    },
+    "guide.search": {
+      "comment": "Trinket! RPG website, concise visible navigation, search or footer text. Affixes are modifiers on equipment.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Leitfaden durchsuchen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Search the guide"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Buscar en la guía"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Rechercher dans le guide"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "ガイド内を検索"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "가이드 검색"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Pesquisar no guia"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "搜尋指南內容"}}
+      }
+    }
+  },
+  "version": "1.0"
+}

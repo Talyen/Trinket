@@ -150,7 +150,7 @@ video:focus-visible {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.4vw, 1.9rem);
+  gap: clamp(.75rem, 1.6vw, 1.6rem);
 }
 
 .site-nav a {
@@ -897,6 +897,16 @@ p:last-child {
   justify-content: space-between;
   gap: 1rem 2rem;
 }
+
+.languages {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: .5rem 1.2rem;
+  color: var(--gold);
+}
+.languages a { padding-block: .45rem; }
+.languages [aria-current] { color: var(--text); }
 
 .footer-brand {
   margin: 0;

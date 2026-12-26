@@ -1,7 +1,12 @@
 # Website-local guide
 
-Static marketing site and press kit; no build step. Player-facing copy follows the
-root product guardrails, and `translations.json` carries localized strings.
+Static marketing site and press kit. Pages stages the release copy and downloads,
+then runs `Scripts/PressKit/guide.py` on the staged folder, never on this checkout.
+Use the pinned Pages game revision for content and art. Advance it after a release.
+Web guide text lives in `Localization/Web/Guide.xcstrings`, localized landing copy
+in the store catalog, and support and privacy strings in `translations.json`.
+Use the root localization workflow for new guide text. When abilities change,
+refresh the matching effects block from the inventory, keeping one card per line.
 [Release](../Docs/Platform/Release.md) owns the publishing checks for support and privacy.
 
 Pages run 25-55 KB, and `press/index.html` inlines its stylesheet. Read slices:

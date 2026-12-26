@@ -8,6 +8,7 @@
     "Packages/TrinketContent/Sources/TrinketContent/Resources/Localizable.xcstrings",
     "Packages/TrinketCore/Sources/TrinketCore/Resources/Localizable.xcstrings",
     "Localization/Store/Localizable.xcstrings",
+    "Localization/Web/Guide.xcstrings",
     "Packages/BattleEngine/Sources/BattleEngine/Resources/Localizable.xcstrings"
   ],
   "contentCatalog": "Packages/TrinketContent/Sources/TrinketContent/Resources/Localizable.xcstrings",

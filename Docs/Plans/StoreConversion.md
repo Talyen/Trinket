@@ -27,6 +27,14 @@ localized screenshots by default. Keep existing trailers. Check subtitle
 on app info and keywords on the version separately. Verify all nine
 locales from Apple after saving. Preserve custom page tests independently.
 
+**1.2.4 local staging, Dec 25.** `~/.local/share/trinket/StoreGallery/1.2.4/`
+contains the review index, JSON checksums, nine subtitle and keyword pairs,
+and 80 screenshot positions (70 distinct source positions, Spanish reused).
+No Apple changes. Reconfirm the candidate build and check Apple accepts
+each field before release. Keep the live English images and existing videos.
+Rebuild from source if gameplay, screenshots or reviewed text change.
+Do not withdraw 1.2.3 to apply these edits.
+
 - Rebuild the private review manifest with
   `python3 Scripts/AdReview/gallery.py "$HOME/.local/share/trinket/StoreGallery/Dec25"`.
   Candidate order is Fox, combat, Rogue, Ranger, Wolf. The store uses

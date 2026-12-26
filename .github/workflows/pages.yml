@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - Website/**
+      - Scripts/PressKit/guide*
+      - Localization/Web/**
+      - Localization/Generated/AppStore/**
       - Trinket/Media/Music/music_boss_*.m4a
       - Scripts/PressKit/package_site.py
       - Scripts/PressKit/site_launch.py
@@ -82,6 +85,26 @@ jobs:
         run: |
           python3 Scripts/PressKit/site_launch.py prepare Website "$LAUNCH_PHASE"
           python3 Scripts/PressKit/package_site.py Website/press
+      # Keep unreleased gameplay out of the public reference. Advance after release.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 3d14f5d5fcf3bd0453149563691b512302922258
+          path: shipped
+          persist-credentials: false
+          sparse-checkout: |
+            ContentManifest
+            ArtManifest
+            Localization
+            Packages
+            Trinket/App/Localization
+            Trinket/Assets.xcassets
+      - name: Build localized game guide and sitemap
+        env:
+          TRINKET_GUIDE_SOURCE: shipped
+        run: |
+          python3 -m venv "$RUNNER_TEMP/guide"
+          "$RUNNER_TEMP/guide/bin/pip" install --only-binary=:all: -r Scripts/PressKit/guide-requirements.txt
+          "$RUNNER_TEMP/guide/bin/python" Scripts/PressKit/guide.py Website
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:

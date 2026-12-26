@@ -64,6 +64,18 @@ archive folder. Confirm the current listing before reusing older screenshots.
 
 ## Launch day and the first month
 
+### Organic discovery, Dec 25
+
+- [Guide](https://trinketrpg.com/guide/) and localized homepages use
+  `trinket-guide` on direct App Store links. English homepage and press
+  buttons retain `trinket-site`. These are surface tags, not proof of a
+  Google referral. Keep tagged first downloads separate from Apple Search.
+- Check [sitemap](https://trinketrpg.com/sitemap.xml) discovery, indexed
+  pages, non-brand queries and clicks by country after indexing. Compare
+  equal windows. Measure homepage and guide paths separately. Verify
+  redirects, language alternates and the app link after release changes.
+- For new press contacts follow [review access](LaunchOutreach.md#review-access-and-community-posts).
+
 ### Website acquisition, Dec 25
 
 Home and press request a [Safari Smart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners)

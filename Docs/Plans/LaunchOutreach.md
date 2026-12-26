@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-25
 expires: 2027-01-20
 ---
 
@@ -102,8 +102,23 @@ For launch outreach, verify downloads in the recipient’s storefront first.
 
 ## Review access and community posts
 
-Use the released game for current coverage. On request, check eligibility
-for an authorized Full Game code. Keep redemptions separate from paid sales.
+Include one private, single-use Full Game code with every authorized
+individual pitch, alongside the narrated trailer, press kit and website.
+Reserve a fresh row in `ReviewCodes.csv` before sending. Cross-check
+the private Apple batch by one-based row, verify app ID, redemption URL
+and deadline, then record the delivery receipt. Never reuse issued or
+reserved codes. Keep codes out of Git, public posts and public forms.
+If an outlet cannot accept a private code, hold the pitch. A review copy
+carries no obligation to cover or rate the game. Separate redemptions
+from paid sales.
+
+Dec 25. Gmail confirmed separate pitches to
+[Turn Based Lovers](https://turnbasedlovers.com/submit-your-game/) and
+[Indie Games Plus](https://indiegamesplus.com/contact/). Two distinct
+copies issued. No coverage confirmed. [AppAgg](https://appagg.com/ios-games/strategy/trinket-45361635.html?hl=en)
+already lists the game. Skip duplicate submissions and reciprocal badge
+placements. Verify in-game names from the ability inventory before sending
+an example. The internal rendingSlash symbol displays as Rend.
 The old Press Preview invite requires a fresh build and capacity check.
 
 The draft packet is at
