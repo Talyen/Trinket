@@ -13,10 +13,11 @@ def rows(path):
         yield from csv.DictReader(stream)
 
 
-def apple_campaigns(root):
-    """Join same-window Metrics > By Campaign exports without adding daily detail."""
+def apple_metrics(root):
+    """Join one Apple Metrics breakdown at a time. Never combine dimensions."""
     period = None
     totals = defaultdict(dict)
+    daily = defaultdict(dict)
     metrics = ['Product Page Views', 'First-Time Downloads', 'In-App Purchases']
     for metric in metrics:
         stem = metric.lower().replace('-', '_').replace(' ', '_')
@@ -32,34 +33,50 @@ def apple_campaigns(root):
             start, end = (datetime.strptime(next(reader)[1], '%m/%d/%y').date()
                           for _ in range(2))
             if end < start or (period and period != (start, end)):
-                raise ValueError('Apple campaign periods must match')
+                raise ValueError('Apple metric periods must match')
             period = start, end
             headers = next(row for row in reader if row)
             if headers[0] != 'Date' or len(set(headers)) != len(headers):
-                raise ValueError('Expected unique daily campaign columns')
+                raise ValueError('Expected unique daily metric columns')
             data = [row for row in reader if row]
             days = {datetime.strptime(row[0], '%m/%d/%y').date() for row in data}
             if (len(days) != len(data) or len(days) != (end - start).days + 1
                     or min(days) != start or max(days) != end
                     or any(len(row) != len(headers) for row in data)):
-                raise ValueError('Incomplete or repeated Apple campaign dates')
+                raise ValueError('Incomplete or repeated Apple metric dates')
             for i, column in enumerate(headers[1:], 1):
                 if not column.endswith(' ' + metric):
                     raise ValueError(f'Unexpected metric column {column}')
                 tag = column.removesuffix(' ' + metric)
-                values = [row[i] for row in data]
-                if any(v in ('', '-', '—') for v in values):
-                    continue
-                total = sum(map(Decimal, values))
-                if not total.is_finite() or total != int(total) or total < 0:
-                    raise ValueError('Expected a nonnegative campaign count')
-                if total:
-                    totals[tag][metric] = int(total)
+                values = []
+                for row in data:
+                    if row[i] in ('', '-', '—'):
+                        continue
+                    value = Decimal(row[i])
+                    if not value.is_finite() or value != int(value) or value < 0:
+                        raise ValueError('Expected a nonnegative Apple count')
+                    values.append(int(value))
+                    if value:
+                        day = datetime.strptime(row[0], '%m/%d/%y').date().isoformat()
+                        daily[day, tag][metric] = int(value)
+                if len(values) == len(data) and sum(values):
+                    totals[tag][metric] = sum(values)
     if not period:
         return None
+
+    def counts(values):
+        return [values.get(metric, '—') for metric in metrics]
+
     return dict(period=' to '.join(map(str, period)),
-                rows=[[tag, *(counts.get(m, '—') for m in metrics)]
-                      for tag, counts in sorted(totals.items())])
+                rows=[[tag, *counts(v)] for tag, v in sorted(totals.items())],
+                daily=[[day, tag, *counts(v)] for (day, tag), v in sorted(daily.items(), reverse=True)])
+
+
+def apple_breakdowns(root):
+    folders = {'Referring app': 'app-referrer', 'Referring website': 'web-referrer',
+               'Product page': 'product-page'}
+    return {label: report for label, folder in folders.items()
+            if (report := apple_metrics(root / folder))}
 
 
 def search_sources(root):
@@ -138,7 +155,8 @@ def snapshot(root, reddit, period):
     for r in rows(root / 'detailed.csv'):
         if r['campaign'] and r['views'].isdigit():
             views[r['campaign'], r['surface']] += int(r['views'])
-    return dict(period=period, search=search_sources(root), apple=apple_campaigns(root),
+    return dict(period=period, search=search_sources(root), apple=apple_metrics(root),
+                breakdowns=apple_breakdowns(root),
                 network=network, decisions=decisions(root),
                 missingGroups=[[group, float(cost)] for group, cost in
                                sorted(unmatched.items(), key=lambda pair: -pair[1]) if cost > 0],

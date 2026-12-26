@@ -86,6 +86,21 @@ class MarketingTests(unittest.TestCase):
             self.assertIn('detailed | T6 | unknown', output.getvalue())
             self.assertNotIn('T60', output.getvalue())
 
+    def test_apple_breakdowns_keep_overlapping_sources_and_suppressed_days_separate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder, count in [('app-referrer', '3'), ('product-page', '-')]:
+                path = root / folder
+                path.mkdir()
+                (path / 'trinket!-first_time_downloads-example.csv').write_text(
+                    'Name,Trinket!\nStart Date,12/24/26\nEnd Date,12/25/26\n'
+                    f'Date,Shared First-Time Downloads\n12/24/26,2\n12/25/26,{count}\n')
+            reports = performance.apple_breakdowns(root)
+            self.assertIsNone(performance.apple_metrics(root))
+            self.assertEqual(reports['Referring app']['rows'], [['Shared', '—', 5, '—']])
+            self.assertEqual(reports['Product page']['rows'], [])
+            self.assertEqual(reports['Product page']['daily'], [['2026-12-24', 'Shared', '—', 2, '—']])
+
     def test_dashboard_distinguishes_blank_from_confirmed_zero(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'decisions.csv').write_text(

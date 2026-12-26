@@ -240,7 +240,7 @@ function metrics([label,cost,impressions,clicks,installs,tracked]){
 }
 // Only join verified destinations. A replacement can keep its group and change its link.
 const tags={
-  R3D:'trinket-r3-whelp-art',R4A:'trinket-r4-free',R4D:'trinket-r4-bear-art',
+  R3D:'trinket-r3-whelp-art',R4A:'trinket-r4-free',R5A:'trinket-r5-free',R4D:'trinket-r4-bear-art',
   R21B:'trinket-r21-fox-art',R22B:'trinket-r22-rogue-art',
   R23B:'trinket-r23-bear-art',R24B:'trinket-r24-wizard-art',
   R13A:'trinket-r13-ca',R14A:'trinket-r14-uk',R15A:'trinket-r15-au',R16A:'trinket-r16-de',
@@ -311,10 +311,15 @@ function results(){
   if(channels.length && !channels.some(r=>Number(r['Tenjin installs'])>0)){
     panel.append(el('p','No paid installs confirmed by Tenjin in this export. Use Apple first downloads for tagged links. Network installs can include returning players.'));
   }
-  if(report.apple){
-    table('Apple campaign links · All territories · '+report.apple.period+' UTC',report.apple.rows,
-      ['Campaign tag','Page views','First downloads','In-app purchases'],true);
-    panel.append(el('p','Apple credits these outcomes to links. Views can repeat. Missing tags and counts are unknown. Daily US detail below overlaps this report. Do not add them.'));
+  const dimensions={ 'Campaign tag':report.apple, ...report.breakdowns };
+  if(Object.values(dimensions).some(Boolean)){
+    panel.append(el('p','Apple · All territories · UTC. These tables overlap. Never add them together. Referrers include unpaid traffic. Purchases are events, not unique players. A dash means no confirmed positive count. A missing day hides the total for that metric. Daily rows show reported activity only.'));
+    for(const [label,source] of Object.entries(dimensions)){
+      if(!source)continue;
+      const labels=[label,'Page views','First downloads','In-app purchases'];
+      table(label+' · '+source.period,source.rows,labels,label==='Campaign tag'||label==='Referring app');
+      if(source.daily?.length)table(label+' by day',source.daily,['Date',...labels]);
+    }
   }
   const columns=['Source','Spend','Impr.','Clicks','CTR','CPC','Reported installs','Network CPI','Tenjin installs'];
   for(const level of ['channel','campaign']){

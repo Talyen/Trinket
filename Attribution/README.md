@@ -112,6 +112,25 @@ Use hourly platform destination clicks and spend aligned to UTC where available.
 Do not divide all-device spend by phone-only downloads. Views may repeat.
 Report missing campaign downloads as unknown. Exclude unmatched days.
 
+## Apple Metrics in the private ad dashboard
+
+Export Product Page Views, First-Time Downloads and In-App Purchases
+from App Store Connect Analytics → Metrics → See More. Use all territories
+and identical dates. Keep the original CSV names. Place By Campaign in
+the report root. Put By App Referrer in `app-referrer/`, By Web Referrer
+in `web-referrer/` and By Product Page in `product-page/`. Check each
+breakdown before saving because the filenames omit it. Keep one file per
+metric per folder. Omit unavailable metrics. The dashboard shows daily
+observations even when suppressed days prevent a full-period total.
+
+With the existing private network reconciliation, US detail and disjoint
+Reddit exports, refresh the gallery outside Git using
+`python3 -B Scripts/AdReview/performance.py "$EXPORTS" --reddit reddit-01.csv --period "$WINDOW" --output "$GALLERY"`.
+Use the actual Reddit filenames and state each source window in WINDOW.
+Compare referrers against their own baseline. They mix paid and unpaid
+traffic and overlap campaign tags and custom pages. Never allocate their
+purchases to a specific ad. Use the separate sales ledger for proceeds.
+
 ## Daily cohort check
 
 Use the last reviewed UTC event date common to purchase and download exports.
