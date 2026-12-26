@@ -14,6 +14,7 @@ and `--dry-run` to preview without executing anything.
 |---|---|---|
 | Ordinary task verification | `handoff.sh --quiet` | Scoped static checks; compilation and test obligations reported as deferred to CI |
 | Cheap static checks only | `handoff.sh --route static --paths <files...>` | Style, scripts/docs and cheap invariants; no compilation or simulator |
+| Fast native pure-logic test | `./Scripts/test-package-host.sh <Package...>` | Runs `BattleEngine`, `TrinketCore`, or `TrinketContent` natively on macOS without booting a simulator |
 | One concrete local diagnostic | Exact selector under the [single focused diagnostic limits](#single-focused-local-diagnostic) | Bounded attempts without additional approval; setup counts toward each deadline |
 | Local package diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --package <Package...> --paths <files...>` | Selected package tests, executed serially |
 | Local app compilation | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --app-only --paths <files...>` | App and unchanged downstream consumers compile |
@@ -27,8 +28,15 @@ below; the table shows the selected project command inside that wrapper.
 The default `auto` route and local `static` route never enable compiled work,
 even if a shell inherited `TRINKET_ALLOW_HEAVY_LOCAL=1`. Direct package edits,
 shared-fixture consumers, app/UI changes and public-API consumer checks remain
-visible as hosted obligations. Main CI already runs routed package tests and app
-build/Smoke qualification; weekly and manual lanes own broader UI/performance work.
+visible as hosted obligations. Push CI runs only the Linux `portable` job
+(localization, portable script regressions, and selected Core tests); it does
+**not** compile iOS or run Smoke or full package suites. Weekly and manual
+(`gh workflow run ci.yml -f scope=standard`) lanes own iOS build, full packages,
+and broader UI/performance work. Use judgment on whether to run a fast local check
+before landing: static handoff + push is sufficient for docs, scripts, localization,
+and trivial edits, whereas public API changes, Swift 6 concurrency/`Sendable` edits,
+`#available` branches, and XcodeGen/resource changes benefit from a focused local
+compile or native package check first.
 The preview and report list selected and deferred work; a skipped or unexecuted
 check never counts as passed. Default selection does not certify visual quality.
 
@@ -52,15 +60,24 @@ investigate a timeout before extending it. Run heavy evidence before acquiring t
 integration lock. The shared host policy at
 `~/Developer/.coordination/README.md` owns admission and recovery.
 
-Local `build.sh`, compiled `test.sh`, `test-package.sh`, and managed
-`run-simulator.sh --isolate` also automatically enter the helper before allocating
-resources when no outer lease exists. This fallback does not replace the required
-outermost wrapper. Hosted CI and nested commands reuse their existing ownership;
-human simulator play is unchanged. The helper defaults to
-`~/Developer/.coordination/heavy_lane.py`; `CODEX_HEAVY_LANE_HELPER` can select
-its existing location. Busy or missing admission exits 75 without starting a build
-or simulator setup. Automatic admission waits up to 900 seconds and limits the
-command to five minutes.
+Local heavy entrypoints (`build.sh`, compiled `test*.sh`, `run-simulator.sh --isolate`,
+`install-device.sh`, `performance.sh`, `player-coverage.sh`, `playthrough-sweep.sh`, etc.)
+also automatically enter `trinket_host_admit` before allocating resources when no
+outer lease exists. This fallback does not replace the required outermost wrapper:
+automatic admission hardcodes `--timeout 300`, so legitimately longer runs
+(`performance.sh`, `player-coverage.sh soak`, Release `install-device.sh`,
+`profile-device.py --build`) **must** be wrapped externally with `--timeout 900`.
+Hosted CI and nested commands reuse their existing ownership; human simulator play
+is unchanged. The helper defaults to `~/Developer/.coordination/heavy_lane.py`;
+`CODEX_HEAVY_LANE_HELPER` can select its existing location.
+
+### Exit-code triage
+
+| Exit code | Meaning |
+|---|---|
+| `75` | Host admission busy or helper missing (no build or simulator started; retry later) |
+| `2` | Policy/environment prerequisite missing (`TRINKET_ALLOW_HEAVY_LOCAL=1` required, missing Xcode, or pending TestFlight check) |
+| `1` | Actual test, build, lint, or contract failure |
 
 | Authorized local work | Admission wait | Execution deadline |
 |---|---|---|
@@ -103,11 +120,10 @@ observed outcomes so beta evidence is distinguishable from release evidence.
    Synthetic StoreKit/CloudKit results do not replace their release prerequisites.
 4. When CI first selects a new major toolchain,
    verify runner availability, generation idempotence, app
-   Release compilation, and routed package/smoke checks. Exercise the retained
-   minimum supported runtime as well as the newest one, including both branches
-   of any new availability checks and intermediate runtimes where those branches
-   differ. Use the [minimum-OS lane](PlayerCoverage.md#ci-and-profiles) for its
-   explicit compatibility scope. Confirm the leased simulator's runtime: a
+   Release compilation, and routed package/smoke checks. Hosted simulator coverage
+   starts at [iOS/iPadOS 26](PlayerCoverage.md#ci-and-profiles); check the iOS 18
+   compatibility floor and both branches of any new availability checks locally or
+   on a device when needed. Confirm the leased simulator's runtime: a
    cached simulator name or the build SDK alone is not runtime coverage.
 5. Complete existing release verification and report missing runtime/device or
    service prerequisites as gaps. Platform readiness does not authorize publishing.
@@ -226,22 +242,8 @@ Manage only leased simulators or an explicitly selected physical device, and nev
 terminate another chat's Xcode/Simulator processes. Simulator isolation and recovery
 are owned by [SimulatorOperations](SimulatorOperations.md).
 
-## Native pure-logic qualification
-
-Native activation requires exact-build qualification and complete executed-scope
-proof. See [hosted qualification](VerificationInternals.md#native-pure-logic-qualification)
-when changing that machinery.
-
-## Execution deadlines
-
-Use the existing bounded runner deadlines and diagnostic reserves. See
-[execution deadlines](VerificationInternals.md#execution-deadlines) for CI failures.
-
-## Gate composition
-
-Default handoff and locked integration run lightweight static checks. Hosted
-CI owns compilation and test qualification. [Gate composition and cache contracts](VerificationInternals.md#gate-composition)
-are implementation references, not an everyday reading requirement.
+For hosted qualification, execution deadlines, gate composition, and cache contracts,
+see [VerificationInternals](VerificationInternals.md).
 
 ## Style and boundary ownership
 

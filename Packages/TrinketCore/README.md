@@ -8,7 +8,7 @@ curves, homestead resource/node types, and deterministic RNG. Imported by every 
 package. Keep dependencies here at zero.
 
 Module map: `Keyword.swift` (cases, rules) with `KeywordHighlighting.swift`
-(highlight pattern, term lookup, `referenced(in:)`), `Effect.swift` (`Effect`,
+(highlight pattern, term lookup, `referenced(in:)`), `Effect.swift` (`Effect`, `ActiveEffect`, display-only `EffectSummary`,
 `DamageComponent`, potency, decay, targets), `Effect+Properties.swift`
 (`EffectKind` registry key plus behavior flags),
 `EffectPresentation+Localization.swift` (typed localized effect descriptions), `CombatRounding.swift` with
@@ -18,7 +18,7 @@ Module map: `Keyword.swift` (cases, rules) with `KeywordHighlighting.swift`
 `HomesteadTypes.swift` (retired-identifier aliases share one decode helper),
 `ItemSlot.swift` with `ProgressionEnums.swift`,
 `SeededRandomNumberGenerator.swift`,
-`GoldBalance.swift` (shared wallet bound), `BattleGoldFlow.swift`, `Effect.swift` (also owns `ActiveEffect` and display-only `EffectSummary`),
+`GoldBalance.swift` (shared wallet bound), `BattleGoldFlow.swift`,
 `DamageCondition.swift`
 (evaluation lives in `BattleEngine.BattleConditionEvaluator`; adding a case
 must update its exhaustive switch).
@@ -62,8 +62,3 @@ on the main thread, or schedules it on MainActor after a background release.
 Sendable snapshots. Capture those values or surviving resource owners, never the
 object being deinitialized. Sendable task handles can be cancelled directly.
 This supports iOS 18.0 without `isolated deinit`, which requires iOS 18.4+.
-
-## Testing
-
-Use the [verification procedure](../../Docs/Platform/Verification.md#confidence-ladder)
-for task checks and explicit package diagnostics.

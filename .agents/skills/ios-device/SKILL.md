@@ -10,9 +10,10 @@ local authorization and host admission. Wrap the outer build/install or
 profiling command once with `heavy_lane.py` (nested builds reuse that
 admission), replacing `<thread-id>` with this chat's identifier.
 
-For simulator deployments and inspection, use
-[ios-simulator](../ios-simulator/SKILL.md): its controller owns the native
-session for a leased simulator, so don't open a second one from chat tools.
+For layout-only checks, use [ios-simulator](../ios-simulator/SKILL.md) instead;
+reserve physical devices for real timing/hitches, Metal/artwork memory behavior,
+physical audio/haptics, or StoreKit/CloudKit device checks. Simulator sessions
+own their own native controller, so don't open a second one from chat tools.
 
 ## Build and install
 
@@ -26,8 +27,9 @@ python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}
 ```
 
 The script builds with code signing, installs via `xcrun devicectl`, and
-launches the app. Pass `--no-launch` to install without launching and
-`--verbose` for full `xcodebuild` output.
+launches the app. Pass `--release` for an optimized Release build (use
+`--timeout 900` on `heavy_lane.py` for Release builds), `--no-launch` to install
+without launching, and `--verbose` for full `xcodebuild` output.
 
 Prerequisites: a physical iPhone or iPad connected via USB or local network,
 paired with this Mac, with Developer Mode enabled. `DEVELOPMENT_TEAM` in
@@ -83,9 +85,14 @@ failures on this setup:
 
 ```bash
 python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}" \
-  --owner '<thread-id>' --wait 900 --timeout 300 -- \
+  --owner '<thread-id>' --wait 900 --timeout 900 -- \
   python3 Scripts/profile-device.py --device '<physical UDID>' --build --duration 30
 ```
+
+Use `--timeout 900` when passing `--build` (Release compile + symbol prep +
+capture + symbolication can exceed 300s). On iterative profiling passes where
+the Release app hasn't changed, omit `--build` (or pass `--app`) to reuse the
+installed build much faster.
 
 See the [physical-device profiling workflow](../../../Docs/Platform/PerformanceInvestigationPlaybook.md#physical-device-profiling-over-wi-fi)
 for installed-app reuse, existing Release builds, symbol preparation, trace

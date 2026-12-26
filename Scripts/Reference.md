@@ -128,14 +128,16 @@ and complete examples. These entries do not authorize publishing.
 | Example | Purpose |
 |---|---|
 | `./Scripts/setup-testflight.sh` | Install locked local deployment tools; [configuration](../Docs/Platform/Release.md#one-time-testflight-setup) stays outside Git |
-| `./Scripts/testflight.sh --doctor` | Read-only prerequisites; `--dry-run` previews. Actual beta upload requires exact-commit hosted proof |
+| `./Scripts/testflight.sh --doctor` | Read-only prerequisites; `--dry-run` previews. Standard beta upload runs local verification (or hosted proof via `TRINKET_DEPLOY_HOSTED=1`) |
 | `./Scripts/test-deploy.sh --compile-only` | Compile every test target without release certification; help lists beta/smoke/ui modes and checkpoint options |
 | `./Scripts/release.sh --dry-run` | Preview release artifacts; isolated preparation uses `--no-tag`, then tags the verified integrated commit under [the release procedure](../Docs/Platform/Release.md#produce-release-artifacts) |
 
-Requested local deploy suites use the heavy-local flag. TestFlight consumes hosted
-proof; `--full-ui` also requires the exact-commit hosted FullUI result and never
-falls back to local tests. Doctor and dry-run need no opt-in. Archive/export still
-use the shared host lane under the release procedure.
+Requested local deploy suites use the heavy-local flag. Standard TestFlight
+defaults to local qualified verification (with Linux push CI green); set
+`TRINKET_DEPLOY_HOSTED=1` for hosted proof. `--full-ui` always requires the
+exact-commit hosted FullUI result and never falls back to local tests. Doctor and
+dry-run need no opt-in. Archive/export still use the shared host lane under the
+release procedure.
 
 ### Diagnostics
 

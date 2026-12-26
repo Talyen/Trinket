@@ -10,6 +10,16 @@ consumers inspecting future RNG copy the generator rather than advance live RNG.
 Keep package dependencies below app/feature UI. Consequential rules need
 existing or focused deterministic evidence in `BattleEngineTests`.
 
+## Where to look first
+
+| Concern | Primary owner |
+|---|---|
+| Public command facade & shared mutation plumbing | `BattleState` (`BattleState+*.swift`) |
+| Turn & card action orchestration | `BattleTurnEngine` & `BattleTurnEngine+Resolution.swift` |
+| Damage math, defense & committed-damage reactions | `DamagePipeline` & `AttackerOnHitEngine` |
+| Post-hit, turn-boundary, leech & aura cadences | `CombatTriggerEngine+*.swift` |
+| Stored status ticks & effect dispatch | `EffectApplication` & `EffectHandlers/` |
+
 ## Resolution and state ownership
 
 Start with `BattleState`, the matching `EffectHandlers/` type, or the matching `CombatTriggerEngine+*.swift` cadence extension. `BattleState` is a facade: put shared mutation plumbing in `BattleState+*.swift`; place rule branches in handlers or engines. Do not put feature calls in the engine. BattleState shares its immutable modifier profiles through private storage so nested card resolution does not copy those large values into every state snapshot.
@@ -133,10 +143,8 @@ side; party-wide Talent bonuses remain party-only.
 
 ## Focused contracts
 
-Use the scoped briefing to locate applicable contracts; follow calls into other
-concerns as needed. Shared or unrecognized engine paths list all three operation
-references for discovery, not as unconditional whole-document prereads. Known
-damage, Block/defense, and Dodge trigger files route to the damage contract.
+`Packages/BattleEngine` paths route to this card plus the three operation cards
+below on demand; read only the card matching the changed concern.
 `BattleTurnEngine` owns action orchestration; its `+Resolution` extension owns
 damage components and targeted effects without changing operation order.
 

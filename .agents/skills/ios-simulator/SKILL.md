@@ -5,6 +5,10 @@ description: Launch, inspect, capture, or debug Trinket on iOS Simulator using a
 
 # Simulator inspection
 
+Static-only handoff is the default; skip launching the simulator for logic-only
+or layout-trivial edits unless visual review is requested or a real layout risk
+exists. `handoff.sh --route visual` wraps this same managed launcher.
+
 For interactive inspection, start the managed launcher in a persistent terminal
 and keep its session alive:
 
@@ -15,7 +19,9 @@ python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}
 ```
 
 Replace `<thread-id>` with this chat's identifier. The outer `heavy_lane.py`
-wrapper covers the full build, setup, and inspection window; see
+wrapper's `--timeout 300` covers the full build, setup, and interactive window
+combined—plan your inspection steps upfront and send `stop\n` promptly rather
+than idling. See
 [Verification](../../../Docs/Platform/Verification.md#confidence-ladder) for
 authorization and admission limits.
 
@@ -42,7 +48,11 @@ Once `Inspection ready` prints, send commands to that same terminal's stdin:
 - **Lease isolation**: target only the exact leased UDID in `simctl` commands
   (never `booted`), and let the managed scripts handle shutdown and recovery
   ([Simulator operations](../../../Docs/Platform/SimulatorOperations.md#inspection-lease-and-capture)).
-- **One native session**: prefer `native`/`event` when available; don't open a
+- **Prefer `capture` over `native` when screenshots suffice**: `capture` uses
+  plain `simctl screenshot` with no Xcode bridge; reserve `native` for when you
+  actually need the accessibility hierarchy or coordinate input (`event`), since
+  it allocates a bridge and per-device reservation.
+- **One native session**: when using `native`/`event`, don't open a
   second native session alongside the controller's. See
   [native session recovery](../../../Docs/Platform/SimulatorOperations.md#native-session-recovery)
   if a start looks stuck.
@@ -63,7 +73,8 @@ Once `Inspection ready` prints, send commands to that same terminal's stdin:
 Add `--unlocked` for fully unlocked gameplay (reseeds a separate dev save and
 disables cloud sync; see
 [Purchases](../../../Docs/Platform/Purchases.md#local-development)). App
-arguments follow `--`:
+arguments follow `--` (see [TrinketUITests/README.md](../../../TrinketUITests/README.md)
+for supported `-launch-screen` and test-seed flags):
 
 ```bash
 ./Scripts/run-simulator.sh --isolate --inspect --unlocked -- -launch-screen hero:wildcard
@@ -85,8 +96,9 @@ Deliverables. For video recording or a custom path, set `SIMULATOR_UDID` to the
 leased UDID printed by the active session:
 
 ```bash
-xcrun simctl io "$SIMULATOR_UDID" screenshot /tmp/trinket-screen.png --type=png --mask=ignored
-xcrun simctl io "$SIMULATOR_UDID" recordVideo /tmp/trinket-motion.mp4
+mkdir -p .DerivedData/Deliverables/Inspection
+xcrun simctl io "$SIMULATOR_UDID" screenshot .DerivedData/Deliverables/Inspection/trinket-screen.png --type=png --mask=ignored
+xcrun simctl io "$SIMULATOR_UDID" recordVideo .DerivedData/Deliverables/Inspection/trinket-motion.mp4
 ```
 
 Stop `recordVideo` with SIGINT. If you're diagnosing missing accessibility

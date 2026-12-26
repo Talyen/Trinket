@@ -71,8 +71,3 @@ Ordinary builds use complete-save iCloud sync when available. Release checks fol
 Purchase access is a transient `PlayerSaveStore.contentAccess` input supplied by
 AppState from StoreKit. It is never serialized into the player save or synced
 through CloudKit. [Purchases](../../Docs/Platform/Purchases.md) owns the lifecycle.
-
-## Testing
-
-Use the [verification procedure](../../Docs/Platform/Verification.md#confidence-ladder)
-for task checks and explicit package diagnostics.

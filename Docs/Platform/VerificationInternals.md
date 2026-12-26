@@ -135,7 +135,7 @@ gates and the machinery used by explicit diagnostic/release routes.
 | Weekly exhaustive | Scheduled or manually dispatched exhaustive UI with all registered classes on one runner; advisory, never blocks `CI OK` |
 | Performance diagnostics | Manual `performance.yml` dispatch with a validated group/repetition selection; never part of routine local or push verification |
 
-Nightlies validate the newest installed Xcode even when the commit is unchanged:
+Weekly scheduled runs validate the newest installed Xcode even when the commit is unchanged:
 runner images and Apple component catalogs can change independently of source.
 Manual verified runs use an explicitly qualified toolchain; admission, preference and Metal readiness follow the
 [toolchain ladder](../../Scripts/Reference.md#toolchain-ladder). Latest-toolchain

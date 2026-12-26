@@ -142,13 +142,8 @@ Use these distinctions when ownership is ambiguous; search hits still need confi
 | Demonstrated avoidable context/change cost from mixed jobs or duplicated facts | [02_MaintenanceSurfaceLocalityAudit.md](02_MaintenanceSurfaceLocalityAudit.md) |
 | Repeated product presentation with demonstrated maintenance cost or divergent behavior | [09_DuplicateFeatureSurfaceAudit.md](09_DuplicateFeatureSurfaceAudit.md) |
 | Confirmed native layout/typography or adaptation defect without a structural twin | [01_AppleNativeUIAudit.md](01_AppleNativeUIAudit.md) |
-| Duplicate, weak, or over-expanded test coverage | [17_UnitTestAudit.md](17_UnitTestAudit.md) (unit/package) or [10_E2ETestQualityAudit.md](10_E2ETestQualityAudit.md) (UI tiers) |
 | Durable transaction/recovery failure; use 13 when misplaced authority is the confirmed root cause | [03_BehaviorHardeningAudit.md](03_BehaviorHardeningAudit.md) |
-| Actor isolation, reentrancy, or concurrent task-lifetime failure | [14_SwiftConcurrencyDataRaceAudit.md](14_SwiftConcurrencyDataRaceAudit.md) |
-| Reachable invalid representation or unsafe conversion | [15_TypeSafetyAudit.md](15_TypeSafetyAudit.md) |
-| Unusable control/navigation behavior without a persistence failure | [16_UIInteractionFeedbackAudit.md](16_UIInteractionFeedbackAudit.md) |
-| Effect whose placement or lifecycle violates its owning contract | [12_SideEffectSurfaceAudit.md](12_SideEffectSurfaceAudit.md) |
 
 Package/layer imports are continuously enforced by [Architecture.md](../Platform/Architecture.md) and `./Scripts/check-module-boundaries.sh`; they are not a user-invoked audit.
 
-Standing conventions: [Testing.md](../Platform/Testing.md), [Architecture.md](../Platform/Architecture.md), `AGENTS.md`. CloudKit release steps: [CloudKitPreShipChecklist.md](../Platform/CloudKitPreShipChecklist.md).
+Standing conventions: [Testing.md](../Platform/Testing.md), [Architecture.md](../Platform/Architecture.md), `AGENTS.md`.

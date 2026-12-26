@@ -25,7 +25,7 @@ values before writing catalogs.
 Tab-separated columns:
 
 ```text
-id	title	slot	keywords	weight	basic_description	astral_description	basic_modifiers	astral_modifiers	basic_triggers	astral_triggers\tbasic_roll_ranges\tastral_roll_ranges
+id	title	slot	keywords	weight	basic_description	astral_description	basic_modifiers	astral_modifiers	basic_triggers	astral_triggers	basic_roll_ranges	astral_roll_ranges
 ```
 
 - `slot`: `weapon`, `armor`, `accessory`, or `trinket`.

@@ -58,13 +58,9 @@ owns freshness and idempotence checks.
 ### Release compile cost
 
 Keep the fresh storage factory in the [trigger generator](../../Scripts/internal/content/content_codegen_triggers.py)
-out of line. Inlining the 965 field defaults into talent and affix initializers
-made their combined object files 26.2 MB. The factory reduced them to 1.15 MB
-without sharing mutable state. On December 24, 2026, one before/after pair with
-Xcode 27.1, generic iOS arm64, Release, signing off and whole-module optimization
-took 340.2 and 124.4 seconds for the TrinketContent Swift compile step.
-Both runs compiled Core and Content. Total package build times were 350.6 and
-134.7 seconds. Host load and caches vary. These are package timings only.
+out of line so the generated talent and affix initializers do not inline ~965
+field defaults into every call site (keeps object size and Release compile time
+bounded without sharing mutable state).
 
 ## Key types
 
@@ -273,9 +269,7 @@ reward bonuses remain supported.
 Arms, Armor, Ring, and Amulet Hoards restrict the ordinary single item to that
 base family and Basic/Astral tiers. Astral, Trinket, and Unique Hoards guarantee
 their named tier rather than changing its weight. Secondary equipment positions
-share these base families, so they do not have separate modifiers. Trinket/Unique
-guarantees are excluded once their unowned pool is empty; saved exhausted IDs
-resolve to Bonus Gold without changing the saved ID.
+share these base families, so they do not have separate modifiers.
 
 Generation excludes exhausted Trinket/Unique rewards. A saved exhausted reward
 resolves to Bonus Gold for presentation and payout without rewriting its ID.

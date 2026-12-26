@@ -26,70 +26,12 @@ Use the repository's existing bundle access pattern. Before adopting `#bundle`,
 check the selected toolchain's support; do not replace working `Bundle.module`
 accessors solely because a framework example uses a newer spelling.
 
-# SwiftUI Views Localize String Literals Automatically
+# Call-site rules
 
-SwiftUI initializers that accept `LocalizedStringKey` (e.g., `Text`, `Button`, `.navigationTitle`) automatically treat string literals as localization keys. Do not wrap literals in `NSLocalizedString`, `String(localized:)`, or `LocalizedStringResource`.
-
-```swift
-// AVOID: Text already treats literals as LocalizedStringKey; wrapping
-// also resolves the string eagerly, ignoring \.locale overrides.
-Text(NSLocalizedString("start_workout", comment: ""))
-Text(String(localized: "start_workout"))
-```
-
-```swift
-// PREFER: Pass the string literal directly.
-Text("start_workout")
-```
-
-Both opaque keys (`"start_workout"`) and natural-language strings (`"Start Workout"`) work as `LocalizedStringKey` values. Choose whichever convention the project uses consistently — with opaque keys, the source-language text is set in the String Catalog directly, not at the call site.
-
-Use `Text(verbatim:)` to opt out of localization for a string literal — most often a debug label that interpolates a runtime value (e.g., `Text(verbatim: "Session: \(sessionID)")`), where the literal would otherwise be treated as a localization key. When the argument is already a `String` variable, `Text(value)` calls the `StringProtocol` overload and skips localization on its own — no `verbatim:` needed.
-
-# Localizing Variables and Custom Types
-
-When a `String` variable is passed to `Text`, the `StringProtocol` overload displays
-it verbatim. `Text(LocalizedStringKey(value))` instead looks up that runtime key
-in the selected table and bundle, as described by
-[Apple's LocalizedStringKey reference](https://developer.apple.com/documentation/swiftui/localizedstringkey).
-Runtime lookup and automatic extraction are separate: Xcode cannot extract a key
-from a runtime value, so its catalog entry must already exist or be maintained
-explicitly. For a known set of statically authored translatable values, prefer
-a type that exposes literal `LocalizedStringResource` values:
-
-```swift
-enum Category {
-    case appetizers, mains, desserts
-    var name: LocalizedStringResource {
-        switch self {
-        case .appetizers: "Appetizers"
-        case .mains: "Mains"
-        case .desserts: "Desserts"
-        }
-    }
-}
-
-Text(category.name)
-```
-
-For statically authored translatable copy, use `LocalizedStringKey` or
-`LocalizedStringResource` where the consuming API supports it; the latter also
-carries table and bundle context. Keep user-provided or deliberately verbatim
-text as `String`.
-
-```swift
-// AVOID: String properties lose localization context.
-struct SectionHeader {
-    let title: String
-}
-```
-
-```swift
-// PREFER: LocalizedStringResource keeps the string localizable.
-struct SectionHeader {
-    let title: LocalizedStringResource
-}
-```
+- Prefer generated `L10n` / `ContentCopy` accessors and `LocalizedStringResource` over raw literals or `NSLocalizedString`.
+- Use `Text(verbatim:)` only for deliberately non-localized debug literals (a `String` variable already calls the verbatim `StringProtocol` overload).
+- Use `LocalizedStringResource` when a non-view type carries statically authored translatable copy for later display (retains table, bundle, and deferred locale resolution). Keep user-provided or deliberately verbatim text as `String`.
+- Translator comments belong in the String Catalog (`Comment` field), not ad hoc call-site `comment:` arguments.
 
 # String Interpolation vs Concatenation
 
@@ -201,70 +143,4 @@ replace the design system with ad hoc `.font(.body)` styling as a localization f
 # Reading the Current Locale
 
 Use `@Environment(\.locale)` instead of `Locale.current` for locale-dependent logic in views — the environment respects preview overrides and per-view injection; `Locale.current` does not.
-
-# String(localized:) Outside SwiftUI Views
-
-When you need a localized `String` outside of SwiftUI views, use `String(localized:)`, not `NSLocalizedString`.
-
-```swift
-// AVOID
-let title = NSLocalizedString("activity_summary", comment: "Dashboard header")
-```
-
-```swift
-// PREFER
-let title = String(localized: "activity_summary", comment: "Dashboard header")
-```
-
-Do not interpolate inside `NSLocalizedString` — Xcode extracts keys from literal strings at build time and cannot extract interpolated values. Use `String(localized:)` with interpolation instead; Xcode extracts the format string (e.g., `"reminder_body %@"`) and treats interpolated values as runtime arguments.
-
-Prefer `String(localized:)` over `String(format:)` and `String.localizedStringWithFormat`. `String(format:)` always renders digits as 0–9 regardless of locale and is unsuitable for user-facing text; `String.localizedStringWithFormat` works when paired with `NSLocalizedString`, but `String(localized:)` is the modern API and the right default.
-
-# LocalizedStringResource for Non-View Types
-
-Use `LocalizedStringResource` when a non-view type carries statically authored
-translatable copy for later display, such as a tip or queued notification.
-It retains localization context without eagerly resolving a `String`.
-Runtime content and deliberately verbatim text can remain `String`; a runtime
-catalog key uses the explicit lookup described above. Apply this when designing
-new types or changing translatable copy, without sweeping through unrelated
-`String` properties.
-
-```swift
-// AVOID: Resolving at creation time loses the ability to display
-// in a different locale later.
-struct Tip {
-    let headline: String
-}
-let tip = Tip(headline: String(localized: "Tip of the Day"))
-```
-
-```swift
-// PREFER: LocalizedStringResource defers resolution to display time.
-struct Tip {
-    let headline: LocalizedStringResource
-}
-let tip = Tip(headline: "Tip of the Day")
-```
-
-# Comments for Translators
-
-Add a `comment` describing the UI element and its purpose, especially for ambiguous strings. For interpolated strings, describe each placeholder by position — translators don't see Swift variable names.
-
-```swift
-// AVOID: "Edit" could be a noun or a verb — different translations.
-Text("Edit")
-```
-
-```swift
-// PREFER
-Text("Edit", comment: "Toolbar button that enters editing mode for the list.")
-```
-
-```swift
-// PREFER: refer to placeholders by position, not by Swift name.
-Text("Completed \(count) of \(total)",
-     comment: "Progress label — the first variable is finished items, the second is the total.")
-```
-
-Comments can also live in the String Catalog (per-string Comment field), equivalent to passing `comment:` at the call site — keep one source of truth per string.
+Avoid `String(format:)` for user-facing numbers (it always renders ASCII 0–9 regardless of locale).

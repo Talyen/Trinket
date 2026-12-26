@@ -15,6 +15,3 @@ which already encode the product's text hierarchy.
   [accessibility scope](../../../Docs/Product/Decisions.md).
 
 Platform reference: [Typography HIG](https://developer.apple.com/design/human-interface-guidelines/typography/).
-
-Role-selection guidance includes a modified adaptation of Anthropic's design
-principles; see [source and license](foundations-and-process.md#adapted-source).

@@ -11,7 +11,9 @@ sense, improve the layout instead.
 
 Start from the player's action and the state they need to understand, and reuse
 [TrinketDesignSystem](../../../Packages/TrinketDesignSystem/README.md) controls,
-roles, and motion recipes where they fit. Scale the design pass to the task: a
+roles, and motion recipes where they fit (`Scripts/check-ui-style.py` enforces
+color and glass chrome routing, so raw `.glassEffect`, `.buttonStyle(.glass*)`,
+and one-off product colors fail the style gate). Scale the design pass to the task: a
 localized fix can rely on existing screenshots or source context and should
 preserve unmarked layout, spacing, and surrounding chrome rather than turning
 into a redesign, while visual composition and polish work benefit from

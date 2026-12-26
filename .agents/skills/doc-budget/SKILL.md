@@ -11,9 +11,13 @@ for toolchain directives and checker suppressions.
 
 Before adding a suppression, check whether a small code change removes the
 violation cleanly. When a directive or narrow suppression is genuinely needed,
-check the owning checker's accepted format and keep the rationale specific to
-the site—especially the actual concurrency invariant or synchronization reason.
-[Scripts/check-agent-invariants.sh](../../../Scripts/check-agent-invariants.sh)
-validates concurrency rationales and SwiftLint suppression reasons; other
-checkers validate their own exceptions. Verify the change through the routed
-style check.
+use the accepted format and keep the rationale specific to the site—especially
+the actual concurrency invariant or synchronization reason:
+
+- Concurrency escape (`@unchecked Sendable`, `nonisolated(unsafe)`): `// Concurrency-Safety: <reason>`
+- SwiftLint disable: `// swiftlint:disable[:next|:this] <rule> - <reason>`
+- Policy checks (`EntropyCheck`, `TestSleepCheck`, `PersistenceCheck`, `ConcurrencyCheck`, `ArtworkWorkingSetCheck`, `UIStyleCheck`): `// <Check>: allow - <reason>`
+
+Rules and exact patterns live in
+[Scripts/internal/mechanical_policy.py](../../../Scripts/internal/mechanical_policy.py)
+and `Scripts/check-ui-style.py`. Verify the change through the routed style check.

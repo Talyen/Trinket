@@ -14,7 +14,6 @@ Skills apply by their own triggers; the catalog below is optional lookup.
 
 | Card | Typical trigger |
 |------|-----------------|
-| [battle.md](battle.md) | Battle ownership router; load one focused battle subcard |
 | [battle-engine.md](battle-engine.md) | `BattleEngine` rules, effects, damage, triggers, balance tools |
 | [battle-damage.md](battle-damage.md) | Damage pipeline, effect handlers and expiry |
 | [battle-actions.md](battle-actions.md) | Card/action identity, hand, Mana and preparations |

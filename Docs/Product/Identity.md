@@ -18,17 +18,17 @@ Delete Account action when no Trinket account exists. Reset never removes Full G
 ownership; purchase access and restoration follow [Monetization.md](Monetization.md)
 and remain independent of save synchronization.
 
-## iCloud-enabled builds
+## iCloud sync
 
-In an enabled build, the device's iCloud account supplies private CloudKit storage
+The device's iCloud account supplies private CloudKit storage
 for automatic complete-save synchronization; SwiftData remains the on-device store. Devices using the same iCloud
 account share progress silently. Offline or signed-out players retain local play;
 there is no login splash, save-progress prompt, or manual sync funnel. A quiet
 Options status may be added only if useful.
 
-Reset must replace synced progress so the reset propagates to other devices;
+Reset replaces synced progress so the reset propagates to other devices;
 reconnecting offline progress is reconciled conservatively and may restore earlier
-progress. Update reset, support, and privacy copy when that behavior ships. Players
+progress. Keep reset, support, and privacy copy aligned with this behavior. Players
 can also manage iCloud data through Apple's system settings.
 
 The [CloudKit release guide](../Platform/CloudKitPreShipChecklist.md) covers

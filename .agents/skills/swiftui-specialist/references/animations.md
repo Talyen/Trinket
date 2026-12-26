@@ -38,8 +38,9 @@ struct CoolShape: Shape {
 # When to implement `animatableData`
 
 Reach for an explicit `animatableData` when the interpolated value needs custom logic that doesn't correspond 1:1 to a stored property, like normalization, clamping, or driving a derived value.
+Trinket's deployment floor is iOS 18.0 ([Platform support](../../../../Docs/Platform/ApplePlatformReference.md#platform-support)), so default to `AnimatablePair` unless gated behind `#available(iOS 26, *)`.
 
-For deployment target >= 26.0, use `AnimatableValues`:
+For deployment target >= 26.0 (or `#available(iOS 26, *)`), use `AnimatableValues`:
 
 ```swift
 // A wave shape whose `phase` needs to stay in 0..<2π during animation so

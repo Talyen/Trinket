@@ -4,6 +4,46 @@ Load this card only after a test, package, build, or CI invocation fails. Struct
 diagnostics are the preferred starting point; use targeted raw-log searches when
 the reports cannot answer the diagnostic question.
 
+## Aggregate and triage order
+
+Run (the current diagnostics session is selected automatically):
+
+```sh
+# Shared tenant (humans / CI):
+./Scripts/ci-diagnostics.sh .DerivedData/TestResults
+
+# Isolated agent run — use the RESULTS_DIR printed by run-env:
+./Scripts/ci-diagnostics.sh "$RESULTS_DIR"
+
+# Clear cached status/diagnostic artifacts without deleting raw logs or xcresult bundles:
+./Scripts/ci-diagnostics.sh --reset "$RESULTS_DIR"
+```
+
+In a separate shell, set `RESULTS_DIR` to that printed path first. Default isolated
+directories are keyed by agent slot, not by `TRINKET_RUN_ID`; a run ID alone does
+not identify the results directory.
+
+1. Read `<RESULTS_DIR>/ci-diagnostics.json` and the referenced per-invocation
+   `*-diagnostics.md` for failure category, issue, source location, and suggested action.
+2. For GitHub Actions failures, prefer check-run annotations (SwiftLint / compiler)
+   and a short `--log-failed` tail over scraping the full log when the excerpt only
+   shows "Found N violation(s)" without a path (`./Scripts/agent-watch-ci.sh` prints them).
+3. Inspect JSON, annotations, attachments, or targeted raw-log excerpts only when
+   the summary is incomplete or contradictory; use
+   `python3 ./Scripts/ci-diagnostics.py --full <RESULTS_DIR> <OUTPUT_PATH>` when an
+   investigation needs the uncompressed aggregate payload.
+4. Pass `./Scripts/ci-diagnostics.sh --cleanup --keep <results-dir>` to retain
+   artifacts for a deliberate local investigation; otherwise `--cleanup` removes
+   passed bundles while retaining failures and recent timing entries.
+
+**Common failure gotchas:**
+- **Merchant smoke missing purchase frame**: check whether inspection opened the
+  detail sheet at all and preserve its failed screenshot before changing gestures.
+- **Battle timer failures**: compare the focused case with the complete package
+  (main-actor raster work can delay unrelated session scheduling).
+- **Native parity rerun missing comparator artifact**: GitHub "rerun failed jobs"
+  skips already-passed iOS producers; rerun all jobs or dispatch a fresh run.
+
 ## Script regressions
 
 `test-scripts.sh` prints a bounded failure excerpt with suite, exit status, and
@@ -33,7 +73,7 @@ fail instead of rebuilding. It runs only selected cases without automatic retrie
 its result never changes the original run or establishes standard CI proof.
 
 Command execution uses the job's absolute deadline under
-[verification deadlines](../Platform/Verification.md#execution-deadlines). A timed-out
+[verification deadlines](../Platform/VerificationInternals.md#execution-deadlines). A timed-out
 supervisor writes a failed budget receipt in the same diagnostic session, even if
 the child never reached Xcode or completed an invocation manifest.
 The supervisor also records unsuccessful preparation commands lacking a current
@@ -192,87 +232,23 @@ matching issue; runner-level or otherwise unmatched attachments are listed once 
 report level. A failure report may identify source locations and attachments even
 when the underlying result bundle is incomplete.
 
-## Aggregate and triage order
+## Artifact staging and retention
 
-Run (the current diagnostics session is selected automatically):
+The aggregate command reads only the current session's completion manifests and
+failure reports (older retained failures stay available for forensic use) and does
+not reparse xcresult bundles. In CI it also writes the actionable summary to
+`GITHUB_STEP_SUMMARY`. UI CI jobs retain compact current-job timing and aggregate
+JSON, including passing runs, while successful full bundles and screenshots remain
+ephemeral. Automatic producer cleanup records historical failure/orphan candidates
+for review rather than deleting unique evidence.
+[Output retention](../../Scripts/Reference.md#output-retention) owns review windows,
+timing expiry, deletion conditions, and persistent keep controls.
 
-```sh
-# Shared tenant (humans / CI):
-./Scripts/ci-diagnostics.sh .DerivedData/TestResults
-
-# Isolated agent run — use the RESULTS_DIR printed by run-env:
-./Scripts/ci-diagnostics.sh "$RESULTS_DIR"
-```
-
-In a separate shell, set `RESULTS_DIR` to that printed path first. Default isolated
-directories are keyed by agent slot, not by `TRINKET_RUN_ID`; a run ID alone does
-not identify the results directory.
-
-The command aggregates only the current session's completion manifests and failure reports into
-`<RESULTS_DIR>/ci-diagnostics.json`; in CI it also writes the actionable
-summary to `GITHUB_STEP_SUMMARY`. Every test/build orchestration receives a
-unique diagnostics session, and `handoff`, deploy verification, and nested
-package commands inherit one session, so the aggregate reports only the
-current failed run while older retained failures stay available for forensic
-use. It consumes the structured reports and does not
-reparse xcresult bundles. Cached status/diagnostic artifacts can be cleared at job
-start without deleting raw logs or xcresult bundles:
-
-```sh
-./Scripts/ci-diagnostics.sh --reset .DerivedData/TestResults
-# or the isolated RESULTS_DIR for an agent run
-```
-Prefer the aggregate and referenced per-invocation Markdown for the failure
-category, issue, source location, and suggested action. Inspect JSON, annotations,
-attachments, or targeted raw-log excerpts when reports are incomplete, contradictory,
-or insufficient to test a hypothesis. A known classification does not imply a
-complete explanation; no report-issued escalation is required. Keep output bounded
-and use the current invocation's evidence.
-
-After the aggregate has been staged, successful invocation artifacts are ephemeral
-by default. `ci-diagnostics.sh --cleanup` removes passed bundles, reports, manifests,
-and raw logs while retaining failed evidence and recent timing entries.
-UI CI jobs retain compact current-job timing and aggregate JSON,
-including passing runs; cached timing is cleared before a CI invocation so old
-runs cannot be mistaken for the current one. Successful full bundles and screenshots
-remain ephemeral. Timing queries are bounded and optional; targeted-test evidence queries are
-bounded and fail when execution cannot be established.
-Pass `--keep` for a deliberate local investigation. Automatic producer cleanup
-records historical failure/orphan candidates for review rather than deleting
-unique evidence. [Output retention](../../Scripts/Reference.md#output-retention)
-owns the review window, timing expiry, deletion conditions and persistent keep controls.
-
-For GitHub Actions failures, prefer check-run annotations (SwiftLint / compiler)
-and a short `--log-failed` tail over scraping the full log when the excerpt only
-shows “Found N violation(s)” without a path — style findings reach annotations
-through SwiftLint's `github-actions-logging` reporter in `Scripts/lint.sh`.
-`./Scripts/agent-watch-ci.sh` prints those when used manually.
-
-The test and package command scopes are unchanged: diagnostics describe the existing
-`test.sh`, `test-package.sh`, and wrapper invocations rather than replacing focused
-verification or the pre-push gates.
-
-CI uploads a structured-first artifact. The test job stages manifests,
-bounded reports, the aggregate, and timing data; raw logs, `.xcresult` bundles, and
-attachments are staged when the aggregate category is failed or unknown, or a
-targeted infrastructure retry recovered the run. Use
-`python3 ./Scripts/ci-diagnostics.py --full <RESULTS_DIR> <OUTPUT_PATH>` when an investigation
-needs the uncompressed aggregate invocation payload.
-
-Artifact staging accepts a fresh or empty destination, or replaces a directory
-with its own ownership receipt for the same results directory. It refuses to
-replace other nonempty directories; choose a fresh destination for legacy artifacts
-without a receipt. Existing symlink and overlapping-directory guards still apply.
-
-Hosted failure artifact names include the run attempt so a rerun can retain new
-evidence without colliding with the original upload. Their lifetime, the
-repository retention setting and large product-transfer exceptions are owned by
-[output retention](../../Scripts/Reference.md#output-retention).
-
-When a merchant smoke failure reports a missing purchase frame, first establish
-whether inspection opened the detail sheet at all. Preserve its failed screenshot;
-an unopened sheet does not establish a layout defect. Reproduce against the exact
-selected Xcode build before changing product gestures. For battle timer failures,
-compare the focused case with the complete package: main-actor raster work can
-delay unrelated session scheduling, and a focused pass alone does not prove the
-concurrent package is healthy.
+CI uploads a structured-first artifact: manifests, bounded reports, the aggregate,
+and timing data; raw logs, `.xcresult` bundles, and attachments are staged when the
+aggregate category is failed or unknown, or a targeted infrastructure retry
+recovered the run. Artifact staging accepts a fresh or empty destination, or
+replaces a directory with its own ownership receipt for the same results directory,
+and refuses to replace other nonempty directories. Hosted failure artifact names
+include the run attempt so a rerun retains new evidence without colliding with the
+original upload.

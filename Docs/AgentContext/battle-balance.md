@@ -34,20 +34,15 @@ mode rules. Contracts uses party-average offsets through the same policy;
 role-specific roster catch-up XP unchanged. Product direction:
 [Decisions.md](../Product/Decisions.md), PD-016 through PD-021.
 
-The standard profile serves Journey, Labyrinth, Voyage, and non-Easy Contracts.
-Its level-40 Health multipliers are 30.4 for regular enemies and 60 for bosses;
-raw damage bonuses are +880% and +585%. Level-1/20 anchors retain their values.
-Countess's standard-profile raw damage bonus is reduced by 20 percentage points
-at level 1, easing to the common boss value at level 20. An additional reduction
-eases in after level 4, reaches 40 percentage points at level 20, and eases out
-by level 40. Her bonus is +180% at level 20 and +520% at level 40, then retains
-the common post-40 damage slope.
-This adjustment belongs to `CombatBuildResolver`; power ratings reuse that build.
+The standard profile serves Journey, Labyrinth, Voyage, and non-Easy Contracts;
+exact level-1/20/40 anchors and Countess's per-boss easing live in
+`EnemyPowerCurve.swift` and `CombatBuildResolver.swift` (with per-enemy base
+Health in `ContentManifest/enemies.tsv`). Power ratings reuse `CombatBuildResolver`.
 Enemy and player ability definitions remain shared and unchanged by stat tuning.
-Mud Elemental has 13 base Health and Pyromancer has 11. Enemy traits declare
-one strength and one weakness in `ContentManifest/traits.tsv`; the roster assigns
-exactly one of each. Trait changes do not retune the shared enemy power curves. These per-enemy Health adjustments apply
-through the same level scaler in every mode.
+Enemy traits declare one strength and one weakness in `ContentManifest/traits.tsv`;
+the roster assigns exactly one of each. Trait changes do not retune the shared
+enemy power curves. Per-enemy Health adjustments apply through the same level
+scaler in every mode.
 Spires use their own fixed-floor power profile; Easy Contracts use the recovery
 profile. Profile selection stays static for the mode, never follows party gear or
 current Health. Previews, launch assembly, progression matchups, and hotspot power
@@ -234,14 +229,6 @@ tiers without enough talent points are skipped rather than given illegal builds.
 Gold talent comparisons remain eligible for findings: their Block, damage, draw,
 and healing effects can change combat outcomes. Do not suppress a whole tree
 based on its keyword.
-
-Bounty Shot deals 3 Stun damage and has a 30% chance to steal 1 Gold.
-Its base expected Gold remains 0.3 per play; theft-triggered Talents activate more often.
-
-Wizard's Mana Shield talent grants base Block equal to unspent Mana, capped at
-six per turn, without spending Mana. The Mana Shield card grants 1 Block plus
-half the actor's Mana as Block, rounded down, without spending Mana. Ordinary
-Block gain modifiers still apply to each grant.
 
 Progression simulations keep each mode's steps, cursor, and loss count together
 in `InterleavingPlayerController`. Selection and advancement share that state.

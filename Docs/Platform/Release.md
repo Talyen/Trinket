@@ -169,7 +169,7 @@ critical purchase, durable-reward, battle/background, navigation and audio journ
 Changed and previously failed functional classes are selected alongside Smoke.
 The authored Smoke/FullUI registry bounds selection; Profiles and Soak are separate.
 
-The owner's November 7 CI policy accepts unavailable runner coverage. The hosted
+Hosted release verification accepts unavailable runner coverage. The hosted
 receipt must account for every critical selector as executed or explicitly
 unavailable and identify its actual toolchain/runtime. It must match the source
 commit; the runner compiler need not match the local signing compiler. Product
@@ -206,9 +206,9 @@ primary checkout's `.DerivedData/testflight`; existing receipts in registered
 worktrees also reserve their build numbers. A live or ambiguous checkout-local
 deployment lock from an older script version blocks new deployments until that run
 finishes. Concurrent uploads from another Mac
-can still collide and require a fresh run. Failed reservations are not reused.
-The 29 `created`-stage 0.1.0 receipts have unproven outcomes; keep them as
-reservations even though they record no archive or IPA.
+can still collide and require a fresh run. Failed reservations are not reused
+(keep legacy `created`-stage receipts as reservations even when they record no
+archive or IPA).
 It never commits, tags, pushes, or stashes. `release.sh` remains the separate
 formal version/changelog/tag workflow and does not upload to Apple.
 
@@ -257,7 +257,7 @@ only during an actual deployment, through Xcode automatic signing.
 ```sh
 ./Scripts/testflight.sh --dry-run
 ./Scripts/testflight.sh --notes /absolute/path/beta-notes.txt
-TRINKET_ALLOW_HEAVY_LOCAL=1 ./Scripts/testflight.sh --full-ui
+./Scripts/testflight.sh --full-ui
 ./Scripts/testflight.sh --resume /absolute/path/to/.DerivedData/testflight/RUN
 ```
 

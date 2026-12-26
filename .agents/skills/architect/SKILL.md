@@ -11,8 +11,12 @@ extension points.
 
 When adding or changing a public surface:
 
+- Check package `Package.swift` dependencies and `Scripts/check-module-boundaries.sh`
+  before designing a new cross-package API so you don't violate layer direction.
 - Check whether an existing type or operation already covers the behavior, and
   prefer simplifying or deleting an existing surface over adding a parallel one.
+  Avoid piling new domain logic onto hub types (`AppState`, `BattleState`) when
+  a dedicated domain owner or registry fits.
 - Keep visibility as narrow as the consumer needs—a new type doesn't need to be
   `public` by default, and a single implementation rarely needs a protocol.
 - Look at the call site as well as the declaration so the consumer gets what it

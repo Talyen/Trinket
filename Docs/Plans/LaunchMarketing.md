@@ -18,6 +18,9 @@ lookup showed 1.2.1 on December 22. That lookup cannot verify purchases.
 | Release, support, purchase and restore | [App Store launch checks](AppStoreLaunch.md#5-complete-the-app-store-launch) |
 | Creator screening, pitch links, press history and follow-ups | [Outreach](LaunchOutreach.md) |
 | Delivery, credits, attribution and repeat decisions | [Ads and measurement](LaunchAds.md) |
+| Paid install campaigns and attribution setup | [Install campaigns](InstallCampaigns.md) |
+| Full Game purchase funnel | [Purchase funnel](PurchaseFunnel.md) |
+| Storefront metadata and conversion tests | [Store conversion](StoreConversion.md) |
 | Video masters, lyrics, capture and exports | [Trailer production](LaunchTrailer.md) |
 | Social publication, storefront tests and reporting | [First month](#launch-day-and-the-first-month) |
 
@@ -110,7 +113,10 @@ requested review. No scheduled changes.
 - **Next content release.** Adapt the nomination below with a confirmed
   feature, date, playable path and existing trailer at least two weeks
   ahead. Consider an In-App Event only for a real time-limited activity.
-- **Product investigation.** No GameKit integration found. First scope
+- **Product investigation.** No GameKit integration found (note: locked decision
+  [PD-009](../Product/Decisions.md) and [Identity](../Product/Identity.md) currently
+  prohibit Game Center integration, so explicit product approval is required to
+  reopen PD-009 before scoping or building). First scope
   an optional [Game Center challenge](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-challenges/)
   on a single leaderboard. Prefer a fixed free Spire encounter with
   identical parties and gear, fewest turns to victory. Test repeatability,

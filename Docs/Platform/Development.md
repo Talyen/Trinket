@@ -73,14 +73,11 @@ clone; use a separate checkout and migrate only after preserving all local work.
 Review the full task diff and relevant consumers, then commit only task files.
 The integration helper holds a nonblocking OS lock in Git's common directory,
 requires a clean task checkout on `codex/` and clean primary main with no unfinished
-Git operations, and rebases the task onto current main. If main advanced, it
-pauses before landing so the combined work can be reviewed and affected verification
-refreshed. Retry after that review. To avoid a redundant checkpoint when current
-main was already reviewed against the task, pass `integrate --reviewed-main <commit>`;
-the helper rejects a later main advance before rebasing or landing.
+Git operations, and rebases the task onto current main. If `main` advanced before landing, `integrate` pauses so you can review the combined work:
+1. Inspect the combined diff against current `main` (and repeat the [consumer review](Testing.md#fixtures) for API/combat migrations).
+2. Refresh affected lightweight [handoff](Verification.md#confidence-ladder) checks outside the lock.
+3. Retry with `node Scripts/agent-worktree.mjs integrate --reviewed-main <sha>` (the helper rejects any later `main` advance before rebasing or landing).
 
-For API/combat migrations, repeat the [consumer review](Testing.md#fixtures) after
-incorporating main, including unchanged downstream tests and shared fixtures.
 A clean textual rebase is not semantic or compiled evidence.
 
 Integration does not require or launch local compilation or package tests; those
@@ -112,38 +109,13 @@ Review and preserve other ignored files before explicit cleanup.
 
 Handoff writes verification reports automatically. Integration adds `task-report.json`
 with the local completion state, main base, task paths and evidence links, and copies
-`.DerivedData/Deliverables/` to Git's shared `trinket-evidence/<branch>/` directory.
-Snapshots have preservation commit/branch/path metadata and never follow
-symlinks. Repeated preservation at the same commit reuses an identical snapshot
-only after comparing actual source and retained bytes. A separate
-`preservations.jsonl` records each preservation event; changed or damaged snapshots
-are preserved separately. New evidence files use independent copy-on-write clones
-when supported, falling back to ordinary copies; both are verified against the
-source. Unchanged files in a later snapshot can clone a verified earlier file;
-each new manifest records file hashes, while paths and independent writes remain.
-No mutable hard links are used. After completed worktree cleanup, newly
-classified successful static handoff reports expire after seven days during later
-task creation; their original snapshot inventory and expiry journal remain.
-Legacy snapshots can also expire successful static reports when an integrated
-task record, matching commit and report path establish provenance. Old snapshots
-did not record whether a report was explicitly requested, so unmarked legacy
-reports meeting those conditions also expire. New explicit evidence requests,
-keep markers, failures, non-visual release evidence, unclassifiable reports and
-active tasks remain. Recognized inactive visual captures expire after 24 hours.
-Producer-sealed generated XCTest/log/build-comparison payloads follow the bounded
-age/size [output policy](../../Scripts/Reference.md#output-retention); compact
-manifests remain after expiry.
-For removed task checkouts (`checkout-state.json` `state: "removed"`), task
-creation also expires superseded earlier snapshots after 24 hours and stale
-snapshots after `TRINKET_EVIDENCE_MAX_AGE_DAYS` (default 14 days), unless
-protected by `.retention-keep` or open files; `checkout-state.json`,
-`preservations.jsonl` and `stale-expiry.jsonl` remain. Task creation also runs
-bounded retired-release and verified release-duplicate cleanup against primary.
-The task report's verification-report paths can therefore expire. Failed
-preservation stops landing or cleanup; raw build logs expire
-separately. Save visual artifacts in Deliverables. For other task-local evidence,
-use `node Scripts/agent-worktree.mjs evidence <paths...>`; without paths it prints
-the durable directory. Evidence provenance still comes from the capture/build record.
+`.DerivedData/Deliverables/` to Git's shared `trinket-evidence/<branch>/` directory
+(verified copy-on-write clones where supported, recorded in `preservations.jsonl`,
+never following symlinks). Failed preservation stops landing or cleanup. Save visual
+artifacts in `.DerivedData/Deliverables/`; for other task-local evidence, use
+`node Scripts/agent-worktree.mjs evidence <paths...>` (without paths it prints the
+durable directory). Retention windows, `.retention-keep` protection, and automatic
+expiry during task creation are owned by [output retention](../../Scripts/Reference.md#output-retention).
 
 Landing records whether a checkout was intentionally retained for ongoing work or
 final cleanup was pending; successful removal records completion. The storage

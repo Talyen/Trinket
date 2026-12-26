@@ -2,6 +2,11 @@
 
 Use with [persistence ownership](persistence.md) for schemas, graph reconciliation, sanitization and recovery.
 
+**Hard landmines (read first):**
+- **Never call `ModelContext.rollback()`**: it crashes SwiftData on the iOS 27 simulator; compensate failed writes via slice/payload rollback instead.
+- **Never auto-delete-and-recreate on open/migration failure**: preserve the store and fall back through the recovery path (`#durable-acceptance-and-recovery`).
+- **Two independent schema versions**: `PlayerSave.currentSchemaVersion` (value layer) and `PlayerSaveSchema` (SwiftData graph) version independently; bumping one does not imply bumping the other.
+
 ## Schema and sanitization
 
 The mutable SwiftData graph, its mappings, and its schema are not public API.

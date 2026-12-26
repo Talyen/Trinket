@@ -69,11 +69,9 @@ IDs as landscape backgrounds. They preserve the portrait source resolution for
 full-screen building details; landscape references and thumbnails remain available
 for overview/category/list surfaces. `ART_PORTRAIT_BACKGROUND_DIMENSION` controls
 the full portrait export independently; `ART_PORTRAIT_THUMB_DIMENSION` defaults to
-960 for the two-column building gallery. Both kinds participate in prepared-artwork
-lookup and memory reporting. Full portraits are prepared and pinned by their owning
-category/detail surface, rather than decoded during whole-catalog launch warmup.
-Their gallery thumbnails participate in launch-priority preparation. Focal points choose the visible horizontal crop on
-taller phones; do not stretch images to the viewport ratio.
+960 for the two-column building gallery. Focal points choose the visible horizontal
+crop on taller phones; do not stretch images to the viewport ratio. For runtime
+artwork preparation and pinning, see [UI performance](../Docs/AgentContext/ui-performance.md).
 
 ## Generate Curated Assets
 

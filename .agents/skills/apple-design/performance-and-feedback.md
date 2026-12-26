@@ -1,17 +1,13 @@
 # Performance and feedback
 
 Follow [Design principles](../../../Docs/Product/DesignPrinciples.md) (PD-032)
-for UI/UX and gameplay interaction feedback; existing perceptible responses
-count.
-
-Distinguish press acknowledgment from committed outcome feedback, and tie
-visual, sound, and haptic outcome feedback to the same resolved event through
-the existing audio and feedback owners so they stay in sync and don't double-fire.
+for press vs. outcome feedback, single-event sync, and sound/haptics-off
+clarity.
 
 Keep system haptic meanings consistent—selection for a changed choice, impact
 for a physical event, notification for an outcome—without duplicating a native
-control's built-in haptic. Match intensity to the event, avoid fatiguing
-repetition, and make sure the outcome is clear with sound and haptics off.
+control's built-in haptic. Match intensity to the event and avoid fatiguing
+repetition.
 
 For responsiveness issues, trace the delayed action first (view invalidation,
 unstable identity, or work on the input path) before tweaking animations. Use

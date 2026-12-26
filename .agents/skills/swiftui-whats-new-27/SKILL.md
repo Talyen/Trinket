@@ -1,6 +1,6 @@
 ---
 name: swiftui-whats-new-27
-description: Diagnose SwiftUI SDK 27 migration errors and adopt its new APIs. Use for State macro or ContentBuilder changes, reorderable containers, AsyncImage caching, swipe actions, toolbar changes, and item-based alerts or dialogs.
+description: Diagnose SwiftUI SDK 27 migration errors and adopt its new APIs. Use for State macro or ContentBuilder changes, reorderable containers, swipe actions, and toolbar changes.
 ---
 
 # SwiftUI SDK 27 adoption
@@ -14,12 +14,10 @@ if anything looks uncertain).
 | Symptom or capability | Reference |
 | --- | --- |
 | `@State` initialization, synthesized-property collisions, missing memberwise initializers after an SDK update | [State macro](references/state-macro.md) |
-| `@ViewBuilder` / `@ContentBuilder` ambiguity, `TupleContent`, MapKit or Charts builder errors | [Content builders](references/content-builder.md) |
+| `@ViewBuilder` / `@ContentBuilder` ambiguity, `TupleContent` builder errors | [Content builders](references/content-builder.md) |
 | Drag-to-reorder containers and applying `ReorderDifference` | [Reorderable containers](references/reorderable.md) |
-| URL image caching, request policies, custom image sessions | [AsyncImage](references/async-image.md) |
 | Swipe actions outside `List` and presentation callbacks | [Swipe actions](references/swipe-actions.md) |
 | Toolbar overflow, pinning, visibility, and dynamic content | [Toolbar](references/toolbar.md) |
-| Alerts and confirmation dialogs driven by an optional item | [Item binding](references/item-binding.md) |
 
 Key gotchas:
 
@@ -30,9 +28,10 @@ Key gotchas:
   owns the supported OS window; a compiler fix doesn't require raising the
   deployment target.
 - **Product contracts**: [SwiftUI feature context](../../../Docs/AgentContext/swiftui-features.md)
-  covers interaction and toolbar conventions, and
+  covers interaction and toolbar conventions (Trinket uses inline destructive
+  confirmation rather than authored alerts/confirmation dialogs), and
   [UI performance](../../../Docs/AgentContext/ui-performance.md) owns Trinket's
-  prepared artwork pipeline (separate from `AsyncImage`).
+  prepared artwork pipeline (Trinket does not use `AsyncImage`).
 
 See [swiftui-specialist](../swiftui-specialist/SKILL.md) for general SwiftUI
 implementation, [apple-design](../apple-design/SKILL.md) for visual or
