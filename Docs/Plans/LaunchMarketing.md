@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 expires: 2027-01-20
 ---
 
@@ -76,6 +76,76 @@ archive folder. Confirm the current listing before reusing older screenshots.
   redirects, language alternates and the app link after release changes.
 - For new press contacts follow [review access](LaunchOutreach.md#review-access-and-community-posts).
 
+### Discovery decisions and release gates
+
+Dec 25 Pacific, before 1.2.3. Nine approved custom pages, nine waiting
+and six drafted. Keep both submissions in place. Check at the next
+requested review. No scheduled changes.
+
+- **Search now.** Published only `turn based` on the approved en-US
+  [Shared hand page](https://apps.apple.com/us/app/trinket/id6811284921?ppid=58515726-afbe-4226-a8c6-d54d8d88fd23).
+  The retired TikTok traffic destination leads with Knight and Bear,
+  Countess and Living Armor. Reserve it for search. Its internal name
+  does not imply TikTok attribution. Verify page ID and heading together.
+  Meta Gameplay briefly had `companions` selected around 7:14 pm Pacific.
+  Removed and verified on reload. Flag Dec 26 UTC as a transition day.
+  Never infer an organic download from page totals alone.
+- **Page approval.** When a review slot opens, requeue the six drafts
+  per [Store Conversion](StoreConversion.md). Preserve S1, V1 and the
+  four paid trailer arms. After matched reads, consider Fox for
+  companions, Rogue for heroes and Combat for strategy. Use only
+  [approved localized keywords](https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions/).
+  Do not reuse the same combination across pages.
+- **1.2.3 live.** Preserve ratings. Compare storefront rating counts
+  at release, +7, +14 and +30 days against private `ratings-1916.csv`
+  (Dec 25 Pacific). US 4 at 5.0, BR 1 at 4.0, no ratings returned for
+  CA, GB, AU, DE, ES, FR, JP, KR, MX or TW. Brazilian VoiceOver review
+  already answered. Verify Chapter 1 request after rewards dismiss.
+  StoreKit controls display. Ratings per 100 app units are directional,
+  since existing players may also rate. Track US 25/50/100 milestones.
+- **1.2.4.** Follow [localized storefronts](StoreConversion.md#localized-storefronts).
+  Recheck assignments as turn-based moves into the subtitle. Consider
+  combat or tactics on a combat page and pets on Fox. Compare on equal
+  storefront windows and preserve best-performing translations.
+- **Next content release.** Adapt the nomination below with a confirmed
+  feature, date, playable path and existing trailer at least two weeks
+  ahead. Consider an In-App Event only for a real time-limited activity.
+- **Product investigation.** No GameKit integration found. First scope
+  an optional [Game Center challenge](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-challenges/)
+  on a single leaderboard. Prefer a fixed free Spire encounter with
+  identical parties and gear, fewest turns to victory. Test repeatability,
+  ties, interrupted runs, offline play and declined sign-in before
+  considering weekly rotations. Keep the normal campaign independent.
+- **Full Game purchase.** Apple lists no promoted purchase. FullGameStorefront
+  processes transaction deliveries but lacks [external purchase intents](https://developer.apple.com/documentation/storekit/purchaseintent/intents).
+  Before promotion, handle the single product, reuse verified fulfillment
+  and test cold start, already owned, pending, cancellation and restore
+  in sandbox. Review both product proposals before implementation.
+
+### Measuring additional downloads
+
+Use [discovery.py](../../Attribution/discovery.py) with private
+[Apple exports](../../Attribution/README.md). Keep raw files outside Git.
+Run `python3 Attribution/discovery.py "$EXPORT" > "$EXPORT/discovery.csv"`.
+Standard UTC Search and Browse can contain paid activity. Track impressions,
+views and first downloads separately. Never subtract network claims.
+Dec 21–24 UTC US search showed 3,170 impressions, 207 views and 22
+reported first downloads excluding preorders. Launch and holidays overlap.
+
+- Once storefronts are stable, select two territories with similar levels
+  and trends for seven full Pacific days. Preselect test and control.
+  Skip if sparse, trending apart or affected by releases or features.
+  Keep other spend steady. Add one iOS install experiment up to $25 in
+  the test territory for seven days. Record actual additional USD spend.
+  Return to baseline for 14 days. Keep weekly snapshots for all 28 days.
+- Run `python3 Attribution/discovery.py "$EXPORT" --history "$W1" "$W2" "$W3" --lift "$START_PT" "$TEST" "$CONTROL" "$USD"`
+  using the first test date (YYYY-MM-DD) and two-letter territories.
+  The estimate subtracts the control's change from the test's change
+  in Pacific app units. Check both follow-up weeks for persistence.
+  Small differences within normal fluctuations are inconclusive.
+  Repeat a credible sub-$2 result before scaling. Never assume a fixed
+  organic multiplier or combine Analytics first downloads with sales.
+
 ### Website acquisition, Dec 25
 
 Home and press request a [Safari Smart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners)
@@ -94,8 +164,11 @@ Confirmed the Dec 25 Iron Bear [Instagram Reel](https://www.instagram.com/trinke
 [TikTok post](https://www.tiktok.com/@trinketrpg/video/7722229204321963295)
 and [YouTube Short](https://youtube.com/shorts/UPAFSHNE2b0) at their public
 URLs. Facebook publication unconfirmed.
-No verified collection behind AppRaven's spike. Check a sustained referral
-increase separately from the launch window. Avoid repeating the launch
+AppRaven Dec 20–24 UTC first downloads were 7, 14, 4, 4, 0. No Trinket
+match in the Dec 25 public Hot Games or latest reviews sample. No verified
+collection. Recheck the app referrer after updates before buying placement.
+[AppsHunter](https://appshunter.io/ios/app/trinket/id6811284921) already
+lists Trinket. Check for fresh metadata and referral traffic after 1.2.4. Avoid repeating the launch
 posts in r/playmygame and r/IndieGame. For r/MobileGaming, read the
 current promotional thread rules first. No new community posts sent.
 
