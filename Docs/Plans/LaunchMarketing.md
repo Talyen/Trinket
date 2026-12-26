@@ -22,9 +22,11 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
 - Google: every campaign paused or ended, verified. $142 with no download shown by tag.
 - Reddit: best results so far. R4 A about $2.47 and R5 A about $3.65 per
   tagged download, both recorded off. R26 Mexico and R27 Brazil recorded on.
-- Meta: Installs 2 recorded on. M7 to M10 recorded launched at $25 each. Run one at a time.
-- Apple Ads: A21B Mexico exact recorded on at a $0.15 tap ceiling. An Apple
-  email on Dec 26 says A15 US is ending soon, so it may still be running. Turn it off.
+- Meta: all 11 campaigns off, verified. About $69 spent for 7 first downloads
+  shown by Apple through Dec 25. Installs 2 has $26.20 left and ends Dec 28.
+  M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
+- Apple Ads: only A21 Mexico Search Match is on, verified, with no impressions
+  yet. $64 on the others brought one new download.
 - TikTok: T6 ended. $185 with no download shown by tag. Leave off.
 - Store: 1.2.3 live, 1.2.4 waiting for review. The video-versus-screenshots test keeps running.
 - Next store test: captioned Ranger and Wolf order, prepared and not uploaded.
