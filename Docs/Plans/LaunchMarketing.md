@@ -22,8 +22,8 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
 - Google: every campaign paused or ended, verified. $142 with no download shown by tag.
 - Reddit: best results so far. R4 A about $2.47 and R5 A about $3.65 per
   tagged download, both recorded off. R26 Mexico and R27 Brazil recorded on.
-- Meta: all 11 campaigns off, verified. About $69 spent for 7 first downloads
-  shown by Apple through Dec 25. Installs 2 has $26.20 left and ends Dec 28.
+- Meta: all 11 campaigns off, verified. $73 spent in total. Through Dec 25,
+  $59 brought 7 first downloads shown by Apple, about $8.40 each. Installs 2 has $26.20 left and ends Dec 28.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
 - Apple Ads: only A21 Mexico Search Match is on, verified, with no impressions
   yet. $64 on the others brought one new download.
