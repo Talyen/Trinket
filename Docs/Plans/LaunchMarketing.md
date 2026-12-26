@@ -19,13 +19,21 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
 - Baseline, Dec 21 to 25 UTC without preorders: 126 first downloads, 15
   unlocks, $582 spent. At best $4.62 per download if ads drove all of them.
-- Google: every campaign paused or ended, verified. $142 with no download shown by tag.
+- Boss clip tests: all seven bosses, each with its own music, are now on Meta,
+  TikTok and YouTube Shorts. Five tests, at most $25 each and $125 together.
+  Compare them around December 30, then propose a longer run of the best one.
+- Google: earlier campaigns paused or ended. $142 with no download shown by tag.
+- Google test: G9, on and in review Dec 26. All seven bosses, YouTube Shorts,
+  US iPhone and iPad, $25 total, Dec 27 to 31, tag `trinket-g9-boss`. It bids for clicks,
+  since Google has no usable download signal. Two spare ads stay paused.
 - Reddit: best results so far. R4 A about $2.47 and R5 A about $3.65 per
   tagged download. The owner turned R4 A back on Dec 26. R5 A recorded off,
   R26 Mexico and R27 Brazil recorded on.
-- Meta: all 12 campaigns off, verified. $73 spent in total. Through Dec 25,
+- Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each. Installs 2 has $26.20 left and ends Dec 28.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
+- Meta test: M12, published Dec 26. Iron Bear, Forge Golem, Frostwarden, Seraph
+  and Stone Titan, same audience, placements and limits as M11. Two spare ads stay off.
 - Meta test: M11, switched on Dec 26 at the owner's request after a placement
   review. US iOS 18+, Reels and Stories, $25 lifetime, ends Jan 2. Three openings:
   Treant battle, Wizard party choice, Countess price. Judge by Apple's Facebook and Instagram referrers, since Meta
@@ -34,12 +42,14 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
   yet. $64 on the others brought one new download.
 - TikTok: T6 ended. $190 with no download shown by tag, about $146 of it on
   full store pages.
-- TikTok test: T7, published Dec 26 and in review. Store sheet, US iOS 18+,
+- TikTok test: T7, scheduled after passing review. Store sheet, US iOS 18+,
   $25 lifetime, runs Dec 27 2:14 PM to Dec 28 2:14 PM Pacific. Treant, Countess
   and Iron Bear fights with their own boss music. The owner approved $25 of
   credit, now added. TikTok wants $50 for two days or more.
   Treat it as a first check. If it looks promising, propose a 7-day run of the
   best clip with a budget the owner approves first.
+- TikTok test: T8, funded with another $25 and in review Dec 26. Forge Golem,
+  Frostwarden, Seraph and Stone Titan, same settings and dates as T7.
 - TikTok copies turn on Music refresh, which replaces the soundtrack. Keep all
   automatic enhancements off. Whether T6 ran with it on is unconfirmed.
 - Creative direction from the owner: boss fights with boss music, showing hero
@@ -55,8 +65,8 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
 1. Judge an ad by cost per first download on its own Apple campaign tag.
    Clicks, views and platform scores only explain a result.
-2. Give each new ad one tag and up to $25 lifetime. Run one new test per
-   channel at a time. Never use uncapped daily spend or automatic top-ups.
+2. Give each new test one tag and up to $25 lifetime. The owner approved
+   tests of that size without asking first. Report each one. Never use uncapped daily spend or automatic top-ups.
 3. Apple hides a tag until it has five first downloads. At $20 spent with
    no visible row after reporting catches up, the ad costs over $4 per
    download. Pause it.
@@ -68,7 +78,8 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
 6. Change the picture, first seconds or offer between tests. Small
    variations cannot be told apart at this budget.
 7. Check the destination, device, dates, budget and saved state before
-   enabling. Turning an ad on or adding money needs the owner's approval.
+   enabling. Restarting an old ad or spending more than $25 on a test needs
+   the owner's approval. Label every clip as made with AI.
 
 Skip paid creator placements, Google first-open setup, TikTok app
 verification and private measurement builds. Tenjin stays passive, for spend
