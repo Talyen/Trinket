@@ -28,6 +28,11 @@ package enum ReactionScope {
     }
 
     private static var isRunningTests: Bool {
+        #if os(Linux)
+        if ProcessInfo.processInfo.arguments.first?.hasSuffix("Tests-test-runner") == true {
+            return true
+        }
+        #endif
         #if canImport(ObjectiveC)
         if NSClassFromString("XCTestCase") != nil || NSClassFromString("XCTest") != nil {
             return true
