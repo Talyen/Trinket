@@ -56,22 +56,12 @@
     }
   }
 
-  // Trailer player preloading and interactive chapter seeking
+  // Trailer player interactive chapter seeking (keep preload="metadata" so
+  // casual hover never triggers a full 67 MB video download).
   const player = document.querySelector("[data-trailer-player]");
   if (player) {
     const video = player.querySelector("video");
     const chapters = [...document.querySelectorAll(".chapter-list [data-seek]")];
-    const chapterList = document.querySelector(".chapter-list");
-
-    if (video && !navigator.connection?.saveData) {
-      const warmVideo = () => {
-        if (video.preload !== "auto") video.preload = "auto";
-      };
-      player.addEventListener("pointerenter", warmVideo, { once: true });
-      player.addEventListener("focusin", warmVideo, { once: true });
-      chapterList?.addEventListener("pointerenter", warmVideo, { once: true });
-      chapterList?.addEventListener("focusin", warmVideo, { once: true });
-    }
 
     if (video && chapters.length) {
       for (const chapter of chapters) {
