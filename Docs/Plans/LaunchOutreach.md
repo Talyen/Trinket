@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-12-22
-updated: 2026-12-25
+updated: 2026-12-26
 expires: 2027-01-20
 ---
 
@@ -111,6 +111,18 @@ reserved codes. Keep codes out of Git, public posts and public forms.
 If an outlet cannot accept a private code, hold the pitch. A review copy
 carries no obligation to cover or rate the game. Separate redemptions
 from paid sales.
+
+For authorized creator pitches include a second, shareable audience link
+for 10 copies by default, up to 25 for a larger audience. Give journalists
+one private copy. Skip giveaway links on directories and public intake forms.
+Use 10 to 25 per permitted community and 50 for AppRaven. Never publish
+raw codes or require a rating, review, follow, reply or registration.
+
+Use the private `Discovery/Giveaways/README.md` and inventory under the
+creator directory above. Assign one distinct pool per outlet, verify the
+live page and remaining quantity before sharing, and record the receipt.
+Do not reuse pools, bulk follow up or send unapproved messages. Report
+claims separately from Apple redemptions, paid unlocks and proceeds.
 
 Dec 25. Gmail confirmed separate pitches to
 [Turn Based Lovers](https://turnbasedlovers.com/submit-your-game/) and
