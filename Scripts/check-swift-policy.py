@@ -17,7 +17,7 @@ GATES = {
     'api-bans': (lambda scan: mechanical_policy.token_violations(scan, 'api-bans', ['Trinket', 'TrinketUITests', 'Packages']), 'API ban violations:', 'Platform API bans OK.\nSwift Testing migration gate: OK (no XCTest imports in unit targets)', 'API Ban'),
 }
 REMEDIATION = {
-    'agent-invariants': 'Escape hatches: EntropyCheck / TestSleepCheck / PersistenceCheck / ConcurrencyCheck / ArtworkWorkingSetCheck: allow - <reason>.',
+    'agent-invariants': 'Escape hatches: EntropyCheck / TestSleepCheck / PersistenceCheck / ConcurrencyCheck / ArtworkWorkingSetCheck / FailurePresentationCheck / EnvNamingCheck / ObservationBoundaryCheck: allow - <reason>.',
     'exclusivity-footguns': 'Copy the property to a local var, pass &local, then write back. Escape hatch: // ExclusivityCheck: allow - <reason> on a nearby line.',
 }
 

@@ -15,7 +15,9 @@ ENGINE = 'BattleEngine'
 SAVE = 'TrinketPersistence'
 DESIGN = 'TrinketDesignSystem'
 CONTENT = 'TrinketContent'
+CORE = 'TrinketCore'
 FORBIDDEN = {
+    CORE: (CONTENT, ENGINE, SAVE, DESIGN, SUPPORT, CONTRACTS, ADAPTERS, BATTLE, APP),
     CONTENT: (ENGINE, SAVE, DESIGN, SUPPORT, BATTLE, APP),
     DESIGN: (CONTENT, ENGINE, SAVE, SUPPORT, BATTLE, APP),
     ENGINE: (SAVE, SUPPORT, BATTLE, APP),
@@ -53,6 +55,9 @@ def violations(scan: SourceScan) -> list[str]:
     imports(f'Packages/{APP}/Sources', (BATTLE, ADAPTERS, SUPPORT), APP)
     imports(f'Packages/{SUPPORT}/Sources/{CONTRACTS}', ('SwiftUI', 'UIKit', DESIGN, SAVE, SUPPORT, ADAPTERS, BATTLE, APP), CONTRACTS)
     imports(f'Packages/{ENGINE}/Sources', ('SwiftUI', 'UIKit', CONTRACTS, BATTLE, APP), ENGINE)
+    imports(f'Packages/{CORE}/Sources', ('SwiftUI', 'UIKit'), CORE)
+    imports(f'Packages/{CONTENT}/Sources', ('SwiftUI', 'UIKit'), CONTENT)
+    imports(f'Packages/{SAVE}/Sources', ('SwiftUI', 'UIKit'), SAVE)
 
     # Tests may depend on presentation while shipping targets stay below it.
     for owner, target, forbidden in (

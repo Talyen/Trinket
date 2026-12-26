@@ -19,8 +19,10 @@ class SwiftInvariantsTests(ScriptRegressionTestCase):
                 (self.root / "Packages" / package.name / "Sources" / package.name).mkdir(parents=True)
                 (self.root / "Packages" / package.name / "Tests").mkdir()
         (self.root / "Trinket/App").mkdir(parents=True)
+        (self.root / "Trinket/Features/Play").mkdir(parents=True)
         (self.root / "TrinketUITests").mkdir()
         (self.root / "Trinket/App/TrinketApp.swift").write_text("import SwiftUI\n")
+        (self.root / "Trinket/Features/Play/PlayBrowsingStack.swift").write_text("import SwiftUI\nstruct PlayBrowsingStack {}\n")
 
     def test_comment_rationale_preserves_suppression_and_concurrency_checks(self) -> None:
         root = self.root
@@ -56,6 +58,7 @@ class SwiftInvariantsTests(ScriptRegressionTestCase):
             (sleep_probe, "import Testing\nstruct ProbeTests {}\n"),
             (persistence_probe, "struct Probe {}\n"),
             (app_main, "import SwiftUI\nstruct TrinketApp {}\n"),
+            (root / "Trinket/Features/Play/PlayBrowsingStack.swift", "import SwiftUI\nstruct PlayBrowsingStack {}\n"),
         )
         cases = (
             ("unseeded Date",
@@ -76,6 +79,16 @@ class SwiftInvariantsTests(ScriptRegressionTestCase):
              ((persistence_probe, "// PersistenceCheck: allow - best-effort cache warm\nstruct Probe { func load() { try? store.load() } }\n"),), None),
             ("released artwork pins",
              ((app_main, "import SwiftUI\nstruct TrinketApp { func reset() { view.releasePins() } }\n"),), "do not release launch artwork pins"),
+            ("authored alert",
+             ((app_main, "import SwiftUI\nstruct Probe { var body: some View { Text(\"x\").alert(\"A\", isPresented: $show) {} } }\n"),), "no authored alerts or confirmation dialogs"),
+            ("allowed alert",
+             ((app_main, "import SwiftUI\nstruct Probe { var body: some View {\n// FailurePresentationCheck: allow - Reset Game Progress\nText(\"x\").alert(\"A\", isPresented: $show) {} } }\n"),), None),
+            ("misnamed PlayerSaveStore env",
+             ((app_main, "import SwiftUI\nstruct Probe { @Environment(PlayerSaveStore.self) private var appState }\n"),), "name @Environment(PlayerSaveStore.self) bindings playerSave"),
+            ("properly named PlayerSaveStore env",
+             ((app_main, "import SwiftUI\nstruct Probe { @Environment(PlayerSaveStore.self) private var playerSave }\n"),), None),
+            ("PlayBrowsingStack BattleSession leak",
+             ((root / "Trinket/Features/Play/PlayBrowsingStack.swift", "import SwiftUI\nstruct PlayBrowsingStack { @Environment(BattleSession.self) private var battle }\n"),), "PlayBrowsingStack must not observe BattleSession"),
         )
         for label, overwrites, failure in cases:
             with self.subTest(label=label):

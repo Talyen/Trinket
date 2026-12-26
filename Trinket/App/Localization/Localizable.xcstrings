@@ -3813,14 +3813,14 @@
       "comment": "Options status for verified Full Game access, including Family Sharing. Informational label, not a purchase action.",
       "extractionState": "manual",
       "localizations": {
-        "de": {"stringUnit": {"state": "translated", "value": "Vollversion — Freigeschaltet"}},
-        "en": {"stringUnit": {"state": "translated", "value": "Full Game — Unlocked"}},
-        "es": {"stringUnit": {"state": "translated", "value": "Juego completo — Desbloqueado"}},
-        "fr": {"stringUnit": {"state": "translated", "value": "Jeu complet — Débloqué"}},
-        "ja": {"stringUnit": {"state": "translated", "value": "完全版 — 解放済み"}},
-        "ko": {"stringUnit": {"state": "translated", "value": "정식 게임 — 잠금 해제됨"}},
-        "pt-BR": {"stringUnit": {"state": "translated", "value": "Jogo Completo — Desbloqueado"}},
-        "zh-Hant": {"stringUnit": {"state": "translated", "value": "完整版 — 已解鎖"}}
+        "de": {"stringUnit": {"state": "translated", "value": "Vollversion: Freigeschaltet"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Full Game: Unlocked"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Juego completo: Desbloqueado"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Jeu complet : Débloqué"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "完全版：解放済み"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "정식 게임: 잠금 해제됨"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Jogo Completo: Desbloqueado"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "完整版：已解鎖"}}
       }
     },
     "ui.optionsview.game_data_15041": {

@@ -60,6 +60,28 @@ let escaped = `NavigationView` { Text("probe") }
              (19, self.policy.API_BANS["NavigationView"])],
         )
 
+    def test_api_bans_enforce_tab_modifiers_and_two_parameter_on_change(self) -> None:
+        source = '''struct Probe: View {
+    var tabItem = 1
+    var body: some View {
+        Text("ok")
+            .tabItem { Label("Play", systemImage: "play") }
+            .tabBarMinimizeBehavior(.onScrollDown)
+            .onChange(of: tabItem, perform: handle)
+            .onChange(of: tabItem) { newValue in handle(newValue) }
+            .onChange(of: tabItem) { _, newValue in handle(newValue) }
+            .onChange(of: tabItem) { handle(0) }
+    }
+}
+'''
+        self.assertEqual(
+            self.scan(source),
+            [(5, self.policy.MODIFIER_BANS["tabItem"]),
+             (6, self.policy.MODIFIER_BANS["tabBarMinimizeBehavior"]),
+             (7, self.policy.ON_CHANGE_SINGLE_PARAM_MESSAGE),
+             (8, self.policy.ON_CHANGE_SINGLE_PARAM_MESSAGE)],
+        )
+
     def test_xctest_policy_stays_scoped_to_package_tests(self) -> None:
         source = '''// import XCTest; XCTAssertTrue is discussed here.
 let sample = "XCTFail"

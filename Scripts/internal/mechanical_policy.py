@@ -30,6 +30,7 @@ def token_violations(scan: SourceScan, check: str, roots: list[str]) -> list[str
 
 def invariants(scan: SourceScan) -> list[str]:
     roots, tests = source_roots(scan)
+    prod_roots = [path for path in roots if path not in tests and path != 'TrinketUITests']
     engine = ['Packages/BattleEngine/Sources/BattleEngine']
     rules = (
         (r'\b(Date|UUID)\(\)', engine, 'EntropyCheck', '', 'unseeded Date()/UUID() in BattleEngine rule code'),
@@ -38,6 +39,9 @@ def invariants(scan: SourceScan) -> list[str]:
         (r'try\?', ['Packages/TrinketPersistence/Sources/TrinketPersistence'], 'PersistenceCheck', '', 'try? on persistence write/open; use an explicit path or PersistenceCheck: allow'),
         (r'@unchecked Sendable|nonisolated\(unsafe\)', roots, 'ConcurrencyCheck', '', '@unchecked Sendable / nonisolated(unsafe) needs a nearby Concurrency-Safety: rationale'),
         ('releasePins', ['Trinket/App/TrinketApp.swift'], 'ArtworkWorkingSetCheck', '', 'do not release launch artwork pins after warmup (ArtworkWorkingSetCheck)'),
+        (r'\.(alert|confirmationDialog)\(', prod_roots, 'FailurePresentationCheck', '', 'no authored alerts or confirmation dialogs outside Reset Game Progress (FailurePresentationCheck)'),
+        (r'@Environment\(PlayerSaveStore\.self\)', prod_roots, 'EnvNamingCheck', '', 'name @Environment(PlayerSaveStore.self) bindings playerSave, never appState (EnvNamingCheck)'),
+        (r'\bBattleSession\b', ['Trinket/Features/Play/PlayBrowsingStack.swift'], 'ObservationBoundaryCheck', '', 'PlayBrowsingStack must not observe BattleSession; keep combat observation in PlayBattleOverlay (ObservationBoundaryCheck)'),
     )
     findings = []
     for pattern, paths, marker, permitted, message in rules:
@@ -45,6 +49,8 @@ def invariants(scan: SourceScan) -> list[str]:
             if line.lstrip().startswith('//') or permitted and permitted in line or scan.allowed(path, index, marker):
                 continue
             if marker == 'ConcurrencyCheck' and scan.nearby(path, index, 'Concurrency-Safety:'):
+                continue
+            if marker == 'EnvNamingCheck' and re.search(r'\bvar\s+playerSave\b', line):
                 continue
             findings.append(scan.location(path, index, message))
     findings.extend(token_violations(scan, 'swiftlint-reasons', roots))

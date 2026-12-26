@@ -94,6 +94,9 @@ case "$COMMAND" in
     ;;
   validate)
     "${CLIFF[@]}" --config "$CONFIG" --unreleased >/dev/null
+    if [[ -f "$ROOT/ReleaseNotes/en-US.txt" ]]; then
+      python3 "$ROOT/Scripts/release-notes-user.py" --validate-file "$ROOT/ReleaseNotes/en-US.txt"
+    fi
     echo "cliff.toml OK"
     ;;
 esac

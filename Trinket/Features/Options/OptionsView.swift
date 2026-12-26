@@ -105,6 +105,7 @@ struct OptionsView: View {
                     .chapters[0].stages[0])
             }
         #endif
+            // FailurePresentationCheck: allow - Reset Game Progress is the sole approved native alert
             .alert(
                 Text(L10n.ui_optionsview_reset_game_progress_2edb2),
                 isPresented: $isResetConfirmationPresented,

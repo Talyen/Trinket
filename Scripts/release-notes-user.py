@@ -137,6 +137,7 @@ def is_user_facing(commit: Commit) -> bool:
 
 def simplify_line(line: str) -> str:
     line = re.sub(r"`([^`]+)`", r"\1", line)
+    line = re.sub(r"\s*—\s*", " - ", line)
     line = re.sub(r"\s+", " ", line).strip(" -•\t")
     for term in TECHNICAL_TERMS:
         if term in line:
@@ -172,10 +173,16 @@ def build_notes(commits: list[Commit]) -> tuple[str, list[str]]:
 
 def validate_notes(summary: str, bullets: list[str]) -> None:
     full = summary + "\n\n" + "\n".join(bullets)
-    if len(full) > 4000:
-        raise SystemExit(f"Release notes exceed 4000 characters ({len(full)}). Trim before shipping.")
+    validate_notes_text(full)
     if len(summary) > 150:
         print(f"Warning: summary line is {len(summary)} chars (App Store truncates around 150).", file=sys.stderr)
+
+
+def validate_notes_text(full: str) -> None:
+    if len(full) > 4000:
+        raise SystemExit(f"Release notes exceed 4000 characters ({len(full)}). Trim before shipping.")
+    if "\u2014" in full:
+        raise SystemExit("Release notes must not contain em dashes (—).")
 
 
 def parse_git_log(raw: str) -> list[Commit]:
@@ -226,7 +233,16 @@ def main() -> None:
         metavar="CHANGELOG",
         help="Remove leftover Unreleased placeholder from a changelog file",
     )
+    parser.add_argument(
+        "--validate-file",
+        metavar="NOTES",
+        help="Validate an existing release notes file for length and forbidden punctuation",
+    )
     args = parser.parse_args()
+
+    if args.validate_file:
+        validate_notes_text(Path(args.validate_file).read_text(encoding="utf-8"))
+        return
 
     if args.strip_unreleased:
         path = Path(args.strip_unreleased)

@@ -164,6 +164,8 @@ def validate_translation(source: dict[str, str], value: dict[str, str], locale: 
             raise ValueError(f'{label}/{form}: empty translation')
         if '\x00' in text:
             raise ValueError(f'{label}/{form}: embedded null character')
+        if '\u2014' in text:
+            raise ValueError(f'{label}/{form}: em dash (—) is forbidden in public-facing text')
         if placeholders(text) != placeholders(original):
             raise ValueError(f'{label}/{form}: placeholder types, positions, or occurrences changed')
         if markup(text) != markup(original):
@@ -209,6 +211,9 @@ def inventory(root: Path):
             if not re.fullmatch(r'[a-z][a-z0-9_.]*', key):
                 raise ValueError(f'{name}: invalid stable key {key}')
             source = units(entry.get('localizations', {}).get('en', {}))
+            for form, value in source.items():
+                if '\u2014' in value:
+                    raise ValueError(f'{name}/{key}/{form}: em dash (—) is forbidden in public-facing text')
             if not entry.get('comment', '').strip():
                 raise ValueError(f'{name}/{key}: translator context is required')
             text = '\n'.join(source.values())

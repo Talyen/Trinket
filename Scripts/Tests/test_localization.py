@@ -622,6 +622,16 @@ Text(L10n.deal_burn("literal (punctuation), title", count))
         self.assertEqual(sum('unregistered display key' in error for error in errors), 1)
         self.assertTrue(any('missing bundled language ja' in error for error in errors))
 
+    def test_em_dash_is_rejected_in_english_sources_and_translations(self):
+        with self.assertRaisesRegex(ValueError, 'em dash'):
+            validate_translation({'value': 'Full Game: Unlocked'}, {'value': 'Jeu complet — Débloqué'}, 'fr', 'test')
+        self.write(self.name, {'sourceLanguage': 'en', 'version': '1.0', 'strings': {
+            'deal.burn': {'comment': 'Card rule.',
+                          'localizations': {'en': {'stringUnit': {'state': 'translated', 'value': 'Burn — 2 damage'}}}},
+        }})
+        with self.assertRaisesRegex(ValueError, 'em dash'):
+            plan(self.root)
+
 
 if __name__ == '__main__':
     unittest.main()

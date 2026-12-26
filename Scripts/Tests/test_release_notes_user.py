@@ -84,6 +84,11 @@ class ReleaseNotesUserTests(unittest.TestCase):
             self.assertIn("Restore battle rewards", draft.getvalue())
             self.assertEqual(output.read_text(), "existing release notes")
 
+    def test_release_notes_normalize_and_reject_em_dashes(self) -> None:
+        self.assertEqual(notes.simplify_line("fix battle rewards — keep gold"), "Fix battle rewards - keep gold")
+        with self.assertRaises(SystemExit):
+            notes.validate_notes_text("Update — no em dashes allowed")
+
 
 if __name__ == "__main__":
     unittest.main()

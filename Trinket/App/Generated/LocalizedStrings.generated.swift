@@ -1092,7 +1092,7 @@ enum L10n {
     }
 
     static var ui_optionsview_full_game_purchased_08610: LocalizedStringResource {
-        LocalizedStringResource("ui.optionsview.full_game_purchased_08610", defaultValue: "Full Game — Unlocked", table: "Localizable", bundle: .main)
+        LocalizedStringResource("ui.optionsview.full_game_purchased_08610", defaultValue: "Full Game: Unlocked", table: "Localizable", bundle: .main)
     }
 
     static var ui_optionsview_game_data_15041: LocalizedStringResource {
