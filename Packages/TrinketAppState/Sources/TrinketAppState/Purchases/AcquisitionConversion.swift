@@ -61,7 +61,7 @@ final class AcquisitionConversion {
         update = Task {
             defer { update = nil }
             // A purchase can arrive while the open is in flight. Never lower its
-            // value or block StoreKit. Retry failures on the next app launch.
+            // value or block StoreKit. Retry failures on the next ownership refresh.
             if !defaults.bool(forKey: paidKey) {
                 await submit(.opened)
             }

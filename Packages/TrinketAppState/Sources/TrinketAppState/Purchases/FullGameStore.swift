@@ -98,6 +98,9 @@ public final class FullGameStore {
     }
 
     public func refreshOwnership() async {
+        // Establish first open before yielding to StoreKit. Foreground refresh
+        // also retries an outstanding Apple update without a process restart.
+        storefront.startAttribution()
         _ = await reconcileOwnership()
     }
 

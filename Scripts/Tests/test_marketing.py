@@ -39,6 +39,32 @@ class MarketingTests(unittest.TestCase):
         self.assertEqual(result.stdout.splitlines()[1:], ['Reddit / R28 | 0.56 | 200 | 2 | 0 | ?'])
         self.assertNotIn('synthetic', result.stdout + result.stderr)
 
+    def test_skan_events_separate_sources_and_keep_hidden_values_unknown(self):
+        stub = """
+        const source = process.env.SOURCE
+        globalThis.fetch = async url => {
+          const {pathname, searchParams: q} = new URL(url)
+          if (pathname !== '/v2/reports/' + source ||
+              q.get('group_by') !== 'channel,app,campaign,conversion_value') throw Error('wrong report')
+          const row = {platform:'ios', store_id:'6811284921', ad_network_name:'TikTok',
+            campaign_name:'T6', first_download_count:2, redownload_count:1, conversion_value_count:3}
+          return {ok:true, json:async () => ({
+            meta:{count:4, start_date:'2026-12-25', end_date:'2026-12-25', granularity:'totals-daily'},
+            data:[1,0,null,2].map(conversion_value => ({attributes:{...row, conversion_value}}))
+          })}
+        }
+        process.argv = ['node','report','tenjin','2026-12-25','--group', process.env.GROUP]
+        await import('./Scripts/marketing-live.mjs')
+        """
+        for group, source in [('skan-apple-events', 'skan_apple'), ('skan-network-events', 'skan_ad_network')]:
+            with self.subTest(group=group), tempfile.TemporaryDirectory() as tmp:
+                result = run_captured(['node', '--input-type=module', '-e', stub], cwd=ROOT, expected=0,
+                                      env=dict(PATH=os.environ['PATH'], HOME=tmp, TRINKET_TENJIN_TOKEN='synthetic',
+                                               GROUP=group, SOURCE=source))
+                self.assertEqual(result.stdout.splitlines()[1:], [
+                    f'TikTok / CV {label} / T6 | 2 | 1 | 3'
+                    for label in ['1 paid unlock', '0 open', 'unknown', '2 unmapped']])
+
     def test_campaign_reports_isolate_tokens_units_and_missing_metrics(self):
         stub = """
         const responses = {

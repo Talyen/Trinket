@@ -11,6 +11,7 @@ struct FullGameTransaction: Sendable {
 struct FullGameStorefront {
     typealias Receive = @MainActor (FullGameTransaction) async -> Void
 
+    var startAttribution: @MainActor () -> Void = {}
     var currentOwnership: @Sendable () async -> FullGameStore.Ownership
     var observeUpdates: (@escaping Receive) async -> Void
     var recoverUnfinished: (@escaping Receive) async -> Void
@@ -18,9 +19,9 @@ struct FullGameStorefront {
     var sync: () async throws -> Void
 
     static let system = Self(
+        startAttribution: { AcquisitionConversion.shared.start() },
         currentOwnership: resolveCurrentOwnership,
         observeUpdates: { receive in
-            await AcquisitionConversion.shared.start()
             await receiveDeliveries(from: Transaction.updates, receive: receive)
         },
         recoverUnfinished: { receive in

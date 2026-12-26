@@ -40,4 +40,35 @@ struct AcquisitionConversionTests {
         await retry.update?.value
         #expect(events == [.paid])
     }
+
+    @Test
+    func `foreground retries a failed unlock once without another launch`() async throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var events: [AcquisitionConversion.Milestone] = []
+        let writer = AcquisitionConversion(defaults: defaults) { milestone in
+            events.append(milestone)
+            if events.count == 2 {
+                throw CancellationError()
+            }
+        }
+        let store = FullGameStore(storefront: FullGameStorefront(
+            startAttribution: { writer.start() },
+            currentOwnership: { .free },
+            observeUpdates: { _ in },
+            recoverUnfinished: { _ in },
+            loadProduct: { nil },
+            sync: {},
+        ))
+        await store.start()
+        await writer.update?.value
+        writer.paidUnlock(on: .now)
+        await writer.update?.value
+        for _ in 0 ..< 2 {
+            await store.refreshOwnership()
+            await writer.update?.value
+        }
+        #expect(events == [.opened, .paid, .paid])
+    }
 }

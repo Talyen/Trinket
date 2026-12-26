@@ -186,13 +186,16 @@ const hasTenjin = () => Boolean(process.env.TRINKET_TENJIN_TOKEN || existsSync(t
 const channels = { apple: 'Apple Ads', google: 'Google Ads', meta: 'Meta', reddit: 'Reddit', tiktok: 'TikTok' }
 const dimensions = new Map([
   ['channel', 'channel,app'], ['campaign', 'campaign'], ['country', 'channel,app,country'],
+  ['skan-apple-events', 'channel,app,campaign,conversion_value'],
+  ['skan-network-events', 'channel,app,campaign,conversion_value'],
   ['creative', 'creative'], ['skan-apple', 'channel,app'], ['skan-network', 'channel,app'],
 ])
 
 async function tenjin(start, end, group, daily, network) {
   const token = process.env.TRINKET_TENJIN_TOKEN || readFileSync(tenjinFile, 'utf8').trim()
   const skan = group.startsWith('skan-')
-  const report = skan ? (group === 'skan-apple' ? 'skan_apple' : 'skan_ad_network') : 'spend'
+  const events = skan && group.endsWith('-events')
+  const report = skan ? (group.startsWith('skan-apple') ? 'skan_apple' : 'skan_ad_network') : 'spend'
   const metrics = skan ? 'first_download_count,redownload_count,conversion_value_count'
     : 'spend,impressions,clicks,installs,tracked_installs'
   const granularity = daily ? 'daily' : 'totals-daily'
@@ -218,6 +221,7 @@ async function tenjin(start, end, group, daily, network) {
   const columns = skan ? 'first | redownload | CV count (postbacks, do not add sources)'
     : 'USD | impressions | clicks/taps | network installs | Tenjin installs'
   const notices = []
+  if (events) notices.push('fine CV 1 = paid unlock signal, not sales units. Missing CV is unknown')
   if (group === 'channel' && !network) {
     const absent = Object.values(channels).filter(name => !selected.some(r => r.ad_network_name === name))
     if (absent.length) notices.push('No rows: ' + absent.join(', '))
@@ -229,7 +233,12 @@ async function tenjin(start, end, group, daily, network) {
   }
   selected.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || (b.spend ?? -1) - (a.spend ?? -1))
   return [[title, columns, ...notices].join(' | '), ...selected.map(r => {
-    const label = [r.date, r.ad_network_name, r.country, r.name].filter(Boolean).join(' / ')
+    // Decode only Trinket's Apple postback schema. A hidden CV is not an open.
+    const cv = r.conversion_value
+    const signal = cv == null ? 'CV unknown' : cv === 1 ? 'CV 1 paid unlock'
+      : cv === 0 ? 'CV 0 open' : 'CV ' + cv + ' unmapped'
+    const label = [r.date, r.ad_network_name, r.country, events && signal,
+      events ? r.campaign_name || r.campaign_id || 'campaign unknown' : r.name].filter(Boolean).join(' / ')
       .replaceAll('|', '/').slice(0, 240)
     const values = skan ? [r.first_download_count, r.redownload_count, r.conversion_value_count]
       : [r.spend == null ? null : Number(r.spend).toFixed(2), r.impressions, r.clicks, r.installs, r.tracked_installs]
