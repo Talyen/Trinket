@@ -26,7 +26,7 @@ struct ChapterReviewPrompt: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: play.firstChapterVictoryID) { _, id in
+            .onChange(of: play.chapterVictoryID) { _, id in
                 pending = id != nil && !hasRequested && onCampaignList
             }
             .onChange(of: onCampaignList) { _, visible in
