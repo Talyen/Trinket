@@ -133,12 +133,25 @@ first downloads. Inspect detailed exports separately for campaign evidence.
 
 ## Google first open
 
+For a private Release configuration check, use the same ignored plist as
+below and run `xcodegen generate -s Attribution/FirstOpenCandidate.yml -r . -p .`
+from the repo root. This replaces the diagnostic project. Regenerate with
+FirstOpen.yml to return to simulator diagnostics. Building sends no events.
+The Release scheme disables cloud sync and debug reporting. Only on an
+explicitly authorized developer test device, add `-TrinketMeasureFirstOpen`
+alongside `-FIRDebugDisabled` to enable ordinary Analytics delivery. This
+can affect production counts and sends automatic events beyond first open.
+Check Analytics ingestion, Google Ads event availability and attributed
+installs separately. A developer open cannot prove paid attribution.
+Review disclosures, consent and data use before any player rollout.
+
+
 Use the isolated diagnostic only for development. The ordinary project
 includes no Firebase dependency. The diagnostic project uses
 [FirebaseAnalyticsCore](https://firebase.google.com/docs/analytics/ios/configure-data-collection)
 without AdSupport, disables IDFV, screen reporting, proxying and Google’s
 SKAdNetwork registration. The [consent defaults](https://developers.google.com/tag-platform/security/guides/app-consent)
-allow analytics storage on the test simulator only. Ad storage, ad user
+allow analytics storage on isolated test installations only. Ad storage, ad user
 data and personalization are denied. No custom events, developer-assigned
 user IDs or ATT request. Firebase creates installation identifiers and
 sends automatic events to the linked property. Never distribute this project.

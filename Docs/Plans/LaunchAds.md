@@ -60,6 +60,36 @@ and disjoint native Reddit CSV filenames in the export folder. Include
 date ranges and zones in DATES. Keep retired previews. Check filters,
 originals and zoom. The snapshot is private and static.
 
+### Dec 25, 4:35 pm Pacific
+
+- Meta published M5 and M6, each $25 lifetime through Dec 28, Apple
+  App Store install optimization. M5 Germany in review. German Frost
+  Whelp, three chapters free then €5.99, Facebook and Instagram feeds.
+  Owner authorized existing payer and advertiser disclosure for M5.
+  M6 US leads with "$4.99 once. No ads or subscriptions. Play the first
+  three chapters free, then decide." Matched M1's five trailers, headline,
+  broad targeting and Facebook and Instagram Stories and Reels. The sixth
+  record is a disabled still. Separate AI labels on the new active ads.
+  Compare reported installs per dollar before clicks. Timing, disclosure
+  and delivery mix can differ. This is a directional comparison.
+- Google Ads showed all four V2/V3 image ads enabled with pending campaigns
+  and the alternate ads paused. $12.50 per arm, Dec 26–27. Only the store
+  trailer changes within each pair. Confirm actual delivery after start.
+  G2 $27.33 / 353 clicks, G6 $36.04 / 501 clicks ($40 cap despite name).
+  No increase. Read Apple's lagged campaign report before scaling.
+- Apple US Dec 22–24 UTC, latest daily revisions. G2 had 199 product
+  page views (193 from YouTube, six Browse), G6 333 (319 YouTube, 14
+  Browse). Neither tag showed a store sheet row. Across ALL app referrers,
+  1,987 page views and two visible first downloads, one day missing.
+  Store sheets had 371 views, 22 first downloads and three purchases.
+  These source totals overlap campaigns. Never assign them to individual
+  ads or treat a missing row as zero. Prefer native installs and measure
+  downloads. Clicks and views have different dates and counting rules.
+- Organic follow-up prepared for [Mobile Game Report](https://www.mobilegamereport.com/submit)
+  using the developer pitch below and a [dedicated store link](https://apps.apple.com/us/app/trinket/id6811284921?pt=129447770&ct=trinket-mgr&mt=8).
+  No submission sent. Pocket Gamer already contacted. Keep AppRaven
+  referrals separate and check again after the update.
+
 ### Dec 25 afternoon, Pacific
 
 - Meta published M4, one US iOS install ad, $25 lifetime through Dec 28.

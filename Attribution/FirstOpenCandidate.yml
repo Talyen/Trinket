@@ -1,0 +1,18 @@
+# Opt-in device build. No Analytics debug stream, no archive or automatic launch consent.
+include:
+  - path: Attribution/FirstOpenBase.yml
+    relativePaths: false
+targets:
+  Trinket:
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TRINKET_FIRST_OPEN_CANDIDATE"
+        CLOUDKIT_SYNC_ENABLED: "NO"
+schemes:
+  Trinket:
+    run:
+      config: Release
+      commandLineArguments:
+        "-FIRDebugDisabled": true
+        "-disable-cloud-sync": true
+        "-store-name GoogleMeasurement": true

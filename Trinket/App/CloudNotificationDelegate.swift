@@ -1,8 +1,8 @@
 import CloudKit
-#if TRINKET_FIRST_OPEN
+#if TRINKET_FIRST_OPEN || TRINKET_FIRST_OPEN_CANDIDATE
 import FirebaseCore
 
-#if !DEBUG || !targetEnvironment(simulator)
+#if TRINKET_FIRST_OPEN && (!DEBUG || !targetEnvironment(simulator))
 #error("The Firebase first-open diagnostic requires a Debug simulator build.")
 #endif
 #endif
@@ -32,6 +32,15 @@ final class CloudNotificationDelegate: NSObject, UIApplicationDelegate {
         #if TRINKET_FIRST_OPEN
         // Let Analytics generate first_open on a fresh install. Never synthesize a conversion.
         if ProcessInfo.processInfo.arguments.contains("-FIRDebugEnabled") {
+            FirebaseApp.configure()
+        }
+        #elseif TRINKET_FIRST_OPEN_CANDIDATE
+        // Owner-only Release configuration. Keep developer events out of bidding.
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-TrinketMeasureFirstOpen"),
+           arguments.contains("-FIRDebugDisabled"),
+           !arguments.contains("-FIRDebugEnabled"),
+           !arguments.contains("-FIRAnalyticsDebugEnabled") {
             FirebaseApp.configure()
         }
         #endif

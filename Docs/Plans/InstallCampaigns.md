@@ -116,6 +116,16 @@ is selectable and has a viable signal.
 
 ### Google event check
 
+Dec 25. The [private Firebase Release candidate](../../Attribution/README.md#google-first-open)
+compiled for generic iOS without signing. Verified the packaged consent
+defaults, disabled vendor ID and launch argument. No install or event sent.
+The Analytics conversion picker was empty. Recheck after link propagation.
+Use a genuine consented test install only if needed. Confirm the iOS stream
+and first_open in Analytics, then import once as secondary in Google Ads
+before considering bidding. Avoid duplicate imports from Tenjin. No need
+to wait for 1.2.3 to check Google, and no public Firebase SDK in that build.
+
+
 Dec 25 Pacific. Google Ads → Data manager → Third-party app analytics →
 Manage showed Owner, Active, Tenjin and iOS 6811284921. Compared the
 Link ID directly with Trinket → Channels → Google Ads. Exact match.

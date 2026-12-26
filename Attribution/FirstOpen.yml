@@ -1,39 +1,12 @@
-# Opt-in diagnostic only. Generate from the repo root with --project-root .
 include:
-  - path: project.yml
+  - path: Attribution/FirstOpenBase.yml
     relativePaths: false
-name: TrinketFirstOpen
-packages:
-  Firebase:
-    url: https://github.com/firebase/firebase-ios-sdk.git
-    exactVersion: 13.3.0
 targets:
   Trinket:
-    sources:
-      - path: Attribution/Local/GoogleService-Info.plist
-        buildPhase: resources
-    dependencies:
-      - package: Firebase
-        product: FirebaseCore
-      - package: Firebase
-        product: FirebaseAnalyticsCore
     settings:
       base:
-        OTHER_LDFLAGS: "$(inherited) -ObjC"
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TRINKET_FIRST_OPEN"
-        SKIP_INSTALL: YES
         SUPPORTED_PLATFORMS: iphonesimulator
-    info:
-      path: Attribution/Local/Info.plist
-      properties:
-        FirebaseAppDelegateProxyEnabled: false
-        FirebaseAutomaticScreenReportingEnabled: false
-        GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
-        GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED: false
-        GOOGLE_ANALYTICS_DEFAULT_ALLOW_ANALYTICS_STORAGE: true
-        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE: false
-        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA: false
-        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
 schemes:
   Trinket:
     run:

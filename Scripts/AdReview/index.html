@@ -42,7 +42,7 @@ dialog video,dialog .stage>img{max-height:69vh}.stage strong{padding:14px}
 <details><summary>Review rules and coverage</summary>
 <p>Clear applies to the pictured layout only. Review means a known concern or missing evidence. Retired means keep this version out of rotation. Drafts use original game art and have no platform preview yet. These labels describe QA, not real-time delivery.</p>
 <p>Require compatible iPhones and iPads. Confirm targeting separately from mockup chrome. Judge the whole ad at phone size. Native overlays are expected. Keep the action, offer and important text understandable. Use existing game trailers only in vertical video slots. Reject slideshows, square crops and wide players.</p>
-<p>Saved examples cannot predict every dynamic combination. Reddit uses the editor’s Card, Compact or Conversation preview. Meta includes advanced sheets for five videos. Price, M1 and M2 now allow only Facebook and Instagram Stories and Reels on iOS. All three sets reopened with four included placements and zero limited-spend exceptions. Saved sheets include historical formats. Placement reporting showed in-app and mobile web, including 27 mobile web impressions, with device reporting disabled. TikTok T6 is iOS dedicated with partner inventory eligible. All 24 Reddit ad groups showed iOS. Device targeting is separate from the mockup. Apple Product Pages A17 exposed no saved preview. The screenshots cover the reviewed Meta campaigns, not unrelated drafts or every historical account object.</p>
+<p>Saved examples cannot predict every dynamic combination. Reddit uses the editor’s Card, Compact or Conversation preview. Meta includes advanced sheets for five videos. M6 reuses M1’s five video layouts with price-first copy. Price, M1, M2 and M6 allow only Facebook and Instagram Stories and Reels on iOS. The first three sets reopened with four included placements and zero limited-spend exceptions. Saved sheets include historical formats. Placement reporting showed in-app and mobile web, including 27 mobile web impressions, with device reporting disabled. TikTok T6 is iOS dedicated with partner inventory eligible. All 24 Reddit ad groups showed iOS. Device targeting is separate from the mockup. Apple Product Pages A17 exposed no saved preview. The screenshots cover the reviewed Meta campaigns, not unrelated drafts or every historical account object.</p>
 </details>
 <nav id="filters" aria-label="Preview filters"></nav>
 <div id="results"></div><div id="count" aria-live="polite"></div><main id="grid"></main>
@@ -118,6 +118,10 @@ for(const [feed,left] of [['Facebook',25],['Instagram',299]]){
   add('Meta','Rogue and Fox','M4 · '+feed+' Feed','QA-MfourFinal',[left,510,266,511],'Clear',
     'Dec 25 · Both faces, artwork caption and install button fit. Store screenshot carousel removed.');
 }
+for(const [feed,left] of [['Facebook',25],['Instagram',289]]){
+  add('Meta','Frost Whelp · Germany','M5 · '+feed+' Feed','QA-MfiveFinal',[left,495,260,533],'Clear',
+    'Dec 25 · The German price fits before expansion. Only the original artwork is eligible.');
+}
 for(const [mode,height] of [['Card',672],['Compact',276],['Conversation',245]]){
   add('Reddit','Frost Whelp · Shared hand','R26 / R27 · '+mode,'QA-Dragon'+mode,[1728,698,366,height],'Clear',
     mode==='Card'?'Dec 25 · Mexico preview. The full dragon fits under the localized offer. Brazil uses the same artwork.':
@@ -186,7 +190,7 @@ function stage(r,big=false){
 }
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a}
 function placementSheet(r){
-  if(r.platform!=='Meta'||!r.box||r.file==='Meta-16'||r.file==='QA-MfourFinal')return;
+  if(r.platform!=='Meta'||!r.box||r.file==='Meta-16'||r.file==='QA-MfourFinal'||r.file==='QA-MfiveFinal')return;
   return r.title==='Feature'?'QA-AdvancedSmall':'QA-Grid-'+r.title;
 }
 function showSheet(r){
