@@ -116,7 +116,7 @@ PORTABLE = frozenset(f'Scripts/Tests/test_{name}.py' for name in (
     'diagnostic_retention', 'exhaustive_report_regressions', 'full_ui', 'package_diagnostics',
     'playthrough_sweep', 'retired_releases', 'shared_build_lease',
     'storage_report', 'ui_stability', 'verification_policy', 'worktree_retention', 'profile_device',
-    'ci_retry', 'aggregate_performance', 'build_symbols', 'cache_footprint',
+    'aggregate_performance', 'build_symbols', 'cache_footprint',
     'ci_capabilities', 'ci_effort', 'ci_path_filter', 'ci_xcode', 'compare_performance',
     'evidence_audit', 'profile_exports', 'profile_inventory', 'release_notes_user',
     'build_metadata', 'build_source_times', 'internal_cli', 'test_timing',

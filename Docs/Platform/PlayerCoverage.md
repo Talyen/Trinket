@@ -11,10 +11,10 @@ Apple-service readiness.
 |---|---|---|
 | Collected reward interrupted; duplicate Continue | Campaign `SmokeBattleTests` with a committed-reward checkpoint | Release, manual and weekly smoke |
 | Normal-speed rapid cards/drag, background return and retreat | `SmokeBattleTests` | Release, manual and weekly smoke |
-| Accepted claim termination; failed-write Leave; talent confirmation | `BattleLifecycleUITests`, AppState integration, BattleFeature card-play tests | Package checks plus weekly/manual FullUI |
-| Voyage, Spires, Labyrinth inspector | `PlayModeNavigationUITests` | Weekly/manual FullUI |
-| Homestead displayed cost/tier; Reset cancellation and confirmed erasure | `HomesteadControlsUITests`, `OptionsUITests`; Homestead durability in `PlayerHomesteadStoreTests` | Weekly/manual FullUI plus package checks |
-| Pending approvals active/terminated, decline, populated purchase recovery, revocation | `FullGamePurchaseUITests`; cancellation in `FullGameStoreTests` | Weekly/manual FullUI plus package checks; ordinary purchase smoke remains required |
+| Accepted claim termination; failed-write Leave; talent confirmation | `BattleLifecycleUITests`, AppState integration, BattleFeature card-play tests | Package checks plus manual FullUI |
+| Voyage, Spires, Labyrinth inspector | `PlayModeNavigationUITests` | Manual FullUI |
+| Homestead durability; Reset cancellation and confirmed erasure | `PlayerHomesteadStoreTests`, `TrinketAppStateTests` | Package checks |
+| Pending approvals active/terminated, decline, populated purchase recovery, revocation | `FullGamePurchaseUITests`; cancellation in `FullGameStoreTests` | Manual FullUI plus package checks; ordinary purchase smoke remains required |
 | Reward claim, Campaign return, and next stage | `RewardReturnUITests` on compact iOS 26 and iPadOS 27 | Independent nightly/manual Player coverage jobs |
 | Critical controls and reward claim → return → next stage under native text sizes and Reduce Motion | `CriticalAccessibilityUITests` in Profiles on iOS and iPadOS 26 and 27 | Nightly/manual Player coverage workflow |
 | Real audio backend routing through battle, foreground and relaunch | `AudioLifecycleUITests`; existing audio backend tests | Weekly/manual FullUI |
@@ -107,8 +107,7 @@ Each profile receipt records whether native audits were requested. Product viola
 still fail without blanket suppression.
 
 Profiles exercise the real reward claim/next-stage access and visible Homestead tier
-change. Earned combat stays smoke-owned; displayed debits belong to
-`HomesteadControlsUITests`, with durable costs/tiers in `PlayerHomesteadStoreTests`.
+change. Earned combat stays smoke-owned; durable homestead costs/tiers belong to `PlayerHomesteadStoreTests`.
 The standalone reward test uses the same claim and navigation assertions without
 opening Settings or running native audits. Both standalone journeys proceed from
 Apple's boot-status check directly to XCTest's launch session; a separate

@@ -1,10 +1,6 @@
 name: Player coverage
 
 on:
-  schedule:
-    - cron: '0 8 * * 1-6'
-    - cron: '0 8 * * 0'
-    - cron: '0 9 * * 0'
   workflow_dispatch:
     inputs:
       scope:
@@ -28,7 +24,7 @@ concurrency:
 
 jobs:
   plan:
-    if: (github.event_name == 'schedule' && github.event.schedule != '0 9 * * 0') || inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings'
+    if: inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -36,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
+          persist-credentials: false
           sparse-checkout: Scripts
       - id: matrix
         env:
@@ -45,9 +42,9 @@ jobs:
   profiles:
     needs: plan
     name: ${{ matrix.check }} (${{ matrix.profile }})
-    if: (github.event_name == 'schedule' && github.event.schedule != '0 9 * * 0') || inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings'
+    if: inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings'
     runs-on: xcode-27
-    timeout-minutes: 120
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -62,13 +59,14 @@ jobs:
     steps:
       - name: Reserve diagnostic time
         shell: bash
-        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 120 * 60 - 180 ))" >> "$GITHUB_ENV"
+        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 60 * 60 - 180 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         id: checkout
         env:
           GIT_HTTP_LOW_SPEED_LIMIT: '1024'
           GIT_HTTP_LOW_SPEED_TIME: '60'
         with:
+          persist-credentials: false
           # Test products use committed resources. The raw asset library is outside this cone.
           sparse-checkout: |
             Scripts
@@ -98,7 +96,7 @@ jobs:
           COVERAGE_CHECK: ${{ matrix.check }}
           TRINKET_XCODE_WALL_TIMEOUT_SECONDS: ${{ matrix.check == 'reward-return' && '600' || '' }}
           TRINKET_COVERAGE_NO_BUILD: '1'
-          TRINKET_COVERAGE_AUDIT_POLICY: ${{ github.event.schedule == '0 8 * * 1-6' && 'representative' || 'all' }}
+          TRINKET_COVERAGE_AUDIT_POLICY: representative
         run: python3 Scripts/ci-test-capability.py --scope "$PROFILE-$COVERAGE_CHECK" --requires-simulator -- ./Scripts/player-coverage.sh "$PROFILE" "$COVERAGE_CHECK"
       - name: Stage bounded profile evidence
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
@@ -112,25 +110,32 @@ jobs:
             .DerivedData/PlayerCoverage
             .DerivedData/ProfileDiagnostics
             .DerivedData/CICoverage
+      - name: Shut down simulator services
+        if: always()
+        shell: bash
+        run: |
+          xcrun simctl shutdown all >/dev/null 2>&1 || true
+          pkill -9 -x DeviceHub Simulator >/dev/null 2>&1 || true
 
   soak:
-    name: Weekly repeated play and crash recovery
-    if: github.event.schedule == '0 9 * * 0' || inputs.scope == 'soak' || inputs.scope == 'all'
+    name: Repeated play and crash recovery
+    if: inputs.scope == 'soak' || inputs.scope == 'all'
     runs-on: xcode-27
-    timeout-minutes: 120
+    timeout-minutes: 90
     env:
       DERIVED_DATA_PATH: ${{ github.workspace }}/.DerivedData
       TRINKET_CI_DISPOSABLE_GUESTS: '1'
     steps:
       - name: Reserve diagnostic time
         shell: bash
-        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 120 * 60 - 180 ))" >> "$GITHUB_ENV"
+        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 90 * 60 - 180 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         id: checkout
         env:
           GIT_HTTP_LOW_SPEED_LIMIT: '1024'
           GIT_HTTP_LOW_SPEED_TIME: '60'
         with:
+          persist-credentials: false
           # Test products use committed resources. The raw asset library is outside this cone.
           sparse-checkout: |
             Scripts
@@ -164,6 +169,12 @@ jobs:
             .DerivedData/PlayerCoverage
             .DerivedData/TestResults
             .DerivedData/CICoverage
+      - name: Shut down simulator services
+        if: always()
+        shell: bash
+        run: |
+          xcrun simctl shutdown all >/dev/null 2>&1 || true
+          pkill -9 -x DeviceHub Simulator >/dev/null 2>&1 || true
 
   coverage-status:
     name: Player coverage status (advisory for pushes)
@@ -173,12 +184,13 @@ jobs:
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          persist-credentials: false
           sparse-checkout: Scripts
       - name: Report actual requested-job conclusions
         env:
           JOB_RESULTS: ${{ toJSON(needs) }}
-          PROFILES_REQUESTED: ${{ (github.event_name == 'schedule' && github.event.schedule != '0 9 * * 0') || inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings' }}
-          SOAK_REQUESTED: ${{ github.event.schedule == '0 9 * * 0' || inputs.scope == 'soak' || inputs.scope == 'all' }}
+          PROFILES_REQUESTED: ${{ inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings' }}
+          SOAK_REQUESTED: ${{ inputs.scope == 'soak' || inputs.scope == 'all' }}
         shell: bash
         run: |
           required=()

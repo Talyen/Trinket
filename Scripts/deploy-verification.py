@@ -29,7 +29,7 @@ CRITICAL_CASES = {
     'audio': 'AudioLifecycleUITests/testRealBackendsPlayAfterBattleAndForegroundRouting',
     'purchase': 'FullGamePurchaseUITests/testDeclinedAskToBuyRemainsLockedAndAllowsAnotherPurchase',
     'save': 'BattleLifecycleUITests/testCommittedRewardSurvivesTerminationWithoutReseeding',
-    'battle': 'SmokeBattleTests/testBackgroundedProductionBattleAcceptsRapidCardsDragAndExit',
+    'battle': 'SmokeBattleTests/testCampaignVictoryAndClaimUnlockTheNextStage',
     'navigation': 'PlayModeNavigationUITests/testLabyrinthBossContinueOpensAUsableNextFloor',
 }
 

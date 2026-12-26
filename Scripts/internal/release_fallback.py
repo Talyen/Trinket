@@ -5,10 +5,15 @@ from pathlib import Path
 import subprocess
 import sys
 
-from internal.cli import load_sibling
-
-RETRY = load_sibling('release_retry', 'ci-retry-unassigned.py')
-MAC_JOBS = RETRY.MAC_JOBS | {'Qualified release journeys', 'tests / Device Release compilation'}
+ALLOCATION_ERROR = (
+    'The job was not acquired by Runner of type hosted even after multiple attempts'
+)
+MAC_JOBS = {
+    'tests / Build and smoke UI',
+    'tests / Device Release compilation',
+    'tests / Unit tests (iOS)',
+    'Qualified release journeys',
+}
 
 
 class LocalRequired(Exception):
@@ -30,7 +35,7 @@ def allocation(jobs, annotations, now):
         unassigned = (job['name'] in MAC_JOBS and job.get('labels') == ['xcode-27']
                       and not job.get('runner_id') and not job.get('runner_name') and job.get('steps') == [])
         if result == 'cancelled' and unassigned and any(
-                a.get('message') == RETRY.ALLOCATION_ERROR for a in annotations(job['id'])):
+                a.get('message') == ALLOCATION_ERROR for a in annotations(job['id'])):
             cancelled = True
         elif result is not None or job['status'] == 'completed':
             raise ValueError(f"Hosted check blocked local release: {job['name']} ({result})")

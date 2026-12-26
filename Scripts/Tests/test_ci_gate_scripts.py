@@ -81,7 +81,7 @@ trinket_run_full_gate
         packages = read_env_arrays(ROOT / "Scripts/build-inputs.env", ["TRINKET_TEST_PACKAGES"])["TRINKET_TEST_PACKAGES"]
         selection = load_script('ci_package_selection', 'ci-path-filter.py')
         self.assertEqual(sorted(packages), sorted(selection.all_packages()), 'missing or duplicate package owner')
-        self.assertIn('fromJSON(needs.changes.outputs.unit-matrix)', workflow)
+        self.assertIn('fromJSON(needs.changes.outputs.unit-stages).remaining.matrix', workflow)
 
     def test_linux_pushes_run_independently_of_apple_verification(self) -> None:
         ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")

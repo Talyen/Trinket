@@ -301,7 +301,6 @@
       "Trinket/Features/Collection/CollectionGridShell.swift"
     ],
     "tests": [
-      "TrinketUITests/Collection/CollectionLoadoutUITests.swift",
       "TrinketUITests/Performance/CollectionPerformanceUITests.swift"
     ],
     "contracts": [

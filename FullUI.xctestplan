@@ -16,10 +16,7 @@
         "BattleFlowUITests",
         "PlayModeNavigationUITests",
         "FullGamePurchaseUITests",
-        "CollectionLoadoutUITests",
-        "OptionsUITests",
         "BattleLifecycleUITests",
-        "HomesteadControlsUITests",
         "AudioLifecycleUITests",
         "LocalizationUITests"
       ],

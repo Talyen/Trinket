@@ -49,7 +49,7 @@ class DeployVerificationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 decide(job, dict(job, status='completed', conclusion=result))
         ended = dict(job, status='completed', conclusion='cancelled')
-        message = DEPLOY.fallback.RETRY.ALLOCATION_ERROR
+        message = DEPLOY.fallback.ALLOCATION_ERROR
         self.assertEqual(DEPLOY.fallback.allocation([ended], lambda _: [dict(message=message)], now), 12)
 
     def test_local_verification_does_not_inherit_the_upload_bundle(self):

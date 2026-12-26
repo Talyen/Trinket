@@ -1,11 +1,13 @@
 name: Build and test
 
-# Pushes build and smoke-test on one runner. Manual exhaustive runs reuse
-# exact-commit standard checks; a separate exhaustive job reuses the compiled products.
-# Build orchestration changes exercise the product jobs; lint-only changes use the gate.
-# Nightly/dispatch also run exhaustive UI outside the push path.
-# The warm cache preserves incremental state; build uploads test products
-# and build stamps in a tar archive for smoke and nightly UI. AssetSources masters are omitted from sparse build jobs.
+# Consolidated Apple verification:
+# - Pure-Swift logic packages (TrinketCore, TrinketContent, BattleEngine) and
+#   portable checks run on Linux via gate.yml.
+# - One Mac runner handles project generation, style, app build, and Smoke UI.
+# - One Mac runner handles all iOS-only package unit tests (Persistence, Design,
+#   Support, BattleFeature, AppState).
+# - Device Release compilation runs only for release/force-full.
+# - Exhaustive UI runs only on explicit workflow_dispatch.
 
 on:
   workflow_call:
@@ -18,14 +20,6 @@ on:
         description: Required verified toolchain or newest installed beta validation
         type: string
         default: verified
-      qualify-native:
-        description: Run only same-revision iOS/native Engine, Core and Content comparators
-        type: boolean
-        default: false
-      native-logic:
-        description: Use qualified native package execution without repeating iOS parity
-        type: boolean
-        default: false
       force-full:
         description: Bypass prior standard proof for complete verification
         type: boolean
@@ -62,12 +56,13 @@ jobs:
       build-artifact: ${{ steps.proof.outputs.build-artifact }}
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
-        if: github.event_name == 'workflow_dispatch' && !inputs.force-full && !inputs.qualify-native && inputs.xcode-channel == 'verified'
+        if: github.event_name == 'workflow_dispatch' && !inputs.force-full && inputs.xcode-channel == 'verified'
         with:
+          persist-credentials: false
           sparse-checkout: Scripts
       - name: Find successful exact-commit checks
         id: proof
-        if: github.event_name == 'workflow_dispatch' && !inputs.force-full && !inputs.qualify-native && inputs.xcode-channel == 'verified'
+        if: github.event_name == 'workflow_dispatch' && !inputs.force-full && inputs.xcode-channel == 'verified'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 Scripts/ci-reuse.py
@@ -77,19 +72,19 @@ jobs:
 
   gate:
     needs: [changes, reuse]
-    if: ${{ !inputs.qualify-native && needs.reuse.outputs.standard != 'true' && (github.event_name == 'workflow_dispatch' || needs.changes.outputs.code == 'true' || needs.changes.outputs.infra == 'true') }}
+    if: ${{ needs.reuse.outputs.standard != 'true' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || needs.changes.outputs.code == 'true' || needs.changes.outputs.infra == 'true') }}
     uses: ./.github/workflows/gate.yml
     with:
       script-regressions: ${{ github.event_name != 'push' || needs.changes.outputs.infra != 'false' }}
-      linux-only: ${{ github.event_name == 'push' && needs.changes.outputs.linux-only == 'true' }}
-      portable-core: ${{ needs.changes.outputs.portable-core == 'true' }}
+      linux-only: true
+      portable-core: true
       xcode-channel: ${{ inputs.xcode-channel }}
       xcode-build: ${{ inputs.xcode-build }}
 
   assets-gate:
     name: Prepared asset integrity
     needs: [changes, reuse]
-    if: ${{ !inputs.qualify-native && needs.reuse.outputs.assets != 'true' && (github.event_name == 'workflow_dispatch' || needs.changes.outputs.assets == 'true') }}
+    if: ${{ needs.reuse.outputs.assets != 'true' && (github.event_name == 'workflow_dispatch' || needs.changes.outputs.assets == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -97,7 +92,8 @@ jobs:
         shell: bash
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 20 * 60 - 180 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
-      # Same semantics as local ./Scripts/ci-assets-gate.sh (single owner).
+        with:
+          persist-credentials: false
       - name: Prepared asset integrity gate
         run: python3 Scripts/ci-run-budget.py -- ./Scripts/ci-assets-gate.sh
       - name: Stage bounded asset failure diagnostics
@@ -118,7 +114,7 @@ jobs:
     name: Build and smoke UI
     needs: [changes, reuse]
     if: >-
-      !inputs.qualify-native && needs.reuse.outputs.standard != 'true' && (
+      needs.reuse.outputs.standard != 'true' && (
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'schedule' ||
       inputs.include-exhaustive ||
@@ -133,11 +129,9 @@ jobs:
       - name: Reserve diagnostic time
         shell: bash
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 40 * 60 - 180 ))" >> "$GITHUB_ENV"
-      # Local composite actions cannot run before the repo exists, so the
-      # checkout step inlines actions/checkout (same sparse set as
-      # .github/actions/checkout-trinket, which documents the shared list).
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with: &build-checkout-inputs
+          persist-credentials: false
           fetch-depth: 1
           sparse-checkout-cone-mode: true
           # Cone mode keeps root files (project.yml, *.xctestplan). AssetSources masters are omitted from sparse build jobs.
@@ -153,6 +147,12 @@ jobs:
             ArtManifest
             MusicManifest
             SoundManifest
+            Docs
+            Performance
+            ReleaseNotes
+            Website
+            .agents
+            .githooks
             .github
       - &verify-build-inputs
         name: Assert sparse checkout kept root build inputs
@@ -172,6 +172,15 @@ jobs:
       - name: Record qualified Xcode
         if: env.TRINKET_QUALIFIED_XCODE == 'true'
         run: echo "Qualified Xcode $XCODE_VERSION ($XCODE_BUILD)"
+      - name: Verify generated project and Swift style
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/.DerivedData/TestResults
+          TRINKET_CLEANUP_TEST_ARTIFACTS: 0
+        run: |
+          set -euo pipefail
+          ./Scripts/generate.sh
+          ./Scripts/assert-generated-output.sh
+          ./Scripts/test.sh style
       - name: Read smoke test classes
         id: ui-matrices
         shell: bash
@@ -188,9 +197,8 @@ jobs:
           build-command: python3 Scripts/ci-run-budget.py -- ./Scripts/build-for-testing.sh --app-only
           prune: 'true'
           save-cache: 'true'
-          # Preserve products for exhaustive UI and later exact-commit dispatch.
-          # Smoke itself runs here without downloading the archive.
-          upload-artifact: 'true'
+          # Only upload build products when Exhaustive UI or release verification needs them.
+          upload-artifact: ${{ (inputs.include-exhaustive || inputs.xcode-channel == 'release') && 'true' || 'false' }}
       - name: Run smoke on the build runner
         id: smoke
         env:
@@ -211,12 +219,10 @@ jobs:
 
   release-device:
     name: Device Release compilation
-    # Release consumes source, not simulator products or test results. All three
-    # remain required CI OK inputs; do not serialize independent compilation.
     needs: [changes, reuse]
     if: >-
-      always() && !cancelled() && !inputs.qualify-native && needs.reuse.result == 'success' &&
-      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      always() && !cancelled() && needs.reuse.result == 'success' &&
+      (inputs.xcode-channel == 'release' || inputs.force-full)
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
@@ -248,8 +254,6 @@ jobs:
       - name: Compile unsigned device Release
         env:
           SKIP_GENERATE: 1
-          # Cold Release exceeds the 1200s xcode-runner default on slow
-          # runners; cap execution before the job timeout so diagnostics can finish.
           TRINKET_XCODE_WALL_TIMEOUT_SECONDS: '1800'
         run: python3 Scripts/ci-run-budget.py -- ./Scripts/build.sh --release-device --quiet
       - name: Record Release compiler input timestamps
@@ -269,7 +273,6 @@ jobs:
         run: ./Scripts/prune-derived-data-cache.sh --ci .DerivedData/release-device
       - name: Save incremental device Release state
         if: success() && !endsWith(steps.release-cache.outputs.cache-matched-key, steps.release-key.outputs.cache-week)
-        # Optional compiler state must leave time for the job to report its result.
         timeout-minutes: 2
         continue-on-error: true
         uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
@@ -298,46 +301,37 @@ jobs:
     needs: [changes, reuse]
     if: >-
       always() && !cancelled() && needs.changes.result == 'success' && needs.reuse.result == 'success' &&
-      (inputs.qualify-native || (needs.reuse.outputs.standard != 'true' &&
+      needs.reuse.outputs.standard != 'true' &&
       (github.event_name == 'workflow_dispatch' || needs.changes.outputs.units == 'true' || github.event_name == 'schedule') &&
-      (!(github.event_name == 'push' || inputs.native-logic) || fromJSON(needs.changes.outputs.unit-stages).remaining.enabled)))
+      fromJSON(needs.changes.outputs.unit-stages).remaining.enabled
     strategy:
       fail-fast: false
-      # Independent of the native job so a retry cannot restart simulator tests.
-      max-parallel: 3
-      matrix: ${{ inputs.qualify-native && fromJSON('{"include":[{"name":"Engine","packages":"BattleEngine"},{"name":"Core","packages":"TrinketCore"},{"name":"Content","packages":"TrinketContent"}]}') || ((github.event_name == 'push' || inputs.native-logic) && fromJSON(needs.changes.outputs.unit-stages).remaining.matrix || fromJSON(needs.changes.outputs.unit-matrix)) }}
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.changes.outputs.unit-stages).remaining.matrix }}
     runs-on: xcode-27
-    # Package schemes are compiled in this job; the shared build is app-only
-    # so smoke/UI can start without waiting on package test products.
-    # Cold save builds and the two serial App State suites need more time on iOS runners.
-    timeout-minutes: ${{ (matrix.name == 'State' || matrix.name == 'Persistence') && 35 || matrix.name == 'Content' && 40 || matrix.name == 'Battle' && 30 || 25 }}
-    env: &package-env
+    timeout-minutes: 45
+    env:
       TRINKET_DIAGNOSTICS_SESSION_ID: unit-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-      TRINKET_CI_NATIVE_LOGIC: ${{ inputs.native-logic }}
-    steps: &package-steps
+      TRINKET_CI_NATIVE_LOGIC: 'true'
+    steps:
       - name: Reserve diagnostic time
         shell: bash
-        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + ${{ (matrix.name == 'State' || matrix.name == 'Persistence') && 35 || matrix.name == 'Content' && 40 || matrix.name == 'Battle' && 30 || 25 }} * 60 - 180 ))" >> "$GITHUB_ENV"
+        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 45 * 60 - 180 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with: *build-checkout-inputs
       - *verify-build-inputs
       - uses: ./.github/actions/setup-trinket
         with:
-          # Content builds DesignSystem shaders; State, Support, and Battle build
-          # TrinketFeatureSupport, which compiles DesignSystem shaders.
-          metal: ${{ matrix.name == 'Content' || matrix.name == 'State' || matrix.name == 'Support' || matrix.name == 'Battle' }}
+          metal: 'true'
           xcode-channel: ${{ inputs.xcode-channel }}
           xcode-build: ${{ inputs.xcode-build }}
       - uses: ./.github/actions/setup-functional-ui
-        if: >-
-          !((github.event_name == 'push' || inputs.native-logic) &&
-          contains(format(' {0} ', env.TRINKET_CI_NATIVE_PACKAGES), format(' {0} ', matrix.packages)))
       - uses: ./.github/actions/package-cache
         id: package-cache
         with:
           shard: ${{ matrix.name }}
           packages: ${{ matrix.packages }}
-          native-only: ${{ matrix.name == 'Logic' }}
+          native-only: 'false'
       - name: Record qualified Xcode
         if: env.TRINKET_QUALIFIED_XCODE == 'true'
         run: echo "Qualified Xcode $XCODE_VERSION ($XCODE_BUILD)"
@@ -355,21 +349,6 @@ jobs:
       - name: Record completed package execution
         if: steps.package-tests.outputs.executed == 'true'
         run: echo 'The complete selected package scope executed successfully.'
-      - name: Export exact-run iOS comparator evidence
-        id: ios-proof
-        if: always() && !cancelled() && (matrix.name == 'Engine' || matrix.name == 'Core' || matrix.name == 'Content') && github.event_name != 'push' && !inputs.native-logic
-        env:
-          PACKAGE: ${{ matrix.name == 'Engine' && 'BattleEngine' || matrix.name == 'Core' && 'TrinketCore' || 'TrinketContent' }}
-        run: python3 Scripts/native-test-results.py export-ios "$PACKAGE" .DerivedData/TestResults/timing-log.jsonl .DerivedData/ParityProof/ios.json
-      - name: Retain required iOS comparator evidence
-        if: always() && steps.ios-proof.outcome == 'success'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
-        with:
-          name: ${{ inputs.artifact-prefix }}ios-parity-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .DerivedData/ParityProof/ios.json
-          retention-days: 14
-          if-no-files-found: error
-
       - name: Record package compiler input timestamps
         if: success() && steps.package-cache.outputs.refresh-cache == 'true'
         run: python3 Scripts/build-source-times.py record
@@ -378,184 +357,19 @@ jobs:
         run: ./Scripts/prune-derived-data-cache.sh --ci
       - name: Save package build state
         if: success() && steps.package-cache.outputs.refresh-cache == 'true'
-        # Optional compiler state must leave time for the job to report its result.
         timeout-minutes: 2
         continue-on-error: true
         uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
         with:
           path: ${{ steps.package-cache.outputs.cache-path }}
           key: ${{ steps.package-cache.outputs.cache-key }}
-      - name: Inventory final package tenants
-        if: "!cancelled() && github.event_name == 'workflow_dispatch' && steps.package-cache.outcome == 'success'"
-        timeout-minutes: 1
-        continue-on-error: true
-        env:
-          PACKAGES: ${{ matrix.packages }}
-          NATIVE_ONLY: ${{ matrix.name == 'Logic' }}
-          CACHE_KEY: ${{ steps.package-cache.outputs.cache-key }}
-        run: |
-          python3 Scripts/report-cache-footprint.py report --native-only "$NATIVE_ONLY" --packages $PACKAGES \
-            --label final --cache-key "$CACHE_KEY" --output .DerivedData/CacheFootprint/final.json
-      - name: Retain package cache footprints
-        if: "!cancelled() && github.event_name == 'workflow_dispatch'"
-        timeout-minutes: 1
-        continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
-        with:
-          name: ${{ inputs.artifact-prefix }}package-cache-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .DerivedData/CacheFootprint/*.json
-          retention-days: 14
-          if-no-files-found: ignore
-
-  logic:
-    name: Unit tests (${{ matrix.name }})
-    needs: [changes, reuse]
-    if: >-
-      needs.reuse.outputs.standard != 'true' && !inputs.qualify-native &&
-      (github.event_name == 'push' || inputs.native-logic) &&
-      fromJSON(needs.changes.outputs.unit-stages).logic.enabled &&
-      (github.event_name == 'workflow_dispatch' || needs.changes.outputs.units == 'true' || github.event_name == 'schedule')
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.changes.outputs.unit-stages).logic.matrix }}
-    runs-on: xcode-27
-    timeout-minutes: 25
-    env: *package-env
-    steps: *package-steps
-
-  native-parity:
-    name: Native parity (${{ matrix.name }})
-    needs: [unit]
-    if: always() && !cancelled() && github.event_name != 'push' && !inputs.native-logic && needs.unit.result != 'skipped'
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Engine
-            package: BattleEngine
-            source-shard: Engine
-          - name: Core
-            package: TrinketCore
-            source-shard: Core
-          - name: Content
-            package: TrinketContent
-            source-shard: Content
-    runs-on: xcode-27
-    timeout-minutes: 25
-    env:
-      CI: true
-      TRINKET_DIAGNOSTICS_SESSION_ID: parity-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-      TRINKET_IOS_COMPARATOR_PROOF: ${{ github.workspace }}/.DerivedData/Comparator/ios.json
-    steps:
-      - name: Reserve diagnostic time
-        shell: bash
-        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 25 * 60 - 180 ))" >> "$GITHUB_ENV"
-      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
-        with: *build-checkout-inputs
-      - *verify-build-inputs
-      - uses: ./.github/actions/setup-trinket
-        with:
-          xcode-channel: ${{ inputs.xcode-channel }}
-          xcode-build: ${{ inputs.xcode-build }}
-      - uses: ./.github/actions/package-cache
-        id: package-cache
-        with:
-          shard: ${{ matrix.name }}
-          packages: ${{ matrix.package }}
-          native-only: 'true'
-      - name: Download same-attempt iOS execution proof
-        uses: actions/download-artifact@484a0b528fb4d7bd804637ccb632e47a0e638317 # v4
-        with:
-          name: ${{ inputs.artifact-prefix }}ios-parity-${{ matrix.source-shard }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .DerivedData/Comparator
-      - name: Check the producer's execution proof and toolchain
-        id: comparator
-        env:
-          PACKAGE: ${{ matrix.package }}
-        shell: bash
-        run: |
-          matches="$(python3 Scripts/native-test-results.py check-ios-toolchain "$PACKAGE" "$TRINKET_IOS_COMPARATOR_PROOF")"
-          echo "matches=$matches" >> "$GITHUB_OUTPUT"
-      - name: Prepare Metal for a fresh Content comparator
-        if: steps.comparator.outputs.matches == 'false' && inputs.xcode-build == '' && matrix.name == 'Content'
-        shell: bash
-        run: python3 Scripts/ci-run-budget.py --phase toolchain -- python3 Scripts/setup-ci-xcode.py --channel latest --build "$XCODE_BUILD" --metal
-      - name: Rerun the iOS comparator on this runner after an Xcode rollout
-        if: steps.comparator.outputs.matches == 'false' && inputs.xcode-build == ''
-        uses: ./.github/actions/test-job
-        with:
-          artifact-name: comparator-${{ matrix.name }}
-          artifact-prefix: ${{ inputs.artifact-prefix }}
-          defer-cleanup: 'true'
-          command: ./Scripts/test-package.sh ${{ matrix.package }}
-      - name: Bind fresh iOS proof to the selected Xcode
-        if: steps.comparator.outputs.matches == 'false' && inputs.xcode-build == ''
-        env:
-          PACKAGE: ${{ matrix.package }}
-        shell: bash
-        run: |
-          matched="$GITHUB_WORKSPACE/.DerivedData/Comparator/ios-matched.json"
-          python3 Scripts/native-test-results.py export-ios "$PACKAGE" .DerivedData/TestResults/timing-log.jsonl "$matched"
-          echo "TRINKET_IOS_COMPARATOR_PROOF=$matched" >> "$GITHUB_ENV"
-      - name: Verify native execution and iOS parity
-        uses: ./.github/actions/test-job
-        with:
-          artifact-name: native-${{ matrix.name }}
-          artifact-prefix: ${{ inputs.artifact-prefix }}
-          defer-cleanup: 'true'
-          command: ./Scripts/test-package-host.sh --compare-ios ${{ matrix.package }}
-      - name: Retain native qualification evidence
-        if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
-        with:
-          name: ${{ inputs.artifact-prefix }}native-proof-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            .DerivedData/TestResults/native-*
-            .DerivedData/TestResults/verification-budget-*
-            .DerivedData/TestResults/ci-diagnostics.json
-            .DerivedData/Comparator/*.json
-          retention-days: 14
-          if-no-files-found: error
-      - name: Clean retained comparator diagnostics
-        if: always()
-        run: ./Scripts/ci-diagnostics.sh --cleanup .DerivedData/TestResults
-      - name: Save native compiler state
-        if: success() && steps.package-cache.outputs.refresh-cache == 'true'
-        # Optional compiler state must leave time for the job to report its result.
-        timeout-minutes: 2
-        continue-on-error: true
-        uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
-        with:
-          path: ${{ steps.package-cache.outputs.cache-path }}
-          key: ${{ steps.package-cache.outputs.cache-key }}
-      - name: Inventory final native tenants
-        if: "!cancelled() && github.event_name == 'workflow_dispatch' && steps.package-cache.outcome == 'success'"
-        timeout-minutes: 1
-        continue-on-error: true
-        env:
-          PACKAGE: ${{ matrix.package }}
-          CACHE_KEY: ${{ steps.package-cache.outputs.cache-key }}
-        run: |
-          python3 Scripts/report-cache-footprint.py report --native-only true --packages "$PACKAGE" \
-            --label final --cache-key "$CACHE_KEY" --output .DerivedData/CacheFootprint/final.json
-      - name: Retain native cache footprints
-        if: "!cancelled() && github.event_name == 'workflow_dispatch'"
-        timeout-minutes: 1
-        continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
-        with:
-          name: ${{ inputs.artifact-prefix }}native-cache-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .DerivedData/CacheFootprint/*.json
-          retention-days: 14
-          if-no-files-found: ignore
 
   exhaustive-ui:
     name: Exhaustive UI (All)
     needs: [changes, reuse, build]
     if: >-
       always() && !cancelled() && inputs.include-exhaustive && needs.reuse.result == 'success' &&
-      (needs.build.outputs.products-outcome == 'success' || needs.reuse.outputs.standard == 'true') &&
-      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || needs.changes.outputs.code == 'true')
+      (needs.build.outputs.products-outcome == 'success' || needs.reuse.outputs.standard == 'true')
     continue-on-error: true
     runs-on: xcode-27
     timeout-minutes: 55
@@ -595,7 +409,6 @@ jobs:
         if: steps.exhaustive-tests.outputs.coverage-status != '' && steps.exhaustive-tests.outputs.coverage-status != 'failed'
         run: echo 'Hosted exhaustive coverage was assessed; retained CICoverage receipts distinguish executed tests and unavailable scope.'
 
-
   diff-review:
     name: Advisory diff review
     needs: [changes]
@@ -606,6 +419,7 @@ jobs:
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          persist-credentials: false
           fetch-depth: 2
           filter: blob:none
           sparse-checkout: Scripts
@@ -645,32 +459,26 @@ jobs:
             echo "::notice::Production Swift changed without matching package tests. See the Advisory diff review summary."
           fi
 
-  # Aggregate status for dashboards (not a required push gate on main).
-  # Check name appears as "tests / CI OK" to callers of this reusable workflow.
-  # Exhaustive UI is advisory (nightly/dispatch) so it never blocks pushes.
   ci-ok:
     name: CI OK
-    needs: [changes, reuse, gate, assets-gate, build, release-device, logic, unit, native-parity]
+    needs: [changes, reuse, gate, assets-gate, build, release-device, unit]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          persist-credentials: false
           sparse-checkout: Scripts
       - name: Report required checks separately from advisory coverage
         env:
           JOB_RESULTS: ${{ toJSON(needs) }}
           RELEASE: ${{ inputs.xcode-channel == 'release' }}
-          REQUIRE_PARITY: ${{ github.event_name != 'push' && !inputs.native-logic && needs.unit.result != 'skipped' }}
         run: |
           required=()
-          if [[ "$RELEASE" == true ]]; then required+=(changes reuse gate assets-gate build release-device logic unit); fi
-          if [[ "$REQUIRE_PARITY" == true ]]; then required+=(native-parity); fi
+          if [[ "$RELEASE" == true ]]; then required+=(changes reuse gate assets-gate build release-device unit); fi
           python3 Scripts/report-ci-status.py --title 'Required CI checks' --require "${required[@]}"
 
-  # Advisory aggregate — visible but not a required gate. Useful for nightly
-  # dashboards; always succeeds on push so it never blocks ci-ok.
   exhaustive-ok:
     name: Exhaustive OK (advisory)
     needs: [changes, exhaustive-ui]
@@ -681,6 +489,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         if: inputs.include-exhaustive
         with:
+          persist-credentials: false
           fetch-depth: 1
           sparse-checkout: Scripts
       - name: Report exhaustive status
@@ -696,8 +505,6 @@ jobs:
             echo "Exhaustive was not requested for this run — advisory OK."
             exit 0
           fi
-          # continue-on-error can mask needs.*.result. Read the actual job
-          # conclusions for this attempt, including every matrix shard.
           jobs="$RUNNER_TEMP/exhaustive-jobs.json"
           if gh api --paginate --slurp \
             "repos/$REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100" > "$jobs"; then

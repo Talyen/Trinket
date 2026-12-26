@@ -31,6 +31,7 @@ jobs:
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 90 * 60 - 180 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          persist-credentials: false
           sparse-checkout: |
             Scripts
             Packages
@@ -69,3 +70,9 @@ jobs:
           include-hidden-files: true
           retention-days: 1
           if-no-files-found: ignore
+      - name: Shut down simulator services
+        if: always()
+        shell: bash
+        run: |
+          xcrun simctl shutdown all >/dev/null 2>&1 || true
+          pkill -9 -x DeviceHub Simulator >/dev/null 2>&1 || true

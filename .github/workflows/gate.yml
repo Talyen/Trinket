@@ -25,7 +25,6 @@ jobs:
     name: Generate and style
     if: ${{ !inputs.linux-only }}
     runs-on: xcode-27
-    # Full-source checkout can take eight minutes; the static gate needs five more.
     timeout-minutes: 20
     steps:
       - name: Reserve diagnostic time
@@ -38,13 +37,9 @@ jobs:
           GIT_HTTP_LOW_SPEED_LIMIT: '1024'
           GIT_HTTP_LOW_SPEED_TIME: '60'
         with:
-          # The pinned git-cliff skips diff statistics for our template, so
-          # changelog validation works with the default sparse blob filter.
+          persist-credentials: false
           fetch-depth: 1
           sparse-checkout-cone-mode: true
-          # Cone mode keeps root files (project.yml, *.xctestplan). AssetSources masters are omitted from sparse build jobs.
-          # Docs, Performance baselines, .agents, Website, and
-          # .githooks are read by the gate suite.
           sparse-checkout: |
             Scripts
             Packages
@@ -68,7 +63,6 @@ jobs:
         with:
           xcode-channel: ${{ inputs.xcode-channel }}
           xcode-build: ${{ inputs.xcode-build }}
-      # Same semantics as local ./Scripts/ci-gate.sh (single owner).
       - name: Record qualified Xcode
         if: env.TRINKET_QUALIFIED_XCODE == 'true'
         run: echo "Qualified Xcode $XCODE_VERSION ($XCODE_BUILD)"
@@ -97,12 +91,12 @@ jobs:
   portable:
     name: Portable checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
           persist-credentials: false
-          # Keep the Swift sources and catalogs without fetching prepared artwork.
+          # Keep Swift sources, pure-logic packages, and catalogs without fetching prepared artwork.
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /Scripts/
@@ -110,6 +104,8 @@ jobs:
             /Performance/Baselines/
             /TrinketUITests/
             /Packages/TrinketCore/
+            /Packages/TrinketContent/
+            /Packages/BattleEngine/
             /Localization/
             /ContentManifest/
             /*.xctestplan
@@ -129,6 +125,6 @@ jobs:
             python3 Scripts/script_test_execution.py "${suite%.py}" || status=1
           done <<< "$suites"
           exit "$status"
-      - name: Verify portable Core functions
+      - name: Verify portable Swift packages (Core, Content, BattleEngine)
         if: ${{ !cancelled() && inputs.portable-core }}
         run: python3 Scripts/ci-portable-core.py

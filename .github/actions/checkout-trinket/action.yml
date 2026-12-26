@@ -9,6 +9,7 @@ runs:
   steps:
     - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
       with:
+        persist-credentials: false
         fetch-depth: 1
         sparse-checkout-cone-mode: true
         # Cone mode keeps root files (project.yml, *.xctestplan). AssetSources masters are omitted.

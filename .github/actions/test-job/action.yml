@@ -141,3 +141,10 @@ runs:
         path: .DerivedData/TestResults-artifact/
         retention-days: 14
         if-no-files-found: ignore
+
+    - name: Shut down simulator services
+      if: always() && runner.os == 'macOS'
+      shell: bash
+      run: |
+        xcrun simctl shutdown all >/dev/null 2>&1 || true
+        pkill -9 -x DeviceHub Simulator >/dev/null 2>&1 || true

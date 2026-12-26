@@ -30,16 +30,19 @@ TEXT_SIZES = ('large', 'accessibility-extra-extra-extra-large')
 
 
 def coverage_matrix(scope):
-    entries = [dict(profile=name, check='reward-return') for name in ('compact', 'tablet')]
-    if scope in ('profiles', 'all'):
+    if scope == 'profiles':
+        return dict(include=[dict(profile='compact', check='profiles')])
+    if scope == 'all':
+        entries = [dict(profile=name, check='reward-return') for name in ('compact', 'tablet')]
         entries += [dict(profile=name, check='profiles') for name in ('compact', 'tablet')]
-    elif scope == 'native-settings':
-        entries = [dict(profile=name, check='profiles') for name in ('compact', 'tablet')]
-    elif scope == 'rotation':
-        entries = [dict(profile='duo', check='rotation')]
-    elif scope != 'reward-return':
-        raise ValueError(f'unsupported profile matrix scope: {scope}')
-    return dict(include=entries)
+        return dict(include=entries)
+    if scope == 'native-settings':
+        return dict(include=[dict(profile=name, check='profiles') for name in ('compact', 'tablet')])
+    if scope == 'rotation':
+        return dict(include=[dict(profile='duo', check='rotation')])
+    if scope == 'reward-return':
+        return dict(include=[dict(profile='compact', check='reward-return')])
+    raise ValueError(f'unsupported profile matrix scope: {scope}')
 
 
 def select_profile(runtimes, device_types, type_id, major, version=None, *, build=None):

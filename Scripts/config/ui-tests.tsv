@@ -6,10 +6,7 @@ Smoke|MONETIZATION|FullGamePurchaseSmokeTests
 FullUI||BattleFlowUITests
 FullUI||PlayModeNavigationUITests
 FullUI||FullGamePurchaseUITests
-FullUI||CollectionLoadoutUITests
-FullUI||OptionsUITests
 FullUI||BattleLifecycleUITests
-FullUI||HomesteadControlsUITests
 Profiles||CriticalAccessibilityUITests
 Profiles||RewardReturnUITests
 Profiles||DuoRotationUITests

@@ -112,14 +112,14 @@ class CIEffortTests(unittest.TestCase):
 
     def proof_fixture(self):
         run = dict(id=10, head_sha='abc', head_branch='main', event='push', status='completed', conclusion='success')
-        names = ['tests / CI OK', 'tests / gate / Generate and style', 'tests / gate / Portable checks', 'tests / Build and smoke UI']
+        names = ['tests / CI OK', 'tests / gate / Portable checks', 'tests / Build and smoke UI']
         jobs = [dict(name=name, conclusion='success') for name in names]
         jobs[-1].update(run_attempt=1, head_sha='abc', steps=[dict(name='Restore warm cache and build', conclusion='success'),
                                                           dict(name='Record completed Smoke execution', conclusion='success')])
         jobs += [dict(name=f'tests / Unit tests ({shard})', conclusion='success',
                       steps=[dict(name=f'Test packages ({" ".join(packages)})', conclusion='success'),
                              dict(name='Record completed package execution', conclusion='success')])
-                 for shard, packages in REUSE.SHARDS.items()]
+                 for shard, packages in REUSE.SHARDS.items() if shard != 'Logic']
         for job in jobs:
             if job['name'] not in ('tests / CI OK', 'tests / gate / Portable checks'):
                 job.setdefault('steps', []).append(dict(name='Record qualified Xcode', conclusion='success'))
@@ -137,10 +137,10 @@ class CIEffortTests(unittest.TestCase):
             altered = copy.deepcopy(jobs)
             altered[-1]['conclusion'] = conclusion
             self.assertIsNone(REUSE.proof(run, altered, artifacts, 'abc', 'main'))
-        for steps in (None, [], [dict(name='Test packages (TrinketContent)', conclusion='success')],
-                      [dict(name='Test packages (TrinketContent TrinketDesignSystem)', conclusion='skipped')]):
+        for steps in (None, [], [dict(name='Test packages (TrinketPersistence)', conclusion='success')],
+                      [dict(name='Test packages (TrinketPersistence TrinketDesignSystem TrinketFeatureSupport TrinketBattleFeature TrinketAppState)', conclusion='skipped')]):
             altered = copy.deepcopy(jobs)
-            next(job for job in altered if job['name'] == 'tests / Unit tests (Content)')['steps'] = steps
+            next(job for job in altered if job['name'] == 'tests / Unit tests (iOS)')['steps'] = steps
             self.assertIsNone(REUSE.proof(run, altered, artifacts, 'abc', 'main'))
         for expired in (True, 0, None):
             self.assertIsNone(REUSE.proof(run, jobs, [{**artifacts[0], 'expired': expired}], 'abc', 'main'))

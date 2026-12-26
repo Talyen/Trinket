@@ -38,6 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          persist-credentials: false
           sparse-checkout: Scripts
       - id: source
         env:
@@ -55,6 +56,7 @@ jobs:
         run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 30 * 60 - 180 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          persist-credentials: false
           sparse-checkout: Scripts
       - name: Retain diagnostic driver independently of the source revision
         run: |
@@ -63,6 +65,7 @@ jobs:
           cp -R Scripts/internal Scripts/config "$RUNNER_TEMP/ui-diagnostic-driver/"
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          persist-credentials: false
           ref: ${{ needs.source.outputs.sha }}
       - uses: ./.github/actions/setup-trinket
         with:
@@ -106,3 +109,9 @@ jobs:
           name: ui-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: .DerivedData/TestResults-artifact
           retention-days: 14
+      - name: Shut down simulator services
+        if: always()
+        shell: bash
+        run: |
+          xcrun simctl shutdown all >/dev/null 2>&1 || true
+          pkill -9 -x DeviceHub Simulator >/dev/null 2>&1 || true

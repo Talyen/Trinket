@@ -1,45 +1,59 @@
 #!/usr/bin/env python3
-"""Run platform-independent Core suites without replacing Apple package proof."""
+"""Run pure-Swift package suites (TrinketCore, TrinketContent, BattleEngine) on Linux or macOS."""
+from __future__ import annotations
+
+import os
 from pathlib import Path
-import shutil
 import subprocess
+import sys
 import tempfile
 
 from internal.cli import load_sibling
 
-CORE = Path(__file__).resolve().parents[1] / 'Packages/TrinketCore'
-SUITES = load_sibling('ci_owners', 'ci-path-filter.py').PORTABLE_CORE
-SOURCES = tuple(name for name in SUITES if name not in ('CoreValueTypes', 'EffectModel')) + (
-    'CombatRounding', 'GoldBalance', 'ProgressionEnums', 'Collection+Safe', 'HomesteadTypes',
-    'Keyword', 'DamageCondition', 'Effect', 'Effect+Properties',
-)
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ('TrinketCore', 'TrinketContent', 'BattleEngine')
 
 
-def main():
+def run_package(package: str, scratch_root: Path, proof) -> int:
+    package_path = ROOT / 'Packages' / package
+    events = scratch_root / f'{package}.events.jsonl'
+    catalog = scratch_root / f'{package}.catalog'
+    jobs = os.environ.get('TRINKET_PORTABLE_SWIFT_JOBS', '3')
+    command = [
+        'swift', 'test',
+        '--jobs', jobs,
+        '--package-path', str(package_path),
+        '--scratch-path', str(scratch_root / 'build'),
+        '--filter', f'^{package}Tests[.]',
+    ]
+    subprocess.run(
+        command + ['--event-stream-version', '0', '--event-stream-output-path', str(events)],
+        cwd=ROOT,
+        check=True,
+    )
+    with catalog.open('w', encoding='utf-8') as stream:
+        subprocess.run(command + ['list', '--skip-build'], cwd=ROOT, stdout=stream, check=True)
+    result = proof.execution(package, events, catalog)
+    if result['passed'] <= 0:
+        raise ValueError(f'{package} executed zero passing tests')
+    print(f"Verified {result['passed']} portable {package} tests.", flush=True)
+    return int(result['passed'])
+
+
+def main() -> int:
     proof = load_sibling('portable_results', 'native-test-results.py')
-    with tempfile.TemporaryDirectory() as temporary:
-        root = Path(temporary)
-        # Use the real manifest and unmodified source files. No substitutes for
-        # Foundation localization, resource lookup or Apple logging.
-        for directory, names in [('Sources/TrinketCore', SOURCES),
-                                 ('Tests/TrinketCoreTests', [name + 'Tests' for name in SUITES])]:
-            (root / directory).mkdir(parents=True)
-            for name in names:
-                shutil.copyfile(CORE / directory / (name + '.swift'), root / directory / (name + '.swift'))
-        shutil.copyfile(CORE / 'Package.swift', root / 'Package.swift')
-        shutil.copytree(CORE / 'Sources/TrinketCore/Resources', root / 'Sources/TrinketCore/Resources')
-        events, catalog = root / 'events.jsonl', root / 'catalog'
-        command = ['swift', 'test', '--jobs', '3', '--filter', '^TrinketCoreTests[.]']
-        subprocess.run(command + ['--event-stream-version', '0', '--event-stream-output-path', str(events)],
-                       cwd=root, check=True)
-        with catalog.open('w') as stream:
-            subprocess.run(command + ['list', '--skip-build'], cwd=root, stdout=stream, check=True)
-        result = proof.execution('TrinketCore', events, catalog)
-        for suite in SUITES:
-            if not any(test.startswith(suite + 'Tests/') for test in result['executed_tests']):
-                raise ValueError(f'Missing portable suite {suite}')
-        print(f"Verified {result['passed']} portable Core functions.")
+    selected = tuple(sys.argv[1:]) or PACKAGES
+    for package in selected:
+        if package not in PACKAGES:
+            raise ValueError(f'Unsupported portable package: {package}')
+    total = 0
+    with tempfile.TemporaryDirectory(prefix='trinket-portable-swift-') as temporary:
+        scratch_root = Path(temporary)
+        for package in selected:
+            total += run_package(package, scratch_root, proof)
+    print(f'Verified {total} total portable Swift tests across {", ".join(selected)}.', flush=True)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

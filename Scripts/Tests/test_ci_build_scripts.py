@@ -207,7 +207,7 @@ xcode_runner_run --quiet --label unit --result-bundle "$XCODE_RUNNER_RESULT_BUND
         release = workflow.split("  release-device:\n", 1)[1].split("  unit:\n", 1)[0]
         self.assertIn("needs: [changes, reuse]", release)
         self.assertNotIn("needs.unit", release)
-        self.assertIn("github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'", release)
+        self.assertIn("inputs.xcode-channel == 'release' || inputs.force-full", release)
         self.assertNotIn("needs.build", release)
         self.assertIn("timeout-minutes: 30", release)
         self.assertIn("./Scripts/build.sh --release-device --quiet", release)
@@ -245,7 +245,7 @@ xcode_runner_run --quiet --label unit --result-bundle "$XCODE_RUNNER_RESULT_BUND
         build = workflow.split('  build:\n', 1)[1].split('  release-device:\n', 1)[0]
         smoke = build.split('- name: Run smoke', 1)[1]
         exhaustive = workflow.split('  exhaustive-ui:\n', 1)[1].split('  diff-review:\n', 1)[0]
-        self.assertIn("upload-artifact: 'true'", build)
+        self.assertIn("upload-artifact: ${{ (inputs.include-exhaustive || inputs.xcode-channel == 'release') && 'true' || 'false' }}", build)
         self.assertNotIn('build-artifact:', smoke)
         self.assertIn('id: smoke', smoke)
         self.assertNotIn('continue-on-error:', smoke)

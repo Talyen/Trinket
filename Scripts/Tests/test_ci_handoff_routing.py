@@ -50,7 +50,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
             (['--route', 'diagnostic', '--package', 'TrinketCore'], ('./Scripts/test-package.sh', 'TrinketCore')),
             (['--route', 'diagnostic', '--app-only'], ('./Scripts/test.sh', 'unit', '--app-only')),
             (['--route', 'diagnostic', '--ui', 'SmokeShopTests/testPurchase'], ('./Scripts/test.sh', 'smoke', 'SmokeShopTests/testPurchase')),
-            (['--route', 'diagnostic', '--ui', 'OptionsUITests'], ('./Scripts/test.sh', 'ui', 'OptionsUITests')),
+            (['--route', 'diagnostic', '--ui', 'BattleFlowUITests'], ('./Scripts/test.sh', 'ui', 'BattleFlowUITests')),
             (['--route', 'visual'], ('./Scripts/run-simulator.sh', '--isolate', '--inspect')),
             (['--route', 'release'], ('./Scripts/test-deploy.sh', '--mode', 'ui')),
         )

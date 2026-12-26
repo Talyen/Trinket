@@ -35,10 +35,10 @@ class CIPathFilterTests(unittest.TestCase):
             if stages['logic']['enabled']:
                 row = stages['logic']['matrix']['include'][0]
                 self.assertEqual(row['name'], 'Logic')
-                self.assertEqual(set(row['packages'].split()), selected & {'BattleEngine', 'TrinketCore'})
+                self.assertEqual(set(row['packages'].split()), selected & {'BattleEngine', 'TrinketCore', 'TrinketContent'})
             if selected == self.filter.all_packages():
                 rows = stages['remaining']['matrix']['include']
-                self.assertEqual(len(rows), 4)
+                self.assertEqual(len(rows), 1)
                 self.assertEqual({row['name']: row['packages'].split() for row in rows},
                                  {k: v for k, v in self.filter.VERIFIED_SHARDS.items() if k != 'Logic'})
             admitted = []
@@ -51,7 +51,7 @@ class CIPathFilterTests(unittest.TestCase):
 
     def test_only_portable_python_tests_can_skip_the_mac_gate(self):
         environment = {'BEFORE': 'before', 'SHA': 'after', 'GITHUB_REPOSITORY': 'fixture/repo', 'GH_TOKEN': 'fixture'}
-        tests = ['Scripts/Tests/test_ci_retry.py', 'Scripts/Tests/test_ci_path_filter.py']
+        tests = ['Scripts/Tests/test_ci_effort.py', 'Scripts/Tests/test_ci_path_filter.py']
         for extra in ([], ['Scripts/Tests/test_testflight.py'], ['Scripts/script_test_selection.py'], ['project.yml']):
             with patch.dict(os.environ, environment, clear=True), \
                  patch.object(self.filter, 'compare_filenames', return_value=tests + extra), \

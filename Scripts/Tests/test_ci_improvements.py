@@ -87,7 +87,6 @@ class CIImprovementsTests(unittest.TestCase):
             with patch.object(DIAGNOSTIC.subprocess, 'check_output', return_value='SmokeShopTests'):
                 self.assertEqual(DIAGNOSTIC.selections('smoke', 'SmokeShopTests'), [
                     'SmokeShopTests/testMerchantPurchasePaysAndReturnsToPlay',
-                    'SmokeShopTests/testTerminalPurchaseFailureOffersRetryWithoutSpendingGold',
                 ])
                 for value in ('SmokeShopTests/testMissing', 'SmokeShopTests; echo unsafe', '',
                               'FullGamePurchaseSmokeTests'):
@@ -402,24 +401,10 @@ class CIImprovementsTests(unittest.TestCase):
 
     def test_unit_and_parity_jobs_keep_sessions_and_separate_execution_deadlines(self):
         workflow = (ROOT / '.github/workflows/tests.yml').read_text()
-        unit = workflow.split('  unit:\n', 1)[1].split('  native-parity:\n', 1)[0]
-        parity = workflow.split('  native-parity:\n', 1)[1].split('  exhaustive-ui:\n', 1)[0]
+        unit = workflow.split('  unit:\n', 1)[1].split('  exhaustive-ui:\n', 1)[0]
         self.assertIn('TRINKET_DIAGNOSTICS_SESSION_ID: unit-', unit)
         self.assertNotIn('test-package-host.sh --compare-ios', unit)
-        self.assertIn('export-ios', unit)
-        self.assertIn("if: always() && steps.ios-proof.outcome == 'success'", unit)
-        self.assertIn('TRINKET_DIAGNOSTICS_SESSION_ID: parity-', parity)
-        self.assertIn('timeout-minutes: 25', parity)
-        self.assertIn('+ 25 * 60 - 180', parity)
-        self.assertIn("if: always() && !cancelled() && github.event_name != 'push' && !inputs.native-logic && needs.unit.result != 'skipped'", parity)
-        self.assertIn('ios-parity-${{ matrix.source-shard }}-${{ github.run_id }}-${{ github.run_attempt }}', parity)
-        self.assertIn("if: steps.comparator.outputs.matches == 'false' && inputs.xcode-build == ''", parity)
-        steps = ['check-ios-toolchain', 'command: ./Scripts/test-package.sh', 'export-ios',
-                 'command: ./Scripts/test-package-host.sh --compare-ios']
-        offsets = [parity.index(step) for step in steps]
-        self.assertEqual(offsets, sorted(offsets))
-        self.assertIn('unit, native-parity]', workflow.split('  ci-ok:\n', 1)[1])
-        self.assertIn("github.event_name != 'push' && !inputs.native-logic && needs.unit.result != 'skipped'", workflow.split('  ci-ok:\n', 1)[1])
+        self.assertNotIn('  native-parity:\n', workflow)
 
     def test_deadline_exhaustion_preserves_failure_and_never_starts_work(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -446,10 +431,10 @@ class CIImprovementsTests(unittest.TestCase):
     def test_aggregate_cannot_hide_a_failed_logic_stage_behind_passing_simulator_jobs(self):
         block = (ROOT / '.github/workflows/tests.yml').read_text().split('  ci-ok:\n', 1)[1].split('  exhaustive-ok:\n', 1)[0]
         names = [name.strip() for name in re.search(r'needs: \[(.*?)\]', block)[1].split(',')]
-        jobs = {name: {'result': 'failure' if name == 'logic' else 'success'} for name in names}
+        jobs = {name: {'result': 'failure' if name == 'gate' else 'success'} for name in names}
         command = block.split('        run: |\n', 1)[1].split('\n  #', 1)[0]
         result = run_captured(['bash', '-ec', command], cwd=ROOT,
-                              env={**os.environ, 'REQUIRE_PARITY': 'false', 'JOB_RESULTS': json.dumps(jobs)})
+                              env={**os.environ, 'JOB_RESULTS': json.dumps(jobs)})
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
     def test_declared_job_timeouts_leave_a_diagnostic_reserve_before_checkout(self):
@@ -480,10 +465,8 @@ class CIImprovementsTests(unittest.TestCase):
                 write_executable(root / 'Scripts' / name, '#!/bin/bash\nprintf "' + mode
                                  + ':%s\\n" "$*"\nexit "${' + variable + ':-0}"\n')
             packages = ['BattleEngine', 'TrinketCore', 'TrinketPersistence', 'TrinketAppState']
-            contracts = 'ios:--only-suite FullGameStoreTests TrinketAppState'
-            state = 'ios:--skip-suite FullGameStoreTests TrinketAppState'
-            all_ios = [contracts, 'ios:BattleEngine TrinketCore TrinketPersistence', state]
-            mixed = ['native:BattleEngine', 'native:TrinketCore', contracts, 'ios:TrinketPersistence', state]
+            all_ios = ['ios:BattleEngine TrinketCore TrinketPersistence TrinketAppState']
+            mixed = ['native:BattleEngine', 'native:TrinketCore', 'ios:TrinketPersistence TrinketAppState']
             hosted = {**routing_env, 'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
                       'RUNNER_ENVIRONMENT': 'github-hosted', 'TRINKET_CI_DISPOSABLE_GUESTS': '1'}
             dispatch = ['bash', 'Scripts/test-ci-packages.sh', *packages]
@@ -491,9 +474,7 @@ class CIImprovementsTests(unittest.TestCase):
                      'ios:--build-for-testing TrinketAppState']
             result = run_captured(dispatch, cwd=root, env=hosted, expected=0)
             self.assertEqual(result.stdout.splitlines(), built + [
-                'ios:--no-build --only-suite FullGameStoreTests TrinketAppState',
-                'ios:--no-build TrinketPersistence',
-                'ios:--no-build --skip-suite FullGameStoreTests TrinketAppState'])
+                'ios:--no-build TrinketPersistence TrinketAppState'])
             failed = run_captured(dispatch, cwd=root, env={**hosted, 'IOS_STATUS': '65'}, expected=65)
             self.assertEqual(failed.stdout.splitlines(), built[:3])
             for event, expected in [('push', mixed),

@@ -122,9 +122,9 @@ def product_proof(run: dict, jobs: list[dict], artifacts: list[dict], sha: str, 
 
 def complete_packages(successful: dict) -> bool:
     """Require a complete, executed package and gate portfolio for this revision."""
-    required = {"tests / CI OK", "tests / gate / Generate and style", "tests / gate / Portable checks",
-                "tests / Build and smoke UI"}
-    required.update(f"tests / Unit tests ({shard})" for shard in SHARDS)
+    ios_shards = {shard: packages for shard, packages in SHARDS.items() if shard != "Logic"}
+    required = {"tests / CI OK", "tests / gate / Portable checks", "tests / Build and smoke UI"}
+    required.update(f"tests / Unit tests ({shard})" for shard in ios_shards)
     if not required.issubset(successful):
         return False
     # A fallback image can provide developer feedback. Only a qualified
@@ -137,7 +137,7 @@ def complete_packages(successful: dict) -> bool:
                 isinstance(step, dict) and step.get("name") == "Record qualified Xcode"
                 and step.get("conclusion") == "success" for step in steps):
             return False
-    for shard, packages in SHARDS.items():
+    for shard, packages in ios_shards.items():
         steps = successful[f"tests / Unit tests ({shard})"].get("steps", [])
         scope = f"Test packages ({' '.join(packages)})"
         if not isinstance(steps, list) or not all(any(

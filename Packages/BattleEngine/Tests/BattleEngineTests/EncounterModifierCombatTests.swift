@@ -27,7 +27,9 @@ struct EncounterModifierCombatTests {
         let lines = BattleLogProjection.entries(from: events).map { $0.localizedText(locale: german) }
         for definition in definitions {
             let translated = ContentCopy.localized(definition.title, locale: german)
+            #if canImport(Darwin)
             #expect(translated != definition.title)
+            #endif
             #expect(lines.contains { $0.contains(translated) })
         }
     }

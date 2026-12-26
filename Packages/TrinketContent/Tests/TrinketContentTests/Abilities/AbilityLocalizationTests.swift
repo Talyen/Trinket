@@ -1,3 +1,4 @@
+#if canImport(Darwin)
 import Foundation
 import Testing
 import TrinketCore
@@ -117,3 +118,4 @@ struct AbilityLocalizationTests {
         }
     }
 }
+#endif

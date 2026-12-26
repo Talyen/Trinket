@@ -20,7 +20,7 @@ native=()
 ios=()
 native_logic="${TRINKET_CI_NATIVE_LOGIC:-false}"
 if [[ "${GITHUB_EVENT_NAME:-}" == push ]]; then native_logic=true; fi
-qualified_native="${TRINKET_CI_NATIVE_PACKAGES-BattleEngine TrinketCore}"
+qualified_native="${TRINKET_CI_NATIVE_PACKAGES-BattleEngine TrinketCore TrinketContent}"
 for package in "$@"; do
   if [[ "$native_logic" == true && " $qualified_native " == *" $package "* ]]; then
     native+=("$package")
@@ -53,28 +53,9 @@ if [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_ENVIRONMENT:-}" == github-hoste
   done
   test_args=(--no-build)
 fi
-# Purchase cancellation contracts have a deliberate one-minute limit. Run them
-# separately from heavy MainActor save/career tests, retaining both disjoint sets.
-regular_ios=()
-state=false
 if (( ${#ios[@]} )); then
-  for package in "${ios[@]}"; do
-    if [[ "$package" == TrinketAppState ]]; then state=true; else regular_ios+=("$package"); fi
-  done
-fi
-if [[ "$state" == true ]]; then
   ios_status=0
-  ./Scripts/test-package.sh ${test_args[@]+"${test_args[@]}"} --only-suite FullGameStoreTests TrinketAppState || ios_status=$?
-  if (( status == 0 )); then status=$ios_status; fi
-fi
-if (( ${#regular_ios[@]} )); then
-  ios_status=0
-  ./Scripts/test-package.sh ${test_args[@]+"${test_args[@]}"} "${regular_ios[@]}" || ios_status=$?
-  if (( status == 0 )); then status=$ios_status; fi
-fi
-if [[ "$state" == true ]]; then
-  ios_status=0
-  ./Scripts/test-package.sh ${test_args[@]+"${test_args[@]}"} --skip-suite FullGameStoreTests TrinketAppState || ios_status=$?
+  ./Scripts/test-package.sh ${test_args[@]+"${test_args[@]}"} "${ios[@]}" || ios_status=$?
   if (( status == 0 )); then status=$ios_status; fi
 fi
 exit "$status"

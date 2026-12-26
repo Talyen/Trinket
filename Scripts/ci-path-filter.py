@@ -216,11 +216,18 @@ SHARDS = {
     "Battle": ["TrinketBattleFeature"],
 }
 
-# Only routine verification uses a shared native host. Qualification needs
-# individual iOS comparison artifacts for Engine and Core.
-VERIFIED_SHARDS = {"Logic": SHARDS["Engine"] + SHARDS["Core"],
-                   "Content": SHARDS["Content"] + SHARDS["Support"],
-                   **{name: SHARDS[name] for name in ("Persistence", "State", "Battle")}}
+# Consolidated CI shards: pure-Swift logic runs on Linux, and all iOS-only
+# packages share one simulator runner to avoid Mac runner starvation.
+VERIFIED_SHARDS = {
+    "Logic": ["BattleEngine", "TrinketCore", "TrinketContent"],
+    "iOS": [
+        "TrinketPersistence",
+        "TrinketDesignSystem",
+        "TrinketFeatureSupport",
+        "TrinketBattleFeature",
+        "TrinketAppState",
+    ],
+}
 
 
 # Reviewed static layouts keep Tests private and shared support under Sources.
@@ -436,7 +443,7 @@ def main() -> None:
     # Transfer only private portable test edits with reviewed package layouts.
     # Production edits retain full Apple coverage and transitive dependents.
     transfer = selected == {"TrinketCore"} and portable_tests_only(filenames)
-    portable = "TrinketCore" in selected or "Scripts/ci-portable-core.py" in filenames
+    portable = bool(selected & set(VERIFIED_SHARDS["Logic"])) or "Scripts/ci-portable-core.py" in filenames
     linux_only = infra and not (code or assets or smoke or selected) and portable_scripts_only(filenames)
     write_output(code, assets, infra, smoke, set() if transfer else selected, portable=portable, linux_only=linux_only)
 

@@ -365,14 +365,11 @@ trinket_run_env_install_self_clean() { :; }
 
     def test_nightly_audit_sampling_retains_weekly_manual_and_soak_coverage(self):
         workflow = (ROOT / '.github/workflows/player-coverage.yml').read_text()
-        self.assertIn("- cron: '0 8 * * 0'", workflow)
+        self.assertNotIn('schedule:', workflow)
         profiles = workflow.split('  profiles:\n', 1)[1].split('    runs-on:', 1)[0]
-        condition = "(github.event_name == 'schedule' && github.event.schedule != '0 9 * * 0') || inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings'"
+        condition = "inputs.scope == 'profiles' || inputs.scope == 'all' || inputs.scope == 'rotation' || inputs.scope == 'reward-return' || inputs.scope == 'native-settings'"
         self.assertIn(f'if: {condition}', profiles)
-        self.assertIn(f"${{{{ {condition} }}}}", workflow)
-        self.assertEqual(workflow.count(
-            "TRINKET_COVERAGE_AUDIT_POLICY: ${{ github.event.schedule == '0 8 * * 1-6' && 'representative' || 'all' }}"), 1)
-        self.assertIn("if: github.event.schedule == '0 9 * * 0' || inputs.scope == 'soak' || inputs.scope == 'all'", workflow)
+        self.assertIn("if: inputs.scope == 'soak' || inputs.scope == 'all'", workflow)
 
     def test_advisory_status_propagates_failed_or_cancelled_requested_jobs(self):
         workflow = (ROOT / '.github/workflows/player-coverage.yml').read_text()
@@ -408,10 +405,10 @@ trinket_run_env_install_self_clean() { :; }
                     'tablet': ('iPad-A16', 27), 'duo': ('iPhone-Duo', 27)}
         entries = [dict(profile=name, check='reward-return') for name in ('compact', 'tablet')]
         entries += [dict(profile=name, check='profiles') for name in ('compact', 'tablet')]
-        for scope in ('profiles', 'all'):
-            self.assertEqual(MODULE.coverage_matrix(scope), dict(include=entries))
+        self.assertEqual(MODULE.coverage_matrix('profiles'), dict(include=[dict(profile='compact', check='profiles')]))
+        self.assertEqual(MODULE.coverage_matrix('all'), dict(include=entries))
         self.assertEqual(MODULE.coverage_matrix('rotation'), dict(include=[dict(profile='duo', check='rotation')]))
-        self.assertEqual(MODULE.coverage_matrix('reward-return'), dict(include=entries[:2]))
+        self.assertEqual(MODULE.coverage_matrix('reward-return'), dict(include=[dict(profile='compact', check='reward-return')]))
         self.assertEqual(MODULE.coverage_matrix('native-settings'), dict(include=entries[2:]))
         with self.assertRaises(ValueError):
             MODULE.coverage_matrix('unknown')
