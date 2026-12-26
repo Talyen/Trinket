@@ -81,8 +81,8 @@ archive folder. Confirm the current listing before reusing older screenshots.
 
 ### Discovery decisions and release gates
 
-Dec 25 Pacific, before 1.2.3. Nine approved custom pages, nine waiting
-and six drafted. Keep both submissions in place. Check at the next
+Dec 25 evening Pacific. 1.2.3 (22) ready for sale. Nine approved custom
+pages, fifteen waiting across two batches. Preserve both submissions. Check at the next
 requested review. No scheduled changes.
 
 - **Search now.** Published only `turn based` on the approved en-US
@@ -93,8 +93,7 @@ requested review. No scheduled changes.
   Meta Gameplay briefly had `companions` selected around 7:14 pm Pacific.
   Removed and verified on reload. Flag Dec 26 UTC as a transition day.
   Never infer an organic download from page totals alone.
-- **Page approval.** When a review slot opens, requeue the six drafts
-  per [Store Conversion](StoreConversion.md). Preserve S1, V1 and the
+- **Page approval.** Six drafts requeued per [Store Conversion](StoreConversion.md). Preserve S1, V1 and the
   four paid trailer arms. After matched reads, consider Fox for
   companions, Rogue for heroes and Combat for strategy. Use only
   [approved localized keywords](https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions/).

@@ -8,20 +8,19 @@ expires: 2027-01-20
 
 # Trinket store conversion tests
 
-**December 25, 2026 UTC.** App Store Connect API checks verified all five
-trailer pages approved, including Short Trailer. All nine original screenshot
-pages remain queued. To free a slot for 1.2.3 (22), withdrew the newer
-six caption pages and rebuilt them as a separate verified draft. Apple
-confirmed both slots occupied by the app and original nine. The temporary
-requeue is paused. Hold the six drafts, S1 and V1 until screenshots pass
-[creative review](LaunchAds.md#creative-review) and destinations are approved.
+**December 25, 8:08 pm Pacific.** Apple marked 1.2.3 build 22 Ready
+for Sale. Requeued the six caption pages and verified Waiting for Review.
+The nine original pages retained their place. Both slots are occupied.
+Prepare 1.2.4 in parallel. Submit once verified and a slot opens, with
+automatic release authorized. Keep S1 and V1 on hold until approved
+and checked against [creative review](LaunchAds.md#creative-review).
+Preserve the four scheduled Dec 26–27 trailer arms.
 
 ## Localized storefronts
 
-Dec 25 readback. Live 1.2.1 and queued 1.2.3 had nine localized listings,
+Dec 25 readback. Versions 1.2.1 and 1.2.3 had nine localized listings,
 but only en-US supplied screenshots (10 per device). Both used Fantasy
-Card Battles and the older 86-character US field. Preserve 1.2.3 and its
-automatic release. Update the next editable version using
+Card Battles and the older 86-character US field. Update the 1.2.4 draft using
 [reviewed metadata](../../Localization/Generated/AppStore/) and native
 localized screenshots by default. Keep existing trailers. Check subtitle
 on app info and keywords on the version separately. Verify all nine
@@ -30,7 +29,7 @@ locales from Apple after saving. Preserve custom page tests independently.
 **1.2.4 local staging, Dec 25.** `~/.local/share/trinket/StoreGallery/1.2.4/`
 contains the review index, JSON checksums, nine subtitle and keyword pairs,
 and 80 screenshot positions (70 distinct source positions, Spanish reused).
-No Apple changes. Reconfirm the candidate build and check Apple accepts
+Draft created with automatic release. Reconfirm the candidate build and check Apple accepts
 each field before release. Keep the live English images and existing videos.
 Rebuild from source if gameplay, screenshots or reviewed text change.
 Do not withdraw 1.2.3 to apply these edits.

@@ -333,7 +333,10 @@ December 24 Pacific. Converted the unsubmitted 1.2.2 draft into 1.2.3
 and preserved all nine localized release notes. Automatic release after
 approval. Apple processed build 22 for Personal Testing. Submitted
 the app alone and verified Waiting for Review on December 24 Pacific.
-Public availability and live attribution remain unverified.
+Apple confirmed Ready for Sale on Dec 25 Pacific. T6 was scheduled
+through Dec 26 08:25 Pacific. Only eligible installs of build 22 or later
+can send Apple copies to Tenjin. Verify actual distribution, spend overlap
+and postbacks independently. Google first-open bidding remains separate.
 
 Published the [App Privacy disclosures](https://developer.apple.com/app-store/app-privacy-details/).
 Purchase History, Product Interaction and Advertising Data are unlinked,
