@@ -297,7 +297,7 @@ private enum StatusParticleGeometry {
 
 struct CombatantStatusCardTransform: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let kind: CombatantStatusEffectKind
+    let kind: CombatantStatusEffectKind?
     let progress: CGFloat
 
     func body(content: Content) -> some View {
@@ -327,28 +327,24 @@ struct CombatantStatusEffectPresentation<Content: View>: View {
         self.content = content()
     }
 
-    var body: some View {
-        if let keyword,
-           let kind = CombatantStatusEffectKind(statusKeyword: keyword) {
-            animatedOverlay(kind: kind)
-        } else {
-            content
-        }
+    private var kind: CombatantStatusEffectKind? {
+        keyword.flatMap(CombatantStatusEffectKind.init(statusKeyword:))
     }
 
-    private func animatedOverlay(
-        kind: CombatantStatusEffectKind,
-    ) -> some View {
+    /// The content keeps one structural identity, so a status starting or ending
+    /// never rebuilds the artwork and restarts a boss's idle playback.
+    var body: some View {
+        let kind = kind
         TimelineView(
             .animation(
                 minimumInterval: 1.0 / 60.0,
-                paused: reduceMotion || battleSession.lifecyclePhase != .active
+                paused: kind == nil || reduceMotion || battleSession.lifecyclePhase != .active
                     || battleSession.isSuspendedForScenePhase,
             ),
         ) { timeline in
-            let progress = kind.progress(
-                after: timeline.date.timeIntervalSince(startDate),
-            )
+            // A resumed timeline can briefly report a date from before the effect began.
+            let elapsed = max(0, timeline.date.timeIntervalSince(startDate))
+            let progress = kind?.progress(after: elapsed) ?? 0
             content
                 .modifier(
                     CombatantStatusCardTransform(
@@ -357,10 +353,12 @@ struct CombatantStatusEffectPresentation<Content: View>: View {
                     ),
                 )
                 .overlay {
-                    CombatantStatusEffectOverlay(
-                        kind: kind,
-                        progress: progress,
-                    )
+                    if let kind {
+                        CombatantStatusEffectOverlay(
+                            kind: kind,
+                            progress: progress,
+                        )
+                    }
                 }
         }
         .onChange(of: keyword) { _, _ in
