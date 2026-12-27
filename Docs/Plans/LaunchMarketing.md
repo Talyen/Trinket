@@ -17,6 +17,10 @@ money, but only the most efficient ones keep running.
 
 Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
+- Priority from the owner, Dec 27: short-form video ads on TikTok, Reels and YouTube
+  Shorts, and nothing else for now. This replaces the Dec 26 order. Do not start other
+  ad types, community, outreach or store page work unless the owner asks. Finish the
+  boss clip tests before proposing more spending. Posts already scheduled stay queued.
 - Baseline, Dec 21 to 25 UTC without preorders: 126 first downloads, 15
   unlocks, $582 spent. At best $4.62 per download if ads drove all of them.
 - Boss clip tests: all seven bosses, each with its own music, are now on Meta,
@@ -26,10 +30,10 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
 - Google test: G9, on and in review Dec 26. All seven bosses, YouTube Shorts,
   US iPhone and iPad, $25 total, Dec 27 to 31, tag `trinket-g9-boss`. It bids for clicks,
   since Google has no usable download signal. Two spare ads stay paused.
-- Reddit: best results so far. R4 A about $2.47 and R5 A about $3.65 per
-  tagged download. The owner turned R4 A back on Dec 26. R5 A recorded off,
-  R26 Mexico and R27 Brazil end by themselves Dec 28 at 1:30 PM. R24 B Wizard brought 5 tagged downloads
-  for $9.42 on Dec 26, and its $15 retest ends Dec 28 at 1:30 PM Pacific.
+- Reddit ads: stopped. The owner paused all of them on Dec 27 and wants no more for now.
+  Do not restart, test or propose Reddit ads unless the owner asks. For reference, R4 A
+  cost about $2.47, R5 A about $3.65 and R24 B about $1.88 per tagged download. Reddit
+  spent $113.84 on Dec 26 UTC.
 - Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each. Installs 2 has $26.20 left and ends Dec 28.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
@@ -60,8 +64,6 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99, about $0.42 per
   download so far. Trinket is not in Apple's Small Business Program, which takes 15%.
   The enrollment form was open Dec 26 and needs the owner to accept and submit.
-- Priority from the owner, Dec 26: iPhone gaming communities first, then the store
-  page, then four organic concept videos. Finish the current ad tests before proposing more.
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
@@ -89,7 +91,7 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
    no visible row after reporting catches up, the ad costs over $4 per
    download. Pause it.
 4. Keep or repeat ads under $4 per first download. Between tests, put the
-   available money into the current best one. Channels have no reserved share.
+   available money into the current best short-form video ad.
 5. Prefer links that open the store sheet inside the app. US sheets showed
    36 downloads on 736 views, full product pages from apps 5 on 2,179.
    Audiences differ, so treat this as a preference and not proof.
