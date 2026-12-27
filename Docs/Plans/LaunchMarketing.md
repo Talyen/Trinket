@@ -35,7 +35,7 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
   cost about $2.47, R5 A about $3.65 and R24 B about $1.88 per tagged download. Reddit
   spent $113.84 on Dec 26 UTC.
 - Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
-  $59 brought 7 first downloads shown by Apple, about $8.40 each. Installs 2 has $26.20 left and ends Dec 28.
+  $59 brought 7 first downloads shown by Apple, about $8.40 each. Only M11 and M12 were active on Dec 27.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
 - Meta test: M12, published Dec 26. Iron Bear, Forge Golem, Frostwarden, Seraph
   and Stone Titan, same audience, placements and limits as M11. Two spare ads stay off.
@@ -43,8 +43,8 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
   review. US iOS 18+, Reels and Stories, $25 lifetime, ends Jan 2. Three openings:
   Treant battle, Wizard party choice, Countess price. Judge by Apple's Facebook and Instagram referrers, since Meta
   app ads carry no Apple tag.
-- Apple Ads: only A21 Mexico Search Match is on, verified, with no impressions
-  yet. $64 on the others brought one new download.
+- Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
+  new download.
 - TikTok: T6 ended. $190 with no download shown by tag, about $146 of it on
   full store pages.
 - TikTok test: T7, scheduled after passing review. Store sheet, US iOS 18+,
