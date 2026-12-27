@@ -9,7 +9,9 @@ struct ChapterReviewPrompt: ViewModifier {
     @Environment(\.isPlayDetailPresented) private var isPlayDetailPresented
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
-    @AppStorage("requestedChapterOneReview") private var hasRequested = false
+    @AppStorage("requestedChapterOneReview") private var legacyRequest = false
+    @AppStorage("reviewRequestCount") private var requestCount = 0
+    @AppStorage("lastReviewRequestTime") private var lastRequestTime = 0.0
     @State private var pending = false
 
     let showingPartyPicker: Bool
@@ -18,16 +20,34 @@ struct ChapterReviewPrompt: ViewModifier {
         play.shellSession.selectedTab == .play && play.shellSession.playPath.last == .campaign
     }
 
+    private var eligible: Bool {
+        let days: Double
+        switch requestCount {
+        case 0: return !legacyRequest
+        case 1: days = 7
+        case 2: days = 30
+        default: return false
+        }
+        return Date.now.timeIntervalSince1970 - lastRequestTime >= days * 86400
+    }
+
     private var ready: Bool {
-        pending && !hasRequested && !showingPartyPicker && onCampaignList && scenePhase == .active
+        pending && eligible && !showingPartyPicker && onCampaignList && scenePhase == .active
             && !play.isGameplayActive && play.researchCompletionIDs.isEmpty
             && !isPlayDetailPresented && play.playerSave.lastPersistenceError == nil
     }
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: play.chapterVictoryID) { _, id in
-                pending = id != nil && !hasRequested && onCampaignList
+            .onAppear {
+                // Older builds recorded the attempt without a date. Start its cooldown now.
+                if legacyRequest, requestCount == 0 {
+                    lastRequestTime = Date.now.timeIntervalSince1970
+                    requestCount = 1
+                }
+            }
+            .onChange(of: play.reviewMilestoneID) { _, id in
+                pending = id != nil && eligible && onCampaignList
             }
             .onChange(of: onCampaignList) { _, visible in
                 if !visible {
@@ -46,7 +66,8 @@ struct ChapterReviewPrompt: ViewModifier {
                 do { try await Task.sleep(for: .seconds(2)) } catch { return }
                 guard !Task.isCancelled, ready else { return }
                 pending = false
-                hasRequested = true
+                lastRequestTime = Date.now.timeIntervalSince1970
+                requestCount += 1
                 requestReview()
             }
     }

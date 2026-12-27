@@ -1119,6 +1119,10 @@ enum L10n {
         LocalizedStringResource("ui.optionsview.privacy_policy_506ff", defaultValue: "Privacy Policy", table: "Localizable", bundle: .main)
     }
 
+    static var ui_optionsview_rate_trinket: LocalizedStringResource {
+        LocalizedStringResource("ui.optionsview.rate_trinket", defaultValue: "Rate Trinket!", table: "Localizable", bundle: .main)
+    }
+
     static var ui_optionsview_remember_auto_battle_preference_c1275: LocalizedStringResource {
         LocalizedStringResource("ui.optionsview.remember_auto_battle_preference_c1275", defaultValue: "Remember Auto-Battle Preference", table: "Localizable", bundle: .main)
     }

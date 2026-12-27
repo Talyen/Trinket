@@ -160,6 +160,8 @@ struct OptionsView: View {
 
     private var aboutSection: some View {
         Section(String(localized: L10n.ui_optionsview_about_4efca)) {
+            Link(String(localized: L10n.ui_optionsview_rate_trinket), destination: TrinketPublicPages.review)
+                .trinketTypography(.body)
             Link(String(localized: L10n.ui_optionsview_support_be919), destination: TrinketPublicPages.support)
                 .trinketTypography(.body)
             Link(String(localized: L10n.ui_optionsview_privacy_policy_506ff), destination: TrinketPublicPages.privacy)

@@ -3907,6 +3907,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "隱私政策"}}
       }
     },
+    "ui.optionsview.rate_trinket": {
+      "comment": "Options link to rate the game Trinket! on the App Store. Keep the game title.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Trinket! bewerten"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Rate Trinket!"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Valorar Trinket!"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Noter Trinket!"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "Trinket!を評価する"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "Trinket! 평가하기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Avaliar Trinket!"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "為 Trinket! 評分"}}
+      }
+    },
     "ui.optionsview.remember_auto_battle_preference_c1275": {
       "comment": "Trinket/Features/Options/OptionsView.swift: Text. Arguments are displayed values in source order.",
       "extractionState": "manual",

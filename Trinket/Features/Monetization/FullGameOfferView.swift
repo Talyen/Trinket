@@ -267,6 +267,7 @@ private struct FullGameProductStyle: ProductViewStyle {
 }
 
 enum TrinketPublicPages {
+    static let review = URL(string: "https://apps.apple.com/app/id6811284921?action=write-review")!
     static let privacy = URL(string: "https://trinketrpg.com/privacy.html")!
     static let support = URL(string: "https://trinketrpg.com/support.html")!
 }
