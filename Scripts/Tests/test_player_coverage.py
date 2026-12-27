@@ -416,7 +416,7 @@ trinket_run_env_install_self_clean() { :; }
         # GitHub validates a matrix even when the soak-only plan is skipped.
         self.assertIn("""matrix: ${{ fromJSON(needs.plan.outputs.matrix || '{"include":[{"profile":"compact","check":"profiles"}]}') }}""", profiles)
         self.assertIn('Scripts/coverage_profiles.py matrix --scope "$COVERAGE_SCOPE"', workflow)
-        self.assertIn("xcode-channel: ${{ inputs.toolchain || 'verified' }}", profiles)
+        self.assertIn("xcode-channel: ${{ inputs.toolchain || 'latest' }}", profiles)
         self.assertEqual(MODULE.PROFILES, {
             name: (f'com.apple.CoreSimulator.SimDeviceType.{device}', major)
             for name, (device, major) in expected.items()

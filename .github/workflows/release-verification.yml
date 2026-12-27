@@ -49,7 +49,7 @@ jobs:
       - uses: ./.github/actions/setup-trinket
         with:
           metal: 'true'
-          xcode-channel: release
+          xcode-channel: latest
       - uses: ./.github/actions/setup-functional-ui
       - uses: ./.github/actions/coverage-products
       - name: Restore content-verified journey evidence

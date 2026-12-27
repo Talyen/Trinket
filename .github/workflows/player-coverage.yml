@@ -11,8 +11,8 @@ on:
       toolchain:
         description: Xcode channel for the requested coverage
         type: choice
-        default: verified
-        options: [verified, latest]
+        default: latest
+        options: [latest, verified]
 
 permissions:
   contents: read
@@ -84,7 +84,7 @@ jobs:
       - uses: ./.github/actions/setup-trinket
         with:
           metal: 'true'
-          xcode-channel: ${{ inputs.toolchain || 'verified' }}
+          xcode-channel: ${{ inputs.toolchain || 'latest' }}
       - uses: ./.github/actions/coverage-products
       - name: Prepare requested profile
         env:
@@ -153,7 +153,7 @@ jobs:
       - uses: ./.github/actions/setup-trinket
         with:
           metal: 'true'
-          xcode-channel: ${{ inputs.toolchain || 'verified' }}
+          xcode-channel: ${{ inputs.toolchain || 'latest' }}
       - uses: ./.github/actions/coverage-products
       - uses: ./.github/actions/setup-functional-ui
       - name: Serial soak, twenty careers, and interrupted settlement recovery
