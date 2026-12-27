@@ -241,7 +241,7 @@ else:
         )
         with tempfile.TemporaryDirectory() as directory:
             root = self.make_repo_fixture(directory, ("Scripts/check-module-boundaries.sh",))
-            for package in ("TrinketContent", "TrinketDesignSystem", "BattleEngine", "TrinketPersistence",
+            for package in ("TrinketCore", "TrinketContent", "TrinketDesignSystem", "BattleEngine", "TrinketPersistence",
                             "TrinketFeatureSupport", "TrinketBattleFeature", "TrinketAppState"):
                 (root / "Packages" / package / "Sources" / package).mkdir(parents=True)
                 (root / "Packages" / package / "Package.swift").write_text(manifest)
