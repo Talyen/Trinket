@@ -72,6 +72,7 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
   They need a language review and wait for the US result. Keep Germany unchanged.
 - Treant combat-first cut: in T7, not posted organically.
+- Pending: the Stone Titan Short is not on YouTube yet, due Dec 31. See [Organic video](#organic-video).
 - Organic boss posts, Dec 23 to 26: 7 to 59 views each on Shorts, 0 to 61 on TikTok,
   3 to 24 on Reels where visible. 13% stayed for the Countess Short, on 59 views.
 - Outreach: replies and close fits only. No second mass send.
@@ -177,9 +178,15 @@ After scheduling a Meta reel, check its caption in the Scheduled list. The compo
 dropped all of them on December 26 and they had to be added back with Edit reel.
 
 Pitch a casual RPG, never a puzzle. Cards in hand show only art, so no hook may depend
-on what a card does. The owner approved six new ideas on December 27, in
-`~/.local/share/trinket/social-launch/2027-01-04/Openings.md`. Show finished videos
-to the owner before scheduling.
+on what a card does. Every new video follows the owner-approved
+`~/.local/share/trinket/social-launch/Template.md`. Show finished videos to the owner
+before scheduling.
+
+Six videos on that template run December 27 to 31 beside the older posts. Captions and
+times are in `~/.local/share/trinket/social-launch/2027-01-04/Posts.md`.
+**Still to upload: `6-Walking-On-The-Boss.mp4` on YouTube.** The channel hit its daily
+upload limit on December 27. Upload it from the afternoon of December 28 and schedule it
+for December 31 at 6:00 PM Pacific. The other three platforms have it.
 
 Put the hook on screen in the first frame. Then give each concept one new opening.
 Compare posts within a platform at the same age, by how many people keep watching,
