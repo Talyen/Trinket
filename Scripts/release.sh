@@ -20,7 +20,7 @@ ReleaseNotes/en-US.txt, commits, and tags vX.Y.Z.
 
 Options:
   --version X.Y.Z    Explicit marketing version (default: auto-bump from commits)
-  --since-tag TAG    Generate notes since this tag (default: latest v* tag)
+  --since-tag TAG    Generate notes since this tag (default: latest version change or v* tag)
   --skip-tests       Skip ./Scripts/test-deploy.sh (not recommended)
   --dry-run          Print actions without writing, committing, or tagging
   --no-tag           Commit release assets but do not create a git tag

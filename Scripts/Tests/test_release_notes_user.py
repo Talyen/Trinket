@@ -41,9 +41,14 @@ class ReleaseNotesUserTests(unittest.TestCase):
             git("tag", "v99.0.0")
             git("checkout", "main")
             with patch.object(notes, "ROOT", root):
-                baseline = notes.latest_tag()
+                baseline = notes.latest_release()
                 parsed = notes.load_commits(baseline)
             self.assertEqual(baseline, "v1.0.0")
+            (root / "project.yml").write_text('  MARKETING_VERSION: "1.0.1"\n')
+            git("add", "project.yml")
+            git("commit", "-m", "Prepare untagged update")
+            with patch.object(notes, "ROOT", root):
+                self.assertEqual(notes.load_commits(notes.latest_release()), [])
             self.assertEqual([entry.subject for entry in parsed], ["fix: restore battle rewards"])
 
 
@@ -77,12 +82,25 @@ class ReleaseNotesUserTests(unittest.TestCase):
             output = Path(directory) / "notes.txt"
             output.write_text("existing release notes")
             draft = io.StringIO()
-            with patch.object(notes, "OUTPUT", output), patch.object(notes, "latest_tag", return_value=None), \
+            with patch.object(notes, "OUTPUT", output), patch.object(notes, "latest_release", return_value=None), \
                  patch.object(notes, "load_commits", return_value=[commit("fix: restore battle rewards", "Packages/Rewards.swift")]), \
                  patch.object(sys, "argv", ["release-notes-user.py", "--dry-run", "--version", "0.2.0"]), redirect_stdout(draft):
                 notes.main()
             self.assertIn("Restore battle rewards", draft.getvalue())
             self.assertEqual(output.read_text(), "existing release notes")
+
+    def test_store_notes_exclude_non_gameplay_changes_even_with_a_trailer(self) -> None:
+        path = "Trinket/Game.swift"
+        changes = [commit(subject, path, body="User-Facing: yes") for subject in (
+            "feat: add a review prompt", "fix: VoiceOver labels", "feat: attribution tracking",
+            "fix: accessibility in battle", "feat: add analytics",
+        )]
+        changes += [commit("fix: store copy", "Website/index.html"),
+                    commit("fix: battle screen", path, body="- Improve screen reader labels"),
+                    commit("Regenerate resources", path)]
+        self.assertEqual(notes.format_notes(*notes.build_notes(changes)), "Minor improvements.\n")
+        changes.append(commit("fix: restore missing loot", path))
+        self.assertEqual(notes.build_notes(changes)[1], ["• Restore missing loot"])
 
     def test_release_notes_normalize_and_reject_em_dashes(self) -> None:
         self.assertEqual(notes.simplify_line("fix battle rewards — keep gold"), "Fix battle rewards - keep gold")

@@ -13,16 +13,17 @@ from pathlib import Path
 from internal.cli import ROOT
 OUTPUT = ROOT / "ReleaseNotes" / "en-US.txt"
 
-KEEP_TYPES = ("feat", "fix", "content", "perf")
-SKIP_TYPES = ("refactor", "style", "chore", "ci", "docs", "build", "test")
-SKIP_VERBS = ("extract", "thin", "split", "wire", "rename", "refactor")
+KEEP_TYPES = ("feat", "fix", "content")
+EXCLUDED_TOPIC = re.compile(
+    r"\b(accessibility|a11y|voice[ -]?over|screen readers?|dynamic type|voice control|"
+    r"marketing|analytics|attribution|tenjin|skadnetwork|telemetry|campaign tracking|"
+    r"app store|store listing|ratings?|reviews?|requestreview|storekit|rate trinket|"
+    r"internal|debug|logging|diagnostics?|tooling|linux|swiftpm|ci|refactor)\b",
+    re.IGNORECASE,
+)
 CONVENTIONAL_TYPE = re.compile(
     r"^(feat|fix|perf|refactor|content|style|test|ci|chore|docs|build)"
     r"(\([^)]+\))?!?:\s*",
-    re.IGNORECASE,
-)
-SKIP_VERB_PREFIX = re.compile(
-    rf"^({'|'.join(SKIP_VERBS)})\b",
     re.IGNORECASE,
 )
 USER_FACING_TRAILER = re.compile(
@@ -92,9 +93,13 @@ def run(*args: str) -> str:
     return result.stdout
 
 
-def latest_tag() -> str | None:
+def latest_release() -> str | None:
     tags = run("git", "tag", "-l", "v[0-9]*", "--merged", "HEAD", "--sort=-v:refname").splitlines()
-    return tags[0] if tags else None
+    tag = tags[0] if tags else None
+    # App Store updates can ship without a corresponding Git tag.
+    version = run("git", "log", "-1", "--format=%H", "-G", "^[[:space:]]*MARKETING_VERSION:",
+                  f"{tag}..HEAD" if tag else "HEAD", "--", "project.yml").strip()
+    return version or tag
 
 
 def strip_unreleased_section(text: str) -> str:
@@ -119,20 +124,13 @@ def is_user_facing(commit: Commit) -> bool:
     subject = commit.subject.strip()
     if subject.startswith(("Merge ", "Revert ")):
         return False
+    if EXCLUDED_TOPIC.search(subject) or not any(is_product_path(path) for path in commit.files):
+        return False
     trailer = USER_FACING_TRAILER.search(commit.body)
     if trailer:
         return trailer.group(1).lower() == "yes"
-    if commit.files and all(is_infra_path(path) for path in commit.files):
-        return False
     match = CONVENTIONAL_TYPE.match(subject)
-    commit_type = match.group(1).lower() if match else None
-    if commit_type in SKIP_TYPES:
-        return False
-    if commit_type in KEEP_TYPES:
-        return True
-    if SKIP_VERB_PREFIX.match(subject):
-        return False
-    return any(is_product_path(path) for path in commit.files)
+    return bool(match and match.group(1).lower() in KEEP_TYPES)
 
 
 def simplify_line(line: str) -> str:
@@ -158,10 +156,10 @@ def player_line(commit: Commit) -> str:
 
 def build_notes(commits: list[Commit]) -> tuple[str, list[str]]:
     lines = list(dict.fromkeys(line for commit in commits if is_user_facing(commit)
-                               if (line := player_line(commit))))
+                               if (line := player_line(commit)) and not EXCLUDED_TOPIC.search(line)))
 
     if not lines:
-        return "Bug fixes and improvements.", ["• Stability and performance improvements"]
+        return "Minor improvements.", []
 
     summary = lines[0]
     if len(summary) > 150:
@@ -172,7 +170,7 @@ def build_notes(commits: list[Commit]) -> tuple[str, list[str]]:
 
 
 def validate_notes(summary: str, bullets: list[str]) -> None:
-    full = summary + "\n\n" + "\n".join(bullets)
+    full = format_notes(summary, bullets)
     validate_notes_text(full)
     if len(summary) > 150:
         print(f"Warning: summary line is {len(summary)} chars (App Store truncates around 150).", file=sys.stderr)
@@ -220,13 +218,15 @@ def load_commits(since_tag: str | None) -> list[Commit]:
 
 
 def format_notes(summary: str, bullets: list[str]) -> str:
+    if not bullets:
+        return summary + "\n"
     return summary + "\n\n" + "\n".join(bullets) + "\n"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate App Store release notes.")
     parser.add_argument("--version", help="accepted for release wrapper compatibility")
-    parser.add_argument("--since-tag", help="Git tag to start from (default: latest v* tag)")
+    parser.add_argument("--since-tag", help="Git tag to start from (default: latest version change or v* tag)")
     parser.add_argument("--dry-run", action="store_true", help="Print to stdout only")
     parser.add_argument(
         "--strip-unreleased",
@@ -252,7 +252,7 @@ def main() -> None:
             path.write_text(updated, encoding="utf-8")
         return
 
-    since = args.since_tag or latest_tag()
+    since = args.since_tag or latest_release()
     commits = load_commits(since)
     summary, bullets = build_notes(commits)
     validate_notes(summary, bullets)

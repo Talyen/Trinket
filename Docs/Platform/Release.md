@@ -144,8 +144,12 @@ not repeat the full suite already run by the release command and main CI.
 Apple's What's New field is required for updates after the first version, is
 plain text and localizable, and permits up to 4,000 characters. See
 [Apple's platform version reference](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/).
-`release-notes-user.py` infers player-facing commits and writes
-`ReleaseNotes/en-US.txt`. Paste that file into App Store Connect when submitting.
+`release-notes-user.py` drafts `ReleaseNotes/en-US.txt` from product changes
+since the latest version bump or tag. Review every locale before submission.
+Include only features and bug fixes players encounter in the game. Omit
+accessibility fixes, internal work, marketing, attribution and rating requests.
+Use “Minor improvements.” when nothing qualifies. For a plain commit subject,
+use `User-Facing: yes` and a player-facing bullet to nominate a change.
 
 ## Local TestFlight deployment
 
