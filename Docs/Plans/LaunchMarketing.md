@@ -66,7 +66,10 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
   to check and post. AppRaven has not replied. The TouchArcade forum has closed.
 - Next store changes: the captioned Ranger and Wolf order, then a card RPG subtitle.
   Both prepared Dec 27 and not uploaded. See [Store page](#store-page).
-- Giveaways: claims failed until a Dec 27 fix. Confirm that claims now succeed.
+- Giveaways: every claim failed until the second fix went live Dec 27 at about 12:34 PM.
+  A live test then passed. No player had claimed a copy yet, so confirm the first ones.
+- Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
+  They need a language review and wait for the US result. Keep Germany unchanged.
 - Treant combat-first cut: in T7, not posted organically.
 - Organic boss posts, Dec 23 to 26: 7 to 59 views each on Shorts, 0 to 61 on TikTok,
   3 to 24 on Reels where visible. 13% stayed for the Countess Short, on 59 views.
