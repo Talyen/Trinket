@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-26
+updated: 2026-12-27
 expires: 2027-01-20
 ---
 
@@ -15,7 +15,7 @@ money, but only the most efficient ones keep running.
 
 ## Marketing handoff
 
-Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
+Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
 - Baseline, Dec 21 to 25 UTC without preorders: 126 first downloads, 15
   unlocks, $582 spent. At best $4.62 per download if ads drove all of them.
@@ -28,7 +28,8 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
   since Google has no usable download signal. Two spare ads stay paused.
 - Reddit: best results so far. R4 A about $2.47 and R5 A about $3.65 per
   tagged download. The owner turned R4 A back on Dec 26. R5 A recorded off,
-  R26 Mexico and R27 Brazil recorded on.
+  R26 Mexico and R27 Brazil recorded on. R24 B Wizard brought 5 tagged downloads
+  for $9.42 on Dec 26, and its $15 retest ends Dec 28 at 1:30 PM Pacific.
 - Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each. Installs 2 has $26.20 left and ends Dec 28.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
@@ -54,7 +55,8 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
   automatic enhancements off. Whether T6 ran with it on is unconfirmed.
 - Creative direction from the owner: boss fights with boss music, showing hero
   and companion play, across TikTok, Reels and Shorts. Seven boss clips exist.
-- Store: 1.2.4 live, verified Dec 26. The video-versus-screenshots test keeps running.
+- Store: 1.2.4 live and 1.2.5 waiting for review, verified Dec 27. 1.2.5 releases on
+  approval. The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99, about $0.42 per
   download so far. Trinket is not in Apple's Small Business Program, which takes 15%.
   The enrollment form was open Dec 26 and needs the owner to accept and submit.
@@ -62,7 +64,9 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
   page, then four organic concept videos. Finish the current ad tests before proposing more.
 - Communities: the r/iOSGaming Developer Saturday comment is drafted for the owner
   to check and post. AppRaven has not replied. The TouchArcade forum has closed.
-- Next store test: captioned Ranger and Wolf order, prepared and not uploaded.
+- Next store changes: the captioned Ranger and Wolf order, then a card RPG subtitle.
+  Both prepared Dec 27 and not uploaded. See [Store page](#store-page).
+- Giveaways: claims failed until a Dec 27 fix. Confirm that claims now succeed.
 - Treant combat-first cut: in T7, not posted organically.
 - Organic boss posts, Dec 23 to 26: 7 to 59 views each on Shorts, 0 to 61 on TikTok,
   3 to 24 on Reels where visible. 13% stayed for the Countess Short, on 59 views.
@@ -119,8 +123,15 @@ downloads hold up without ads and whether to invest in more content.
   Apply a winner at 90% confidence. If it is still unclear on January 20, stop it.
 - Then test the captioned free starter order against the current gallery.
   iPhone uses source images 6,3,10,1,2,4,5,7,8,9 and iPad 1,3,10,6,2,4,5,7,8,9.
-  Files are in `~/.local/share/trinket/StoreGallery/Free-Starter-Captioned/`.
-  Check them against the live gallery before uploading.
+  Files are in `~/.local/share/trinket/StoreGallery/US-Next/gallery/`. They matched
+  the live gallery on Dec 27, and the first iPhone caption no longer covers the
+  battle toolbar. Check again if the live gallery changes. No app update is needed.
+- After that test, ship `US-Next/listing.json` with the next app version, US only.
+  The subtitle becomes Offline Turn-Based Card RPG, and boss replaces card in the
+  keywords. It also carries the repository description, since 1.2.4 and 1.2.5 still
+  use an older one. Edit `English.json` and complete localization only then, so an
+  earlier release cannot pick it up. Compare US search impressions, page views and
+  first downloads over equal seven-day windows.
 - The queued S1, V1, C1 to C3 and header tests are dropped. Traffic is too
   low to separate them. Do not resubmit those pages.
 - After 1.2.4 is live, compare search impressions and first downloads by
