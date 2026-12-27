@@ -54,9 +54,18 @@ Dec 26, 2026 Pacific. Ad states marked "recorded" were not checked live.
   automatic enhancements off. Whether T6 ran with it on is unconfirmed.
 - Creative direction from the owner: boss fights with boss music, showing hero
   and companion play, across TikTok, Reels and Shorts. Seven boss clips exist.
-- Store: 1.2.3 live, 1.2.4 waiting for review. The video-versus-screenshots test keeps running.
+- Store: 1.2.4 live, verified Dec 26. The video-versus-screenshots test keeps running.
+- Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99, about $0.42 per
+  download so far. Trinket is not in Apple's Small Business Program, which takes 15%.
+  The enrollment form was open Dec 26 and needs the owner to accept and submit.
+- Priority from the owner, Dec 26: iPhone gaming communities first, then the store
+  page, then four organic concept videos. Finish the current ad tests before proposing more.
+- Communities: the r/iOSGaming Developer Saturday comment is drafted for the owner
+  to check and post. AppRaven has not replied. The TouchArcade forum has closed.
 - Next store test: captioned Ranger and Wolf order, prepared and not uploaded.
 - Treant combat-first cut: in T7, not posted organically.
+- Organic boss posts, Dec 23 to 26: 7 to 59 views each on Shorts, 0 to 61 on TikTok,
+  3 to 24 on Reels where visible. 13% stayed for the Countess Short, on 59 views.
 - Outreach: replies and close fits only. No second mass send.
 - Playtests: complete, feedback already in the game. No content update planned
   until Trinket shows potential, so no Apple featuring nomination either.
@@ -140,9 +149,19 @@ Use the [English listing](../../Localization/Store/English.json) and
 
 Native posts are scheduled through December 29 on Instagram, Facebook, TikTok
 and YouTube. Check `Social/Week/Status.csv` in the private creator folder and
-the native queues before publishing. Afterwards post one or two clips a week.
-Open on combat, say the offer on screen, and reuse the strongest clip with a
-new opening. Compare posts within a platform at the same age.
+the native queues before publishing.
+
+Next is a concept test, one video every two days from December 30 once the owner
+approves the posts. The four videos are the singing boss, a card puzzle, no ads and
+pick your party. Videos, captions and `build.py` are in
+`~/.local/share/trinket/social-launch/2026-12-30/`. Hold the earlier January clip
+proposals until it ends.
+
+Put the hook on screen in the first frame. Then give each concept one new opening.
+Compare posts within a platform at the same age, by how many people keep watching,
+then shares, saves and comments. Under 200 views is unknown. The best one or two
+concepts may get a $25 ad test, judged by the ad rules. If all eight posts stay
+under 200 views, compare openings with ads instead.
 
 ## Private log
 
