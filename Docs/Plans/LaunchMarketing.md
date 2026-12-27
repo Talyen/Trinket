@@ -147,15 +147,19 @@ Use the [English listing](../../Localization/Store/English.json) and
 
 ## Organic video
 
-Native posts are scheduled through December 29 on Instagram, Facebook, TikTok
-and YouTube. Check `Social/Week/Status.csv` in the private creator folder and
-the native queues before publishing.
+Native posts are scheduled through January 3. Check `Social/Week/Status.csv` in
+the private creator folder and the native queues before publishing.
 
-Next is a concept test, one video every two days from December 30 once the owner
-approves the posts. The four videos are the singing boss, a card puzzle, no ads and
-pick your party. Videos, captions and `build.py` are in
+The concept test is scheduled, one video a day: singing boss, card puzzle, no ads,
+pick your party. YouTube, Instagram and Facebook run December 27 to 30, with the
+older boss clips moved to December 31 to January 3. TikTok runs December 30 to
+January 2 because its older clips, December 27 to 29, can only be edited in the
+phone app. Compare results from January 4. Videos, captions and `build.py` are in
 `~/.local/share/trinket/social-launch/2026-12-30/`. Hold the earlier January clip
 proposals until it ends.
+
+After scheduling a Meta reel, check its caption in the Scheduled list. The composer
+dropped all of them on December 26 and they had to be added back with Edit reel.
 
 Put the hook on screen in the first frame. Then give each concept one new opening.
 Compare posts within a platform at the same age, by how many people keep watching,
