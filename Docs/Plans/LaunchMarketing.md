@@ -28,7 +28,7 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
   since Google has no usable download signal. Two spare ads stay paused.
 - Reddit: best results so far. R4 A about $2.47 and R5 A about $3.65 per
   tagged download. The owner turned R4 A back on Dec 26. R5 A recorded off,
-  R26 Mexico and R27 Brazil recorded on. R24 B Wizard brought 5 tagged downloads
+  R26 Mexico and R27 Brazil end by themselves Dec 28 at 1:30 PM. R24 B Wizard brought 5 tagged downloads
   for $9.42 on Dec 26, and its $15 retest ends Dec 28 at 1:30 PM Pacific.
 - Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each. Installs 2 has $26.20 left and ends Dec 28.
@@ -62,8 +62,9 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
   The enrollment form was open Dec 26 and needs the owner to accept and submit.
 - Priority from the owner, Dec 26: iPhone gaming communities first, then the store
   page, then four organic concept videos. Finish the current ad tests before proposing more.
-- Communities: the r/iOSGaming Developer Saturday comment is drafted for the owner
-  to check and post. AppRaven has not replied. The TouchArcade forum has closed.
+- Communities: the owner does not post or reply on social media. Skip anything an
+  agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
+  AppRaven has not replied. The TouchArcade forum has closed.
 - Next store changes: the captioned Ranger and Wolf order, then a card RPG subtitle.
   Both prepared Dec 27 and not uploaded. See [Store page](#store-page).
 - Giveaways: every claim failed until the second fix went live Dec 27 at about 12:34 PM.
