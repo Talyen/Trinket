@@ -165,8 +165,8 @@ Use the [English listing](../../Localization/Store/English.json) and
 Native posts are scheduled through January 3. Check `Social/Week/Status.csv` in
 the private creator folder and the native queues before publishing.
 
-The concept test is scheduled, one video a day: singing boss, card puzzle, no ads,
-pick your party. YouTube, Instagram and Facebook run December 27 to 30, with the
+The concept test is scheduled: singing boss, no ads, pick your party. The card puzzle
+was pulled from every platform on December 27, so its slots stay empty. YouTube, Instagram and Facebook run December 27 to 30, with the
 older boss clips moved to December 31 to January 3. TikTok runs December 30 to
 January 2 because its older clips, December 27 to 29, can only be edited in the
 phone app. Compare results from January 4. Videos, captions and `build.py` are in
@@ -176,10 +176,15 @@ proposals until it ends.
 After scheduling a Meta reel, check its caption in the Scheduled list. The composer
 dropped all of them on December 26 and they had to be added back with Edit reel.
 
+Pitch a casual RPG, never a puzzle. Cards in hand show only art, so no hook may depend
+on what a card does. The owner approved six new ideas on December 27, in
+`~/.local/share/trinket/social-launch/2027-01-04/Openings.md`. Show finished videos
+to the owner before scheduling.
+
 Put the hook on screen in the first frame. Then give each concept one new opening.
 Compare posts within a platform at the same age, by how many people keep watching,
 then shares, saves and comments. Under 200 views is unknown. The best one or two
-concepts may get a $25 ad test, judged by the ad rules. If all eight posts stay
+concepts may get a $25 ad test, judged by the ad rules. If all posts stay
 under 200 views, compare openings with ads instead.
 
 ## Private log
