@@ -19,7 +19,7 @@ and `--dry-run` to preview without executing anything.
 | Local package diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --package <Package...> --paths <files...>` | Selected package tests, executed serially |
 | Local app compilation | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --app-only --paths <files...>` | App and unchanged downstream consumers compile |
 | Local UI diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --ui <Class[/method]> --paths <files...>` | The selected registered Smoke/FullUI journey |
-| Inspect changed visuals | `handoff.sh --route visual --paths <files...>` in a persistent terminal | Optional managed build/launch/capture session; inspect the image and interaction when making visual claims |
+| Inspect changed visuals | `handoff.sh --route visual --paths <files...>` in a persistent terminal | Managed build/launch/capture session, needed for visible changes; inspect the image and the affected interaction |
 | Local release qualification | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --route release --paths <files...>` | Full release verification without publishing |
 
 Wrap the outermost command for authorized compiled and visual routes as described
@@ -50,7 +50,7 @@ checks. `--route focused` is optional and `diagnostic` remains a compatibility a
 `--isolate` is also retained for compatibility; isolation is automatic. Ordinary
 verification needs no additional user approval or manual environment flags.
 Local compiled work uses the resource controls below. The [release workflow](Release.md#local-testflight-deployment) manages its own admission.
-Dry-run previews need no opt-in. Bounded local visual inspection is optional and authorized under the limits below.
+Dry-run previews need no opt-in. Bounded local visual inspection is authorized under the limits below.
 
 Wrap the outermost authorized local build, compiled test, or simulator/rendered
 inspection command with the shared host admission helper, including when invoking
@@ -86,7 +86,7 @@ is unchanged. The helper defaults to `~/Developer/.coordination/heavy_lane.py`;
 | Essential build or simulator inspection | Up to 900 seconds | Five minutes by default; applicable device exceptions follow the shared host policy |
 
 Before landing, follow [review and integration](Development.md#landing-and-review).
-Local integration requires static checks and review. Visual inspection and local compiled evidence are not required. Report hosted verification as pending.
+Local integration requires static checks and review. Visible changes also need [visual inspection](#visual-inspection). Other local compiled evidence is not required. Report hosted verification as pending.
 
 ## Completion states
 
@@ -172,8 +172,10 @@ when no existing journey owns the outcome. For a bounded local reproduction, use
 
 ### Visual inspection
 
-Rendered review is optional unless the user requests it; it is not a condition
-for local integration. When inspecting, use the shipping UI and real game content
+Changes a player can see need rendered review before local integration. Changes
+with no visible effect do not, nor do short wording changes in an existing layout
+with no fit or readability risk. If rendering is blocked, say why and report the
+appearance as unverified. Use the shipping UI and real game content
 on a managed simulator or selected device. Inspect the image at normal presentation
 size and exercise relevant interactions before making claims about appearance or
 behavior. Compare matching states for before/after claims. Record the build, device,
@@ -195,7 +197,7 @@ and physical-device changes retain their separate authorization rules.
 For local diagnostics and release checks, set
 `TRINKET_ALLOW_HEAVY_LOCAL=1` with the selected command. Local package checks then
 execute serially; UI workers remain serialized and app builds use two workers.
-Optional visual inspection and interactive play retain their bounded build/launch
+Visual inspection and interactive play retain their bounded build/launch
 exceptions. Bare FullUI additionally requires
 `TRINKET_ALLOW_FULL_UI=1`. Never forge `CI`/`GITHUB_ACTIONS` or use flags to bypass
 resource policy. Stubbed script fixtures may simulate these environments without

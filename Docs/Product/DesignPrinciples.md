@@ -5,12 +5,8 @@ Standing policy for player-facing UI/UX and gameplay interactions.
 
 ## Clarity through layout
 
-Avoid taglines, avoid helper text, avoid secondary labels - if a screen needs them
-to make sense, fix the layout instead.
-
-Make the player's next action clear through hierarchy, grouping, placement, and
-visible selection or availability. Keep essential game rules, costs, and
-consequences in the decision itself. Apply the [writing guidance](../../.agents/skills/apple-design/writing-and-help.md)
+Fix the layout instead of adding taglines, helper text, or secondary labels. Keep
+essential game rules, costs, and consequences in the decision itself. Apply the [writing guidance](../../.agents/skills/apple-design/writing-and-help.md)
 when choosing action labels and presenting that information.
 
 ## Every player action is perceptible
@@ -66,16 +62,13 @@ Apple's purchase authorization.
 
 ## Review checklist
 
-Check that the screen makes sense without taglines, helper text, or secondary
-labels; repair the layout when it does not.
-
 Check that input, pending work, and outcomes are distinct; rejected, cancelled,
 repeated, and interrupted actions remain truthful; and essential results stay
 clear with sound off. Feedback must be proportional and preserve continuous input.
 Use [design feedback guidance](../../.agents/skills/apple-design/performance-and-feedback.md)
 for mechanics and [Verification](../Platform/Verification.md#choosing-ui-verification)
-for evidence selection. This policy does not require a broad audit, new tests, or
-simulator execution on every change.
+for evidence selection. Visible changes need [visual inspection](../Platform/Verification.md#visual-inspection);
+this policy does not require a broad audit or new tests.
 
 ## Why feedback matters
 

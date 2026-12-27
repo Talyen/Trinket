@@ -135,7 +135,7 @@ def report_evidence(checks, outcomes: dict[str, str], *, preview: bool, status: 
         print('Package compilation and behavior: ' + state([check for check in checks if check.id == 'package' or check.id.startswith('package:')]))
         print('UI behavior: ' + state([check for check in checks if check.id == 'smoke']))
     print('Hosted verification: pending until successful hosted evidence is available.')
-    print('Visual review: optional; handoff does not certify rendered appearance.')
+    print('Visual review: required for visible changes; handoff does not certify rendered appearance.')
     if status:
         print('Next: resolve failed/unavailable checks and rerun handoff.')
     elif preview:

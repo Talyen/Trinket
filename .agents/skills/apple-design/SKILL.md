@@ -5,9 +5,8 @@ description: Design or review Trinket SwiftUI layout, gestures, motion, typograp
 
 # Design the player interaction
 
-Follow [clarity through layout](../../../Docs/Product/DesignPrinciples.md#clarity-through-layout):
-avoid taglines, helper text, and secondary labels—if a screen needs them to make
-sense, improve the layout instead.
+Use this for Trinket's iOS specifics, alongside the shared `design-judgment` skill,
+and follow [clarity through layout](../../../Docs/Product/DesignPrinciples.md#clarity-through-layout).
 
 Start from the player's action and the state they need to understand, and reuse
 [TrinketDesignSystem](../../../Packages/TrinketDesignSystem/README.md) controls,
@@ -17,7 +16,7 @@ and one-off product colors fail the style gate). Scale the design pass to the ta
 localized fix can rely on existing screenshots or source context and should
 preserve unmarked layout, spacing, and surrounding chrome rather than turning
 into a redesign, while visual composition and polish work benefit from
-[Foundations and process](foundations-and-process.md) and optional
+[Foundations and process](foundations-and-process.md). Visible changes need
 [visual inspection](../../../Docs/Platform/Verification.md#visual-inspection).
 
 Load the references relevant to the change:
@@ -29,7 +28,7 @@ Load the references relevant to the change:
 | Text hierarchy and fit | [Typography](typography.md) |
 | Labels, recovery copy, contextual teaching | [Writing and help](writing-and-help.md) |
 | Responsiveness, sound, haptics | [Performance and feedback](performance-and-feedback.md) |
-| Screen critique, a new flow, or substantial redesign | [Foundations and process](foundations-and-process.md) |
+| A new flow or substantial redesign | [Foundations and process](foundations-and-process.md) |
 
 Related guidance:
 - [SwiftUI feature context](../../../Docs/AgentContext/swiftui-features.md) for feature integration contracts.

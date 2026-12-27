@@ -5,9 +5,8 @@ description: Launch, inspect, capture, or debug Trinket on iOS Simulator using a
 
 # Simulator inspection
 
-Static-only handoff is the default; skip launching the simulator for logic-only
-or layout-trivial edits unless visual review is requested or a real layout risk
-exists. `handoff.sh --route visual` wraps this same managed launcher.
+Visible changes need [visual inspection](../../../Docs/Platform/Verification.md#visual-inspection).
+Skip launching the simulator for changes with no visible effect. `handoff.sh --route visual` wraps this same managed launcher.
 
 For interactive inspection, start the managed launcher in a persistent terminal
 and keep its session alive:

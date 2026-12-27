@@ -190,7 +190,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 verify.report_evidence(checks, outcomes, preview=preview, status=status)
             text = output.getvalue()
-            self.assertIn('Visual review: optional', text)
+            self.assertIn('Visual review: required for visible changes', text)
             self.assertIn('App compilation: ' + ('deferred to CI' if preview or not status else 'not run'), text)
             self.assertNotIn('App compilation: passed', text)
             self.assertNotIn('Package compilation and behavior: passed', text)
