@@ -15,6 +15,7 @@ Xcode project generated from `project.yml`; [toolchain ladder](Scripts/Reference
 
 ## Product guardrails
 
+- **Design judgment**: Before changing or reviewing anything visible, use the `design-judgment` skill. Trinket's guides win where they differ.
 - **Clarity through layout**: Avoid taglines, helper text, and secondary labels; fix the layout instead ([Design principles](Docs/Product/DesignPrinciples.md#clarity-through-layout)).
 - **No em dashes in public-facing text**: Do not use em dashes in player-facing UI copy, store metadata, release notes, or other public-facing text.
 - **Perceptible feedback**: Every supported player action needs prompt, perceptible feedback ([Design principles](Docs/Product/DesignPrinciples.md)); existing visible responses count.
