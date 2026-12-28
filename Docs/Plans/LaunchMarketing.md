@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-27
+updated: 2026-12-28
 expires: 2027-01-20
 ---
 
@@ -15,19 +15,19 @@ money, but only the most efficient ones keep running.
 
 ## Marketing handoff
 
-Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
+Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
 - Priority from the owner, Dec 27: short-form video ads on TikTok, Reels and YouTube
   Shorts, and nothing else for now. This replaces the Dec 26 order. Do not start other
   ad types, community, outreach or store page work unless the owner asks. Finish the
   boss clip tests before proposing more spending. Posts already scheduled stay queued.
-- Baseline, Dec 21 to 25 UTC without preorders: 126 first downloads, 15
-  unlocks, $582 spent. At best $4.62 per download if ads drove all of them.
+- Baseline, Dec 21 to 27 UTC excluding preorders. 212 first downloads, 21 paid
+  unlocks and $73.90 proceeds. Tenjin reported $795.33, with G9 still missing.
 - Boss clip tests: all seven bosses, each with its own music, are now on Meta,
   TikTok and YouTube Shorts. Five tests, at most $25 each and $125 together.
-  Compare them around December 30, then propose a longer run of the best one.
+  Compare them around December 30. Review T9 before proposing more spend.
 - Google: earlier campaigns paused or ended. $142 with no download shown by tag.
-- Google test: G9, on and in review Dec 26. All seven bosses, YouTube Shorts,
+- Google test: G9, delivering Dec 28. All seven bosses, YouTube Shorts,
   US iPhone and iPad, $25 total, Dec 27 to 31, tag `trinket-g9-boss`. It bids for clicks,
   since Google has no usable download signal. Two spare ads stay paused.
 - Reddit ads: stopped. The owner paused all of them on Dec 27 and wants no more for now.
@@ -35,7 +35,7 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
   cost about $2.47, R5 A about $3.65 and R24 B about $1.88 per tagged download. Reddit
   spent $113.84 on Dec 26 UTC.
 - Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
-  $59 brought 7 first downloads shown by Apple, about $8.40 each. Only M11 and M12 were active on Dec 27.
+  $59 brought 7 first downloads shown by Apple, about $8.40 each. Only M11 and M12 were active on Dec 28.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
 - Meta test: M12, published Dec 26. Iron Bear, Forge Golem, Frostwarden, Seraph
   and Stone Titan, same audience, placements and limits as M11. Two spare ads stay off.
@@ -45,24 +45,21 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
   app ads carry no Apple tag.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- TikTok: T6 ended. $190 with no download shown by tag, about $146 of it on
-  full store pages.
-- TikTok test: T7, scheduled after passing review. Store sheet, US iOS 18+,
-  $25 lifetime, runs Dec 27 2:14 PM to Dec 28 2:14 PM Pacific. Treant, Countess
-  and Iron Bear fights with their own boss music. The owner approved $25 of
-  credit, now added. TikTok wants $50 for two days or more.
-  Treat it as a first check. If it looks promising, propose a 7-day run of the
-  best clip with a budget the owner approves first.
-- TikTok test: T8, funded with another $25 and in review Dec 26. Forge Golem,
-  Frostwarden, Seraph and Stone Titan, same settings and dates as T7.
-- TikTok copies turn on Music refresh, which replaces the soundtrack. Keep all
-  automatic enhancements off. Whether T6 ran with it on is unconfirmed.
+- TikTok T9 scheduled Dec 29 to 30, 12:22 PM Pacific to 12:22 PM Pacific.
+  US adults, Trinket iOS App Store, TikTok only, clicks. A original 32s trailer,
+  B Treant 18s. Each has a $25 lifetime cap. One approved $50 top-up paid.
+  Compare destination clicks separately. No separate Apple tags surfaced.
+  Check Apple sheet views and delayed downloads before any further funding.
+- T7 and T8 install tests end Dec 28 at 2:14 PM Pacific. No renewal.
+  Music refresh was off on T7, T8 and both T9 ads. Both ended T6 ads had
+  it enabled. Actual replacement unknown. Apple copies received Dec 27
+  showed one TikTok first download and one redownload, campaign and
+  purchase values unknown. Keep real-time partner callbacks off.
 - Creative direction from the owner: boss fights with boss music, showing hero
   and companion play, across TikTok, Reels and Shorts. Seven boss clips exist.
-- Store: 1.2.4 live and 1.2.5 waiting for review, verified Dec 27. 1.2.5 releases on
-  approval. The video-versus-screenshots test keeps running.
-- Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99, about $0.42 per
-  download so far. Trinket is not in Apple's Small Business Program, which takes 15%.
+- Store: 1.2.5 ready for distribution, verified Dec 28. The video-versus-screenshots test keeps running.
+- Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Worldwide proceeds
+  averaged $0.35 per first download Dec 21 to 27. Trinket is not in Apple's Small Business Program, which takes 15%.
   The enrollment form was open Dec 26 and needs the owner to accept and submit.
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
@@ -85,8 +82,9 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
 1. Judge an ad by cost per first download on its own Apple campaign tag.
    Clicks, views and platform scores only explain a result.
-2. Give each new test one tag and up to $25 lifetime. The owner approved
-   tests of that size without asking first. Report each one. Never use uncapped daily spend or automatic top-ups.
+2. Use distinct tags where available. Confirm the approved lifetime limit
+   before funding. The $50 approval covers T9 only. Report each test.
+   Never use uncapped daily spend or automatic top-ups.
 3. Apple hides a tag until it has five first downloads. At $20 spent with
    no visible row after reporting catches up, the ad costs over $4 per
    download. Pause it.
@@ -98,7 +96,12 @@ Dec 27, 2026 Pacific. Ad states marked "recorded" were not checked live.
 6. Change the picture, first seconds or offer between tests. Small
    variations cannot be told apart at this budget.
 7. Check the destination, device, dates, budget and saved state before
-   enabling. Restarting an old ad or spending more than $25 on a test needs
+   enabling. For every copy and new ad, match the selected files and audio
+   to the approved masters. Disable TikTok automatic enhancements including
+   Music refresh. Check other networks for added music, dubbing and crops.
+   Preview every placement for covered gameplay, labels and CTA. Reopen
+   after submission and record saved settings separately from actual delivery.
+   Restarting an old ad or spending more than $25 on a test needs
    the owner's approval. Label every clip as made with AI.
 
 Skip paid creator placements, Google first-open setup, TikTok app
