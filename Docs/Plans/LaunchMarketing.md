@@ -49,8 +49,11 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   US adults, Trinket iOS App Store, TikTok only, clicks. A original 32s trailer,
   B Treant 18s. Each has a $25 lifetime cap. One approved $50 top-up paid.
   Compare destination clicks separately. No separate Apple tags surfaced.
+  Both T9 ads have standard CTAs. Neither editor offered CTA enhancement.
   Check Apple sheet views and delayed downloads before any further funding.
 - T7 and T8 install tests end Dec 28 at 2:14 PM Pacific. No renewal.
+  CTA enhancement alone was enabled and verified on T7 and T8 around
+  12:46 PM Pacific after each spent over $24. Too little remained to measure lift.
   Music refresh was off on T7, T8 and both T9 ads. Both ended T6 ads had
   it enabled. Actual replacement unknown. Apple copies received Dec 27
   showed one TikTok first download and one redownload, campaign and
@@ -97,7 +100,8 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
    variations cannot be told apart at this budget.
 7. Check the destination, device, dates, budget and saved state before
    enabling. For every copy and new ad, match the selected files and audio
-   to the approved masters. Disable TikTok automatic enhancements including
+   to the approved masters. On TikTok enable CTA enhancement where offered.
+   Leave all other enhancements off, including generated ad cards and
    Music refresh. Check other networks for added music, dubbing and crops.
    Preview every placement for covered gameplay, labels and CTA. Reopen
    after submission and record saved settings separately from actual delivery.
