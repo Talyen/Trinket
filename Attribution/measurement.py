@@ -3,12 +3,13 @@ import argparse
 import subprocess
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 from apple import SOURCES, UNLOCK, latest
 
 # Only builds with a verified copy destination. Update after archive inspection.
-COPY_VERSIONS = {'1.2.3', '1.2.4'}
+COPY_VERSIONS = {'1.2.3', '1.2.4', '1.2.5'}
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -29,7 +30,7 @@ def report(folder):
             count = int(row['Counts'])
         elif number in (7, 8):
             metric, count = 'sessions', int(row['Sessions'])
-        elif row['Content Apple Identifier'] == UNLOCK:
+        elif row['Content Apple Identifier'] == UNLOCK and Decimal(row['Proceeds in USD']) > 0:
             metric, count = 'unlocks', int(row['Purchases'])
         else:
             continue
@@ -48,7 +49,7 @@ def report(folder):
 
     if not dates['first']:
         raise ValueError('Missing standard first downloads')
-    print('Worldwide reported events, UTC. Preorders excluded where identified.')
+    print('UTC. Excludes identified preorders. Unlocks count positive proceeds only.')
     for metric in ('first', 'installs', 'sessions', 'unlocks'):
         days = dates[metric]
         print(metric, f'{min(days)} to {max(days)}' if days else 'unknown')
@@ -65,7 +66,7 @@ def report(folder):
     if not any(builds[v]['first'] > 0 for v in COPY_VERSIONS):
         print('HOLD: no first downloads reported on a verified Tenjin copy build.')
     else:
-        print('Copy build observed. Signed campaign eligibility and postback delivery still need evidence.')
+        print('Copy build observed. Check Apple copies separately for attributed channels.')
     if not any(k == 'campaign' and v['unlocks'] for (k, _), v in detail.items()):
         print('Tagged purchase counts unavailable in detailed API data. Check Apple Metrics campaign exports.')
     print('Compare acquisition cost with net proceeds at equal cohort age. $1 per first is a reference only.')

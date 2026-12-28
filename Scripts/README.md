@@ -47,7 +47,7 @@ with one of these arguments.
 | `reddit 2026-12-25 --match R28` | Filter campaign delivery within one network. |
 | `tenjin 2026-12-25 --group country --daily` | Group by channel, country, campaign or creative. Creative data can be incomplete. |
 | `tenjin 2026-12-25 --group skan-apple` | Apple postbacks. Query `skan-network` separately. Never sum the two sources. |
-| `tenjin 2026-12-25 --group skan-apple-events` | Break down first downloads and redownloads by campaign and fine conversion value. Compare `skan-network-events` separately. Value 1 signals a paid unlock. Hidden values and empty reports cannot establish zero purchases. |
+| `tenjin 2026-12-25 --group skan-apple-events` | Break down first downloads and redownloads by channel and fine conversion value. Only `skan-network-events` requests campaigns. Compare separately. Value 1 signals a paid unlock. Hidden values and empty reports cannot establish zero purchases. |
 
 Store reads use the local TestFlight key and existing ongoing analytics request.
 

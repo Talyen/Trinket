@@ -224,7 +224,8 @@ const hasTenjin = () => Boolean(process.env.TRINKET_TENJIN_TOKEN || existsSync(t
 const channels = { apple: 'Apple Ads', google: 'Google Ads', meta: 'Meta', reddit: 'Reddit', tiktok: 'TikTok' }
 const dimensions = new Map([
   ['channel', 'channel,app'], ['campaign', 'campaign'], ['country', 'channel,app,country'],
-  ['skan-apple-events', 'channel,app,campaign,conversion_value'],
+  // Campaign grouping strips the app and channel identifiers from Apple copies.
+  ['skan-apple-events', 'channel,app,conversion_value'],
   ['skan-network-events', 'channel,app,campaign,conversion_value'],
   ['creative', 'creative'], ['skan-apple', 'channel,app'], ['skan-network', 'channel,app'],
 ])
@@ -276,7 +277,7 @@ async function tenjin(start, end, group, daily, network) {
     const signal = cv == null ? 'CV unknown' : cv === 1 ? 'CV 1 paid unlock'
       : cv === 0 ? 'CV 0 open' : 'CV ' + cv + ' unmapped'
     const label = [r.date, r.ad_network_name, r.country, events && signal,
-      events ? r.campaign_name || r.campaign_id || 'campaign unknown' : r.name].filter(Boolean).join(' / ')
+      events && report !== 'skan_apple' ? r.campaign_name || r.campaign_id || 'campaign unknown' : r.name].filter(Boolean).join(' / ')
       .replaceAll('|', '/').slice(0, 240)
     const values = skan ? [r.first_download_count, r.redownload_count, r.conversion_value_count]
       : [r.spend == null ? null : Number(r.spend).toFixed(2), r.impressions, r.clicks, r.installs, r.tracked_installs]

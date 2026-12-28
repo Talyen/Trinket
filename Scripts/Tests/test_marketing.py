@@ -33,11 +33,15 @@ class MarketingTests(unittest.TestCase):
             revised = row.replace('1.2.3', '1.2.1') + row.replace('\t\tFirst', '\tPre-order\tFirst')
             (folder / '3-2026-12-26-0.tsv').write_text(header + revised)
             (folder / '5-2026-12-26-0.tsv').write_text(header + row)
+            purchases = ('Date\tApp Apple Identifier\tSource Type\tContent Apple Identifier\tProceeds in USD\tPurchases\n'
+                         '2026-12-25\t6811284921\tApp referrer\t6811501717\t0.00\t15\n'
+                         '2026-12-25\t6811284921\tApp referrer\t6811501717\t3.50\t1\n')
+            (folder / '12-2026-12-26-0.tsv').write_text(purchases)
             cmd = ['python3', '-B', 'Attribution/measurement.py', tmp]
             result = run_captured(cmd, cwd=ROOT, expected=0)
             self.assertIn('HOLD:', result.stdout)
             self.assertIn('1.2.3 | ? | 8 | ?', result.stdout)
-            self.assertIn('App referrer | 8 | 8 | ? | ?', result.stdout)
+            self.assertIn('App referrer | 8 | 8 | ? | 1', result.stdout)
             (folder / '3-2026-12-27-0.tsv').write_text(header + row)
             self.assertIn('Copy build observed', run_captured(cmd, cwd=ROOT, expected=0).stdout)
 
@@ -72,7 +76,8 @@ class MarketingTests(unittest.TestCase):
         globalThis.fetch = async url => {
           const {pathname, searchParams: q} = new URL(url)
           if (pathname !== '/v2/reports/' + source ||
-              q.get('group_by') !== 'channel,app,campaign,conversion_value') throw Error('wrong report')
+              q.get('group_by') !== (source === 'skan_apple' ? 'channel,app,conversion_value'
+                : 'channel,app,campaign,conversion_value')) throw Error('wrong report')
           const row = {platform:'ios', store_id:'6811284921', ad_network_name:'TikTok',
             campaign_name:'T6', first_download_count:2, redownload_count:1, conversion_value_count:3}
           return {ok:true, json:async () => ({
@@ -88,8 +93,9 @@ class MarketingTests(unittest.TestCase):
                 result = run_captured(['node', '--input-type=module', '-e', stub], cwd=ROOT, expected=0,
                                       env=dict(PATH=os.environ['PATH'], HOME=tmp, TRINKET_TENJIN_TOKEN='synthetic',
                                                GROUP=group, SOURCE=source))
+                suffix = '' if source == 'skan_apple' else ' / T6'
                 self.assertEqual(result.stdout.splitlines()[1:], [
-                    f'TikTok / CV {label} / T6 | 2 | 1 | 3'
+                    f'TikTok / CV {label}{suffix} | 2 | 1 | 3'
                     for label in ['1 paid unlock', '0 open', 'unknown', '2 unmapped']])
 
     def test_campaign_reports_isolate_tokens_units_and_missing_metrics(self):
