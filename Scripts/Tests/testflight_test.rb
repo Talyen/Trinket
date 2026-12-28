@@ -160,10 +160,14 @@ begin
           original.call(*args)
         end
       end
-      info = { 'NSAdvertisingAttributionReportEndpoint' => 'https://tenjin-skan.com' }
+      info = { 'NSAdvertisingAttributionReportEndpoint' => 'https://tenjin-skan.com',
+               'AttributionCopyEndpoint' => 'https://tenjin-skan.com' }
       privacy = { 'NSPrivacyTracking' => false }
       deploy.define_singleton_method(:plist) { |path| path.end_with?('PrivacyInfo.xcprivacy') ? privacy : info }
-      rejects('destination') { deploy.validate_attribution({}, privacy) }
+      info.each_key do |key|
+        rejects('destination') { deploy.validate_attribution(info.merge(key => nil), privacy) }
+        rejects('destination') { deploy.validate_attribution(info.merge(key => 'https://example.org'), privacy) }
+      end
       rejects('no-tracking') { deploy.validate_attribution(info.merge('NSUserTrackingUsageDescription' => 'ask'), privacy) }
       rejects('no-tracking') { deploy.validate_attribution(info, { 'NSPrivacyTracking' => true }) }
       deploy.define_singleton_method(:validate_export) { |_info, _entitlements| nil }

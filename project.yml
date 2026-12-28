@@ -98,6 +98,7 @@ targets:
         TrinketCloudEnvironment: $(CLOUDKIT_ENVIRONMENT)
         TrinketCloudSyncEnabled: $(CLOUDKIT_SYNC_ENABLED)
         ITSAppUsesNonExemptEncryption: false
+        AttributionCopyEndpoint: https://tenjin-skan.com
         NSAdvertisingAttributionReportEndpoint: https://tenjin-skan.com
         UIRequiresFullScreenIgnoredStartingWithVersion: "27.1"
         UIBackgroundModes:

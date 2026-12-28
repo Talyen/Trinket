@@ -25,7 +25,7 @@ Do not use these samples as the cost denominator. Only add versions to
   [Reddit](https://business.reddithelp.com/articles/Knowledge/app-install-ads)
   requires partner events for optimization. Tagged traffic tests can measure
   downloads independently but do not train its install bidding.
-- Until receipt is proven, use Tenjin for spend and separate Apple and network
+- Use Tenjin for spend and separate Apple and network
   reports. Never infer a missed sale from hidden values. Do not enable the
   [SDK schema upload](https://tenjin.com/docs/upload-conversion-value-schema/)
   or callbacks in this configuration. The [SDK](https://github.com/tenjin/tenjin-ios-sdk)
@@ -61,12 +61,20 @@ refund adjustments and uses per-unit proceeds, not retail price.
 
 ## Tenjin via Apple report copies
 
-Configured for 1.2.3. [Tenjin’s iOS guide](https://tenjin.com/docs/mmp-sdk-ios/)
-documents the following one-line addition under
-`targets.Trinket.info.properties` in `project.yml` for SKAdNetwork.
+Tenjin confirmed receipt of two TikTok SKAdNetwork copies from Apple on
+December 27 without an SDK on the free plan. Query Apple copies by channel
+and conversion value. Campaign grouping loses the app and channel in this
+feed. Read network campaign reports separately.
+
+Version 1.2.3 added the SKAdNetwork destination. The next build after
+1.2.5 also requests [AdAttributionKit copies](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app).
+Tenjin confirmed it accepts both protocols at this origin but has not
+confirmed AdAttributionKit dashboard visibility. Both are string properties
+under `targets.Trinket.info.properties` in `project.yml`.
 
 ```yaml
 NSAdvertisingAttributionReportEndpoint: https://tenjin-skan.com
+AttributionCopyEndpoint: https://tenjin-skan.com
 ```
 
 Keep [AcquisitionConversion](../Packages/TrinketAppState/Sources/TrinketAppState/Purchases/AcquisitionConversion.swift)
@@ -74,11 +82,9 @@ as the only writer. First open uses 0/low and a verified new paid unlock
 uses 1/high. Apple controls eligibility, delay and suppression. An omitted
 value is unknown. No SDK key, Tenjin connect call, advertising ID, account
 callback, custom server or second conversion writer is needed to configure
-this Apple destination. Keep the separate [AdAttributionKit copy key](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app)
-unset until Tenjin confirms support and the URL for that protocol.
+this Apple destination.
 
-Before rollout, confirm SDK-free report access and retention with Tenjin,
-and reconcile [privacy disclosures](https://developer.apple.com/app-store/app-privacy-details/)
+Before rollout, check retention with Tenjin and reconcile [privacy disclosures](https://developer.apple.com/app-store/app-privacy-details/)
 with the [localized policy](../Website/privacy.html).
 Inspect the archived app's Info.plist and privacy report. Verify the
 SKAN origin, no tracking purpose string, no partner SDK and a single
@@ -86,7 +92,7 @@ conversion writer. After distribution, check a qualifying campaign in
 Analyze → SKAdNetwork by channel and conversion window. Reconcile first
 postbacks with Apple totals separately. Keep developer traffic out of
 results. Do not use organic first opens to validate ad attribution.
-Remove the key and regenerate for a rollback build. Disabling Tenjin’s
+Remove both keys and regenerate for a rollback build. Disabling Tenjin’s
 outgoing callbacks cannot recall an endpoint in installed copies.
 See the [current measurement policy](../Docs/Plans/LaunchMarketing.md#ad-rules).
 

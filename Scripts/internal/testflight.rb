@@ -377,7 +377,8 @@ module TrinketTestFlight
 
     # Check the signed app rather than trusting a generated project or a pilot.
     def validate_attribution(info, privacy)
-      unless info['NSAdvertisingAttributionReportEndpoint'] == 'https://tenjin-skan.com'
+      destinations = info.values_at('NSAdvertisingAttributionReportEndpoint', 'AttributionCopyEndpoint')
+      unless destinations.all? { |url| url == 'https://tenjin-skan.com' }
         raise Failure, 'Check the exported Apple attribution report destination.'
       end
       if info.key?('NSUserTrackingUsageDescription') || privacy['NSPrivacyTracking'] != false ||
