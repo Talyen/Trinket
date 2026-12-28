@@ -17,49 +17,45 @@ money, but only the most efficient ones keep running.
 
 Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
-- Priority from the owner, Dec 27: short-form video ads on TikTok, Reels and YouTube
-  Shorts, and nothing else for now. This replaces the Dec 26 order. Do not start other
-  ad types, community, outreach or store page work unless the owner asks. Finish the
-  boss clip tests before proposing more spending. Posts already scheduled stay queued.
+- Owner direction Dec 28 across paid TikTok, Meta and YouTube Shorts:
+  keep only Trinket60-Wizard, Trinket60-Short and Trinket60-Countess-Only.
+  Retire the older Wizard and Frost Whelp, T6 reframes and other cuts.
+  Develop variants from the three masters. Keep scheduled organic posts separate.
+  No new channels, outreach or store work.
 - Baseline, Dec 21 to 27 UTC excluding preorders. 212 first downloads, 21 paid
   unlocks and $73.90 proceeds. Tenjin reported $795.33, with G9 still missing.
-- Boss clip tests: all seven bosses, each with its own music, are now on Meta,
-  TikTok and YouTube Shorts. Five tests, at most $25 each and $125 together.
-  Compare them around December 30. Review T9 before proposing more spend.
-- Google: earlier campaigns paused or ended. $142 with no download shown by tag.
-- Google test: G9, delivering Dec 28. All seven bosses, YouTube Shorts,
-  US iPhone and iPad, $25 total, Dec 27 to 31, tag `trinket-g9-boss`. It bids for clicks,
-  since Google has no usable download signal. Two spare ads stay paused.
+- Dec 28 TikTok two-second / six-second views per paid start for Wizard,
+  Short and Countess respectively were 51/35%, 51/32% and 35/21%.
+  Different delivery conditions limit comparisons. Check each network separately.
+  Private evidence and drafts in ~/.local/share/trinket/launch-reporting/2026-12-28/TikTok/.
+- Google G9 paused Dec 28, including the separate 18.6s Countess boss edit.
+  Check delayed downloads on trinket-g9-boss. Earlier campaigns paused or ended.
 - Reddit ads: stopped. The owner paused all of them on Dec 27 and wants no more for now.
   Do not restart, test or propose Reddit ads unless the owner asks. For reference, R4 A
   cost about $2.47, R5 A about $3.65 and R24 B about $1.88 per tagged download. Reddit
   spent $113.84 on Dec 26 UTC.
 - Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
-  $59 brought 7 first downloads shown by Apple, about $8.40 each. Only M11 and M12 were active on Dec 28.
+  $59 brought 7 first downloads shown by Apple, about $8.40 each.
   M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
-- Meta test: M12, published Dec 26. Iron Bear, Forge Golem, Frostwarden, Seraph
-  and Stone Titan, same audience, placements and limits as M11. Two spare ads stay off.
-- Meta test: M11, switched on Dec 26 at the owner's request after a placement
-  review. US iOS 18+, Reels and Stories, $25 lifetime, ends Jan 2. Three openings:
-  Treant battle, Wizard party choice, Countess price. Judge by Apple's Facebook and Instagram referrers, since Meta
-  app ads carry no Apple tag.
+- Dec 28 Meta M12 campaign and M11 Treant off. Only M11 Wizard and Countess
+  active. US iOS 18+, Reels and Stories, $25 lifetime shared, ends Jan 2.
+  Check Facebook and Instagram referrers. No per-ad Apple tag.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- TikTok T9 scheduled Dec 29 to 30, 12:22 PM Pacific to 12:22 PM Pacific.
-  US adults, Trinket iOS App Store, TikTok only, clicks. A original 32s trailer,
-  B Treant 18s. Each has a $25 lifetime cap. One approved $50 top-up paid.
-  Compare destination clicks separately. No separate Apple tags surfaced.
-  Both T9 ads have standard CTAs. Neither editor offered CTA enhancement.
-  Check Apple sheet views and delayed downloads before any further funding.
-- T7 and T8 install tests end Dec 28 at 2:14 PM Pacific. No renewal.
+- TikTok T9 A only scheduled Dec 29 to 30, 12:22 PM Pacific each day.
+  Verified Trinket60-Short.mp4, $25 lifetime, US iOS App Store clicks.
+  T9 B Treant paused before spend. The $50 top-up was paid. Leave the other
+  $25 unused. No paired comparison. Check delayed first downloads.
+  Standard CTAs only. Neither T9 editor offered CTA enhancement.
+- T7 and T8 install groups paused Dec 28. No renewal.
   CTA enhancement alone was enabled and verified on T7 and T8 around
   12:46 PM Pacific after each spent over $24. Too little remained to measure lift.
   Music refresh was off on T7, T8 and both T9 ads. Both ended T6 ads had
   it enabled. Actual replacement unknown. Apple copies received Dec 27
   showed one TikTok first download and one redownload, campaign and
   purchase values unknown. Keep real-time partner callbacks off.
-- Creative direction from the owner: boss fights with boss music, showing hero
-  and companion play, across TikTok, Reels and Shorts. Seven boss clips exist.
+- Keep original audio and real game footage. Compare a new cut with its
+  parent under matched delivery before adopting it on another platform.
 - Store: 1.2.5 ready for distribution, verified Dec 28. The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Worldwide proceeds
   averaged $0.35 per first download Dec 21 to 27. Trinket is not in Apple's Small Business Program, which takes 15%.
@@ -73,7 +69,7 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   A live test then passed. No player had claimed a copy yet, so confirm the first ones.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
   They need a language review and wait for the US result. Keep Germany unchanged.
-- Treant combat-first cut: in T7, not posted organically.
+- Treant combat-first cut: retired, never posted organically.
 - Pending: the Stone Titan Short is not on YouTube yet, due Dec 31. See [Organic video](#organic-video).
 - Organic boss posts, Dec 23 to 26: 7 to 59 views each on Shorts, 0 to 61 on TikTok,
   3 to 24 on Reels where visible. 13% stayed for the Countess Short, on 59 views.
