@@ -17,11 +17,10 @@ money, but only the most efficient ones keep running.
 
 Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
-- Owner direction Dec 28 across paid TikTok, Meta and YouTube Shorts:
-  keep only Trinket60-Wizard, Trinket60-Short and Trinket60-Countess-Only.
-  Retire the older Wizard and Frost Whelp, T6 reframes and other cuts.
-  Develop variants from the three masters. Keep scheduled organic posts separate.
-  No new channels, outreach or store work.
+- Paid short video only. Use the [top-five review](../../Scripts/README.md#top-five-review) on TikTok, Meta
+  Reels and YouTube Shorts. Keep scheduled organic posts separate.
+  Start with Trinket60-Wizard, Trinket60-Short and Trinket60-Countess-Only.
+  Older Wizard and Frost Whelp, T6 reframes and other losing edits stay retired.
 - Baseline, Dec 21 to 27 UTC excluding preorders. 212 first downloads, 21 paid
   unlocks and $73.90 proceeds. Tenjin reported $795.33, with G9 still missing.
 - Dec 28 TikTok two-second / six-second views per paid start for Wizard,
@@ -36,17 +35,23 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   spent $113.84 on Dec 26 UTC.
 - Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each.
-  M7 to M10 never ran. Fifty unpublished drafts remain, so never use Review and publish.
+  M7 to M10 never ran. Avoid global publication of the 50 unrelated drafts.
+  M13 added five Reels drafts. Meta blocked imported ads (#3738001).
+  Use the regular editor and exclude Related media. No M13 spend.
 - Dec 28 Meta M12 campaign and M11 Treant off. Only M11 Wizard and Countess
-  active. US iOS 18+, Reels and Stories, $25 lifetime shared, ends Jan 2.
+  enabled, processing after a brief accidental pause and restoration.
+  US iOS 18+, Reels and Stories, $25 lifetime shared, ends Jan 2.
   Check Facebook and Instagram referrers. No per-ad Apple tag.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- TikTok T9 A only scheduled Dec 29 to 30, 12:22 PM Pacific each day.
-  Verified Trinket60-Short.mp4, $25 lifetime, US iOS App Store clicks.
-  T9 B Treant paused before spend. The $50 top-up was paid. Leave the other
-  $25 unused. No paired comparison. Check delayed first downloads.
-  Standard CTAs only. Neither T9 editor offered CTA enhancement.
+- T10 A–E submitted, all under review Dec 28. Five $20 lifetime ad groups
+  inside the existing T9 campaign, Dec 29–30, 12:22 PM Pacific each day.
+  US adults, TikTok only, App Store clicks. T9 A and B paused. Short runs
+  once as T10 B. Applied $50.57 existing credit plus one $49.43 payment.
+  A Wizard, B Short, C Countess, D Whelp then Countess verse, E party
+  selection then verse. Compare D with C and E with D. Use Wizard as
+  the benchmark in TikTok/round-01.csv. Check again Jan 4.
+  Standard CTAs only. No CTA enhancement offered. Check delayed downloads.
 - T7 and T8 install groups paused Dec 28. No renewal.
   CTA enhancement alone was enabled and verified on T7 and T8 around
   12:46 PM Pacific after each spent over $24. Too little remained to measure lift.
@@ -79,30 +84,11 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
 
 ## Ad rules
 
-1. Judge an ad by cost per first download on its own Apple campaign tag.
-   Clicks, views and platform scores only explain a result.
-2. Use distinct tags where available. Confirm the approved lifetime limit
-   before funding. The $50 approval covers T9 only. Report each test.
-   Never use uncapped daily spend or automatic top-ups.
-3. Apple hides a tag until it has five first downloads. At $20 spent with
-   no visible row after reporting catches up, the ad costs over $4 per
-   download. Pause it.
-4. Keep or repeat ads under $4 per first download. Between tests, put the
-   available money into the current best short-form video ad.
-5. Prefer links that open the store sheet inside the app. US sheets showed
-   36 downloads on 736 views, full product pages from apps 5 on 2,179.
-   Audiences differ, so treat this as a preference and not proof.
-6. Change the picture, first seconds or offer between tests. Small
-   variations cannot be told apart at this budget.
-7. Check the destination, device, dates, budget and saved state before
-   enabling. For every copy and new ad, match the selected files and audio
-   to the approved masters. On TikTok enable CTA enhancement where offered.
-   Leave all other enhancements off, including generated ad cards and
-   Music refresh. Check other networks for added music, dubbing and crops.
-   Preview every placement for covered gameplay, labels and CTA. Reopen
-   after submission and record saved settings separately from actual delivery.
-   Restarting an old ad or spending more than $25 on a test needs
-   the owner's approval. Label every clip as made with AI.
+Use the [top-five review](../../Scripts/README.md#top-five-review) after
+every round. Rank up to five distinct videos across networks. Pause the
+rest, fund winners at the minimum and test one change per challenger.
+First round targets five tests each on TikTok ($20), Meta Reels ($10)
+and Shorts ($10), $200 total including controls and existing credit.
 
 Skip paid creator placements, Google first-open setup, TikTok app
 verification and private measurement builds. Tenjin stays passive, for spend
@@ -196,7 +182,7 @@ for December 31 at 6:00 PM Pacific. The other three platforms have it.
 Put the hook on screen in the first frame. Then give each concept one new opening.
 Compare posts within a platform at the same age, by how many people keep watching,
 then shares, saves and comments. Under 200 views is unknown. The best one or two
-concepts may get a $25 ad test, judged by the ad rules. If all posts stay
+concepts may get a minimum-budget ad test, judged by the ad rules. If all posts stay
 under 200 views, compare openings with ads instead.
 
 ## Private log

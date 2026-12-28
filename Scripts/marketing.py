@@ -63,6 +63,7 @@ def main():
     if not args.term and not args.report:
         text = (PLANS / "LaunchMarketing.md").read_text(encoding="utf-8")
         print(text.split("## Marketing handoff\n", 1)[1].split("\n## ", 1)[0].strip())
+        print("Top five | Scripts/README.md#top-five-review | python3 Scripts/creative_trials.py FILE.csv")
         print("History: marketing.py T6 | Cached US: marketing.py reddit --report 2026-12-25")
         print("Live: node Scripts/marketing-live.mjs all YYYY-MM-DD [end] (Tenjin) | store | downloads | status")
         return
