@@ -71,4 +71,53 @@ struct AcquisitionConversionTests {
         }
         #expect(events == [.opened, .paid, .paid])
     }
+
+    @Test
+    func `transient failures retry once in session and a purchase supersedes a failed open`() async throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var events: [AcquisitionConversion.Milestone] = []
+        let writer = AcquisitionConversion(defaults: defaults, retryDelay: .zero) { milestone in
+            events.append(milestone)
+            if events.count < 3 {
+                throw URLError(.timedOut)
+            }
+        }
+        writer.start()
+        await writer.update?.value
+        await writer.retry?.value
+        await writer.update?.value
+        #expect(events == [.opened, .opened])
+        #expect(writer.retry == nil)
+        writer.paidUnlock(on: .now)
+        await writer.update?.value
+        writer.start()
+        await writer.update?.value
+        #expect(events == [.opened, .opened, .paid])
+    }
+
+    @Test
+    func `a paid conversion retries without another foreground and survives duplicate delivery`() async throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var events: [AcquisitionConversion.Milestone] = []
+        let writer = AcquisitionConversion(defaults: defaults, retryDelay: .zero) { milestone in
+            events.append(milestone)
+            if events.count == 2 {
+                throw URLError(.timedOut)
+            }
+        }
+        writer.start()
+        await writer.update?.value
+        writer.paidUnlock(on: .now)
+        await writer.update?.value
+        await writer.retry?.value
+        await writer.update?.value
+        #expect(events == [.opened, .paid, .paid])
+        writer.paidUnlock(on: .now)
+        await writer.update?.value
+        #expect(events.count == 3)
+    }
 }

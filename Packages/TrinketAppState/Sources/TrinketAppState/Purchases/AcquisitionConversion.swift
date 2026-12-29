@@ -23,10 +23,13 @@ final class AcquisitionConversion {
     private let firstOpenKey = "acquisition.firstOpen"
     private let reportedKey = "acquisition.reported"
     private let paidKey = "acquisition.paidPending"
+    private let retryDelay: Duration
+    private(set) var retry: Task<Void, Never>?
     private(set) var update: Task<Void, Never>?
 
-    init(defaults: UserDefaults, report: @escaping (Milestone) async throws -> Void) {
+    init(defaults: UserDefaults, retryDelay: Duration = .seconds(5), report: @escaping (Milestone) async throws -> Void) {
         self.defaults = defaults
+        self.retryDelay = retryDelay
         self.report = report
     }
 
@@ -38,7 +41,8 @@ final class AcquisitionConversion {
     }
 
     func verifiedUnlock(_ transaction: Transaction) {
-        guard transaction.environment == .production,
+        guard transaction.productID == FullGameStore.productID,
+              transaction.environment == .production,
               transaction.ownershipType == .purchased,
               transaction.revocationDate == nil,
               transaction.id == transaction.originalID,
@@ -55,23 +59,25 @@ final class AcquisitionConversion {
         schedule()
     }
 
-    private func schedule() {
-        guard update == nil else { return }
+    private func schedule(allowRetry: Bool = true) {
+        guard update == nil, defaults.object(forKey: reportedKey) as? Int != Milestone.paid.rawValue else { return }
         guard defaults.bool(forKey: paidKey) || defaults.object(forKey: reportedKey) == nil else { return }
+        retry?.cancel()
+        retry = nil
         update = Task {
             defer { update = nil }
             // A purchase can arrive while the open is in flight. Never lower its
-            // value or block StoreKit. Retry failures on the next ownership refresh.
+            // value or block StoreKit.
             if !defaults.bool(forKey: paidKey) {
-                await submit(.opened)
+                await submit(.opened, allowRetry: allowRetry)
             }
             if defaults.bool(forKey: paidKey) {
-                await submit(.paid)
+                await submit(.paid, allowRetry: allowRetry)
             }
         }
     }
 
-    private func submit(_ milestone: Milestone) async {
+    private func submit(_ milestone: Milestone, allowRetry: Bool) async {
         do {
             try await report(milestone)
             defaults.set(milestone.rawValue, forKey: reportedKey)
@@ -79,7 +85,20 @@ final class AcquisitionConversion {
                 defaults.removeObject(forKey: paidKey)
             }
         } catch {
-            // No change to entitlement or transaction acknowledgement.
+            // A player may never foreground the game again before the window
+            // closes. Retry once in-session. Always re-read the pending milestone.
+            guard allowRetry, !(error is CancellationError) else { return }
+            if let failure = error as? SKANError, failure.code != .unknown {
+                return
+            }
+            if milestone == .opened, defaults.bool(forKey: paidKey) {
+                return
+            }
+            retry = Task { [weak self, retryDelay] in
+                try? await Task.sleep(for: retryDelay)
+                guard !Task.isCancelled else { return }
+                self?.schedule(allowRetry: false)
+            }
         }
     }
 }

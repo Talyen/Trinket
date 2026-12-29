@@ -62,6 +62,9 @@ struct FullGameStorefront {
         for await result in Transaction.currentEntitlements {
             switch result {
             case let .verified(transaction) where transaction.productID == FullGameStore.productID && transaction.revocationDate == nil:
+                // A verified entitlement can outlive its delivery task. Recover
+                // the signal without finishing a transaction or changing access.
+                await AcquisitionConversion.shared.verifiedUnlock(transaction)
                 resolved = transaction.ownershipType == .familyShared ? .familyShared : .purchased
             case let .unverified(transaction, _) where transaction.productID == FullGameStore.productID:
                 if resolved == .free {
