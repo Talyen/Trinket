@@ -46,19 +46,18 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   Check Facebook and Instagram referrers. No per-ad Apple tag.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- T10 A–E scheduled, verified Dec 28. Five $20 lifetime ad groups
+- T10 A–C scheduled, verified Dec 28. Three $20 lifetime ad groups
   inside the existing T9 campaign, Dec 29–30, 12:22 PM Pacific each day.
   US adults, TikTok only, App Store clicks. T9 A and B paused. Short runs
   once as T10 B. Applied $50.57 existing credit plus one $49.43 payment.
-  A Wizard, B Short, C Countess, D Whelp then Countess verse, E party
-  selection then verse. Compare D with C and E with D. Use Wizard as
+  A Wizard, B Short, C Countess. Use Wizard as
   the benchmark in TikTok/round-01.csv. Check again Jan 4.
   Standard CTAs only. No CTA enhancement offered. Check delayed downloads.
-- Same A–E order for M14 and G10. Five $10 lifetime limits on each platform.
+- Same A–C order for M14 and G10. Three $10 lifetime limits on each platform.
   M14 scheduled Dec 29–31, 5:16 PM Pacific both days, US iOS Facebook
-  and Instagram Reels only. Five videos and budgets verified by export.
+  and Instagram Reels only. D and E switched off after export.
   M11 may overlap. G10 enabled pending Dec 29–30 Pacific, US iOS Shorts,
-  clicks, trinket-g10-a through -e. Check actual delivery Dec 30 and 31.
+  clicks, trinket-g10-a through -c. Check actual delivery Dec 30 and 31.
   Match private Round-01-IDs.csv to TikTok/round-01.csv. Review delayed
   outcomes Jan 4 before another commitment. No automatic renewals.
 - T7 and T8 install groups paused Dec 28. No renewal.
@@ -96,8 +95,14 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
 Use the [top-five review](../../Scripts/README.md#top-five-review) after
 every round. Rank up to five distinct videos across networks. Pause the
 rest, fund winners at the minimum and test one change per challenger.
-First round scheduled with five tests each on TikTok ($20), Meta Reels ($10)
-and Shorts ($10), $200 total including controls and existing credit.
+First round reduced to three originals each on TikTok ($20), Meta Reels ($10)
+and Shorts ($10), $120 total including existing credit. Dec 28 verified
+D Whelp Verse and E Party Verse off on all three networks before start.
+Retire the entire Dec 28 challenger batch. Keep $80 unallocated.
+Get owner approval for each replacement script before any new voice
+recording or gameplay capture. Use an actual play and show its result.
+Original Wizard uses Kokoro bm_george, en-gb, speed 1.02, then pitch-preserving
+1.25× tempo. Archived auditions are in TikTok/ScriptReview/ locally.
 
 Skip paid creator placements, Google first-open setup, TikTok app
 verification and private measurement builds. Tenjin stays passive, for spend

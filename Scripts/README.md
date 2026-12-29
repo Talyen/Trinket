@@ -87,6 +87,8 @@ the browser before returning results. Avoid repeated page trees and full logs.
 1. Keep up to five proven edits and up to five finalists under review. Start with
    fewer if needed. Keep a separate queue of new challengers. Archive
    losing files and IDs for reporting. Never recycle them unchanged.
+   Obtain owner approval for each script before recording new narration
+   or capturing gameplay. Include the exact lines and visible payoff.
 2. Run parallel, fixed-end short video tests with one ad per lifetime
    budget. Start at the lowest accepted amount of at least $10 per test.
    Use the platform minimum when higher.
