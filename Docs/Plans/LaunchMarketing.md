@@ -22,7 +22,9 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   Start with Trinket60-Wizard, Trinket60-Short and Trinket60-Countess-Only.
   Older Wizard and Frost Whelp, T6 reframes and other losing edits stay retired.
 - Baseline, Dec 21 to 27 UTC excluding preorders. 212 first downloads, 21 paid
-  unlocks and $73.90 proceeds. Tenjin reported $795.33, with G9 still missing.
+  unlocks and $73.90 proceeds. Tenjin now reports $804.64 for those dates.
+  Dec 21–28 UTC spend is $829.79. G9 linked Dec 28, zero unlinked campaigns
+  or placements. Google totals increased. Do not add G9 again.
 - Dec 28 TikTok two-second / six-second views per paid start for Wizard,
   Short and Countess respectively were 51/35%, 51/32% and 35/21%.
   Different delivery conditions limit comparisons. Check each network separately.
@@ -33,18 +35,18 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   Do not restart, test or propose Reddit ads unless the owner asks. For reference, R4 A
   cost about $2.47, R5 A about $3.65 and R24 B about $1.88 per tagged download. Reddit
   spent $113.84 on Dec 26 UTC.
-- Meta: the 12 earlier campaigns are off, verified. $73 spent in total. Through Dec 25,
+- Meta: historical snapshot before M11 resumed, $73 spent. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each.
   M7 to M10 never ran. Avoid global publication of the 50 unrelated drafts.
   M13 added five Reels drafts. Meta blocked imported ads (#3738001).
   Use the regular editor and exclude Related media. No M13 spend.
 - Dec 28 Meta M12 campaign and M11 Treant off. Only M11 Wizard and Countess
-  enabled, processing after a brief accidental pause and restoration.
+  enabled in the earlier separate test. Keep its results out of M14.
   US iOS 18+, Reels and Stories, $25 lifetime shared, ends Jan 2.
   Check Facebook and Instagram referrers. No per-ad Apple tag.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- T10 A–E submitted, all under review Dec 28. Five $20 lifetime ad groups
+- T10 A–E scheduled, verified Dec 28. Five $20 lifetime ad groups
   inside the existing T9 campaign, Dec 29–30, 12:22 PM Pacific each day.
   US adults, TikTok only, App Store clicks. T9 A and B paused. Short runs
   once as T10 B. Applied $50.57 existing credit plus one $49.43 payment.
@@ -52,6 +54,13 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   selection then verse. Compare D with C and E with D. Use Wizard as
   the benchmark in TikTok/round-01.csv. Check again Jan 4.
   Standard CTAs only. No CTA enhancement offered. Check delayed downloads.
+- Same A–E order for M14 and G10. Five $10 lifetime limits on each platform.
+  M14 scheduled Dec 29–31, 5:16 PM Pacific both days, US iOS Facebook
+  and Instagram Reels only. Five videos and budgets verified by export.
+  M11 may overlap. G10 enabled pending Dec 29–30 Pacific, US iOS Shorts,
+  clicks, trinket-g10-a through -e. Check actual delivery Dec 30 and 31.
+  Match private Round-01-IDs.csv to TikTok/round-01.csv. Review delayed
+  outcomes Jan 4 before another commitment. No automatic renewals.
 - T7 and T8 install groups paused Dec 28. No renewal.
   CTA enhancement alone was enabled and verified on T7 and T8 around
   12:46 PM Pacific after each spent over $24. Too little remained to measure lift.
@@ -63,8 +72,8 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   parent under matched delivery before adopting it on another platform.
 - Store: 1.2.5 ready for distribution, verified Dec 28. The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Worldwide proceeds
-  averaged $0.35 per first download Dec 21 to 27. Trinket is not in Apple's Small Business Program, which takes 15%.
-  The enrollment form was open Dec 26 and needs the owner to accept and submit.
+  averaged $0.35 per first download Dec 21 to 27. Owner applied for Apple’s
+  Small Business Program. Keep existing rates until approval takes effect.
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
@@ -87,7 +96,7 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
 Use the [top-five review](../../Scripts/README.md#top-five-review) after
 every round. Rank up to five distinct videos across networks. Pause the
 rest, fund winners at the minimum and test one change per challenger.
-First round targets five tests each on TikTok ($20), Meta Reels ($10)
+First round scheduled with five tests each on TikTok ($20), Meta Reels ($10)
 and Shorts ($10), $200 total including controls and existing credit.
 
 Skip paid creator placements, Google first-open setup, TikTok app
@@ -114,8 +123,8 @@ downloads hold up without ads and whether to invest in more content.
 ## Store page
 
 - Keep the [current test](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/096be046-6cae-414b-9c6a-4e14eb1b65a8)
-  unchanged. Dec 26 showed the trailer at 1.10% of 931 and screenshots at
-  1.92% of 911 with 6.1% confidence. Expect to need about 2,850 per arm.
+  unchanged. Dec 28 check through Dec 27 showed the trailer at 1.18% of 1,033
+  and screenshots at 2.24% of 1,010 with 8.6% confidence. Expect to need about 2,850 per arm.
   Apply a winner at 90% confidence. If it is still unclear on January 20, stop it.
 - Then test the captioned free starter order against the current gallery.
   iPhone uses source images 6,3,10,1,2,4,5,7,8,9 and iPad 1,3,10,6,2,4,5,7,8,9.

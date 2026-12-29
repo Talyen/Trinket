@@ -93,6 +93,10 @@ the browser before returning results. Avoid repeated page trees and full logs.
    Aim for $10 to $25. Record actual limits and any minimum change.
    Count controls in the total. Never auto-recharge or assume unused caps
    are fresh credit. Reconcile the batch limit before funding any repeat.
+   After duplication, verify each file, store destination, disclosure, audio,
+   CTA and end date. Disable budget sharing, spending outside selected
+   placements and automatic media edits. Check published IDs and lifetime
+   limits against the plan by export or readback before counting delivery.
 3. Run `python3 Scripts/creative_trials.py FILE.csv` on one round.
    Get the CSV header with `python3 Scripts/creative_trials.py --header`.
    Keep a row per platform and placement ID,
