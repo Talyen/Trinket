@@ -54,12 +54,12 @@ final class AcquisitionConversion {
     func paidUnlock(on purchaseDate: Date) {
         guard let opened = defaults.object(forKey: firstOpenKey) as? Date,
               purchaseDate >= opened else { return }
-        guard defaults.object(forKey: reportedKey) as? Int != Milestone.paid.rawValue else { return }
+        guard !defaults.bool(forKey: paidKey), defaults.object(forKey: reportedKey) as? Int != Milestone.paid.rawValue else { return }
         defaults.set(true, forKey: paidKey)
         schedule()
     }
 
-    private func schedule(allowRetry: Bool = true) {
+    private func schedule(retrying: Milestone? = nil) {
         guard update == nil, defaults.object(forKey: reportedKey) as? Int != Milestone.paid.rawValue else { return }
         guard defaults.bool(forKey: paidKey) || defaults.object(forKey: reportedKey) == nil else { return }
         retry?.cancel()
@@ -69,10 +69,10 @@ final class AcquisitionConversion {
             // A purchase can arrive while the open is in flight. Never lower its
             // value or block StoreKit.
             if !defaults.bool(forKey: paidKey) {
-                await submit(.opened, allowRetry: allowRetry)
+                await submit(.opened, allowRetry: retrying != .opened)
             }
             if defaults.bool(forKey: paidKey) {
-                await submit(.paid, allowRetry: allowRetry)
+                await submit(.paid, allowRetry: retrying != .paid)
             }
         }
     }
@@ -97,7 +97,7 @@ final class AcquisitionConversion {
             retry = Task { [weak self, retryDelay] in
                 try? await Task.sleep(for: retryDelay)
                 guard !Task.isCancelled else { return }
-                self?.schedule(allowRetry: false)
+                self?.schedule(retrying: milestone)
             }
         }
     }

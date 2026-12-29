@@ -120,4 +120,30 @@ struct AcquisitionConversionTests {
         await writer.update?.value
         #expect(events.count == 3)
     }
+
+    @Test
+    func `a purchase arriving during the open retry gets its own retry`() async throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var events: [AcquisitionConversion.Milestone] = []
+        weak var current: AcquisitionConversion?
+        let writer = AcquisitionConversion(defaults: defaults, retryDelay: .zero) { milestone in
+            events.append(milestone)
+            if events.count == 2 {
+                current?.paidUnlock(on: .now)
+            }
+            if events.count < 4 {
+                throw URLError(.timedOut)
+            }
+        }
+        current = writer
+        writer.start()
+        for _ in 0 ..< 3 {
+            await writer.update?.value
+            await writer.retry?.value
+        }
+        #expect(events == [.opened, .opened, .paid, .paid])
+        #expect(writer.retry == nil)
+    }
 }
