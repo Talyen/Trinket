@@ -63,13 +63,16 @@ Linked worktrees share this setting. Disable with
 
 Local agents wait up to 120 seconds for a busy slot, then retry on a later run.
 Before boot, they wait up to 120 seconds for another simulator in the default
-device set to close. They can request a graceful shutdown of a single idle
-Trinket Run or standard iPhone/iPad simulator. This requires ten minutes of Mac
-input inactivity and guest uptime, with Xcode and simulator windows in the
-background, no detected builds, debugging, tests or conflicting leases, and a
-fresh activity check. Ambiguous ownership, transitions, custom device names
-and multiple other devices block the new boot. A wait timeout never triggers
-erase or recovery. The human launcher also respects active agent slots.
+device set to close. They can request a graceful shutdown of idle Trinket Run and
+standard iPhone/iPad simulators, one at a time. Idle means ten minutes without the
+device UI or Xcode in front, a test, debugger or device command, or a new boot,
+with at least ten minutes of guest uptime. Typing in other apps does not count as
+use, and a build elsewhere only delays the shutdown. No conflicting lease may exist.
+This reads the once-a-minute record of the idle cleanup below. Without a live record,
+ten minutes of Mac input inactivity is required instead. Ambiguous ownership, transitions
+and custom device names block the new boot. A timeout names the device in the way and
+says whether it is in use or when a retry can close it; it never triggers erase or
+recovery. The human launcher also respects active agent slots.
 
 This coordinates Trinket commands. A separate project or an Xcode window can
 still boot another device independently. The setting runs no background service.
@@ -78,10 +81,11 @@ still boot another device independently. The setting runs no background service.
 
 `python3 Scripts/simulator-idle-cleanup.py --install` enables a per-user macOS
 LaunchAgent. It checks once per minute and, after ten minutes of observed
-inactivity, gracefully shuts down **Trinket Run**. Both the background interval
-and macOS's input-idle clock must reach the timeout. Device Hub, Simulator, or
-Xcode in the foreground always preserves the session, including controller play
-or reading without keyboard input. Input anywhere on the Mac restarts the interval.
+inactivity, gracefully shuts down **Trinket Run**. Device Hub, Simulator, or
+Xcode in the foreground always preserves the session and restarts the interval,
+including controller play or reading without keyboard input. Tests, debuggers and
+device commands restart it too. Input in other apps does not, and a failed check
+keeps the previous interval.
 `--idle-seconds` selects a different timeout when installing.
 
 Live or ambiguous leases, inspection/lifetime records, builds, XCTest guests,

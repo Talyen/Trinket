@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import plistlib
 import subprocess
@@ -17,7 +18,10 @@ class SimulatorIdleCleanupTests(unittest.TestCase):
         self.root = Path(self.directory.name).resolve()
         self.ui = {12: ('old start', '/Xcode.app/Contents/Applications/DeviceHub.app/Contents/MacOS/DeviceHub')}
         self.snapshot = {'session': [[12, 'old start'], [13, 'guest start']], 'ui': self.ui,
-                         'guests': {}, 'reason': '', 'input_idle': 1000}
+                         'guests': {}, 'reason': '', 'used': False, 'input_idle': 1000}
+        state = patch.object(MODULE, 'STATE', self.root / 'state')
+        state.start()
+        self.addCleanup(state.stop)
         self.previous = {'session': self.snapshot['session'], 'last_active': 1}
         self.human = {'name': 'Trinket Run', 'udid': 'human-device', 'state': 'Booted'}
 
@@ -45,20 +49,25 @@ class SimulatorIdleCleanupTests(unittest.TestCase):
         for reason in ('device UI or Xcode in foreground', 'build, test, or device command active',
                        'simulator or inspection reservation preserved'):
             with self.subTest(reason=reason):
-                report, shutdown, quit_ui = self.run_cleanup([{**self.snapshot, 'reason': reason}])
+                report, shutdown, quit_ui = self.run_cleanup([{**self.snapshot, 'reason': reason, 'used': True}])
                 shutdown.assert_not_called()
                 quit_ui.assert_not_called()
                 self.assertEqual(report['last_active'], 1001)
 
-    def test_input_between_observations_and_new_sessions_restart_timeout(self):
-        for current in ({**self.snapshot, 'input_idle': 5}, {**self.snapshot, 'session': [[99, 'new boot']]}):
-            report, shutdown, _ = self.run_cleanup([current])
-            shutdown.assert_not_called()
-            self.assertGreaterEqual(report['last_active'], 996)
+    def test_typing_elsewhere_and_closed_devices_do_not_keep_a_simulator_open(self):
+        for current in ({**self.snapshot, 'input_idle': 0}, {**self.snapshot, 'session': [[13, 'guest start']]}):
+            _, shutdown, _ = self.run_cleanup([current] * 4)
+            shutdown.assert_called_once()
 
-    def test_recent_input_does_not_double_the_timeout(self):
-        report, _, _ = self.run_cleanup([{**self.snapshot, 'input_idle': 500}])
-        self.assertEqual(report['last_active'], 501)
+    def test_compiling_blocks_shutdown_without_restarting_the_timeout(self):
+        report, shutdown, _ = self.run_cleanup([{**self.snapshot, 'reason': 'build, test, or device command active'}])
+        shutdown.assert_not_called()
+        self.assertEqual(report['last_active'], 1)
+
+    def test_new_sessions_restart_timeout(self):
+        report, shutdown, _ = self.run_cleanup([{**self.snapshot, 'session': [[99, 'new boot']]}])
+        shutdown.assert_not_called()
+        self.assertEqual(report['last_active'], 1001)
 
     def test_first_observation_and_clock_reversal_require_full_interval(self):
         for previous in ({}, {**self.previous, 'last_active': 2000}):
@@ -67,7 +76,7 @@ class SimulatorIdleCleanupTests(unittest.TestCase):
             self.assertEqual(report['last_active'], 1001)
 
     def test_foreground_lease_or_new_boot_during_cleanup_cancels_shutdown(self):
-        for change in ({'reason': 'new lease'}, {'input_idle': 0}, {'session': [[14, 'new session']]}):
+        for change in ({'reason': 'new lease'}, {'session': [[14, 'new session']]}):
             for index in (1, 2):
                 observations = [self.snapshot] * index + [{**self.snapshot, **change}]
                 _, shutdown, quit_ui = self.run_cleanup(observations)
@@ -131,9 +140,11 @@ class SimulatorIdleCleanupTests(unittest.TestCase):
                 patch.object(MODULE, 'foreground', return_value='other.app'), patch.object(MODULE, 'input_idle', return_value=1000):
             self.assertIn('reservation', MODULE.observe(self.root)['reason'])
             lease.unlink()
-            for command in ('/runtime/Agents/xctest', '/runtime/TrinketUITests-Runner', '/Xcode/usr/bin/xcodebuild test'):
+            for command, used in (('/runtime/Agents/xctest', True), ('/runtime/TrinketUITests-Runner', True),
+                                  ('/usr/bin/simctl', True), ('/Xcode/usr/bin/xcodebuild', False)):
                 with patch.object(MODULE, 'process_snapshot', return_value={**self.ui, 40: ('start', command)}):
                     self.assertIn('test', MODULE.observe(self.root)['reason'])
+                    self.assertEqual(MODULE.observe(self.root)['used'], used)
 
     def test_guest_and_activity_inventory_uses_executables_without_process_arguments(self):
         listing = ("41 Mon Dec 21 09:00:00 2026 /runtime/launchd_sim\n"
@@ -151,7 +162,7 @@ class SimulatorIdleCleanupTests(unittest.TestCase):
                       deviceTypeIdentifier='com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro')
         target = dict(self.human, name='Trinket Agent 1', state='Shutdown', udid='owned')
         idle = dict(self.snapshot, guests={13: ('Mon Jan 1 00:00:00 2024', 'launchd_sim')})
-        for latest in (dict(idle, input_idle=3), dict(idle, reason='active test'), dict(idle, session=[]),
+        for latest in (dict(idle, reason='active test'), dict(idle, session=[]),
                        dict(idle, guests={}), idle):
             with patch.object(MODULE, 'devices', return_value=[device, target]), \
                  patch.object(MODULE, 'observe', side_effect=[idle, latest]), patch.object(MODULE, 'command') as run:
@@ -162,6 +173,44 @@ class SimulatorIdleCleanupTests(unittest.TestCase):
                     run.assert_not_called()
         with patch.object(MODULE, 'devices', return_value=[target, dict(device, state='Shutdown')]):
             self.assertTrue(MODULE.agent_handoff(self.root, slot, target['name'], 600))
+
+    def record(self, now, age, checked=30):
+        MODULE.STATE.mkdir(exist_ok=True)
+        (MODULE.STATE / 'status.json').write_text(json.dumps(
+            {'checked_at': now - checked, 'last_active': now - age, 'session': self.snapshot['session']}))
+
+    def test_agent_trusts_a_live_record_over_typing_and_falls_back_to_an_idle_mac(self):
+        now = 5000
+        typing = {**self.snapshot, 'input_idle': 0}
+        with patch.object(MODULE.time, 'time', return_value=now):
+            self.assertEqual(MODULE.unused_seconds(typing), 0)
+            self.record(now, 900)
+            self.assertEqual(MODULE.unused_seconds(typing), 900)
+            self.assertEqual(MODULE.unused_seconds({**typing, 'used': True}), 0)
+            self.assertEqual(MODULE.unused_seconds({**typing, 'session': [[99, 'new boot']]}), 0)
+            self.record(now, 900, checked=600)
+            self.assertEqual(MODULE.unused_seconds(typing), 0)
+
+    def test_agent_closes_several_abandoned_devices_one_at_a_time_unless_one_is_foreign(self):
+        slot = self.root / '1.slot'
+        slot.write_text('123 agent')
+        first = dict(self.human, udid='12345678-1234-1234-1234-123456789012')
+        second = dict(first, name='iPhone 17', udid='22345678-1234-1234-1234-123456789012',
+                      deviceTypeIdentifier='com.apple.CoreSimulator.SimDeviceType.iPhone-17')
+        idle = dict(self.snapshot, guests={13: ('Mon Jan 1 00:00:00 2024', 'launchd_sim')})
+        for others, closes in (([first, second], True), ([first, dict(second, name='Other Agent')], False)):
+            with patch.object(MODULE, 'devices', return_value=others), patch.object(MODULE, 'observe', return_value=idle), \
+                    patch.object(MODULE, 'command') as run:
+                self.assertFalse(MODULE.agent_handoff(self.root, slot, 'Trinket Agent 1', 600))
+                self.assertEqual([call.args[-1] for call in run.call_args_list], [first['udid']] if closes else [])
+
+    def test_timeout_message_separates_live_use_from_a_simulator_left_on(self):
+        device = dict(self.human, udid='12345678-1234-1234-1234-123456789012')
+        for change, inventory, expected in (({'input_idle': 300}, device, 'about 5 min'), ({'reason': 'active test'}, device, 'active test'),
+                                            ({}, dict(device, name='Other Agent'), 'never closed')):
+            with patch.object(MODULE, 'devices', return_value=[inventory]), \
+                    patch.object(MODULE, 'observe', return_value={**self.snapshot, **change}):
+                self.assertIn(expected, MODULE.waiting_reason(self.root, 'Trinket Agent 1', 600))
 
     def test_agent_never_reclaims_other_projects_or_transitioning_devices(self):
         for other in (dict(self.human, name='Other Agent'), dict(self.human, state='Booting')):

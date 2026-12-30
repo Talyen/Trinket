@@ -20,6 +20,8 @@ UI_EXECUTABLE = re.compile(r'^(.+/(DeviceHub|Simulator)\.app/Contents/MacOS/\2)(
 UI_IDS = ('com.apple.dt.Devices', 'com.apple.iphonesimulator')
 FRONT_IDS = (*UI_IDS, 'com.apple.dt.Xcode')
 STATE = Path.home() / '.local/state/trinket-simulator-idle'
+# Work on a device itself. Compiling is not use: another project's build says nothing about a simulator left on.
+DEVICE_USE = re.compile(r'(?:^|/)(?:xctest|simctl|devicectl|lldb|debugserver|XCPreviewAgent|[^/\s]*Tests-Runner)(?:\s|$)')
 BUSY = re.compile(r'(?:^|/)(?:xcodebuild|xctest|simctl|devicectl|swift-frontend|[^/\s]*Tests-Runner)(?:\s|$)')
 
 
@@ -85,9 +87,32 @@ def observe(root, ignored_slot=None, *, agent_slot=None):
                 continue
             if path not in (ignored_slot, agent_slot):
                 reason = 'simulator or inspection reservation preserved'
-    if foreground() in FRONT_IDS:
+    front = foreground() in FRONT_IDS
+    if front:
         reason = 'device UI or Xcode in foreground'
-    return {'session': session, 'ui': ui, 'guests': guests, 'reason': reason, 'input_idle': input_idle()}
+    used = front or any(DEVICE_USE.search(value[1]) for value in processes.values())
+    return {'session': session, 'ui': ui, 'guests': guests, 'reason': reason, 'used': used, 'input_idle': input_idle()}
+
+
+def last_used(previous, current, now):
+    """When a simulator was last in front, driven by a tool or newly opened. Typing in other apps does not count."""
+    recorded = previous.get('last_active', now)
+    if current['used'] or not isinstance(recorded, (int, float)) or not 0 <= recorded <= now:
+        return now
+    known = previous.get('session') or []
+    return recorded if all(item in known for item in current['session']) else now
+
+
+def unused_seconds(snapshot):
+    """Use the once-a-minute record when it is live. Without one, only an idle Mac shows that nobody is playing."""
+    try:
+        record = json.loads((STATE / 'status.json').read_text())
+        if 0 <= time.time() - record['checked_at'] <= 180:
+            now = time.time()
+            return now - last_used(record, snapshot, now)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return snapshot['input_idle']
 
 
 def devices():
@@ -143,11 +168,27 @@ def shutdown(root, udid):
 
 
 def idle_for_handoff(snapshot, seconds):
-    if snapshot['reason'] or snapshot['input_idle'] < seconds or not snapshot['guests']:
+    if snapshot['reason'] or not snapshot['guests'] or unused_seconds(snapshot) < seconds:
         return False
     # A recently booted guest can be running unattended work on an idle Mac.
     return all(time.time() - time.mktime(time.strptime(start, '%a %b %d %H:%M:%S %Y')) >= seconds
                for start, _ in snapshot['guests'].values())
+
+
+def reclaimable(root, device):
+    """Preserve custom project simulators, test clones, paired watches, devices in transition and reservations."""
+    model = device.get('deviceTypeIdentifier', '').rsplit('.', 1)[-1]
+    stock_phone_or_tablet = (
+        model.startswith(('iPhone-', 'iPad-'))
+        and re.sub('[^a-z0-9]', '', model.lower()) == re.sub('[^a-z0-9]', '', device['name'].lower())
+    )
+    if device['state'] != 'Booted' or not (stock_phone_or_tablet or device['name'] == 'Trinket Run'):
+        return False
+    # Device Hub and Xcode bridges can stay open without an interaction session.
+    # Preserve an actual reservation for this device, even from another checkout.
+    if not re.fullmatch(r'[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}', device['udid']):
+        return False
+    return not (root / '.DerivedData/InspectionSessions' / (device['udid'] + '.json')).exists()
 
 
 def agent_handoff(root, slot, target, idle_seconds):
@@ -159,39 +200,41 @@ def agent_handoff(root, slot, target, idle_seconds):
         raise ValueError('Missing simulator inventory')
     if not others:
         return True
-    if len(others) != 1:
+    if not all(reclaimable(root, device) for device in others):
         return False
+    # Close one at a time, each after a fresh look at every device.
     other = others[0]
-    # Preserve custom project simulators, test clones, paired watches and devices in transition.
-    model = other.get('deviceTypeIdentifier', '').rsplit('.', 1)[-1]
-    stock_phone_or_tablet = (
-        model.startswith(('iPhone-', 'iPad-'))
-        and re.sub('[^a-z0-9]', '', model.lower()) == re.sub('[^a-z0-9]', '', other['name'].lower())
-    )
-    if other['state'] != 'Booted' or not (stock_phone_or_tablet or other['name'] == 'Trinket Run'):
-        return False
-    # Device Hub and Xcode bridges can stay open without an interaction session.
-    # Preserve an actual reservation for this device, even from another checkout.
-    if not re.fullmatch(r'[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}', other['udid']):
-        return False
-    reservation = root / '.DerivedData/InspectionSessions' / (other['udid'] + '.json')
-    if reservation.exists():
-        return False
     current = observe(root, agent_slot=slot)
     if not idle_for_handoff(current, idle_seconds):
         return False
     with reserve(root) as reserved:
         if not reserved or not slot.is_file():
             return False
-        if [d for d in devices() if d['state'] != 'Shutdown' and d['name'] != target] != [other]:
+        if [d for d in devices() if d['state'] != 'Shutdown' and d['name'] != target] != others:
             return False
         latest = observe(root, reserved, agent_slot=slot)
-        if reservation.exists() or current['session'] != latest['session'] or not idle_for_handoff(latest, idle_seconds):
+        if not reclaimable(root, other) or current['session'] != latest['session'] or not idle_for_handoff(latest, idle_seconds):
             return False
         print(f"Requesting graceful shutdown of idle {other['name']} ({other['udid']}).", flush=True)
         command('/usr/bin/xcrun', 'simctl', 'shutdown', other['udid'])
     # Require a fresh inventory before permitting a new boot.
     return False
+
+
+def waiting_reason(root, target, idle_seconds):
+    """Say what holds the simulator, so an agent can tell a live session from one left on."""
+    others = [device for device in devices() if device['state'] != 'Shutdown' and device['name'] != target]
+    names = ', '.join(device['name'] for device in others) or 'Another simulator'
+    kept = [device['name'] for device in others if not reclaimable(root, device)]
+    current = observe(root, agent_slot=root / '.DerivedData/.active-sim' / (target.rsplit(' ', 1)[-1] + '.slot'))
+    if kept:
+        detail = f"{', '.join(kept)} belongs to another project or session and is never closed automatically."
+    elif current['reason']:
+        detail = f"In use: {current['reason']}. Retry when that ends."
+    else:
+        left = max(1, round((idle_seconds - unused_seconds(current)) / 60))
+        detail = f'Nobody is using it. A retry in about {left} min can close it.'
+    return f'Simulator still open: {names}. {detail}'
 
 
 def wait_for_agent(root, target, idle_seconds):
@@ -214,7 +257,7 @@ def wait_for_agent(root, target, idle_seconds):
             print('Waiting for the other simulator to finish. Active or uncertain sessions are preserved.', flush=True)
             announced = True
         if time.monotonic() >= deadline:
-            raise SystemExit('Another simulator is still busy. Retry after its session ends.')
+            raise SystemExit(waiting_reason(root, target, idle_seconds))
         time.sleep(5)
 
 
@@ -235,12 +278,7 @@ return app.terminate ? 'requested' : 'declined';
 def cleanup(root, previous, *, idle_seconds, apply):
     now = time.time()
     current = observe(root)
-    last_active = previous.get('last_active', now)
-    if not isinstance(last_active, (int, float)) or not 0 <= last_active <= now:
-        last_active = now
-    if previous.get('session') != current['session'] or current['reason']:
-        last_active = now
-    last_active = max(last_active, now - current['input_idle'])
+    last_active = last_used(previous, current, now)
     report = {'checked_at': now, 'session': current['session'], 'last_active': last_active,
               'idle_seconds': idle_seconds, 'state': current['reason'] or 'waiting for idle timeout', 'actions': []}
     if not current['session']:
@@ -257,7 +295,7 @@ def cleanup(root, previous, *, idle_seconds, apply):
             report['last_active'] = now
             return report
         latest = observe(root, slot)
-        if latest['reason'] or latest['input_idle'] < idle_seconds or latest['session'] != current['session']:
+        if latest['reason'] or latest['session'] != current['session']:
             report['state'] = latest['reason'] or 'activity changed; preserved'
             report['last_active'] = now
             return report
@@ -269,7 +307,7 @@ def cleanup(root, previous, *, idle_seconds, apply):
             if device['state'] == 'Booted':
                 # Inventory itself may be slow: refresh activity immediately before shutdown.
                 latest = observe(root, slot)
-                if latest['reason'] or latest['input_idle'] < idle_seconds or latest['session'] != current['session']:
+                if latest['reason'] or latest['session'] != current['session']:
                     report['state'] = latest['reason'] or 'activity changed; preserved'
                     report['last_active'] = now
                     return report
@@ -283,8 +321,8 @@ def cleanup(root, previous, *, idle_seconds, apply):
         if latest['guests']:
             report['state'] = 'simulator guest processes remain; device UI preserved'
             return report
-        if latest['reason'] or latest['input_idle'] < idle_seconds:
-            report['state'] = latest['reason'] or 'input resumed; device UI preserved'
+        if latest['reason']:
+            report['state'] = latest['reason']
             report['last_active'] = now
             return report
         for pid, identity in current['ui'].items():
@@ -343,13 +381,17 @@ def main():
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / 'run.lock').open('a+') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        previous = {}
         try:
             previous = json.loads(path.read_text()) if path.exists() else {}
             if not isinstance(previous, dict):
+                previous = {}
                 raise ValueError('Invalid idle history; restart the idle interval')
             report = cleanup(root, previous, idle_seconds=args.idle_seconds, apply=args.apply)
         except (OSError, ValueError, subprocess.SubprocessError) as error:
-            report = {'checked_at': time.time(), 'last_active': time.time(), 'state': f'preserved: {error}', 'actions': []}
+            # A slow host fails checks often. One missed look must not restart the wait.
+            report = {'checked_at': time.time(), 'last_active': previous.get('last_active', time.time()),
+                      'session': previous.get('session', []), 'state': f'preserved: {error}', 'actions': []}
         if args.apply:
             write_json_atomic(path, report)
         print(json.dumps(report, indent=2))
