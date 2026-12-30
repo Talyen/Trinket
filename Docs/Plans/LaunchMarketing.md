@@ -26,9 +26,15 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   Those bring about $0.37 each in proceeds. No ad has come near that cost.
 - Organic trend: App Store search brought 9 first downloads on Dec 21 and 3 on Dec 28.
   Ads have not raised it. The 70 downloads on Dec 28 include about 17 giveaway copies.
-- Click ads fail after the click. On Dec 22 to 24 UTC, TikTok and YouTube click ads
-  cost about $232. US app referrals to the product page showed 2,034 views and 2 first
-  downloads. Some T1 ads went to the website, and later searches are not counted.
+- Click ads are weak even without relying on attribution. On Dec 22 to 24 UTC, TikTok
+  and YouTube click ads cost about $232. Apple counted 30 first downloads from app
+  referrals worldwide. AppRaven, Reddit and Facebook account for 25, leaving at most
+  about 5 for both networks. Another 25 US downloads came from search, browse and web.
+  Crediting every one of those to the ads still gives 30, or $7.70 each. The earlier
+  count of 2 covered product pages only and missed TikTok store sheets.
+- Trust Apple totals over ad tags. US first downloads for Dec 22 to 28 were 147 in
+  Analytics and 149 in the sales ledger. Small tagged rows are hidden, and Google
+  and Tenjin zeros do not mean zero downloads.
 - TikTok install ads did better. T7 and T8 cost $20.66 on Dec 28 UTC, when Apple showed
   11 US first downloads from app referrals with no page. The detailed report shows 14
   from TikTok. Across T6 to T8, $74.45 matches 17, about $4.40 each. Earlier ad days
