@@ -50,7 +50,7 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
   spent $113.84 on Dec 26 UTC.
 - Meta: historical snapshot before M11 resumed, $73 spent. Through Dec 25,
   $59 brought 7 first downloads shown by Apple, about $8.40 each.
-  M7 to M10 never ran. Avoid global publication of the 50 unrelated drafts.
+  M7 to M10 never ran. Never publish drafts globally.
   M13 added five Reels drafts. Meta blocked imported ads (#3738001).
   Use the regular editor and exclude Related media. No M13 spend.
 - Meta M11 and M12 are off. M11 stopped Dec 29 after $10.78 of $25 because it could not
@@ -230,7 +230,7 @@ downloads hold up without ads and whether to invest in more content.
   windows. Other languages keep their current text until the US result.
 - The queued S1, V1, C1 to C3 and header tests are dropped. Traffic is too
   low to separate them. Do not resubmit those pages.
-- After 1.2.4 is live, compare search impressions and first downloads by
+- With 1.2.7 live, compare search impressions and first downloads by
   market over equal seven-day windows. Preserve ratings and answer reviews.
 - 1.2.4 sources and localized galleries are in the private `StoreGallery/1.2.4/`.
 
@@ -276,7 +276,7 @@ before scheduling.
 Six videos on that template run December 27 to 31 beside the older posts. Captions and
 times are in `~/.local/share/trinket/social-launch/2027-01-04/Posts.md`.
 **Still to upload: `6-Walking-On-The-Boss.mp4` on YouTube.** The channel hit its daily
-upload limit on December 27. Upload it from the afternoon of December 28 and schedule it
+upload limit on December 27. Upload it now and schedule it
 for December 31 at 6:00 PM Pacific. The other three platforms have it.
 
 Put the hook on screen in the first frame. Then give each concept one new opening.
