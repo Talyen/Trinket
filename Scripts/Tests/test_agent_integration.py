@@ -501,6 +501,50 @@ sys.exit(bool(failures))
         self.assertTrue((evidence / 'routine-completion.json').is_file())
         self.assertEqual(json.loads((evidence / 'checkout-state.json').read_text())['state'], 'removed')
 
+    def test_cleanup_stops_a_foreground_monitor_started_with_options(self) -> None:
+        if sys.platform != 'darwin':
+            self.skipTest('Git fsmonitor daemon is not available on this platform')
+        module = load_script('agent_integrate_foreground_monitor_test', 'agent-integrate.py')
+        task = self.task('foreground')
+        monitor = subprocess.Popen(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.askPass=',
+                                    'fsmonitor--daemon', 'run'], cwd=task, env=self.env, start_new_session=True,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(monitor.wait)
+        self.addCleanup(monitor.kill)
+        for _ in range(100):
+            if subprocess.run(['/usr/bin/git', '-C', str(task), 'fsmonitor--daemon', 'status'],
+                              env=self.env, capture_output=True).returncode == 0:
+                break
+            time.sleep(0.1)
+        self.assertTrue(module.stop_checkout_fsmonitor(task, monitor.pid))
+        monitor.wait(timeout=10)
+        for command in ('/usr/bin/vim fsmonitor--daemon run', '/usr/bin/git fsmonitor--daemon status',
+                        '/bin/sh -c /usr/bin/git fsmonitor--daemon run'):
+            self.assertIsNone(module.FSMONITOR_COMMAND.fullmatch(command))
+
+    def test_cleanup_ignores_only_a_verified_private_monitor(self) -> None:
+        if sys.platform != 'darwin':
+            self.skipTest('Git fsmonitor daemon is not available on this platform')
+        module = load_script('agent_integrate_private_monitor_test', 'agent-integrate.py')
+        task = self.task('private')
+        private = self.root / '.DerivedData/private.git'
+        self.git(self.root, 'init', '-q', '--bare', str(private))
+        monitor = subprocess.Popen(['/usr/bin/git', f'--git-dir={private}', f'--work-tree={task}', '-c', 'core.bare=false',
+                                    'fsmonitor--daemon', 'run'], cwd=task, env=self.env, start_new_session=True,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(monitor.wait)
+        self.addCleanup(monitor.kill)
+        for _ in range(100):
+            if module.is_file_monitor(monitor.pid):
+                break
+            time.sleep(0.1)
+        self.assertIn(monitor.pid, module.foreign_checkout_users(task))
+        module.ensure_checkout_inactive(task, wait_seconds=5)
+        self.assertIsNone(monitor.poll())
+        with mock.patch.object(module, 'process_command', return_value='/usr/bin/vim notes'):
+            with self.assertRaisesRegex(RuntimeError, 'active processes'):
+                module.ensure_checkout_inactive(task, wait_seconds=0)
+
     def test_clean_checkout_check_does_not_start_git_fsmonitor(self) -> None:
         if sys.platform != 'darwin':
             self.skipTest('Git fsmonitor daemon is not available on this platform')
@@ -661,6 +705,23 @@ sys.exit(bool(failures))
         self.git(self.root, 'worktree', 'unlock', str(task))
         self.assertEqual(self.helper(task, 'cleanup').returncode, 0)
         self.assertFalse(task.exists())
+
+    def test_next_task_retries_only_unchanged_pending_checkouts(self) -> None:
+        names = ('finished', 'resumed', 'kept')
+        tasks = {name: self.task(name) for name in names}
+        for name, task in tasks.items():
+            self.git(self.root, 'worktree', 'lock', str(task))
+            head = self.git(self.root, 'rev-parse', 'main')
+            flags = ['--reviewed-main', head]
+            self.helper(task, 'integrate', *flags, *(['--keep-worktree'] if name == 'kept' else []))
+            self.git(self.root, 'worktree', 'unlock', str(task))
+            record = self.root / f'.git/trinket-evidence/codex/{name}/checkout-state.json'
+            self.assertEqual(json.loads(record.read_text())['state'], 'retained' if name == 'kept' else 'cleanup-pending')
+        self.git(tasks['resumed'], 'commit', '--allow-empty', '-m', 'more work')
+        result = self.helper(self.root, 'create', '--task', 'next')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertFalse(tasks['finished'].exists(), result.stdout)
+        self.assertTrue(tasks['resumed'].exists() and tasks['kept'].exists())
 
     def test_cleanup_preserves_unmerged_dirty_and_ignored_work(self) -> None:
         task = self.task('task')

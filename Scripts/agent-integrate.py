@@ -303,11 +303,17 @@ def integration_lock(common: Path):
         yield
 
 
+# Host apps can run the monitor in the foreground behind many `-c` options, so match
+# the subcommand rather than one launch style. `status` and `stop` address only the
+# monitor serving this checkout, and the caller repeats the open-file check.
+FSMONITOR_COMMAND = re.compile(r'(?:\S*/)?git (?:.* )?fsmonitor--daemon run(?: --\S+)*', re.DOTALL)
+
+
 def stop_checkout_fsmonitor(source: Path, pid: int) -> bool:
     """Stop only Git's own monitor registered to this finished task checkout."""
     command = subprocess.run(['ps', '-p', str(pid), '-o', 'command='], cwd='/',
                              capture_output=True, text=True, timeout=10)
-    if command.returncode or not re.fullmatch(r'.*/git fsmonitor--daemon run --detach(?: .*)?', command.stdout.strip()):
+    if command.returncode or not FSMONITOR_COMMAND.fullmatch(command.stdout.strip()):
         return False
     status = subprocess.run(['git', '-C', str(source), 'fsmonitor--daemon', 'status'],
                             cwd='/', capture_output=True, text=True, timeout=10)
@@ -316,6 +322,17 @@ def stop_checkout_fsmonitor(source: Path, pid: int) -> bool:
     stopped = subprocess.run(['git', '-C', str(source), 'fsmonitor--daemon', 'stop'],
                              cwd='/', capture_output=True, text=True, timeout=10)
     return stopped.returncode == 0
+
+
+def is_file_monitor(pid: int) -> bool:
+    """Git's monitor only observes files. A host app's private one cannot be stopped from here."""
+    if not FSMONITOR_COMMAND.fullmatch(process_command(pid) or ''):
+        return False
+    sockets = subprocess.run(['lsof', '-a', '-n', '-P', '-p', str(pid), '-U', '-F', 'n'],
+                             cwd='/', capture_output=True, text=True, timeout=10)
+    # Git binds long socket paths relative to their directory, so only the name is stable.
+    return any(line[:1] == 'n' and Path(line[1:]).name == 'fsmonitor--daemon.ipc'
+               for line in sockets.stdout.splitlines())
 
 
 def foreign_checkout_users(source: Path) -> set[int]:
@@ -392,6 +409,12 @@ def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True,
                     pass
             if stopped and time.monotonic() < deadline:
                 continue
+            try:
+                foreign = {pid for pid in foreign if not is_file_monitor(pid)}
+            except (OSError, subprocess.SubprocessError):
+                pass  # Unverified processes keep the checkout.
+            if not foreign:
+                return
         try:
             commands = [process_command(pid) for pid in sorted(foreign)]
         except (OSError, subprocess.SubprocessError):
@@ -425,7 +448,7 @@ def record_checkout_state(source: Path, branch: str, head: str, state: str, reas
                              'recorded_at': datetime.now(timezone.utc).isoformat()})
 
 
-def cleanup_locked(source: Path, target: Path) -> None:
+def cleanup_locked(source: Path, target: Path, *, wait_seconds: float = MAINTENANCE_WAIT_SECONDS) -> None:
     branch = git(source, 'branch', '--show-current')
     if not branch.startswith('codex/') or git(target, 'branch', '--show-current') != 'main':
         raise RuntimeError('Cleanup requires a codex/ task and a primary checkout on main')
@@ -433,7 +456,7 @@ def cleanup_locked(source: Path, target: Path) -> None:
     head = git(source, 'rev-parse', 'HEAD')
     main_head = git(target, 'rev-parse', 'HEAD')
     subprocess.run(['git', '-C', str(source), 'merge-base', '--is-ancestor', head, main_head], check=True)
-    ensure_checkout_inactive(source)
+    ensure_checkout_inactive(source, wait_seconds=wait_seconds)
     preserve_default_evidence(source)
     evidence = evidence_directory(source)
     from internal.cli import write_json_atomic
@@ -462,6 +485,57 @@ def remove_task_checkout(source: Path) -> None:
     with integration_lock(common):
         automatic_cleanup_guard(source, target)
         cleanup_locked(source, target)
+
+
+def pending_checkouts(common: Path, target: Path) -> list[Path]:
+    """Registered task checkouts whose final landing succeeded but whose removal did not."""
+    pending = []
+    for record in git(target, 'worktree', 'list', '--porcelain', '-z').rstrip('\0').split('\0\0')[1:]:
+        fields = dict(field.partition(' ')[::2] for field in record.split('\0'))
+        path, branch = Path(fields.get('worktree', '')), fields.get('branch', '').removeprefix('refs/heads/')
+        if (path.parent != target / '.worktrees' or not branch.startswith('codex/')
+                or 'locked' in fields or 'prunable' in fields):
+            continue
+        state = common / 'trinket-evidence' / branch / 'checkout-state.json'
+        try:
+            if any(p.is_symlink() for p in (state, *state.parents) if p.is_relative_to(common)):
+                continue
+            data = json.loads(state.read_text())
+        except (OSError, ValueError):
+            continue
+        # A new commit, branch or keep decision after landing means the task resumed.
+        if (isinstance(data, dict) and data.get('schema') == 1 and data.get('state') == 'cleanup-pending'
+                and data.get('branch') == branch and data.get('head') == fields.get('HEAD')
+                and data.get('checkout') == str(path)):
+            pending.append(path)
+    return pending
+
+
+def retry_pending_cleanup(source: Path, *, dry_run: bool = False, start_seconds: float = 20) -> int:
+    """Finish recorded removals. Stop starting new ones after the budget; never interrupt one."""
+    common = Path(git(source, 'rev-parse', '--path-format=absolute', '--git-common-dir')).resolve()
+    target = primary_worktree_root(source).resolve()
+    deadline = time.monotonic() + start_seconds
+    removed = 0
+    for path in pending_checkouts(common, target):
+        if path.resolve() == source.resolve():
+            continue
+        if dry_run:
+            print(f'PENDING {path}')
+            continue
+        if time.monotonic() >= deadline:
+            print('Remaining finished checkouts deferred to the next task.')
+            break
+        try:
+            with integration_lock(common):
+                if path not in pending_checkouts(common, target):
+                    continue
+                automatic_cleanup_guard(path, target)
+                cleanup_locked(path, target, wait_seconds=5)
+            removed += 1
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+            print(f'Finished checkout retained: {path}: {error}')
+    return removed
 
 
 PINNED_TOOL_NAMES = ('swiftformat', 'swiftlint', 'rg', 'xcbeautify', 'xcodegen')
@@ -936,6 +1010,8 @@ if __name__ == "__main__":
             from internal.output_retention import expire_managed_results
             diagnostics += expire_managed_results(primary_worktree_root(source), apply=True)
             print(f'Expired {count} routine verification report(s) and {len(diagnostics)} sealed diagnostic bundle(s).')
+        elif sys.argv[1:] in (['--retry-pending-cleanup'], ['--retry-pending-cleanup', '--dry-run']):
+            retry_pending_cleanup(source, dry_run='--dry-run' in sys.argv)
         elif sys.argv[1:] == ['--expire-stale-evidence']:
             count = expire_stale_evidence(source)
             print(f'Expired {count} stale or superseded evidence snapshot(s).')

@@ -123,14 +123,16 @@ report shows this intent only while the recorded branch, path and commit still
 match. Supply `--keep-reason "reason"` with `--keep-worktree` to record a specific
 reason. The record is not proof of inactivity or permission to remove another checkout.
 
-When a kept checkout is no longer needed, or automatic cleanup failed, run
-`cleanup` there. It preserves
+Task creation retries a failed automatic cleanup while the checkout's branch and
+commit still match its landing record. When a kept checkout is no longer needed,
+or to retry sooner, run `cleanup` there. It preserves
 deliverables again and removes only this clean, registered, integrated task worktree,
 including ignored outputs; it retains the branch and never changes primary main.
 It refuses unmerged/dirty tasks, locked worktrees, submodules, unsafe registrations,
 foreign processes using the checkout, and unavailable process/open-file inventories.
 Integration and cleanup run Git with its monitor and automatic maintenance off.
-Cleanup stops Git's verified monitors for this checkout and waits up to two
+Cleanup stops Git's verified monitors for this checkout, ignores a host app's private
+read-only monitor, and waits up to two
 minutes for Git's own maintenance (`gc`, `repack`, `maintenance run`) to exit,
 then repeats the open-file check. Processes in the command's own process group,
 such as `tail` in `integrate | tail`, do not count as foreign.

@@ -105,6 +105,30 @@ class OutputRetentionTests(ScriptRegressionTestCase):
         self.assertFalse(ios.exists())
         self.assertTrue(evidence.exists())
 
+    def test_package_and_local_release_caches_expire_on_their_own_windows(self):
+        package = [self.output(f'.DerivedData/packages/BattleEngine/Build/{name}/file', age=2 * 86400)
+                   for name in ('Products', 'Intermediates.noindex')]
+        release = [self.output(f'.DerivedData/local-release/{name}/file', age=2 * 86400)
+                   for name in ('Build/Products', 'ModuleCache.noindex', 'packages/BattleEngine/Build/Products')]
+        kept = [self.output(name, age=9 * 86400) for name in (
+            '.DerivedData/packages/BattleEngine/TestResults/failure.trace',
+            '.DerivedData/local-release/TestResults/failure.trace',
+            '.DerivedData/local-release/SourcePackages/checkout')]
+        for file in (*package, *release):
+            os.utime(file.parent, (0, 0))
+        def clean(now, active=False):
+            with patch.object(retention, 'process_snapshot', return_value=self.processes), \
+                 patch.object(retention, 'unmanaged_build_active', return_value=active), \
+                 patch.object(retention.subprocess, 'run', return_value=subprocess.CompletedProcess('lsof', 1, '', '')):
+                return retention.cleanup(self.root, apply=True, intermediates_only=True, products=True,
+                                         now=now, verbose=False)[0]
+        self.assertEqual(clean(self.now, active=True), 0)
+        self.assertEqual(clean(self.now), 2)
+        self.assertTrue(all(file.exists() for file in release))
+        self.assertEqual(clean(self.now + 2 * 86400), 3)
+        self.assertFalse(any(file.exists() for file in (*package, *release)))
+        self.assertTrue(all(file.exists() for file in kept))
+
     def test_interrupted_product_retirement_leaves_no_reusable_partial_tree(self):
         product = self.output('.DerivedData/runs/agent-1/packages/BattleEngine/Build/Products/ios', age=2 * 86400)
         original = product.parent

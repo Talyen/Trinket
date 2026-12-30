@@ -299,9 +299,10 @@ The default is `~/Library/Developer/Trinket/BuildArtifacts/releases/`; set
 volume. The default is a local safety copy, not an off-machine backup. Existing
 copies are verified and never overwritten with different artifact contents.
 The receipt's `symbol_artifacts` records this copy and its manifest; later receipt
-updates are mirrored there. Keep the current completed release and every unfinished deployment. Once a newer
-release for the same app is ready, the older completed release artifacts—along with
-explicitly abandoned deployments marked to discard artifacts—may be retired; their
+updates are mirrored there. Keep the current completed release and every active deployment. Once a newer
+release for the same app is ready, older completed artifacts, older exported or
+uploaded attempts whose receipts have been idle for three days, and explicitly
+abandoned deployments marked to discard artifacts may be retired; their
 receipt, reservation and manifest remain. Retired or abandoned deployments
 cannot be resumed or locally diagnosed. [Output retention](../../Scripts/Reference.md#output-retention)
 owns the guarded retirement pass.
