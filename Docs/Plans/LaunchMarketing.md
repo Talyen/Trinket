@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-29
+updated: 2026-12-30
 expires: 2027-01-20
 ---
 
@@ -15,7 +15,7 @@ money, but only the most efficient ones keep running.
 
 ## Marketing handoff
 
-Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks.
+Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
 
 - Paid short video only. Rank ads by Apple first downloads per dollar, then use the
   [top-five review](../Platform/AdTesting.md#top-five-review) to compare openings.
@@ -57,23 +57,26 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   receive Apple's download reports. Keep both out of the live round.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- Live round. A Wizard, B Short, C Countess, F Dance of Blades, G Blackfletch,
-  H Twin Casting. D and E stay off. Approved Dec 29 as learning spend, all US iOS 18+
-  unless noted. Judge around Jan 5 with the [creative tests](#creative-tests) rules.
-  - TikTok T11: A, B, C, G and H, one campaign each, install goal, $20 lifetime,
-    Dec 30 to 31, 5:06 AM Pacific. US, 18+, TikTok only, no iOS version limit confirmed.
-    In review when checked. F waits for TikTok because it had the dearest T10 clicks.
-    Each has its own App Store page, listed under creative tests.
-  - Shorts G10: all six back on Dec 29 with the same $10 totals, so at most $41.93 more,
-    click goal, ends Dec 30. Google refused a later end date because the budget is too low.
-    Tags trinket-g10-a to -c and -f to -h.
-  - Meta M17 (A, B, C) and M16 (F, G, H): $10 each, install goal, Reels, ends Dec 31,
-    5:16 PM Pacific. All open the Gameplay page. M17 replaced M14 on Dec 29 inside the same
-    $30 approval, after M14 spent $0.03. IDs are in the private
-    2026-12-29/Round-01-IDs.csv.
-  - TikTok T10 stays paused after $18.85 of $120. Too little ran to rank its videos.
-- G11 has two $10 slots reserved inside the next Google round. Hold it until a Google
-  tag shows first downloads. See the private 2026-12-29/Targeting.md.
+- Last round, read back Dec 30. A Wizard, B Short, C Countess, F Dance of Blades,
+  G Blackfletch, H Twin Casting. The owner asked for the weak ads to be paused.
+  - Still on: TikTok T11 A, B and C, install goal, $20 lifetime each, ending Dec 31,
+    5:06 AM Pacific. They had spent about $13 together. Judge them around Jan 5.
+  - Paused Dec 30: T11 G ($3.48) and H ($5.69), all six Google G10 campaigns, and Meta
+    M16 and M17. Do not resume them. T10 stays paused after $18.85 of $120.
+  - Pause T11 by campaign. The switch on a single ad warns that its settings are lost.
+- Why they were weak: most viewers left within two seconds, and the name Trinket! first
+  appeared in the last few seconds. On Shorts about 17% still watched the Countess at two
+  seconds and about 9 to 10% the rest. F, G and H show an item and its rules text early.
+  TikTok install ads kept 2 to 4% at six seconds. Samples on TikTok and Meta are small.
+- Next round, waiting for owner approval of the videos and up to $60. Three 12-second
+  Countess videos share one fight, song and ending. Only the opening changes. The name,
+  icon and "iPhone game" are on screen from the first frame, with no rules text.
+  - J1 opens on her face. J2 opens on the fight with the same line. J3 is J2 with a baby
+    ice dragon line. So J1 against J2 tests the picture and J2 against J3 tests the line.
+  - TikTok only, install goal, $20 each for one day, identical ad text, a `Creative | US`
+    page each. Start Jan 5, so Jan 1 to 4 gives a clean look at downloads without ads.
+  - Files and `build.py` are in the private `social-launch/2027-01-05/`.
+- Keep Google and Meta off until a video wins on TikTok. G11 stays on hold with them.
 - T7 and T8 install groups paused Dec 28 with their $25 budgets
   nearly spent. Apple reported the Dec 28 downloads a day later.
   CTA enhancement alone was enabled and verified on T7 and T8 around
@@ -84,16 +87,16 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   unknown. Keep real-time partner callbacks off.
 - Keep original audio and real game footage. Compare a new cut with its
   parent under matched delivery before adopting it on another platform.
-- Store: 1.2.6 live. 1.2.7 (22) entered App Review Dec 29. It carries the US search text and a direct
-  AdAttributionKit signal, and releases automatically once Apple approves it. US rating 4.25 from 8.
+- Store: 1.2.7 (22) went live Dec 30, 6:21 AM Pacific, with the new US search text and a direct
+  AdAttributionKit signal. US rating 4.33 from 9. Search baseline for Dec 23 to 29 UTC: 3,332 US
+  impressions and 12 first downloads. Compare with Dec 31 to Jan 6.
   The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Owner applied for Apple’s
   Small Business Program. Keep existing rates until approval takes effect.
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
-- Next store changes: the card RPG subtitle ships with 1.2.7, then the captioned gallery
-  test starts. See [Store page](#store-page).
+- Next store change: the captioned gallery test, after the current test ends. See [Store page](#store-page).
 - Giveaways work since the Dec 27 fix. Apple shows 37 free unlocks on Dec 27 and 28.
   They are not sales. Check remaining stock before offering more.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
@@ -161,6 +164,8 @@ changed together, so these are working rules, not proof.
 - Single-boss clips lost most viewers within two seconds. Wizard and Short held about half
   at two seconds. Their goals and placements differed.
 - Too many tiny campaigns at once. Change one thing per round.
+- About $92 of early Google spend, on G2, G3, G6, V2 and V3, ran as image ads outside
+  Shorts. It says nothing about the videos.
 
 ### Platform automation
 
@@ -183,7 +188,6 @@ changed together, so these are working rules, not proof.
   Clear both, publish with the campaign off, read the settings back, then switch it on.
 - Meta holds 80 unpublished drafts, some switched on. Never use Review and publish.
 - TikTok T11 budgets, dates, country and goal match the plan. No iOS version limit.
-- Google G10 is live with the planned caps, clicks goal and dates.
 
 Skip paid creator placements, Google first-open setup, TikTok app
 verification and private measurement builds. Tenjin stays passive, for spend
@@ -222,9 +226,7 @@ downloads hold up without ads and whether to invest in more content.
   the live gallery on Dec 27, and the first iPhone caption no longer covers the
   battle toolbar. Check again if the live gallery changes. No app update is needed.
 - The new US subtitle, Offline Turn-Based Card RPG, and keywords with boss in place of
-  card ship with 1.2.7, along with the repository description. They no longer wait for the
-  screenshot test, because search matters more. Record the release date and
-  compare US search impressions, page views and first downloads over equal seven-day
+  card shipped with 1.2.7 on Dec 30, along with the repository description. Compare US search impressions, page views and first downloads over equal seven-day
   windows. Other languages keep their current text until the US result.
 - The queued S1, V1, C1 to C3 and header tests are dropped. Traffic is too
   low to separate them. Do not resubmit those pages.
