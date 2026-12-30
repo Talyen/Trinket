@@ -53,10 +53,8 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   M7 to M10 never ran. Avoid global publication of the 50 unrelated drafts.
   M13 added five Reels drafts. Meta blocked imported ads (#3738001).
   Use the regular editor and exclude Related media. No M13 spend.
-- Dec 28 Meta M12 campaign and M11 Treant off. Only M11 Wizard and Countess
-  enabled in the earlier separate test. Keep its results out of M14.
-  US iOS 18+, Reels and Stories, $25 lifetime shared, ends Jan 2.
-  Check Facebook and Instagram referrers. No per-ad Apple tag.
+- Meta M11 and M12 are off. M11 stopped Dec 29 after $10.78 of $25 because it could not
+  receive Apple's download reports. Keep both out of the live round.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
 - Live round. A Wizard, B Short, C Countess, F Dance of Blades, G Blackfletch,
@@ -69,9 +67,10 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   - Shorts G10: all six back on Dec 29 with the same $10 totals, so at most $41.93 more,
     click goal, ends Dec 30. Google refused a later end date because the budget is too low.
     Tags trinket-g10-a to -c and -f to -h.
-  - Meta M14 and M16: $10 each, install goal, Reels, Dec 29 to 31, 5:16 PM Pacific.
-    Both open the Gameplay page, M11 the Price page. Match private Round-01-IDs.csv to
-    TikTok/round-01.csv.
+  - Meta M17 (A, B, C) and M16 (F, G, H): $10 each, install goal, Reels, ends Dec 31,
+    5:16 PM Pacific. All open the Gameplay page. M17 replaced M14 on Dec 29 inside the same
+    $30 approval, after M14 spent $0.03. IDs are in the private
+    2026-12-29/Round-01-IDs.csv.
   - TikTok T10 stays paused after $18.85 of $120. Too little ran to rank its videos.
 - G11 has two $10 slots reserved inside the next Google round. Hold it until a Google
   tag shows first downloads. See the private 2026-12-29/Targeting.md.
@@ -176,11 +175,13 @@ changed together, so these are working rules, not proof.
 
 ### Setup check, Dec 29
 
-- Meta M14 A, B and C use Meta's own attribution at ad set level, M16 F, G and H use
-  SKAdNetwork. Do not rank the two groups against each other. M11 also lacks Apple
-  reporting. None of M14 or M16 had spent an hour after the start.
-- Ad text differs between the M14 and M16 videos. Use identical text next round.
-- Meta holds 76 unpublished drafts, some switched on. Never use Review and publish.
+- Fixed on Meta: M14 used Meta's own attribution, so M17 replaced it with SKAdNetwork, the
+  same as M16. All six videos now report the same way. M17 started about 90 minutes later.
+- M17 A, B, C and M16 G share one line of ad text. F and H still have their own short
+  lines, so treat a narrow gap there as a tie. Use identical text next round.
+- Copying a Meta campaign turns on carousel and can fill in a public advertiser name.
+  Clear both, publish with the campaign off, read the settings back, then switch it on.
+- Meta holds 80 unpublished drafts, some switched on. Never use Review and publish.
 - TikTok T11 budgets, dates, country and goal match the plan. No iOS version limit.
 - Google G10 is live with the planned caps, clicks goal and dates.
 
