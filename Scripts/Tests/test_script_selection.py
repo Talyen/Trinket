@@ -233,6 +233,7 @@ class ScriptSelectionTests(unittest.TestCase):
             self.assertTrue((root / "last-worker").exists(), "failure must not suppress other selected suites")
             self.assertIn("worker failure sentinel", result.stderr)
             self.assertIn("Script test logs retained:", result.stderr)
+            self.assertIn("shell failure sentinel", result.stderr, "one failure must not hide another")
             shell_logs = list((root / "logs").glob("*/test-peer.sh.log"))
             self.assertEqual(len(shell_logs), 1)
             self.assertIn("shell failure sentinel", shell_logs[0].read_text())

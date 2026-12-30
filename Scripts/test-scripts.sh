@@ -36,8 +36,8 @@ or .DerivedData/ScriptTestResults; terminal excerpts are bounded.
 regressions. Ordinary local handoff uses this mode and defers suites to CI.
 Python and shell suites share a parallel worker pool
 (up to two local workers; CI uses ncpu; TRINKET_SCRIPT_TEST_JOBS overrides)
-and report in selection order; every selected suite is attempted and the
-first failure exits. Python workers require at least one
+and report in selection order; every selected suite is attempted, every
+failure is reported, and the first one supplies the exit status. Python workers require at least one
 successful test or subtest; empty and entirely skipped modules fail.
 --paths selects registered leaf-script regression families. Shared/unknown script
 paths and unscoped invocations run all suites. Syntax is scoped to --paths;
@@ -100,11 +100,15 @@ finish_script_logs() {
 }
 trap finish_script_logs EXIT
 
-report_failure() {
+describe_failure() {
   local suite="$1" log="$2" status="$3"
   printf 'FAIL: %s (exit %s)\nFull log: %s\n' "$suite" "$status" "$log" >&2
   python3 Scripts/script_diagnostics.py "$log" || true
-  exit "$status"
+}
+
+report_failure() {
+  describe_failure "$@"
+  exit "$3"
 }
 
 run_logged() {
@@ -199,17 +203,21 @@ else
     printf "%s\n" "$status" >"$log.exit"
     printf "%s passed (%ds).\n" "${suite##*/}" "$((SECONDS - started))" >"$log.status"
   ' _ {} || true
-  # Keep diagnostics deterministic and attempt every suite before reporting
-  # the first failure, including a worker that died without recording its exit.
+  # Report every failed suite in selection order, including a worker that died
+  # without recording its exit. The first failure owns the exit status.
+  first_failure=0
   for suite in "${python_modules[@]+"${python_modules[@]}"}" "${shell_suites[@]+"${shell_suites[@]}"}"; do
     suite_log="$TEST_LOG_DIR/${suite##*/}.log"
     status=1
     if [[ -f "$suite_log.exit" ]]; then status="$(cat "$suite_log.exit")"; fi
     if [[ "$status" != 0 ]]; then
-      report_failure "Script regressions: $suite" "$suite_log" "$status"
+      describe_failure "Script regressions: $suite" "$suite_log" "$status"
+      (( first_failure != 0 )) || first_failure="$status"
+      continue
     fi
     cat "$suite_log.status"
   done
+  (( first_failure == 0 )) || exit "$first_failure"
   printf 'Script regressions passed (%ds).\n' "$((SECONDS - regressions_started))"
 fi
 

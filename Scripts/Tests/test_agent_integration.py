@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unittest
 from unittest import mock
 
 from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, write_executable

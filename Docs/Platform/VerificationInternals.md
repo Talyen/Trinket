@@ -112,7 +112,7 @@ gates and the machinery used by explicit diagnostic/release routes.
 | `ci-gate.sh --fast` | Only the ordered commands in [the cheap-slice registry](../../Scripts/config/cheap-slices.txt) |
 | `ci-assets-gate.sh` | Check committed prepared assets and manifest/resource integrity without source masters |
 | `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while TestFlight uses local checks and exact-commit CI. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |
-| Main CI | One Linux job on every main push checks localization, portable script regressions and the complete TrinketCore, TrinketContent and BattleEngine suites |
+| Main CI | Two parallel Linux jobs on every main push: localization plus the complete TrinketCore, TrinketContent and BattleEngine suites, and every Linux-capable script regression with syntax and docs checks |
 | Clean analysis | Explicit local `lint-analyze.sh [SwiftPath ...]` cleanup using a clean app build; unused imports fail the command; never part of CI or handoff |
 | Device Release compilation | Manual `scope=release` runs unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`. Push, weekly and standard manual runs skip it. Signing/export/upload remain TestFlight responsibilities. |
 | Exhaustive UI | Manually dispatched (`scope=exhaustive`) with all registered classes on one runner; advisory, never blocks `CI OK` |
@@ -188,7 +188,13 @@ Smoke and FullUI without moving the transferred products into a new build root.
 membership. The complete TrinketCore, TrinketContent and
 BattleEngine suites run on Linux. One Mac job runs Persistence, DesignSystem,
 FeatureSupport, BattleFeature and AppState. Both feed `CI OK`. The Linux half of the required gate checks
-localization and runs portable Python suites. Local gates still run both halves.
+localization and runs the `PORTABLE` script suites in
+[script_test_selection.py](../../Scripts/script_test_selection.py). The Mac build
+job runs the suites that need macOS. Local gates still run both halves.
+
+Pushes restore the portable Swift build from an earlier push with the same
+compiler. Changed sources recompile and every test still executes with fresh
+discovery proof. Weekly and manual runs always build these packages from scratch.
 
 When Xcode 27 capacity is unavailable, `gh workflow run intel-logic.yml --ref main`
 runs the three native suites on one standard Intel Mac. Add `-f package=BattleEngine`
