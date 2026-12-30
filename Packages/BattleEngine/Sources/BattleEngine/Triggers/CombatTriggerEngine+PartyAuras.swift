@@ -64,24 +64,22 @@ package extension CombatTriggerEngine {
     }
 
     static func partyAfflictedDamageMultiplier(
-        targetIsPoisoned: Bool,
-        targetIsBurning: Bool,
+        against status: DamageTargetStatus,
         in context: BattleState,
     ) -> Double {
         var excess = 0.0
-        forEachAfflictedAura(targetIsPoisoned: targetIsPoisoned, targetIsBurning: targetIsBurning, in: context) { multiplier, _, _ in
+        forEachAfflictedAura(against: status, in: context) { multiplier, _, _ in
             excess += multiplier - 1
         }
         return 1 + excess
     }
 
     static func partyAfflictedDamageNames(
-        targetIsPoisoned: Bool,
-        targetIsBurning: Bool,
+        against status: DamageTargetStatus,
         in context: BattleState,
     ) -> [String] {
         var names: [String] = []
-        forEachAfflictedAura(targetIsPoisoned: targetIsPoisoned, targetIsBurning: targetIsBurning, in: context) { _, key, profile in
+        forEachAfflictedAura(against: status, in: context) { _, key, profile in
             let name = profile.triggerAbilityName(key, fallback: "")
             if !name.isEmpty {
                 names.append(name)
@@ -91,17 +89,19 @@ package extension CombatTriggerEngine {
     }
 
     private static func forEachAfflictedAura(
-        targetIsPoisoned: Bool,
-        targetIsBurning: Bool,
+        against status: DamageTargetStatus,
         in context: BattleState,
         apply: (Double, CombatTriggerField, CombatModifierProfile) -> Void,
     ) {
         forEachLivingAllyModifier(in: context) { profile in
-            if targetIsPoisoned, profile.triggers.damageVsPoisonedMultiplier > 1 {
+            if status.isPoisoned, profile.triggers.damageVsPoisonedMultiplier > 1 {
                 apply(profile.triggers.damageVsPoisonedMultiplier, .damageVsPoisonedMultiplier, profile)
             }
-            if targetIsBurning, profile.triggers.damageVsBurningMultiplier > 1 {
+            if status.isBurning, profile.triggers.damageVsBurningMultiplier > 1 {
                 apply(profile.triggers.damageVsBurningMultiplier, .damageVsBurningMultiplier, profile)
+            }
+            if status.isFrozen, profile.triggers.damageVsFrozenMultiplier > 1 {
+                apply(profile.triggers.damageVsFrozenMultiplier, .damageVsFrozenMultiplier, profile)
             }
         }
     }

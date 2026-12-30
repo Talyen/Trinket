@@ -177,6 +177,21 @@ struct CombatTriggerTalentDamageTests {
         }
     }
 
+    @Test func `shatter frost raises partner damage to frozen enemies`() {
+        var battle = BattleStateTestFactory.makeBattle(
+            enemy: CombatantFixtures.passiveEnemy(maxHealth: 40),
+            activeEnemyEffects: [ActiveEffect(id: 1, effect: .controlMeter(.freeze, 40, 40), remainingTurns: 0)],
+            companionModifiers: .init(
+                triggers: CombatTraitTriggers { $0.damageVsFrozenMultiplier = 1.25 },
+                triggerAbilityNames: [.damageVsFrozenMultiplier: "Shatter Frost"],
+            ),
+            dealOpeningHand: false,
+        )
+        let hit = battle.recordTestDamage(20, options: .effect(scaling: .items, accuracy: .unavoidable))
+        #expect(hit.value.healthLost == 25)
+        #expect(hit.events.contains { $0.abilityName == "Shatter Frost" && $0.kind == .ability })
+    }
+
     @Test func `prey on the weak uses hero talent on companion hits`() {
         var battle = BattleStateTestFactory.makeBattle(
             hero: CombatantFixtures.passiveHero(maxHealth: 50),

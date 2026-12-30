@@ -261,11 +261,7 @@ package extension DamagePipeline {
     ) {
         guard let source = state.partySource(in: context) else { return }
         let target = state.combatant
-        let names = CombatTriggerEngine.partyAfflictedDamageNames(
-            targetIsPoisoned: state.targetStatus.isPoisoned,
-            targetIsBurning: state.targetStatus.isBurning,
-            in: context,
-        )
+        let names = CombatTriggerEngine.partyAfflictedDamageNames(against: state.targetStatus, in: context)
         for name in names {
             context.nextEvent(
                 kind: .ability,

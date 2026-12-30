@@ -151,11 +151,7 @@ package extension CombatTriggerEngine {
 
         var multiplier = 1.0
         if source.role != .enemy {
-            multiplier *= partyAfflictedDamageMultiplier(
-                targetIsPoisoned: status.isPoisoned,
-                targetIsBurning: status.isBurning,
-                in: context,
-            )
+            multiplier *= partyAfflictedDamageMultiplier(against: status, in: context)
         } else {
             if status.isPoisoned {
                 multiplier *= triggers.damageVsPoisonedMultiplier
@@ -163,12 +159,12 @@ package extension CombatTriggerEngine {
             if status.isBurning, state.options.isAttackHit {
                 multiplier *= triggers.damageVsBurningMultiplier
             }
+            if status.isFrozen {
+                multiplier *= triggers.damageVsFrozenMultiplier
+            }
         }
         if status.isBurning, source.id == context.roster.companion.id {
             multiplier *= triggers.companionDamageVsBurningMultiplier
-        }
-        if status.isFrozen {
-            multiplier *= triggers.damageVsFrozenMultiplier
         }
         if damageKeyword == .holy {
             if status.isStunned || status.isBurning {
