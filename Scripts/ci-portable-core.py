@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ('TrinketCore', 'TrinketContent', 'BattleEngine')
 
 
-def run_package(package: str, scratch_root: Path, proof) -> int:
+def run_package(package: str, scratch_root: Path, build_path: Path, proof) -> int:
     package_path = ROOT / 'Packages' / package
     events = scratch_root / f'{package}.events.jsonl'
     catalog = scratch_root / f'{package}.catalog'
@@ -23,7 +23,7 @@ def run_package(package: str, scratch_root: Path, proof) -> int:
         'swift', 'test',
         '--jobs', jobs,
         '--package-path', str(package_path),
-        '--scratch-path', str(scratch_root / 'build'),
+        '--scratch-path', str(build_path),
         '--filter', f'^{package}Tests[.]',
     ]
     subprocess.run(
@@ -49,8 +49,11 @@ def main() -> int:
     total = 0
     with tempfile.TemporaryDirectory(prefix='trinket-portable-swift-') as temporary:
         scratch_root = Path(temporary)
+        # CI caches this directory between pushes. Every run still compiles
+        # changed inputs and executes all tests with fresh event evidence.
+        build_path = Path(os.environ.get('TRINKET_PORTABLE_SWIFT_BUILD') or scratch_root / 'build').resolve()
         for package in selected:
-            total += run_package(package, scratch_root, proof)
+            total += run_package(package, scratch_root, build_path, proof)
     print(f'Verified {total} total portable Swift tests across {", ".join(selected)}.', flush=True)
     return 0
 

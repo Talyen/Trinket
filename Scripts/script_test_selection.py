@@ -106,8 +106,8 @@ def select_tests(paths: list[str], root: Path = ROOT) -> list[str]:
     return sorted(selected)
 
 
-# Pure Python suites run on the Linux half of the hosted gate. Newly added
-# suites stay on the Mac until their portability has been checked.
+# These suites run on Linux for every push. Newly added suites stay with the
+# weekly and manual Mac job until their portability has been checked.
 PORTABLE = frozenset(f'Scripts/Tests/test_{name}.py' for name in (
     'codegen_abilities', 'codegen_common', 'codegen_homestead', 'codegen_stages',
     'codegen_talents', 'codegen_triggers', 'localization', 'localization_content_inventory',
@@ -121,7 +121,19 @@ PORTABLE = frozenset(f'Scripts/Tests/test_{name}.py' for name in (
     'evidence_audit', 'profile_exports', 'profile_inventory', 'release_notes_user',
     'build_metadata', 'build_source_times', 'internal_cli', 'test_timing',
     'performance_scenarios', 'ui_registration', 'tooling_evidence',
-))
+    'agent_callers', 'agent_context', 'agent_integration', 'agent_read', 'agent_search',
+    'asset_library', 'audit_tooling_regressions', 'balance_report_retention',
+    'build_artifacts', 'build_process', 'ci_build_scripts', 'ci_gate_scripts',
+    'ci_handoff_routing', 'ci_improvements', 'ci_retry', 'ci_session_scripts',
+    'ci_simulator_services', 'content_codegen', 'content_inspect', 'deploy_verification',
+    'documentation', 'expiring_evidence', 'failure_diagnostics', 'git_safety', 'inspection',
+    'launch_trailer', 'media_asset_scripts', 'output_retention', 'player_coverage',
+    'policy_scripts', 'pre_push', 'press_kit', 'project_generation', 'release_retention',
+    'resource_lease', 'script_selection', 'simulator_idle_cleanup', 'swift_invariants',
+    'swift_style_policy', 'testflight', 'ui_policy', 'worktree_storage',
+)) | {'Scripts/Tests/test-lib-args.sh', 'Scripts/Tests/test-lib-tempdir.sh'}
+# Portable suites whose macOS-only cases skip on Linux also run on the Mac.
+APPLE_CASES = frozenset({'Scripts/Tests/test_agent_integration.py'})
 
 
 def partition(suites: list[str], platform: str) -> list[str]:
@@ -129,7 +141,9 @@ def partition(suites: list[str], platform: str) -> list[str]:
         return suites
     if missing := PORTABLE.difference(suites):
         raise ValueError(f'Missing portable suites: {sorted(missing)}')
-    return [path for path in suites if (path in PORTABLE) == (platform == 'linux')]
+    if platform == 'linux':
+        return [path for path in suites if path in PORTABLE]
+    return [path for path in suites if path not in PORTABLE or path in APPLE_CASES]
 
 
 def main() -> None:

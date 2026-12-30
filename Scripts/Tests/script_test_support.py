@@ -14,6 +14,7 @@ import unittest
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Scripts"))
@@ -84,6 +85,19 @@ def fake_toolchain(root):
                    'CI': '', 'GITHUB_ACTIONS': ''}
     environment.pop('DEVELOPER_DIR', None)
     return environment
+
+
+def provide_planning_xcodebuild(case: type[unittest.TestCase]) -> None:
+    """Let hosts without Xcode preview compilation plans; the stub can never build."""
+    if shutil.which('xcodebuild'):
+        return
+    directory = tempfile.TemporaryDirectory()
+    case.addClassCleanup(directory.cleanup)
+    write_executable(Path(directory.name) / 'xcodebuild',
+                     '#!/bin/sh\necho "xcodebuild planning stub cannot build" >&2\nexit 69\n')
+    path = patch.dict(os.environ, PATH=f'{os.environ["PATH"]}:{directory.name}')
+    path.start()
+    case.addClassCleanup(path.stop)
 
 
 class ScriptRegressionTestCase(unittest.TestCase):

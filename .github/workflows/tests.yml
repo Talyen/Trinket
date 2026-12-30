@@ -181,6 +181,11 @@ jobs:
           ./Scripts/generate.sh
           ./Scripts/assert-generated-output.sh
           ./Scripts/test.sh style
+      - name: Run script regressions that need macOS
+        env:
+          TRINKET_GATE_PLATFORM: macos
+          TRINKET_CLEANUP_TEST_ARTIFACTS: 0
+        run: python3 Scripts/ci-run-budget.py -- ./Scripts/test-scripts.sh --skip-docs
       - name: Read smoke test classes
         id: ui-matrices
         shell: bash

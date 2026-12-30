@@ -12,11 +12,16 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
-from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured
+from script_test_support import ROOT, ScriptRegressionTestCase, provide_planning_xcodebuild, load_script, run_captured
 
 BRIEF = load_script("agent_context_brief", "agent-brief.py")
 
 class AgentContextTests(ScriptRegressionTestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()
+        provide_planning_xcodebuild(cls)
+
     def test_task_base_scope_keeps_committed_and_dirty_rename_deletion_endpoints(self) -> None:
         from internal.change_routing import classify, collect_paths
         with tempfile.TemporaryDirectory() as directory:

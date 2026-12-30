@@ -594,6 +594,7 @@ sys.exit(bool(failures))
         self.assertIn('Unclassified ignored file retained', result.stdout + result.stderr)
         self.assertEqual((task / 'ignored').read_text(), 'unique unfinished work')
 
+    @unittest.skipUnless(sys.platform == 'darwin', 'Extended attributes and ACL listing use macOS tools')
     def test_automatic_cleanup_accepts_only_verified_tool_duplicates(self) -> None:
         module = load_script('agent_integrate_tool_guard_test', 'agent-integrate.py')
         task = self.create('tool-guard')

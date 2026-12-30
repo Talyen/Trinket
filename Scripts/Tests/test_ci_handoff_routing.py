@@ -11,13 +11,18 @@ import contextlib
 import io
 import json
 
-from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, write_executable, temporary_path
+from script_test_support import ROOT, ScriptRegressionTestCase, provide_planning_xcodebuild, run_captured, write_executable, temporary_path
 
 import os
 import tempfile
 from pathlib import Path
 
 class CIHandoffRoutingTests(ScriptRegressionTestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()
+        provide_planning_xcodebuild(cls)
+
     def test_local_slices_follow_inputs_and_hosted_or_unknown_scope_keeps_full_registry(self) -> None:
         from internal.change_routing import classify, verification_plan
         commands = lambda paths, hosted=False: [check.command.partition(' --paths ')[0] for check in verification_plan(

@@ -114,18 +114,71 @@ jobs:
             *.xcstrings
       - name: Check localization against committed sources
         run: python3 Scripts/internal/cheap_slices.py --platform linux
-      - name: Run portable script regressions
-        shell: bash
-        run: |
-          set -euo pipefail
-          suites="$(python3 Scripts/script_test_selection.py --platform linux)"
-          status=0
-          while IFS= read -r path; do
-            suite="${path##*/}"
-            echo "Running $suite"
-            python3 Scripts/script_test_execution.py "${suite%.py}" || status=1
-          done <<< "$suites"
-          exit "$status"
+      - name: Read portable Swift build identity
+        id: swift
+        if: ${{ inputs.portable-core && github.event_name == 'push' }}
+        run: echo "toolchain=$(swift --version 2>&1 | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      # Pushes reuse compiler state, never test results. Weekly and manual runs
+      # stay clean so an incremental-build fault cannot hide indefinitely.
+      - name: Restore portable Swift build
+        id: swift-cache
+        if: ${{ steps.swift.outcome == 'success' }}
+        uses: actions/cache/restore@3edfce9056124e459a23f683a21433670d47daca # v4
+        with:
+          path: |
+            .DerivedData/portable-swift
+            .DerivedData/build-source-times.json
+          key: portable-swift-v1-${{ steps.swift.outputs.toolchain }}-${{ hashFiles('Packages/TrinketCore/**', 'Packages/TrinketContent/**', 'Packages/BattleEngine/**') }}
+          restore-keys: portable-swift-v1-${{ steps.swift.outputs.toolchain }}-
+      - name: Preserve timestamps of byte-identical Swift inputs
+        if: ${{ steps.swift-cache.outcome == 'success' }}
+        run: python3 Scripts/build-source-times.py restore
       - name: Verify portable Swift packages (Core, Content, BattleEngine)
+        id: portable-swift
         if: ${{ !cancelled() && inputs.portable-core }}
+        env:
+          TRINKET_PORTABLE_SWIFT_BUILD: ${{ github.workspace }}/.DerivedData/portable-swift
         run: python3 Scripts/ci-portable-core.py
+      - name: Record Swift input timestamps
+        if: ${{ steps.portable-swift.outcome == 'success' && steps.swift-cache.outcome == 'success' && steps.swift-cache.outputs.cache-hit != 'true' }}
+        run: python3 Scripts/build-source-times.py record
+      - name: Save portable Swift build
+        if: ${{ steps.portable-swift.outcome == 'success' && steps.swift-cache.outcome == 'success' && steps.swift-cache.outputs.cache-hit != 'true' }}
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/cache/save@3edfce9056124e459a23f683a21433670d47daca # v4
+        with:
+          path: |
+            .DerivedData/portable-swift
+            .DerivedData/build-source-times.json
+          key: ${{ steps.swift-cache.outputs.cache-primary-key }}
+
+  scripts:
+    name: Script regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+          # Keep every authored input; omit bulky media the script fixtures never read.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/AssetSources/
+            !/Website/press/
+            !/Website/launch-media/
+            !/Packages/TrinketBattleFeature/Sources/TrinketBattleFeature/Resources/
+            !/Trinket/Assets.xcassets/
+            !/Trinket/Media/
+      - name: Cache pinned script tools
+        uses: actions/cache@3edfce9056124e459a23f683a21433670d47daca # v4
+        with:
+          path: .tools
+          key: tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Scripts/tool-versions.env') }}
+      - name: Install pinned script tools
+        run: ./Scripts/ensure-ci-tools.sh
+      - name: Run Linux script regressions
+        env:
+          TRINKET_GATE_PLATFORM: linux
+        run: ./Scripts/test-scripts.sh

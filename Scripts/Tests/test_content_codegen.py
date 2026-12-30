@@ -3,10 +3,15 @@ from __future__ import annotations
 import re
 import sys
 
-from script_test_support import ROOT, ScriptRegressionTestCase, run_captured, run_python
+from script_test_support import ROOT, ScriptRegressionTestCase, provide_planning_xcodebuild, run_captured, run_python
 
 
 class ContentCodegenTests(ScriptRegressionTestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()
+        provide_planning_xcodebuild(cls)
+
     def test_manifest_keyword_vocabulary_covers_core_keywords(self) -> None:
         sys.path.insert(0, str(ROOT / "Scripts"))
         from internal.content.content_codegen_modifiers import VALID_KEYWORDS
