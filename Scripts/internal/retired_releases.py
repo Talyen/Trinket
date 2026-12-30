@@ -17,11 +17,25 @@ def release_identity(receipt: dict) -> tuple[tuple[int, ...], int]:
     return parts + (0,) * (3 - len(parts)), int(receipt['build'])
 
 
-def superseded(receipt: dict, latest: dict) -> bool:
+UNFINISHED_STAGES = ('exported', 'uploading', 'uploaded')
+UNFINISHED_SECONDS = 3 * 86400
+
+
+def superseded(receipt: dict, latest: dict, receipt_path: Path) -> bool:
     abandonment = receipt.get('abandonment')
     if receipt.get('stage') == 'abandoned' and isinstance(abandonment, dict) and abandonment.get('discard_artifacts') is True:
         return True
-    return receipt.get('stage') == 'ready' and release_identity(receipt) < latest[receipt['bundle_id']]
+    if receipt.get('stage') == 'ready':
+        return release_identity(receipt) < latest[receipt['bundle_id']]
+    # A stalled attempt has no remaining use once a newer release is ready. The idle
+    # window protects a deployment that may still be resumed or reconciled.
+    if receipt.get('stage') not in UNFINISHED_STAGES or receipt.get('bundle_id') not in latest:
+        return False
+    try:
+        return (release_identity(receipt) < latest[receipt['bundle_id']]
+                and receipt_path.stat().st_mtime < time.time() - UNFINISHED_SECONDS)
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+        return False
 
 
 def inventory(root: Path) -> tuple[list[tuple[Path, dict]], dict[str, tuple[tuple[int, ...], int]]]:
@@ -51,6 +65,21 @@ def inventory(root: Path) -> tuple[list[tuple[Path, dict]], dict[str, tuple[tupl
     return records, latest
 
 
+def orphaned_backups(releases: Path, referenced: dict) -> list[tuple[Path, dict]]:
+    """Saved releases whose deployment run is gone; their mirrored receipt still identifies them."""
+    records = []
+    for path in sorted(releases.glob('*/receipt.json')):
+        if str(path.parent) in referenced or not output_retention.safe_path(path, releases):
+            continue
+        try:
+            value = json.loads(path.read_text())
+            if value['schema'] == 1 and value['symbol_artifacts']['path'] == str(path.parent):
+                records.append((path, value))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return records
+
+
 def candidates(root: Path, artifact_root: Path) -> list[tuple[Path, Path, dict, Path]]:
     records, latest = inventory(root)
     referenced = {}
@@ -60,8 +89,11 @@ def candidates(root: Path, artifact_root: Path) -> list[tuple[Path, Path, dict, 
             referenced.setdefault(backup['path'], []).append((receipt_path, receipt))
     result = []
     releases = artifact_root / 'releases'
+    for receipt_path, receipt in orphaned_backups(releases, referenced):
+        records.append((receipt_path, receipt))
+        referenced[str(receipt_path.parent)] = [(receipt_path, receipt)]
     for receipt_path, receipt in records:
-        if not superseded(receipt, latest):
+        if not superseded(receipt, latest, receipt_path):
             continue
         run = receipt_path.parent
         for field in ('archive', 'ipa'):
@@ -91,13 +123,13 @@ def candidates(root: Path, artifact_root: Path) -> list[tuple[Path, Path, dict, 
         if saved.parent != releases or not re.fullmatch(r'[0-9a-f]{64}', saved.name):
             continue
         # Shared artifacts remain protected if any reference is current or unfinished.
-        if any(not superseded(other, latest) for _, other in referenced[str(saved)]):
+        if any(not superseded(other, latest, source) for source, other in referenced[str(saved)]):
             continue
         for name in ('Trinket.xcarchive', 'Trinket.ipa'):
             result.append((saved / name, receipt_path, receipt, releases))
     unique = {}
     for path, source, receipt, boundary in result:
-        used_by_live = any(not superseded(other, latest) for _, other in records
+        used_by_live = any(not superseded(other, latest, other_path) for other_path, other in records
                            for field in ('archive', 'ipa') if isinstance(other.get(field), str)
                            and (Path(other[field]) == path or Path(other[field]).is_relative_to(path)))
         if not used_by_live:

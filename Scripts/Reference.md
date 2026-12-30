@@ -311,9 +311,10 @@ producing hosted workflows. Age alone never proves that an artifact is disposabl
 | Idle task compiler scratch under `.DerivedData/runs/` and legacy `Packages/*/.build/` | One day without writes (`TRINKET_RUN_MAX_AGE_DAYS`) | Cleanup checks ownership, leases, keeps and open files under the simulator allocation lock; preserves tenant products and evidence |
 | Compiler scratch and agent products retired at task creation | Same idle-cache window | Known agent app/package/host intermediates and product directories; preserves package checkouts, diagnostics and shared compilation caches; no-build requests reject missing products |
 | Shared primary/device compiler scratch and build products | Same idle-cache window | Managed producers register a lifecycle lease; cleanup also rejects open files and active or uninspectable Apple build/debug processes. Device products can be rebuilt and do not require a retained profile copy |
+| Local release-check compiler output under `.DerivedData/local-release/` | Three days without writes | Same guards as shared build products; results, logs, package checkouts and compilation caches stay. The next local release check rebuilds |
 | Successful IPA inspection / thinned-export scratch | Until inspection consumers finish | Scoped temporary cleanup retains compact validation/size proof; failed inspection output and explicit keeps remain available |
 | Ready or exported TestFlight duplicate working copies | 24 hours after verified preservation and last receipt write | Deployment-locked hash/UUID/receipt validation; exported runs remain resumable from the verified backup; unbacked, unknown, mismatched, active or kept copies remain protected |
-| Completed or explicitly abandoned release archive, IPA and symbols | Until superseded by a newer ready build for the same app, or explicitly abandoned with `discard_artifacts` | Retire under the deployment lock; preserve current and unfinished releases, receipts, manifests and reservation records |
+| Completed or explicitly abandoned release archive, IPA and symbols | Until superseded by a newer ready build for the same app, or explicitly abandoned with `discard_artifacts`; superseded exported or uploaded attempts also need a receipt idle for three days | Retire under the deployment lock; preserve current, newer and recently active releases, receipts, manifests and reservation records |
 | Task deliverables and preserved evidence snapshots | Recognized visual captures: 24 hours; routine static reports: seven days; sealed diagnostics: three days / 2 GiB | Preserve active branches, keep markers, source, unclassified and non-evidence deliverables; expiry is journaled where applicable |
 | Recognized profile traces, copied device binaries/symbols and XML | 24 hours after capture and last payload write | Retain result metadata, active or unknown leases and explicit keep markers; unclassified investigations remain caller-owned |
 | Hosted logs, bounded diagnostics, compact timing, size/cache reports and native qualification evidence | 14 days | Workflow expiry, subject to GitHub's repository retention cap |
@@ -348,7 +349,10 @@ perform the cleanup. Choose at most one of the following scopes.
 For a decision receipt, add `--receipt PATH` to single-checkout compiler cleanup
 or release-duplicate verification. For example, task creation runs compiler
 cleanup with `--primary --intermediates-only --products` and writes its receipt
-under `.DerivedData/Retention/`. It also attempts up to 64 evidence expirations
+under `.DerivedData/Retention/`. It first retries up to 20 seconds of removals for
+landed checkouts still recorded as `cleanup-pending`, then expires idle caches in
+registered task checkouts, including `.claude/worktrees`. Preview the retries with
+`python3 Scripts/agent-integrate.py --retry-pending-cleanup --dry-run`. It also attempts up to 64 evidence expirations
 within 20 seconds. Adjacent snapshot files share bounded open-file checks and
 one expiry journal flush. Worktree cache cleanup rechecks each registration
 before inspecting its caches. Retiring an eligible BalanceSweep SwiftPM cache

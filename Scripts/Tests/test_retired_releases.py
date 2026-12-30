@@ -1,5 +1,6 @@
 """Superseded releases expire without sacrificing current or unfinished runs."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -51,6 +52,34 @@ class RetiredReleaseTests(unittest.TestCase):
         self.assertTrue((old / 'receipt.json').exists())
         self.assertTrue((old / 'artifact-expiry.jsonl').exists())
         self.assertTrue(current.exists() and current_backup.exists() and pending.exists() and pending_backup.exists())
+
+    def test_stalled_attempts_expire_only_when_idle_and_superseded(self):
+        stalled = {stage: self.release(build, stage) for build, stage in
+                   ((1, 'exported'), (2, 'uploading'), (3, 'uploaded'))}
+        unknown = self.release(4, 'created')
+        newer = self.release(9, 'exported')
+        for run, _, _ in (*stalled.values(), unknown, newer):
+            os.utime(run / 'receipt.json', (0, 0))
+        recent = self.release(5, 'exported')
+        self.assertEqual(retire.cleanup(self.root, apply=True, artifact_root=self.artifacts)[0], 0)
+        self.release(8, 'ready')
+        self.assertEqual(retire.cleanup(self.root, apply=True, artifact_root=self.artifacts)[0], 6)
+        for run, archive, backup in stalled.values():
+            self.assertFalse(archive.exists() or (backup / 'Trinket.ipa').exists())
+            self.assertTrue((run / 'receipt.json').exists())
+        self.assertTrue(all(archive.exists() for _, archive, _ in (unknown, newer, recent)))
+
+    def test_saved_release_without_its_run_expires_from_its_mirrored_receipt(self):
+        def orphan(build):
+            run, _, backup = self.release(build, 'uploaded')
+            (run / 'receipt.json').rename(backup / 'receipt.json')
+            os.utime(backup / 'receipt.json', (0, 0))
+            return backup
+        old, newer = orphan(1), orphan(9)
+        self.release(8, 'ready')
+        self.assertEqual(retire.cleanup(self.root, apply=True, artifact_root=self.artifacts)[0], 1)
+        self.assertFalse((old / 'Trinket.ipa').exists())
+        self.assertTrue((old / 'receipt.json').exists() and (newer / 'Trinket.ipa').exists())
 
     def test_old_attempts_retire_but_unknown_content_stays(self):
         run, _, _ = self.release(1, 'ready')

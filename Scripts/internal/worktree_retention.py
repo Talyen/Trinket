@@ -9,8 +9,9 @@ from internal import output_retention as retention
 def task_worktrees(root: Path) -> list[Path]:
     result = subprocess.run(['git', '-C', str(root), 'worktree', 'list', '--porcelain', '-z'],
                             capture_output=True, text=True, timeout=10, check=True)
-    boundary = root / '.worktrees'
-    if boundary.is_symlink():
+    # Claude desktop sessions register their checkouts under .claude/worktrees.
+    boundaries = (root / '.worktrees', root / '.claude/worktrees')
+    if any(path.is_symlink() for path in (*boundaries, root / '.claude')):
         raise ValueError('Worktree directory is a symlink')
     paths = []
     for record in result.stdout.rstrip('\0').split('\0\0')[1:]:
@@ -19,7 +20,7 @@ def task_worktrees(root: Path) -> list[Path]:
         if not name or any(x.startswith(('locked', 'prunable')) for x in fields):
             continue
         path = Path(name)
-        if (path.parent != boundary or path.is_symlink() or not path.is_dir()
+        if (path.parent not in boundaries or path.is_symlink() or not path.is_dir()
                 or (path / '.git').is_symlink() or not (path / '.git').is_file()):
             continue
         paths.append(path)
@@ -35,7 +36,12 @@ def cleanup(root: Path, *, apply: bool, products: bool) -> tuple[int, int]:
             print(f'SKIP {path}: worktree registration changed')
             continue
         print(f'Worktree: {path}')
-        count, allocated = retention.cleanup(path, apply=apply, intermediates_only=True, products=products)
+        try:
+            count, allocated = retention.cleanup(path, apply=apply, intermediates_only=True, products=products)
+        except subprocess.TimeoutExpired as error:
+            # A stalled inspection preserves this checkout without blocking its peers.
+            print(f'SKIP {path}: inspection timed out after {error.timeout}s')
+            continue
         total += count
         size += allocated
     print(f'{"Removed" if apply else "Eligible"} worktree cache roots: {total}, {size} allocated bytes.')

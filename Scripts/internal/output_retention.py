@@ -19,6 +19,8 @@ from internal.cli import legacy_runtime_owner, primary_worktree_root, write_json
 
 OWNER = '.retention-owner.json'
 KEEP = '.retention-keep'
+LOCAL_RELEASE = '.DerivedData/local-release'
+LOCAL_RELEASE_SECONDS = 3 * 86400
 RESULT_NAMES = ('TestResults', 'PerformanceResults', 'Logs', 'HandoffResults',
                 'DocumentationResults', 'ScriptTestResults', 'TestResults-artifact', 'GateResults-artifact', 'AgentEvaluationResults')
 EXPERIMENTS = ('cpu-optimization-compile', 'BalanceSweepRefactor', 'LabyrinthFloorHostTests')
@@ -72,13 +74,15 @@ def run_cache_roots(root: Path, *, intermediates_only: bool = False, products: b
     if not intermediates_only and safe_path(packages, root) and packages.is_dir():
         paths.extend(p for p in packages.glob('*/.build')
                      if safe_path(p, root) and p.is_dir())
-    for relative in ('Build/Intermediates.noindex', 'Device/Build/Intermediates.noindex'):
-        path = root / '.DerivedData' / relative
+    # Unmanaged package checks keep one tenant per package beside the shared build.
+    tenants = [path for path in sorted((root / '.DerivedData/packages').glob('*')) if path.is_dir()]
+    for path in [root / '.DerivedData/Build/Intermediates.noindex', root / '.DerivedData/Device/Build/Intermediates.noindex',
+                 *(tenant / 'Build/Intermediates.noindex' for tenant in tenants)]:
         if safe_path(path, root) and path.is_dir():
             paths.append(path)
     if products:
-        for relative in ('Build/Products', 'Device/Build/Products', 'LocalizationCI'):
-            path = root / '.DerivedData' / relative
+        for path in [*(root / '.DerivedData' / name for name in ('Build/Products', 'Device/Build/Products', 'LocalizationCI')),
+                     *(tenant / 'Build/Products' for tenant in tenants)]:
             if safe_path(path, root) and path.is_dir():
                 paths.append(path)
         hosted = root / '.DerivedData/HostedProducts'
@@ -86,6 +90,24 @@ def run_cache_roots(root: Path, *, intermediates_only: bool = False, products: b
             paths.extend(path for path in sorted(hosted.iterdir())
                          if safe_path(path, root) and path.is_dir())
     return paths
+
+
+def local_release_cache_roots(root: Path) -> list[Path]:
+    """Compiler output of the local release checks; results, logs and package sources stay."""
+    base = root / LOCAL_RELEASE
+    tenants = [base, *sorted((base / 'packages').glob('*'))]
+    return [path for tenant in tenants for path in
+            (tenant / name for name in ('Build/Intermediates.noindex', 'Build/Products', 'ModuleCache.noindex',
+                                        'SDKExplicitPrecompiledModules'))
+            if safe_path(path, root) and path.is_dir()]
+
+
+def shared_build_path(path: Path, root: Path) -> bool:
+    """Paths an unmanaged Xcode or package build may use without a lease."""
+    derived = root / '.DerivedData'
+    return (path in {derived / name / leaf for name in ('Build', 'Device/Build')
+                     for leaf in ('Intermediates.noindex', 'Products')}
+            or path.is_relative_to(derived / 'packages') or path.is_relative_to(root / LOCAL_RELEASE))
 
 
 def run_cache_seconds() -> float:
@@ -116,7 +138,7 @@ def managed_path(path: Path, root: Path) -> bool:
     # retires its known compiler scratch, never the tenant itself.
     if path.parent == root / '.DerivedData/runs' and path.is_dir():
         return True
-    if any(path == base for base in run_cache_roots(root, products=True)):
+    if any(path == base for base in [*run_cache_roots(root, products=True), *local_release_cache_roots(root)]):
         return True
     release_log = path.suffix == '.log' and path.parent.parent == root / '.DerivedData/testflight'
     return release_log or any(path == base or path.is_relative_to(base) for base in output_roots(root))
@@ -326,7 +348,8 @@ def retired_product_paths(root: Path) -> list[Path]:
             if (record['schema'] == 1
                     and not original.is_absolute() and '..' not in original.parts
                     and original.parts[:1] == ('.DerivedData',)
-                    and original.name in ('Products', 'Intermediates.noindex')):
+                    and original.name in ('Products', 'Intermediates.noindex', 'ModuleCache.noindex',
+                                          'SDKExplicitPrecompiledModules')):
                 paths.append(path)
         except (OSError, ValueError, KeyError, TypeError):
             continue
@@ -472,11 +495,15 @@ def expire_run_caches(root: Path, *, apply: bool, now: float, processes: dict,
     paths = run_cache_roots(root, intermediates_only=intermediates_only, products=products)
     if products:
         paths.extend(retired_product_paths(root))
-    if not paths:
+    # Release checks resume across days, so their cache gets a longer idle window.
+    release = local_release_cache_roots(root) if products else []
+    if not paths and not release:
         return 0, 0
     def expire():
-        return expire_paths(paths, root, apply=apply, now=now, processes=processes,
-                            verbose=verbose, max_age=max_age, check_open=True, decisions=decisions, scoped=True)
+        totals = [expire_paths(group, root, apply=apply, now=now, processes=processes, verbose=verbose,
+                               max_age=age, check_open=True, decisions=decisions, scoped=True)
+                  for group, age in ((paths, max_age), (release, max(max_age, LOCAL_RELEASE_SECONDS)))]
+        return sum(count for count, _ in totals), sum(size for _, size in totals)
     with lifecycle_guard(root, apply=apply) as admitted:
         if admitted:
             return expire()
@@ -592,10 +619,7 @@ def expire_paths(paths: list[Path], boundary: Path, *, apply: bool, now: float |
             continue
         if path not in immediate and modified > now - max_age:
             continue
-        shared = path in (boundary / '.DerivedData/Build/Intermediates.noindex',
-                          boundary / '.DerivedData/Build/Products',
-                          boundary / '.DerivedData/Device/Build/Intermediates.noindex',
-                          boundary / '.DerivedData/Device/Build/Products')
+        shared = shared_build_path(path, boundary)
         if shared and unmanaged_build_active():
             emit(f'SKIP {path}: an unmanaged build or Xcode may be active')
             continue

@@ -74,11 +74,23 @@ try {
         if (fs.existsSync(destination)) throw new Error(`Worktree already exists: ${destination}. Reuse it for this task only.`);
         // Refuse existing branches rather than accidentally reusing another chat's work.
         git(["rev-parse", "--verify", `${options["--base"] ?? "main"}^{commit}`], primary);
+        const evidence = path.join(source, "Scripts/agent-integrate.py");
+        if (fs.existsSync(evidence)) {
+          // Bounded by its own start budget: a kill could interrupt a checkout removal.
+          const maintenance = spawnSync("python3", [evidence, "--retry-pending-cleanup"], { cwd: primary, encoding: "utf8" });
+          if (maintenance.status !== 0) console.log("Finished checkout cleanup deferred; remaining checkouts are preserved.");
+          if (maintenance.stdout?.trim()) console.log(maintenance.stdout.trim());
+        }
         const retention = path.join(source, "Scripts/cleanup-outputs.py");
         if (fs.existsSync(retention)) {
           const maintenance = spawnSync("python3", [retention, "--apply", "--primary", "--intermediates-only", "--products", "--receipt", path.join(primary, ".DerivedData/Retention/latest-intermediates.json")], { cwd: source, encoding: "utf8", timeout: 20_000 });
           if (maintenance.status !== 0) console.log("Idle compiler cleanup deferred; active or unavailable ownership is preserved.");
           else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim());
+        }
+        if (fs.existsSync(retention)) {
+          const maintenance = spawnSync("python3", [retention, "--apply", "--worktrees", "--intermediates-only", "--products"], { cwd: source, encoding: "utf8", timeout: 60_000 });
+          if (maintenance.status !== 0) console.log("Task checkout cache cleanup deferred; active or unprocessed caches remain.");
+          else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim().split("\n").at(-1));
         }
         if (fs.existsSync(retention)) {
           const maintenance = spawnSync("python3", [retention, "--apply", "--primary", "--expired-evidence-only", "--evidence-limit", "64"], { cwd: source, encoding: "utf8", timeout: 20_000 });
@@ -95,7 +107,6 @@ try {
           if (maintenance.status !== 0) console.log("Release duplicate cleanup deferred; active or unverified release copies remain.");
           else if (maintenance.stdout.trim()) console.log(maintenance.stdout.trim());
         }
-        const evidence = path.join(source, "Scripts/agent-integrate.py");
         if (fs.existsSync(evidence)) {
           const maintenance = spawnSync("python3", [evidence, "--expire-routine-evidence"], { cwd: source, encoding: "utf8", timeout: 20_000 });
           if (maintenance.status !== 0) console.log("Routine evidence expiry deferred; retained evidence is preserved.");
