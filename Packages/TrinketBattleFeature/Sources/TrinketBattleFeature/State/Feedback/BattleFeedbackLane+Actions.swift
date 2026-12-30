@@ -8,7 +8,6 @@ extension BattleFeedbackLane {
         preparedWindUpEndsAt: Date? = nil,
         at date: Date,
         cardPlayback: BattleCardPlaybackState,
-        handDeparture: (id: UUID, card: BattleCard)? = nil,
         immediateCardID: Int? = nil,
         present: @escaping ([ActionEvent], [BattleResolvedDamage], Date, Int, Bool) -> Void,
     ) {
@@ -21,8 +20,7 @@ extension BattleFeedbackLane {
             let action = group.action
             let automaticIndex = automaticCards.firstIndex { $0.id == action?.cardID }
             let card = automaticIndex.map { automaticCards.remove(at: $0) }
-            let departure = handDeparture.flatMap { action?.cardID == $0.card.id ? $0 : nil }
-            guard !group.events.isEmpty || card != nil || departure != nil else { continue }
+            guard !group.events.isEmpty || card != nil else { continue }
             let isPrepared = action?.cardID != nil && action?.cardID == preparedCardID
             let actorID = scheduleAttackActor(for: action, isPrepared: isPrepared, at: date)
             let previousImpact = actionQueue.latestPendingImpact
@@ -44,12 +42,10 @@ extension BattleFeedbackLane {
                 previousImpact?.addingTimeInterval(timing.swing) ?? date,
             )
             let revealedImpactAt = max(impactAt, revealAt.addingTimeInterval(BattleMotion.automaticCardRevealDuration))
-            let castCard = card ?? departure?.card
-            let castID = castCard.map {
+            let castID = card.map {
                 cardPlayback.append(
-                    $0, at: departure == nil ? revealAt : startAt,
+                    $0, at: revealAt,
                     activationAt: actorID == nil ? revealedImpactAt : swingAt,
-                    id: departure?.id ?? UUID(), isHandDeparture: departure != nil,
                 )
             }
             let chipsAtCommit = immediateCardID != nil && action?.cardID == immediateCardID

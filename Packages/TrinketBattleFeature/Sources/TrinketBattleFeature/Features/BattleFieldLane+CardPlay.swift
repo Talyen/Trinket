@@ -38,7 +38,7 @@ extension BattleFieldLane {
             }
         }
         guard outcome == .committed else { return false }
-        castPresentation.append(request, playback: presentation.cardPlayback)
+        castPresentation.append(request)
         return true
     }
 

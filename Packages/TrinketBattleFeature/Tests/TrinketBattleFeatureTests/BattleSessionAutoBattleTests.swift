@@ -146,7 +146,7 @@ extension BattleSessionAutoBattleTests {
             handFrame: BattleHandLayout.frame(in: CGSize(width: 375, height: 667)),
             startedAt: start,
         ))
-        var clock = start.addingTimeInterval(BattleMotion.autoBattleCardInterval - 0.01)
+        var clock = start.addingTimeInterval(BattleMotion.cardActivationDuration - 0.01)
         var gateChecked = false
         var didCommit = false
         session.isAutoBattleEnabled = true
@@ -169,7 +169,7 @@ extension BattleSessionAutoBattleTests {
         defer { driver.cancel() }
         try #require(try await BattleSessionTestSupport.waitUntil { gateChecked })
         #expect(!didCommit)
-        clock = start.addingTimeInterval(BattleMotion.autoBattleCardInterval + 0.01)
+        clock = start.addingTimeInterval(BattleMotion.cardActivationDuration + 0.01)
         try #require(try await BattleSessionTestSupport.waitUntil { didCommit })
         await driver.value
         #expect(casts.request != nil)
@@ -203,8 +203,8 @@ extension BattleSessionAutoBattleTests {
         casts.setSuspended(true, at: start.addingTimeInterval(0.4))
         #expect(casts.blocksAutoBattle(at: start.addingTimeInterval(10)))
         casts.setSuspended(false, at: start.addingTimeInterval(10))
-        #expect(casts.blocksAutoBattle(at: start.addingTimeInterval(10 + BattleMotion.autoBattleCardInterval - 0.41)))
-        #expect(!casts.blocksAutoBattle(at: start.addingTimeInterval(10 + BattleMotion.autoBattleCardInterval - 0.39)))
+        #expect(casts.blocksAutoBattle(at: start.addingTimeInterval(10 + BattleMotion.cardActivationDuration - 0.41)))
+        #expect(!casts.blocksAutoBattle(at: start.addingTimeInterval(10 + BattleMotion.cardActivationDuration - 0.39)))
         #expect(casts.request != nil)
     }
 }
@@ -436,7 +436,7 @@ struct BattleSessionAutoBattleTests {
         #expect(casts.request?.id == requestID)
         #expect(casts.request?.isVisible == false)
         #expect(casts.blocksAutoBattle(at: startedAt))
-        #expect(!casts.blocksAutoBattle(at: startedAt.addingTimeInterval(BattleMotion.autoBattleCardInterval)))
+        #expect(!casts.blocksAutoBattle(at: startedAt.addingTimeInterval(BattleMotion.cardActivationDuration)))
         casts.reset()
     }
 

@@ -113,8 +113,7 @@ struct BattleSessionCardCueTests {
         #expect(automatic.verticalTilt == expected.verticalTilt)
         #expect(automatic.scale == expected.scale)
         #expect(automatic.perspective == expected.perspective)
-        #expect(session.cardPlayback.handDeparture(id: automatic.id) == nil)
-        #expect(automatic.completionDate(scheduledCast: nil) == automatic.startedAt.addingTimeInterval(BattleMotion.cardActivationDuration))
+        #expect(automatic.completionDate == automatic.startedAt.addingTimeInterval(BattleMotion.cardActivationDuration))
 
         #expect(session.canInteractWithHand)
         session.beginCardCue(next, mode: .pressPreview)
@@ -124,7 +123,6 @@ struct BattleSessionCardCueTests {
         #expect(field.playCard(next, request: manual))
         #expect(session.hand.isEmpty)
         #expect(casts.requests.map(\.id) == [automatic.id, manual.id])
-        #expect(session.cardPlayback.handDeparture(id: manual.id) == nil)
         if let preceding {
             _ = try state.playCard(cardID: preceding.id)
         }
@@ -139,7 +137,7 @@ struct BattleSessionCardCueTests {
         casts.setSuspended(false, at: pause.addingTimeInterval(10))
         let resumed = try #require(casts.requests.first)
         #expect(resumed.startedAt == automatic.startedAt.addingTimeInterval(10))
-        #expect(resumed.completionDate(scheduledCast: nil) == automatic.completionDate(scheduledCast: nil).addingTimeInterval(10))
+        #expect(resumed.completionDate == automatic.completionDate.addingTimeInterval(10))
 
         session.isAutoBattleEnabled = false
         #expect(!field.playAutoBattleCard(card, handFrame: frame))
@@ -179,7 +177,7 @@ struct BattleSessionCardCueTests {
         #expect(auto.scale == manual.scale)
         #expect(auto.perspective == manual.perspective)
         #expect(auto.keywords == manual.keywords)
-        #expect(auto.completionDate(scheduledCast: nil) == manual.completionDate(scheduledCast: nil))
+        #expect(auto.completionDate == manual.completionDate)
     }
 
     @Test func `lifting a card cues without playing it`() throws {

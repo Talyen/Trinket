@@ -10,7 +10,6 @@ extension BattleSession {
         playedCardID: Int? = nil,
         preparedCardID: Int? = nil,
         preparedWindUpEndsAt: Date? = nil,
-        handDeparture: (id: UUID, card: BattleCard)? = nil,
         showCardResultsImmediately: Bool = false,
     ) {
         guard activeBattle?.id == playback.configurationID else { return }
@@ -37,7 +36,7 @@ extension BattleSession {
         feedback.scheduleActions(
             playback, preparedCardID: preparedCardID, preparedWindUpEndsAt: preparedWindUpEndsAt,
             at: date, cardPlayback: cardPlayback,
-            handDeparture: handDeparture, immediateCardID: showCardResultsImmediately ? playedCardID : nil,
+            immediateCardID: showCardResultsImmediately ? playedCardID : nil,
         ) { [weak self] events, damage, impactAt, groupID, showsChips in
             guard let self, activeBattle?.id == configurationID else { return }
             let enemyWasAlive = (presentation.enemy?.health ?? 0) > 0

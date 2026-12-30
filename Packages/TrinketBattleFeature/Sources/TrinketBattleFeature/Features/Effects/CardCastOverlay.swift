@@ -16,8 +16,7 @@ final class BattleCastPresentationState {
 
     func blocksAutoBattle(at date: Date) -> Bool {
         requests.contains { request in
-            let completion = request.completionDate(scheduledCast: playback?.handDeparture(id: request.id))
-            return (request.pausedAt ?? date) < completion
+            (request.pausedAt ?? date) < request.completionDate
         }
     }
 
@@ -26,13 +25,7 @@ final class BattleCastPresentationState {
     @ObservationIgnored
     private var pendingStuckResetTasks: [UUID: Task<Void, Never>] = [:]
 
-    @ObservationIgnored
-    private weak var playback: BattleCardPlaybackState?
-
-    func append(_ request: CardActivationRequest, playback: BattleCardPlaybackState? = nil) {
-        if let playback {
-            self.playback = playback
-        }
+    func append(_ request: CardActivationRequest) {
         while requests.count >= 6, let oldest = requests.first {
             withAnimation(.easeOut(duration: BattleMotion.feedbackHandoffDuration)) {
                 remove(id: oldest.id)
@@ -43,7 +36,6 @@ final class BattleCastPresentationState {
     }
 
     func remove(id: UUID) {
-        playback?.remove(id: id)
         requests.removeAll { $0.id == id }
         pendingStuckResetTasks.removeValue(forKey: id)?.cancel()
     }
@@ -55,9 +47,6 @@ final class BattleCastPresentationState {
     }
 
     func reset() {
-        for request in requests {
-            playback?.remove(id: request.id)
-        }
         requests.removeAll()
         for task in pendingStuckResetTasks.values {
             task.cancel()
@@ -80,9 +69,8 @@ final class BattleCastPresentationState {
 
     private func scheduleStuckReset(for request: CardActivationRequest) {
         pendingStuckResetTasks.removeValue(forKey: request.id)?.cancel()
-        let endAt = request.completionDate(scheduledCast: playback?.handDeparture(id: request.id))
         let delay = stuckResetDelayOverride
-            ?? max(0, endAt.timeIntervalSinceNow)
+            ?? max(0, request.completionDate.timeIntervalSinceNow)
             + BattleMotion.cardActivationStuckSlack
         pendingStuckResetTasks[request.id] = Task { @MainActor [weak self] in
             if delay > 0 {
@@ -118,12 +106,8 @@ struct CardActivationRequest: Equatable, Identifiable {
     let perspective: CGFloat
     let keywords: [Keyword]
 
-    func completionDate(scheduledCast: BattleRecordedCardCast?) -> Date {
-        guard let scheduledCast else {
-            return startedAt.addingTimeInterval(BattleMotion.cardActivationDuration / playbackRate)
-        }
-        // A shortened dissolve must not release autoplay's cadence early.
-        return max(scheduledCast.departureEndAt, startedAt.addingTimeInterval(BattleMotion.autoBattleCardInterval))
+    var completionDate: Date {
+        startedAt.addingTimeInterval(BattleMotion.cardActivationDuration / playbackRate)
     }
 
     init(
@@ -240,15 +224,12 @@ struct CardActivationRequest: Equatable, Identifiable {
 struct CardCastEffectsLayer: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let request: CardActivationRequest
-    let scheduledCast: BattleRecordedCardCast?
     let onFinished: (UUID) -> Void
 
     var body: some View {
         TimelineView(.animation(paused: request.pausedAt != nil)) { timeline in
             let date = request.pausedAt ?? timeline.date
-            let progress = scheduledCast?.departureProgress(at: date)
-                ?? request.progress(at: date)
-            cast(request, progress: progress)
+            cast(request, progress: request.progress(at: date))
                 .opacity(request.isVisible ? 1 : 0)
         }
         .task(id: completionDate) {
@@ -269,8 +250,7 @@ struct CardCastEffectsLayer: View {
     }
 
     private var completionDate: Date? {
-        guard request.pausedAt == nil, scheduledCast?.pausedAt == nil else { return nil }
-        return request.completionDate(scheduledCast: scheduledCast)
+        request.pausedAt == nil ? request.completionDate : nil
     }
 
     private func cast(_ request: CardActivationRequest, progress: CGFloat) -> some View {
@@ -309,7 +289,7 @@ struct CardCastPresentationLane: View {
     var body: some View {
         ZStack {
             ForEach(presentation.requests) { request in
-                CardCastEffectsLayer(request: request, scheduledCast: playback.handDeparture(id: request.id)) { requestID in
+                CardCastEffectsLayer(request: request) { requestID in
                     presentation.remove(id: requestID)
                 }
                 .transition(.opacity)

@@ -14,7 +14,6 @@ extension BattleSession {
         at date: Date = .now,
         requiresLift: Bool = false,
         isAutomatic: Bool = false,
-        departureID: UUID? = nil,
         onResolved: ([ActionEvent]) -> Void = { _ in },
     ) -> BattleCardPlayResolution {
         if commandState.phase == .outcome {
@@ -31,12 +30,6 @@ extension BattleSession {
         }
 
         do {
-            let handDeparture: (id: UUID, card: BattleCard)? = if isAutomatic, let departureID,
-                                                                  let card = engineState?.hand.card(id: cardID) {
-                (departureID, card)
-            } else {
-                nil
-            }
             if cardCues.current?.cardID == cardID, let card = engineState?.hand.card(id: cardID) {
                 if let assessment = engineState?.assessCard(card), assessment.denial == nil {
                     cardCues.begin(cardID: cardID, assessment: assessment)
@@ -61,7 +54,7 @@ extension BattleSession {
             presentCompletedCommand(
                 resolution.playback, at: date, playedCardID: cardID, preparedCardID: preparedCue?.cardID,
                 preparedWindUpEndsAt: preparedCue?.windUpEndsAt(releasedAt: date),
-                handDeparture: handDeparture, showCardResultsImmediately: !isAutomatic,
+                showCardResultsImmediately: !isAutomatic,
             )
             onResolved(resolution.events)
             return .committed
