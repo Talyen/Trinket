@@ -6,35 +6,18 @@ when changing or diagnosing the verification machinery.
 
 ## Native pure-logic qualification
 
-Standard manual CI runs portable `BattleEngine`, `TrinketCore`
-and `TrinketContent` tests natively. Known compiler entries may retain a smaller
-native set; newly installed compilers use the portable default. Persistence and
-State verify saves and AppState on available iOS simulators, and Smoke exercises
-the app. Native execution must complete every discovered function and parameterized
-case without skips or issues. DesignSystem color and contrast checks stay on iOS.
-
-Weekly CI and the explicit `qualification` diagnostic compare iOS and native execution.
-Native comparators run in separate 25-minute hosted jobs,
-with three minutes reserved for diagnostics. The iOS lane transfers compact
-successful execution proof bound to repository, commit, run, attempt, package and
-selected Xcode identity; missing, incomplete or mismatched proof fails comparison.
-When an unpinned job selects a different Xcode during a runner image rollout,
-the native job verifies the producer's scope and reruns that package on iOS
-with its own Xcode before comparing. Both proofs remain available for diagnosis.
-Retain a complete comparator proof even if another package in its shard fails.
-Unrelated unit failures do not skip requested parity; those unit failures still fail
-`CI OK` independently.
-Partial reruns must include the producing iOS lanes as well as native comparators;
-an earlier attempt's proof cannot qualify a new attempt.
-Requested parity remains part of `CI OK`. Standard checks reused by an ordinary
-manual follow-up do not request a new comparator; `qualification` runs bypass that reuse. The manual
-`qualification` scope runs only those three native/iOS comparator lanes; it does not
-establish app, UI, Release, or other-package proof. Qualification mismatches fail
-the run. Structured proof uses the versioned
-[Swift Testing event stream](https://github.com/swiftlang/swift-testing/blob/main/Documentation/ABI/JSON.md),
+Hosted CI runs the complete `TrinketCore`, `TrinketContent` and `BattleEngine` test
+targets on Linux through [Portable Core](../../Scripts/ci-portable-core.py).
+Persistence, DesignSystem, FeatureSupport, BattleFeature and AppState run on an iOS
+simulator, and Smoke exercises the app. Native execution must complete every
+discovered function and parameterized case without skips or issues. Structured
+proof uses the versioned [Swift Testing event stream](https://github.com/swiftlang/swift-testing/blob/main/Documentation/ABI/JSON.md),
 not console glyphs or an incidental terminal-summary format. Cancellations,
 unregistered test cases, and missing or repeated non-parameterized cases cannot
 establish completed native execution.
+
+Hosted CI has no native/iOS comparator jobs. Use
+`./Scripts/test-package-host.sh --compare-ios <Package...>` for an explicit local comparison.
 
 ## Execution deadlines
 
@@ -68,8 +51,7 @@ lifetime instead of shared-Mac process inventory, orphan cleanup, preview cleanu
 and output-age housekeeping. They skip the detached local simulator watcher.
 Hosted package jobs compile one generic simulator package at a time with two
 build workers before boot. They run the stamped products without rebuilding,
-disable parallel simulator destinations and retain separate purchase and
-remaining State test invocations. The disposable runner shortcut
+disable parallel simulator destinations. The disposable runner shortcut
 requires both the hosted-runner identity and workload opt-in. Local and
 self-hosted ownership checks remain active. A proven pre-test process-inventory timeout in
 other environments stops the affected scope with a capability gap.
@@ -87,9 +69,8 @@ Routine XCTest teardown releases its app proxy; the next `launch()` replaces the
 existing app; managed host cleanup still owns remaining XCTest guests. Explicit lifecycle
 termination tests retain their shutdown actions. Functional runtime downloads are capped at ten minutes;
 selected-runtime dyld cache preparation has a separate five-minute limit.
-Content allows 40 minutes for its shared suites. State and Persistence allow 35 minutes.
-The Battle shard and exact-build UI diagnostics allow 30 minutes, and other
-package shards allow 25. Each keeps the three-minute diagnostic reserve.
+The iOS package job allows 45 minutes and exact-build UI diagnostics allow 30.
+Each keeps the three-minute diagnostic reserve.
 
 CI Smoke, FullUI and explicitly selected qualified release journeys enable XCTest's
 five-minute per-method execution limit. Standalone hosted reward-return checks use
@@ -116,6 +97,8 @@ CI OK. The watch command attempts one such recovery, not a blanket test retry.
 Before any automatic rerun or dispatch, it verifies that the remote branch still
 points at the watched commit. An advanced or unreadable ref stops that mutation;
 an obsolete push rerun must not cancel newer verification through concurrency.
+[Recover unassigned CI jobs](../../.github/workflows/retry-unassigned.yml) separately
+reruns a weekly or manual main run once when a Mac was never assigned.
 
 ## Gate composition
 
@@ -129,10 +112,10 @@ gates and the machinery used by explicit diagnostic/release routes.
 | `ci-gate.sh --fast` | Only the ordered commands in [the cheap-slice registry](../../Scripts/config/cheap-slices.txt) |
 | `ci-assets-gate.sh` | Check committed prepared assets and manifest/resource integrity without source masters |
 | `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while TestFlight uses local checks and exact-commit CI. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |
-| Main CI | One Linux job on every main push checks localization, portable script regressions and selected Core Swift tests |
+| Main CI | One Linux job on every main push checks localization, portable script regressions and the complete TrinketCore, TrinketContent and BattleEngine suites |
 | Clean analysis | Explicit local `lint-analyze.sh [SwiftPath ...]` cleanup using a clean app build; unused imports fail the command; never part of CI or handoff |
-| Device Release compilation | Weekly and standard manual CI run unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`, ordinary pushes skip it. Signing/export/upload remain TestFlight responsibilities. |
-| Weekly exhaustive | Scheduled or manually dispatched exhaustive UI with all registered classes on one runner; advisory, never blocks `CI OK` |
+| Device Release compilation | Manual `scope=release` runs unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`. Push, weekly and standard manual runs skip it. Signing/export/upload remain TestFlight responsibilities. |
+| Exhaustive UI | Manually dispatched (`scope=exhaustive`) with all registered classes on one runner; advisory, never blocks `CI OK` |
 | Performance diagnostics | Manual `performance.yml` dispatch with a validated group/repetition selection; never part of routine local or push verification |
 
 Weekly scheduled runs validate the newest installed Xcode even when the commit is unchanged:
@@ -151,14 +134,14 @@ entirely skipped filter fails.
 
 ### Generation and package selection
 
-Generation in full gates is intentionally uncached: CI and hosted handoff
-invoke `generate.sh` directly, including repeated generation for
-idempotence. Lightweight local handoff and pre-push do not regenerate. Only the
+Generation in full gates is intentionally uncached: CI invokes
+`generate.sh` directly and checks committed output once; `ci-gate.sh` also repeats
+generation for idempotence. Lightweight local handoff and pre-push do not regenerate. Only the
 `prepare_generated_inputs` freshness path inside build/test wrappers skips
 generation, and only when content, project, and asset inputs are all unchanged.
 
 The build job compiles app test products once, runs smoke on that runner, and
-publishes products for exhaustive UI. Exhaustive UI runs every registered FullUI
+publishes products only for exhaustive or release runs. Exhaustive UI runs every registered FullUI
 class on one runner with one product transfer and bounded localization sampling.
 It validates the retained build artifact and may rebuild missing or incompatible
 products from the current checkout. Incremental build caches are separate from product transfers.
@@ -170,16 +153,14 @@ blobs. A stalled HTTPS fetch returns control to checkout's retry logic.
 Product archives use fast gzip compression; the test transfer retains its existing
 product and build-stamp validation before reuse.
 Pushes use the same Linux checks as `gh workflow run ci.yml -f scope=portable`.
-[Portable Core](../../Scripts/ci-portable-core.py) checks selected value, effect
-and talent tests against Swift Testing discovery. Push success establishes no
-iOS compilation, simulator behavior, asset integrity or full package coverage.
+[Portable Core](../../Scripts/ci-portable-core.py) runs the complete TrinketCore,
+TrinketContent and BattleEngine suites against Swift Testing discovery. Push success
+establishes no iOS compilation, simulator behavior, asset integrity or iOS-only package coverage.
 Use standard manual CI for those checks before a release when needed.
 Standard manual and scheduled runs retain full package coverage; partial push
 verification does not substitute for it. Native qualification follows the
-[executed-scope contract](#native-pure-logic-qualification). Dispatch
-`scope=qualification` for the focused same-revision comparators, or
-`scope=exhaustive-pilot` to bypass standard reuse and exercise the complete
-portfolio plus independent exhaustive UI. Normal exhaustive dispatches retain standard reuse.
+[executed-scope contract](#native-pure-logic-qualification). Use
+`scope=release` to bypass standard reuse. Exhaustive dispatches retain it.
 
 Functional UI, packages and release journeys select installed compatible iOS 26+
 runtimes through `ci-ui-profile.py`. Selection prefers booted devices, the requested
@@ -204,11 +185,9 @@ Smoke and FullUI without moving the transferred products into a new build root.
 ### Runner admission and package isolation
 
 [Hosted workflows](../../.github/workflows/tests.yml) own admission limits and job
-membership. Ordinary verification shares one Mac for the selected Engine and
-Core suites, with separate results. Content, DesignSystem and FeatureSupport
-share one job. The simulator matrix admits three jobs at a
-time independently of the Logic job. Both feed `CI OK`. Explicit qualification
-retains separate iOS comparators. The Linux half of the required gate checks
+membership. The complete TrinketCore, TrinketContent and
+BattleEngine suites run on Linux. One Mac job runs Persistence, DesignSystem,
+FeatureSupport, BattleFeature and AppState. Both feed `CI OK`. The Linux half of the required gate checks
 localization and runs portable Python suites. Local gates still run both halves.
 
 When Xcode 27 capacity is unavailable, `gh workflow run intel-logic.yml --ref main`
@@ -221,19 +200,18 @@ a full build or test action marker starts the shorter idle cutoff. Suite summari
 and test observer messages can precede result export by minutes. Package tests
 disable unused code coverage instrumentation and retain test results and timings.
 
-Package jobs compile/test in separate cache tenants. Persistence, AppState,
-the combined Content group and BattleFeature retain independent retry boundaries;
-packages do not download app products. AppState separates purchase contracts from
-MainActor-heavy save/career work so that work cannot consume the purchase suite's
-one-minute deadline. Filtered invocations require complete result-bundle evidence;
+Package jobs compile/test in separate cache tenants and do not download app
+products. The five iOS packages share one job, so rerunning it repeats all of them. Filtered invocations require complete result-bundle evidence;
 ignored filters, skipped purchase methods, or missing cases fail.
-Native compiler state stays separate from iOS comparator state. Disposable runners
+Disposable runners
 skip local age-pruning scans while retaining explicit pruning, result retention,
 and simulator/guest ownership safeguards.
 
 ### Hosted proof reuse
 
-Manual and weekly verification share a queue independent of pushes. They reuse successful standard checks only for the exact commit and branch,
+Manual and weekly verification share a queue independent of pushes. Manual
+verified-toolchain runs other than `scope=release` reuse successful standard checks
+only for the exact commit and branch,
 with actual successful build/smoke, gate, and all unit jobs proving the full package
 portfolio in their successful test steps, plus one available product artifact from
 the same commit and attempt as its successful producing build step. A partial rerun
@@ -241,7 +219,7 @@ may reuse an earlier attempt's artifact when its original producer is unambiguou
 Skipped jobs,
 ambiguous or expired products, and unreadable evidence fall back to ordinary
 verification. Asset verification is reused only with its own successful job evidence;
-standard manual device Release compilation still runs. New pushes supersede only older pushes.
+New pushes supersede only older pushes.
 See [ci-reuse.py](../../Scripts/ci-reuse.py) for the proof contract. A completed
 verified exact-commit run with a green standard gate may reuse its independently
 proven standard jobs and build product when the only failures are explicitly
@@ -300,7 +278,7 @@ CI package caches restore/save only each shard's declared tenants under
 input timestamps; dependencies build inside that owner. Native-only lanes omit
 simulator products. The `package-v2`/`package-native-v2` namespaces exclude older
 broad archives, while retaining toolchain/platform identities and prefix reuse.
-Package selection namespaces keys so qualification subsets cannot replace a full
+Package selection namespaces keys so a package subset cannot replace a full
 shard's immutable cache. Only manually dispatched workflows scan cache tenants and
 upload their optional restored/final footprint reports. These reports follow
 [output retention](../../Scripts/Reference.md#output-retention). Allocated bytes do
@@ -392,7 +370,7 @@ for the smaller set of packages required on the signing Mac.
 
 Routine beta verification uses green exact-commit CI, actual Smoke, and qualified
 high-risk journeys selected against the last available beta. FullUI remains
-weekly/on-demand; `testflight.sh --full-ui` and `release.sh` retain the complete
+on-demand; `testflight.sh --full-ui` and `release.sh` retain the complete
 portfolio. Use `--mode smoke` for the optional local canary. Beta selectors batch
 by Smoke/FullUI plan with StoreKit configuration and exact-method execution proof;
 `testflight.sh --full-ui` requires the latest executed exact-commit verified

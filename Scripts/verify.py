@@ -43,7 +43,7 @@ def save_report(root: Path, route: str, paths: list[str], checks, outcomes: dict
         'checks': [{'id': check.id, 'command': check.command, 'argv': list(check.argv),
                     'outcome': outcomes.get(check.id, 'deferred to CI' if check.deferred else 'not run')}
                    for check in checks],
-        'visual_review': 'optional; handoff does not certify rendered appearance',
+        'visual_review': 'required for visible changes; handoff does not certify rendered appearance',
     })
     print(f'Verification report (preserved during integration): {report}')
     return report

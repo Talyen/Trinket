@@ -1,16 +1,8 @@
----
-type: execution-plan
-status: active
-created: 2026-11-17
-updated: 2026-12-22
-expires: 2026-12-28
----
-
-# Trinket boss lyric trailers
+# Trailer capture and exports
 
 Make one portrait trailer per boss. Open in the fight just before that boss’s first lyric. Keep the original theme and the word-by-word lyric display in sync through a complete opening passage. Native Auto Battle keeps the cards moving while the lyrics develop.
 
-The [launch tracker](LaunchMarketing.md) owns distribution and approvals. The earlier combined combat showcase remains with the November 17 release evidence.
+The [marketing plan](../../Docs/Plans/LaunchMarketing.md) owns distribution and approvals, and the owner-approved short-form template it names governs new social videos. This guide covers recapturing or recutting the boss lyric trailers and the gameplay feature reel.
 
 ## Matchups
 
@@ -52,14 +44,12 @@ python3 "${CODEX_HEAVY_LANE_HELPER:-$HOME/Developer/.coordination/heavy_lane.py}
 
 Keep the original, `handles.json`, and the route log. The November 17 capture shows the live lyrics and its audio track is silent. Match the first visible words and later reveals to the song’s timed lyrics. Use that alignment as `--music-offset` and pass the matching master as `--soundtrack` to `Scripts/edit-launch-trailer.py`. Use one interval per export, the fixed iPhone viewport and `--videotoolbox`. Review the first displayed words against the export clock and check the last frame for live battle.
 
-## Review and release
+## Review and recut
 
-- [x] Verify seven independently playable 60 fps clips against their corresponding songs.
-- [x] Review the lyric lead-in and final phrase in each clip.
-- [ ] Review the clips and promotional music rights before publication.
+Verify promotional music rights before publishing a cut. The Countess soundtrack is cleared for press use.
 
 To review or recut the seven iPhone 14 Pro exports, restore the November 17
-source folder using the [press materials instructions](LaunchMarketing.md#press-materials).
+source folder using the [press materials instructions](../../Docs/Plans/LaunchMarketing.md#press-materials).
 Open `boss-lyric-trailers/` inside the restored folder.
 Each runs 14–17 seconds in a single shot. The vocals start about 0.65 seconds
 in, with a 0.19-second lead on The Blight Treant. The retained take, edit cue
@@ -102,9 +92,7 @@ At 57.8s the Wizard and Frost Whelp meet the Blood Countess. Enter just before t
 
 **Recording.** Use `Scripts/capture-launch-trailer.py --device <paired-iPhone-UDID> --press-pickups <route> --output-dir <new-directory>` under the physical-device lane. The `countess` route holds the Pocketwatch still, opens the three farming buildings, visits Sanguine Court, then records the boss with the original party. The `roster` route recruits Bear, inspects a Voyage, then opens the Bear and Knight ability details. Match Voyage copy to the destination actually recorded. For Contracts, the original motion take contains one uninterrupted scroll from Goblin’s bonus Hide to Mud Elemental’s amulet.
 
-The prelaunch press reel uses the same musical ending and centers “Coming to iOS” above “December 21, 2026”, followed by the free start and one-purchase copy. The branded master is `Trinket-Ambush-Launch/Trailers/Trinket-Press-Feature-Reel.mp4` in Release deliverables. The [Pages workflow](../../.github/workflows/pages.yml) switches the website and press kit to the captioned 60 fps download-badge cut once the U.S. listing is live.
-
-The press kit’s 952 × 1920 feature reel runs at 60 fps. Its 17 gameplay shots come from the original variable-rate iPhone recordings. The edit list uses 30 fps frame numbers for timing. The press exporter converts those numbers to timestamps and copies the approved narration, music and subtitle streams from the reviewed master. The feature export sets a continuous AAC packet clock. The November 21 audit removed timestamp gaps at 0:55 and 1:30 in both feature cuts and at 0:11.9 in the short press reel. The corrected clips retain the original encoded picture, audio frames and captions. Review evidence is in `Feature-Reel-Audio-Nov21/`.
+The press kit’s 952 × 1920 feature reel runs at 60 fps. Its 17 gameplay shots come from the original variable-rate iPhone recordings. The edit list uses 30 fps frame numbers for timing. The press exporter converts those numbers to timestamps and copies the approved narration, music and subtitle streams from the reviewed master. The feature export sets a continuous AAC packet clock.
 
 **Branded exports.** Run `python3 Scripts/PressKit/brand.py <LaunchMarketing-Nov17> <new-output-directory>` to render both 60 fps web feature reels, their end cards, and all seven boss social cuts. The App Store preview ends on gameplay. To record the real loading screen, use `Scripts/capture-launch-trailer.py --loading-screen --device <iPhone-UDID> --output-dir <fresh-take>` over Wi-Fi.
 
@@ -113,6 +101,6 @@ The press kit’s 952 × 1920 feature reel runs at 60 fps. Its 17 gameplay shots
 **Review files.** Use the staged 60 fps launch cut for the website. Open `Trinket-Ambush-Launch/Trinket-iPhone-14-Pro-Launch.mp4` in Release deliverables for the Wi-Fi iPhone recording. The November 17 evidence folder retains the original layout, picture windows and English SRT in `channel-edits/countess-launch-card/`. The November 19 extended iPhone take, music alignment and narration are in `channel-edits/countess-ending/`. George retains the 1.25× delivery. On the contract board, end on the Mud Elemental’s amulet reward before the native Back transition begins.
 
 Use the released end card for new posts. Verify the intended storefront and
-check the [native publishing schedule](LaunchMarketing.md#organic-video) before reusing a clip.
-Follow the [press distribution checklist](LaunchMarketing.md#press-materials)
+check the [native publishing schedule](../../Docs/Plans/LaunchMarketing.md#organic-video) before reusing a clip.
+Follow the [press distribution checklist](../../Docs/Plans/LaunchMarketing.md#press-materials)
 for the press page and both ZIPs. [Apple preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications) · [Apple badge guidelines](https://developer.apple.com/app-store/marketing/guidelines/)

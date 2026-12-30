@@ -18,7 +18,7 @@ money, but only the most efficient ones keep running.
 Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks.
 
 - Paid short video only. Rank ads by Apple first downloads per dollar, then use the
-  [top-five review](../../Scripts/README.md#top-five-review) to compare openings.
+  [top-five review](../Platform/AdTesting.md#top-five-review) to compare openings.
   Older Wizard and Frost Whelp, T6 reframes and other losing edits stay retired.
 - Baseline, Dec 21 to 28 UTC excluding preorders. 282 first downloads, 26 paid
   unlocks, $92.35 proceeds and about $831 ad spend. About 34 of the downloads came
@@ -108,7 +108,7 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
 
 ## Ad rules
 
-Use the [top-five review](../../Scripts/README.md#top-five-review) after
+Use the [top-five review](../Platform/AdTesting.md#top-five-review) after
 every round. Rank up to five distinct videos across networks. Pause the
 rest, fund winners at the minimum and test one change per challenger.
 Judge a round in this order: Apple first downloads per dollar, then store page
@@ -235,7 +235,7 @@ downloads hold up without ads and whether to invest in more content.
 ## Press materials
 
 Check the [website](https://trinketrpg.com/), [press kit](https://trinketrpg.com/press/),
-captioned [trailer](LaunchTrailer.md#gameplay-feature-reel),
+captioned [trailer](../../Scripts/LaunchTrailer/README.md#gameplay-feature-reel),
 `Trinket-Press-Kit.zip` and `Trinket-images.zip` after changes. The
 [Pages workflow](../../.github/workflows/pages.yml) manages the website and
 press switch together. Check deployed status before any manual action.
@@ -289,6 +289,6 @@ Earlier plans with every campaign, setting and result are in
 `~/.local/share/trinket/launch-reporting/history/`. Search them with
 `python3 Scripts/marketing.py R4`. Keep exports, campaign IDs, contacts,
 codes and account details out of Git. [Outreach](LaunchOutreach.md) and
-[trailer production](LaunchTrailer.md) own their own steps. Follow the
+[trailer production](../../Scripts/LaunchTrailer/README.md) own their own steps. Follow the
 [workspace workflow](../../AGENTS.md#workspace-and-workflow) and
 [verification policy](../Platform/Verification.md).

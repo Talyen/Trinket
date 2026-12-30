@@ -18,15 +18,16 @@ preparations, its action. Replacement and strongest-value merges refresh that pr
 together; callers keep eligibility checks and the intentionally inherited-provenance cases.
 Callers own keyword and operation eligibility. Block bonuses
 clear only after a positive base gain. Keep an amount and its expiry/source
-together. The owning card retains its empowerment receipt through the Spell Echo checkpoint;
+together. The owning card retains its empowerment receipt through the `empoweredSkillEchoes` checkpoint;
 prepared card repeats inherit their parent action's empowerment without another payment.
-Next-turn Dodge boosts from Pack Coordination and Smoke Screen live in turn
-state so a longer Cleanse bonus cannot extend them.
+Until-next-turn Dodge boosts, such as Sleight of Coin, live in turn state so a
+longer Cleanse bonus cannot extend them. Pack Coordination and Smoke Screen are
+passive party bonuses evaluated on each Dodge check.
 
 ## Card preparations
 
-Playful Energy counts both partners' cards and heals once when the party reaches
-its threshold. Shared next-card Dodge bonuses refresh rather than stack; card preparation
+The `cardsPlayedHealPartyThreshold` trigger counts both partners' cards and heals once
+when the party reaches its threshold; no current talent grants it. Shared next-card Dodge bonuses refresh rather than stack; card preparation
 reserves it, and only that card's first damaging hit can spend it. A support card
 uses the preparation without carrying it forward to another card.
 [Dodge-triggered preparations](battle-talents.md#reaction-attack-preparations)

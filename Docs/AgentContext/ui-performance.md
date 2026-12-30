@@ -149,9 +149,10 @@ Collection, Homestead, and Options prewarm surface acknowledge nonzero layout
 under the launch cover after resource preparation. Mount hidden roots successively
 across render opportunities so their cold native navigation/layout work does not
 join the selected root in one update. This scheduling delay is not readiness;
-all three hidden roots still report actual layout before the gate opens.
+all three hidden roots still report actual layout before the gate opens, except
+that a five-second failsafe logs an error and releases the gate if one never lays out.
 New players acknowledge the
-starter selection root instead. Task yields and elapsed time are not layout
+starter selection root instead. Otherwise, task yields and elapsed time are not layout
 acknowledgements. When exactly one run is prepared,
 Play first-layouts a paused `BattleView` in the overlay at opacity 0. Keep
 `TabView` mounted during battle and hide the tab bar; tearing it down

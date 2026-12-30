@@ -170,7 +170,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
             value = json.loads(report.read_text())
             self.assertEqual(value['exit_status'], 1)
             self.assertEqual([item['outcome'] for item in value['checks']], ['failed', 'deferred to CI', 'not run'])
-            self.assertIn('optional', value['visual_review'])
+            self.assertIn('required for visible changes', value['visual_review'])
             self.assertIsNone(value['commit'])
             self.assertTrue(value['inputs']['README.md'])
             report.unlink()

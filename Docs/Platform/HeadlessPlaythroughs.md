@@ -6,7 +6,7 @@ inside an owned iOS Simulator test process without constructing a SwiftUI view
 tree. The runtime still uses Apple frameworks and its normal presentation models;
 this is not a macOS/Linux port or UI verification.
 
-For ad hoc careers, use the linked commands below. Weekly/manual
+For ad hoc careers, use the linked commands below. Manually dispatched
 [player coverage](PlayerCoverage.md#ci-and-profiles) also runs a fixed career
 portfolio and process-interruption recovery checks. Functional invariants determine
 acceptance; balance investigations remain manual.
@@ -176,7 +176,7 @@ The Wilson interval for careers reaching a victory is conditional on completed
 careers, whose denominator is explicit; incomplete careers remain visible
 separately. A single career supplies no estimated standard error for an economy
 difference. Thresholds are advisory; confirm anomalies with more seeds and another
-policy before making a balance claim. The scheduled functional portfolio does not
+policy before making a balance claim. The functional portfolio does not
 establish balance, and there is no balance CI gate.
 
 ## Coverage and execution budget

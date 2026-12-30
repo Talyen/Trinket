@@ -7,7 +7,8 @@ Application composition and player-flow orchestration. Launch/DTO contract:
 ## Ownership
 
 `App/` owns app composition, shell state, and options; `Play/` owns battle and
-encounter orchestration plus `Modes/`; `Purchases/` owns StoreKit access;
+encounter orchestration plus `Modes/`; `Purchases/` owns StoreKit access
+and AdAttributionKit conversion values;
 `Audio/` owns music and sound playback. These folders share one target.
 
 - `AppState`: dependency wiring and shell state

@@ -15,13 +15,13 @@ Apple-service readiness.
 | Voyage, Spires, Labyrinth inspector | `PlayModeNavigationUITests` | Manual FullUI |
 | Homestead durability; Reset cancellation and confirmed erasure | `PlayerHomesteadStoreTests`, `TrinketAppStateTests` | Package checks |
 | Pending approvals active/terminated, decline, populated purchase recovery, revocation | `FullGamePurchaseUITests`; cancellation in `FullGameStoreTests` | Manual FullUI plus package checks; ordinary purchase smoke remains required |
-| Reward claim, Campaign return, and next stage | `RewardReturnUITests` on compact iOS 26 and iPadOS 27 | Independent nightly/manual Player coverage jobs |
-| Critical controls and reward claim → return → next stage under native text sizes and Reduce Motion | `CriticalAccessibilityUITests` in Profiles on iOS and iPadOS 26 and 27 | Nightly/manual Player coverage workflow |
-| Real audio backend routing through battle, foreground and relaunch | `AudioLifecycleUITests`; existing audio backend tests | Weekly/manual FullUI |
-| Repeated UI ownership and progress | `RepeatedPlayUITests` in Soak | Weekly/manual Player coverage workflow |
+| Reward claim, Campaign return, and next stage | `RewardReturnUITests` on compact iOS 26 and iPadOS 27 | Independent manual Player coverage jobs |
+| Critical controls and reward claim → return → next stage under native text sizes and Reduce Motion | `CriticalAccessibilityUITests` in Profiles on iOS and iPadOS 26 and 27 | Manual Player coverage workflow |
+| Real audio backend routing through battle, foreground and relaunch | `AudioLifecycleUITests`; existing audio backend tests | Manual FullUI |
+| Repeated UI ownership and progress | `RepeatedPlayUITests` in Soak | Manual Player coverage workflow |
 | Populated schema-two migration, equipped gear, talents, maps, pinned offers and frozen cloud requests | `CloudSaveOutboxTests` | Persistence package checks |
 | Account change during fetch and offline/retry behavior | `CloudSaveSyncTests`, isolated transport | Persistence package checks |
-| Process exit before/after settlement and after remote commit before acknowledgement | `PlaythroughSweepTests`, `CloudProcessRecovery`, playthrough runner | Weekly/manual crash proof |
+| Process exit before/after settlement and after remote commit before acknowledgement | `PlaythroughSweepTests`, `CloudProcessRecovery`, playthrough runner | Manual crash proof |
 
 Functional Smoke and FullUI use compatible installed iOS 26+ environments,
 with exact source identities and actual runtime/toolchain receipts. Missing runner
@@ -38,21 +38,20 @@ No per-mechanic UI matrix duplicates those owners.
 
 ## CI and profiles
 
-[Player coverage workflow](../../.github/workflows/player-coverage.yml) uses the
-verified toolchain by default. Hosted simulator coverage starts at iOS and iPadOS 26. The
+[Player coverage workflow](../../.github/workflows/player-coverage.yml) runs only by
+manual dispatch and uses the newest installed Xcode by default. Hosted simulator coverage starts at iOS and iPadOS 26. The
 [App Store compatibility floor](ApplePlatformReference.md#platform-support) remains
-18.0. Critical settings profiles run nightly. Sunday's nightly run retains the
-complete native audit matrix, and the separate weekly run owns soak/recovery.
+18.0. The default `scope=profiles` runs compact iPhone native settings; `scope=all`
+adds iPad settings, reward-return on both devices, and soak/recovery.
 Manual dispatch selects profiles, reward-return only, native-settings only, soak,
 all, or the single Duo rotation journey.
-Use `scope=reward-return` to verify a reward regression on iPhone and iPad without
-repeating native-settings and soak work.
+Use `scope=reward-return` to verify a reward regression on the compact iPhone
+without repeating native-settings and soak work; `scope=all` also covers iPad.
 Use `scope=native-settings` to refresh just the iPhone and iPad settings assessments.
 When native controls are unavailable, the fallback runs battle, navigation and
 merchant Smoke checks. StoreKit purchase automation stays in standard Smoke and
 release verification; its omission from this fallback is an explicit coverage gap.
-The optional latest toolchain selects a diagnostic candidate without qualifying
-it for ordinary CI or release. A requested job must either execute successfully or report an explicit capability
+The default latest toolchain does not qualify that Xcode for ordinary CI or release. A requested job must either execute successfully or report an explicit capability
 gap; real assertions and unknown failures still fail its aggregate. CI OK remains independent of the player coverage
 and FullUI aggregates.
 
@@ -71,7 +70,7 @@ following commands select hosted portfolios:
 ./Scripts/player-coverage.sh soak
 ```
 
-The default portfolio prefers a compact iPhone on iOS 26 and an iPad on iPadOS 27,
+The `scope=all` portfolio prefers a compact iPhone on iOS 26 and an iPad on iPadOS 27,
 with independent reward-return and native-settings journeys. It can substitute a
 compatible installed model or OS at version 26 or later. No runtime download is
 required. Receipts identify substitutions and missing requested coverage. Booted
@@ -97,12 +96,10 @@ default or largest text. A setting failure after a transition begins remains a
 failure, and baseline assertions still fail the job. Local explicit diagnostics
 retain strict prerequisite checks.
 
-On six nightly runs per week, all interactions and actual native-environment checks
-remain on every settings profile, while all seven native audit types run on each
-device's largest-text profile without Reduce Motion. This runs one third of the
-full audit matrix before retries. Sunday's nightly run, manual dispatch and direct
-scripts retain the full native audit matrix. Only sampled CI runs explicitly request
-`TRINKET_COVERAGE_AUDIT_POLICY=representative`; the script default is `all`.
+Workflow runs request `TRINKET_COVERAGE_AUDIT_POLICY=representative`: all interactions
+and actual native-environment checks remain on every settings profile, while all seven
+native audit types run only on each device's largest-text profile without Reduce Motion.
+Direct script runs default to `all`, the full audit matrix.
 Each profile receipt records whether native audits were requested. Product violations
 still fail without blanket suppression.
 
@@ -122,7 +119,7 @@ Physical-device artwork, icon, frame, memory and thermal review remain separate
 release checks. [Profile execution](VerificationInternals.md#player-profile-execution)
 owns runtime preparation, product reuse, native-settings mechanics and diagnostics.
 
-Weekly UI soak uses one audio-enabled store for twenty Contracts, visiting
+UI soak uses one audio-enabled store for twenty Contracts, visiting
 Collection/Homestead and backgrounding every fifth cycle. Headless careers cover
 Campaign, Contracts, Labyrinth and Spires at seeds 101–105 with ten attempts;
 odd seeds use setup-aware policy and even seeds random policy. Ordinary careers run

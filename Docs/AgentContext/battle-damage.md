@@ -50,7 +50,7 @@ DoT amplification multiplies every matching stack, retaining each stack's source
 and duration; its feedback reports the combined amplified potency only when at
 least one stack grows. Fully capped pools emit no amplification feedback. Legacy
 `multiplyDoT` respects negative-status protection on the existing debuff; growth
-does not consume Fae Ward's interception of a new debuff.
+does not consume the `blockFirstDebuffPerTurn` interception of a new debuff.
 
 ## Enemy identity traits
 
@@ -161,7 +161,8 @@ and Armor Shred apply to the other
 Bloodember keyword. Block absorption and attack-only eligibility remain unchanged. Thermal
 Shock and Cold Flame apply once per new hit.
 Searing Body attaches Burn after attack Health damage, never after periodic or
-reaction damage. Unquenchable Flame bypasses talent damage reduction as well as
+reaction damage. The `burnIgnoresBlockAndMitigation` trigger
+bypasses talent damage reduction as well as
 flat mitigation, typed resistance and Block; unapplied prepared protection remains ready.
 
 ## Repeats, retaliation and living-owner rewards

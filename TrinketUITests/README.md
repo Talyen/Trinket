@@ -11,10 +11,10 @@ for coverage and retirement decisions.
 | Area | Path | When |
 |------|------|------|
 | Smoke | `Smoke/` sources; `Smoke.xctestplan` at repo root | CI `test.sh smoke` (registry-defined classes); runs on the build runner without a product transfer |
-| Exhaustive | `Play/`, `Collection/`, `Battle/` | Advisory nightly/dispatch CI, runs all registered classes on one runner; includes StoreKit recovery; deliberate local diagnostics follow [Verification.md](../Docs/Platform/Verification.md#local-simulator-budget) |
+| Exhaustive | `Play/`, `Collection/`, `Battle/` | Advisory dispatch-only CI, runs all registered classes on one runner; includes StoreKit recovery; deliberate local diagnostics follow [Verification.md](../Docs/Platform/Verification.md#local-simulator-budget) |
 | Performance | `Performance/`, `BattlePerformance.xctestplan` (repo root) | Manual CI `performance.yml` / `performance.sh` investigations; outside routine smoke |
-| Profiles | `Profiles/`; generated `Profiles.xctestplan` | Nightly/manual native settings on compact iOS 26, iPadOS 26 and 27, and iOS 27.1+ Duo. Independent reward-return jobs on 26 and 27 and a separate Duo rotation job. |
-| Soak | `Soak/`; generated `Soak.xctestplan` | Weekly/manual audio-enabled twenty-Contract career; outside routine FullUI |
+| Profiles | `Profiles/`; generated `Profiles.xctestplan` | Manual native settings on compact iOS 26, iPadOS 26 and 27, and iOS 27.1+ Duo. Independent reward-return jobs on 26 and 27 and a separate Duo rotation job. |
+| Soak | `Soak/`; generated `Soak.xctestplan` | Manual audio-enabled twenty-Contract career; outside routine FullUI |
 | Support | `Support/` | Shared launch and StoreKit fixtures; shared journeys (`PlayScreen`, `BattleScreen`, `TabBar`, …) |
 
 ### Updating UI test membership
@@ -119,7 +119,7 @@ Assert a journey’s return destination before using helpers that navigate elsew
   retain a screenshot and bounded accessibility context through `record(_:)`, avoiding
   another full-tree snapshot when an existence assertion fails. Profile evidence remains explicit.
   Profile setup verifies native settings reached SwiftUI before gameplay assertions;
-  audit sampling and full-matrix cadence follow [Player coverage](../Docs/Platform/PlayerCoverage.md#ci-and-profiles).
+  audit sampling follows [Player coverage](../Docs/Platform/PlayerCoverage.md#ci-and-profiles).
   Native Settings navigation scrolls the iPad detail pane
   independently of its sidebar, and unavailable prerequisites fail the requested
   cases without attempting dependent interactions. Original settings are restored.
@@ -127,7 +127,7 @@ Assert a journey’s return destination before using helpers that navigate elsew
   and infrastructure retry only while bundle identity matches. Missing, damaged,
   or replaced evidence requires a fresh bounded export.
 - UI runs remain serial on managed simulators. Specialized Performance, Profiles,
-  and Soak source-only changes retain their manual/nightly/weekly cadence; shared
+  and Soak source-only changes retain their manual cadence; shared
   support and unknown UI paths still trigger smoke. Local diagnostics follow
   [Verification](../Docs/Platform/Verification.md#local-simulator-budget).
   Inspect recorded hotspots with `python3 ./Scripts/test-timing.py report --top 30`.

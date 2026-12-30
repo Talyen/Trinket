@@ -32,7 +32,7 @@ public support contact and published support/privacy pages. For iCloud progress 
 use the [CloudKit release checks](CloudKitPreShipChecklist.md). The commands below
 produce verified release artifacts; they do not provision these external services.
 
-### Prepare while the beta is running
+### Keep the store listing current
 
 Use the existing App Store Connect record for TestFlight (provisioning:
 [CloudKit setup baseline](CloudKitPreShipChecklist.md#setup-baseline)).
@@ -43,7 +43,7 @@ do not create another app or change the bundle ID to match the display name.
    subtitle, Games category/subcategories, content rights, and age-rating answers
    based on actual game content. Use Apple's
    [age-rating questionnaire](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/).
-2. Prepare the first iOS version's description, keywords, copyright, support URL,
+2. Prepare the version's description, keywords, copyright, support URL,
    review contact, and review notes. Capture representative portrait gameplay
    screenshots from the intended release build using Apple's current
    [screenshot requirements](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
@@ -71,6 +71,15 @@ do not create another app or change the bundle ID to match the display name.
 Use the last verified result for each player action. Compare changes since that result, including relevant App Store Connect configuration. A loading-art change calls for inspecting the loading screen when requested. A change to entitlement handling can justify testing restore. A reported purchase failure can justify a focused reproduction even when the source is unchanged.
 
 Before triggering an Apple prompt or asking the owner to sign in, identify which prior result no longer answers the question and what the device can establish beyond automated checks. Keep the device session and What to Test notes focused on that question. Carry known coverage gaps forward with their original scope. Hosted candidate checks still follow the [TestFlight deployment workflow](#local-testflight-deployment).
+
+Gaps carried from the 1.0 and 1.2 launch candidates. Remove an entry once a recorded
+result covers it:
+
+- No signed-device evidence for frame timing, memory or thermal behavior.
+- No live transaction evidence for Family Sharing, pending approval and denial,
+  refunds or revocation, or ownership across a progress reset.
+- No recorded check of a fresh App Store install, a live Full Game purchase and
+  restore, and the support link together on a public build.
 
 ### Triage a player report
 
@@ -138,8 +147,7 @@ This compile check does not validate signing or App Store distribution. Use
 A pushed `v*` tag triggers the GitHub release workflow. It confirms that the
 tagged commit is on `main` with green push CI for that exact commit, then creates
 a GitHub Release whose body is `ReleaseNotes/en-US.txt` plus a pointer to
-`CHANGELOG.md` and uploads that file as an artifact. It does
-not repeat the full suite already run by the release command and main CI.
+`CHANGELOG.md` and uploads that file as an artifact. It does not repeat the suite already run by the release command.
 
 Apple's What's New field is required for updates after the first version, is
 plain text and localizable, and permits up to 4,000 characters. See
@@ -183,7 +191,8 @@ artifacts while awaiting CI. Signing credentials remain on the Mac.
 [Verification internals](VerificationInternals.md#testflight-evidence-and-reuse)
 owns proof identity, selector checkpoints and cache mechanics.
 
-FullUI runs weekly and on demand as advisory coverage. App Store candidates use
+FullUI runs only on demand (`gh workflow run ci.yml -f scope=exhaustive`) as
+advisory coverage. App Store candidates use
 the same exact-source critical-journey assessment and green standard CI as internal
 betas. A separately assessed screenshot-only failure does not delay submission;
 other failures still need investigation. Use `--full-ui` when a specific candidate

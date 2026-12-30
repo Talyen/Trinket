@@ -82,10 +82,10 @@ retains unfinished work. Integration supplies that final static gate.
 | `./Scripts/test-package.sh <Package...>` | iOS package tests; help covers suite filters, destinations and bounded repetition |
 | `./Scripts/test-package-host.sh --compare-ios <Package...>` | Native executed-scope proof and iOS comparison under [qualification](../Docs/Platform/VerificationInternals.md#native-pure-logic-qualification) |
 | `./Scripts/test-ci-packages.sh <Package...>` | Hosted dispatcher for qualified native or iOS package scopes |
-| `gh workflow run diagnostic-ui.yml -f source-run=RUN_ID -f tests='Class/testMethod'` | Exact-build diagnosis; `mode=smoke`, `ui`, or `soak`. Missing/incompatible proven products fail without rebuilding |
+| `gh workflow run diagnostic-ui.yml -f source-run=RUN_ID -f tests='Class/testMethod'` | Exact-build diagnosis; `mode=smoke`, `ui`, or `soak`. The source run must use `scope=exhaustive` or `scope=release`, whose products expire after one day. Missing/incompatible proven products fail without rebuilding |
 | `./Scripts/test.sh style` | Format, lint, UI style, API bans, exclusivity, invariants and accessibility IDs |
 | `./Scripts/test.sh unit` / `smoke` / `ui <Target>` / `performance` | Low-level test routes; full UI needs its separate opt-in and execution scope |
-| `./Scripts/ci-gate.sh` | Full hosted gate; `--fast` selects only [cheap slices](config/cheap-slices.txt) |
+| `./Scripts/ci-gate.sh` | Full local gate; hosted CI runs its Linux half and checks generated output in the build job. `--fast` selects only [cheap slices](config/cheap-slices.txt) |
 | `./Scripts/test-scripts.sh --paths <files...>` | Scoped script syntax/regressions; docs run unless already checked by the caller |
 | `python3 Scripts/check-docs.py` | Full links/structure gate; `--paths` scopes edited/inbound documents, `--final` checks plan closure. `check-plans.py` retains global metadata validation |
 | `./Scripts/check-api-bans.sh` | Legacy API and XCTest-outside-UITests policy |
@@ -107,7 +107,7 @@ TRINKET_ALLOW_HEAVY_LOCAL=1 ./Scripts/playthrough-sweep.sh --crash-proof
 Help lists mode, party, policy, access, scenario, baseline and worker options.
 `--output` requires a new directory. Read `report-agent.md` first, then complete
 analysis in `report-agent.json`; `report.html` is for human review and `report.json`
-plus worker evidence for targeted diagnostics. Weekly/manual careers follow
+plus worker evidence for targeted diagnostics. Manual coverage careers follow
 [Player coverage](../Docs/Platform/PlayerCoverage.md#ci-and-profiles).
 
 ### Assets
@@ -226,8 +226,9 @@ the explicit diagnostic selector never substitutes another build.
 Leave the field blank for normal newest-installed validation.
 
 Admit or prefer a newer build in `ci-xcode.json` only after exact-candidate `toolchain=latest` CI proves
-that exact build's Metal readiness, app/smoke, package tests and device Release
-compilation. Commit the qualified list and verify its push; a marketing version alone cannot
+that exact build's Metal readiness, app/smoke and package tests, and a local
+`./Scripts/build.sh --release-device` with that Xcode proves device Release
+compilation, which those runs do not cover. Commit the qualified list and verify its push; a marketing version alone cannot
 distinguish two betas. Confirm that every relevant job reports the same product
 build; mixed-build results cannot qualify a candidate. Ordinary CI may
 use different installed builds across runners during a rollout; caches and product

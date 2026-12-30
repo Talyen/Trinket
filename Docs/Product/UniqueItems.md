@@ -116,7 +116,7 @@ uses full equipped Basic abilities, including utility effects, with normal
   Resistances, durations, Leech and proc behavior stay separate. Shared attacks
   consume the same first-attack and prepared-damage
   allowances as the original type, including Bounty Blade, Soul Burn, Ashen
-  Vitality, Redline, Nimble Fang, Feigned Miss, Phantom Counter, and Temper Cycle. Consuming a
+  Vitality, Redline, Nimble Fang, Feigned Miss, and Phantom Counter. Consuming a
   shared bonus leaves none for a later hit of the original type. Stored
   DoT potency does not bake those bonuses a second time.
 - Viper's Courtesy consumes readiness on the next ordinary card hit that causes
@@ -158,7 +158,7 @@ in the [BattleEngine guide](../../Packages/BattleEngine/README.md).
 
 ## Three-card draw additions
 
-Hidden Cache now reads **Stealing Gold has a 20% chance to draw a card.** It rolls
+Hidden Cache reads **Stealing Gold has a 20% chance to draw a card.** It rolls
 once per successful stealing ability, with no combat or turn limit. Zero theft
 and ordinary Gold gains do not qualify. Existing saved Smuggler's Map powers
 normalize to this signature, removing its legacy victory Gold while retaining

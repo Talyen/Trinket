@@ -14,6 +14,8 @@
 | `HomesteadResource+Color.swift` | Homestead resource tint resolution (gold resolves to the theme accent; icon/displayName live in `TrinketFeatureSupport/Models/Homestead.swift`) |
 | `CardModifiers.swift` | Card surfaces, selection border, lock effect, label space |
 | `GlassButtons.swift` | Glass buttons (prominent/secondary via `.buttonStyle(.glass*)`), centered primary layout, press feedback |
+| `PlatformChrome.swift` | Availability-gated native chrome: soft top scroll edge and hidden toolbar background |
+| `TrinketAcquisitionMotion.swift` | Exceptional-loot and purchase scale motion with a Reduce Motion fade |
 | `ViewGuards.swift` | Optional test identifiers, sensory-feedback gate, optional matched-transition source |
 | `TrinketMotion.swift` | Motion recipes shared by multiple product features (`Interaction`/`Reward`/`Shine`/`Content`/`Screen` families: animations plus scales, staggers, delays, and durations) |
 | `PlaceholderArtwork.swift` | Unified placeholder wash + symbol (scaled, `Opacity.placeholderWash`) |

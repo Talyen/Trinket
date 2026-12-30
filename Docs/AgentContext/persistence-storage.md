@@ -50,7 +50,8 @@ Venom Fangs Skill selections migrate to Feint before fallback; other combatants
 retain Venom Fangs. Alchemist Mana Potion Skill selections migrate to Cinderbloom;
 other combatants retain Mana Potion. Pixie Heal Skill selections migrate to
 Cinderbloom; other combatants retain Heal. Local save reads and cloud restoration
-use these mappings. Library Owl Block Basic selections migrate to Ray of Frost.
+use these mappings. Library Owl Block Basic selections migrate to Ray of Frost, and
+Risen Skeleton Block Basic selections migrate to Shield Bash.
 
 Inventory admission and repair share ownership keys: physical item ID, Trinket
 template for Trinkets, and Unique template for Unique items. Repair retains the

@@ -25,8 +25,7 @@ so partially scrolled labels are not blurred or dimmed beneath it.
 `RewardRevealShell` keeps rewards top-aligned through reveal and
 viewport changes so the heading remains reachable, and automatically pins actions in short or wide
 viewports; its inline-height threshold scales with native body text. Victory,
-defeat and recruitment share that policy, while an explicit pinning argument can
-override it. Taller windows retain the inline action. Collection becomes available after the reveal fade, independent
+defeat and recruitment share that policy. Taller windows retain the inline action. Collection becomes available after the reveal fade, independent
 of XP completion. A successful claim triggers a brief stationary pulse before
 exit; animation never determines the amount awarded. Interrupted collection
 finishes the already committed action once. Astral and Unique items receive a

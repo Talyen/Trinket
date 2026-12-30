@@ -41,8 +41,7 @@ not identify the results directory.
   detail sheet at all and preserve its failed screenshot before changing gestures.
 - **Battle timer failures**: compare the focused case with the complete package
   (main-actor raster work can delay unrelated session scheduling).
-- **Native parity rerun missing comparator artifact**: GitHub "rerun failed jobs"
-  skips already-passed iOS producers; rerun all jobs or dispatch a fresh run.
+
 
 ## Script regressions
 
@@ -52,10 +51,7 @@ full log path. Failed Python/shell regression logs survive command exit under
 logs are removed. Inspect the retained file only for details missing from the
 excerpt. These logs do not use Xcode invocation manifests.
 
-Failed hosted gates upload `gate-failure-<run>-<attempt>` artifacts containing
-the gate transcript and retained script regression reports. Large logs keep
-their beginning and end within the artifact budget owned by
-`Scripts/diagnostic_maintenance.py`; local originals remain complete.
+The hosted Linux gate uploads no artifact; read its job log.
 
 The exhaustive advisory summary reads actual shard conclusions for the current
 run attempt. Requested FullUI that fails, is cancelled, is skipped, or lacks
@@ -66,7 +62,9 @@ An unrequested portfolio is reported as not run.
 ## Preparation timing
 
 The manual **Exact-build UI diagnostic** workflow accepts a completed CI run and
-explicit source-revision UI selectors. It validates the producing build step and
+explicit source-revision UI selectors. The source run must use `scope=exhaustive`
+or `scope=release`; standard and weekly runs upload no app products, and products
+expire after one day. It validates the producing build step and
 attempt, repository/branch, artifact availability, then checks the restored commit,
 SDK, toolchain, architecture, and source stamps. Missing or incompatible products
 fail instead of rebuilding. It runs only selected cases without automatic retries;
@@ -83,7 +81,7 @@ as infrastructure, SDK lookup timeouts as tooling; compiler errors and assertion
 take precedence over infrastructure noise. Setup failures publish their own
 diagnostic artifact even when no build/test step starts.
 
-Unit and native-comparator jobs each set an explicit diagnostics session inherited
+Unit jobs set an explicit diagnostics session inherited
 by every phase, staging and summary command. Preparation inventory timeouts are
 tooling failures, with `simulator-process-inventory` or `output-inventory` phase
 context; they do not establish a failed test. Read-only process and worktree
@@ -100,12 +98,6 @@ locations from the event stream, with compiler diagnostics from the raw log.
 An interrupted event stream does not discard earlier assertions. Successful native
 execution still requires the independent catalog and complete execution/parity
 proof; diagnostic extraction cannot turn an incomplete run into success.
-
-Native parity downloads the iOS comparator artifact from the same run attempt.
-When GitHub reruns only failed jobs, previously successful iOS producer jobs may
-not rerun, leaving no comparator artifact for the new attempt. Rerun all jobs or
-dispatch a fresh run so the producers and consumers execute together; do not treat
-the earlier attempt's artifact as proof for the later one.
 
 Test wrappers own simulator preparation and recovery. CI actions must not run a
 background boot alongside that owner: competing recovery can erase a device

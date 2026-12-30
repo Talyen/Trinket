@@ -36,6 +36,7 @@ buttons and system toolbar styling.
 | `.trinketSensoryFeedback(_:trigger:enabled:)` | Gate `.sensoryFeedback` on Options haptics toggle |
 | `.trinketDecorativeMotion(_:)` | Park decorative clocks (shine, plasma, aura) for a subtree; AND-composed so descendants cannot re-enable under a suppressed ancestor |
 | `.trinketPresentationVisibility(_:opacity:)` | Retained/reveal visibility owning opacity, hit testing, and accessibility together without unmounting prewarmed surfaces |
+| `.trinketExceptionalLootMotion(trigger:isActive:)` / `.trinketPurchaseMotion(trigger:isActive:)` | One-shot arrival scale for exceptional loot and purchases (Reduce Motion fades instead) |
 | `.trinketWalletIncreaseBump(trigger:delay:)` | Wallet increase bump (entrance via `TrinketMotion.Interaction.walletBump`, settle via `press`) |
 
 Native toolbar buttons use the system-provided container without custom glass

@@ -51,7 +51,7 @@ Reassess before adding any postback receiver or event collector.
 - Complete and review Apple's age-rating questionnaire against the actual visuals
   and gameplay; do not infer rights or content disclosures from the app's genre.
 - Reconcile the App Privacy answers and these drafts with the shipped build,
-  following the [release procedure](Release.md#prepare-while-the-beta-is-running)
+  following the [release procedure](Release.md#keep-the-store-listing-current)
   for pages and answers and [Purchases.md](Purchases.md) for purchase behavior.
 - Add release-build screenshots and choose the matching build only after release
   verification. The currently prepared store version and beta build versions can
@@ -62,8 +62,7 @@ Reassess before adding any postback receiver or event collector.
 App Store Connect product `6811501717` uses the existing identifier from
 [Purchases.md](Purchases.md), with English description owned by
 `Localization/Store/English.json` (**Unlock every chapter and game mode forever.**).
-Submit the first non-consumable with the app version; product configuration alone
-does not submit it for review.
+
 
 ### Candidate evidence
 

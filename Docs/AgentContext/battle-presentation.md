@@ -120,10 +120,9 @@ Dodge adds no input delay and retains its sound, haptics, and Reduce Motion beha
 Each scheduled action retains its timing; later attacks by the same actor may
 shorten preparation and interrupt recovery while preserving distinct ordered impacts.
 Automatic card reveal and dissolve use the same scheduled swing time. Auto Battle hand departures
-share the action's recorded cast identity and clock: their rise/dissolve spans
-preparation and finishes at swing, followed by the ordinary particle tail. Retiming
-and suspension update that same cast; hand departures never render as fly-in cards.
-Their cleanup follows the scheduled end rather than a fixed delay from commitment.
+use the ordinary tap-cast overlay and its own clock (one second at 1×, half a second
+at 2×), independent of the scheduled attack. Only automatically drawn cards render
+as fly-in cards.
 Manual card text publishes on commitment. Recoil, sound, and battlefield state
 follow the impact cue, along with text for automatic and enemy actions.
 Skipped and support actions do not invent attacks.
@@ -151,14 +150,12 @@ Impact delivery groups results by the presentation beat, independent of the
 engine's broader feedback group. Recoil chooses the strongest result per recipient,
 including directional Block recoil and immediate DoT damage resolved by an action.
 Between-turn periodic results cannot suppress an action hit or produce recoil.
-Floating results, sounds, result haptics, recoil, combatant resource bars, status
-artwork, and defeat artwork share impact delivery for manual plays, automatic
-plays, counterattacks, and enemy actions. Hand updates remain immediate. Manual
-card input queues in order during the first 0.5 seconds of a hand cast. Queued
-cards rise continuously toward their expected start and are revalidated before play.
-When an earlier card is skipped, the next cast starts from its current queued lift.
-Casts can overlap without
-shortening their one-second departures. Suspension clears pending input.
+Sounds, result haptics, recoil, combatant resource bars, status artwork, and defeat
+artwork share impact delivery for manual plays, automatic plays, counterattacks, and
+enemy actions. Floating results do too, except the manually played card's own
+results, which publish on commitment. Hand updates remain immediate. Manual
+cards commit on release, including while earlier casts animate. Casts can overlap
+without shortening their one-second departures.
 Optional engine playback records event-attributed combatant changes;
 apply only the changed presentation fields at their owning impact. Per-field event
 ordering prevents a nested action from restoring older facts after its parent.

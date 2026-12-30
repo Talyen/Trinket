@@ -100,10 +100,10 @@ live service or family-ownership behavior.
   Family Sharing (Apple does not permit turning it off later).
 - For real product loading, restoration, family ownership, pending approval and refunds, reuse the recorded sandbox/TestFlight results across builds. Select fresh device checks under [Manual checks across builds](Release.md#manual-checks-across-builds).
 - For support/privacy pages and App Store privacy answers, follow the
-  [release procedure](Release.md#prepare-while-the-beta-is-running); the purchase-specific
+  [release procedure](Release.md#keep-the-store-listing-current); the purchase-specific
   behavior to reconcile there is verified ownership, restore/family semantics,
   and the Full Game offer in Options. Use Apple's standard EULA.
-- Submit the first non-consumable with an app version. Include a paywall screenshot
+- Include a paywall screenshot
   and review instructions: open Options → Full Game to inspect the offer without
   finishing free content. Explain that recruitment and game progression remain earned.
 

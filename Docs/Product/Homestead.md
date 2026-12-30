@@ -197,8 +197,9 @@ and name at the top with material cost and action docked below.
 The prepared thumbnail appears while the full artwork finishes preparing.
 Artwork readiness does not delay the Forge button.
 Forge scroll views use the native soft top scroll-edge effect. Recipe selection
-never zooms an artwork into a different layout. The preview has no predicted
-rarity, powers, or explanatory copy.
+never zooms an artwork into a different layout. Standard previews have no
+predicted rarity, powers, or explanatory copy; focused previews state the guaranteed
+keyword and that the result is Basic or Astral.
 
 After commitment and artwork preparation, the card compresses for 150 ms
 and springs back over 200 ms with a rarity-colored glow. Astral and Unique
