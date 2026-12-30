@@ -34,6 +34,14 @@ public final class PlayerSaveStore {
         saveActionRetries.isRetrying
     }
 
+    /// The player's saved game exists but could not be opened, so this store
+    /// holds a new career. The saved game replaces it once it opens again.
+    public var isTemporaryGame: Bool {
+        guard usesMemoryFallback, let recoveryConfiguration else { return false }
+        return pendingSaveRecovery?.recordsTemporaryGame == true
+            && FileManager.default.fileExists(atPath: recoveryConfiguration.url.path)
+    }
+
     let logger = Logger(
         subsystem: PlayerSaveDefaults.loggingSubsystem,
         category: "PlayerSave",
@@ -47,6 +55,7 @@ public final class PlayerSaveStore {
 
     public private(set) var isCloudSyncEnabled: Bool
     public internal(set) var resetAffectsCloudProgress = false
+    public internal(set) var cloudSaveLoss: CloudSaveLoss?
     public private(set) var cloudSync: PlayerSaveCloudSync?
     var cloudSyncRequested = false
 

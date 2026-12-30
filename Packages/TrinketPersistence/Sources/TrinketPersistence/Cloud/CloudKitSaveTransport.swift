@@ -38,17 +38,19 @@ actor CloudKitSaveTransport: CloudSaveTransport {
     }
 
     func fetchHead(accountID: String) async throws -> CloudServerSave? {
-        // Existing zones can be read while their subscription is prepared.
-        // A genuinely new zone still has to be created before its first read.
-        async let preparation: Void = prepare(accountID)
-        let record: CKRecord?
+        // Read before creating anything: saving the zone would erase iCloud's
+        // report that the player deleted it. Its subscription can prepare meanwhile.
+        async let subscription: Void = subscribe(accountID)
+        var record: CKRecord?
         do {
             record = try await fetch(recordID("head"), accountID: accountID)
+            try await subscription
+        } catch let error as CKError where error.code == .userDeletedZone {
+            throw CloudSaveError.deletedByPlayer
         } catch let error as CKError where error.code == .zoneNotFound {
-            try await preparation
+            try await recreateStorage(accountID: accountID)
             record = try await fetch(recordID("head"), accountID: accountID)
         }
-        try await preparation
         guard let record else { return nil }
         guard let asset = record["payload"] as? CKAsset, let url = asset.fileURL else {
             throw CloudSaveError.unsupportedSave
@@ -58,6 +60,13 @@ actor CloudKitSaveTransport: CloudSaveTransport {
         try head.productionClaims?.validate()
         _ = try head.revision.snapshot.restored()
         return try serverSave(record, head: head)
+    }
+
+    func recreateStorage(accountID: String) async throws {
+        try await verifyAccount(accountID)
+        preparedAccount = nil
+        _ = try await container.privateCloudDatabase.save(CKRecordZone(zoneID: zoneID))
+        try await subscribe(accountID)
     }
 
     func refreshTime(accountID: String, head: CloudServerSave) async throws -> CloudServerSave {
@@ -103,11 +112,9 @@ actor CloudKitSaveTransport: CloudSaveTransport {
         return try serverSave(result, head: head)
     }
 
-    private func prepare(_ accountID: String) async throws {
+    private func subscribe(_ accountID: String) async throws {
         try await verifyAccount(accountID)
         guard preparedAccount != accountID else { return }
-        _ = try await container.privateCloudDatabase.save(CKRecordZone(zoneID: zoneID))
-        try await verifyAccount(accountID)
         let subscription = CKRecordZoneSubscription(zoneID: zoneID, subscriptionID: "trinket-progress-v1")
         subscription.recordType = "TrinketSaveHead"
         let info = CKSubscription.NotificationInfo()

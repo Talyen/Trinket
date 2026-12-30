@@ -67,7 +67,7 @@ extension PlayerSaveStore {
                 hasWrittenInventory = true
             }
             cloudDeviceState = cloudState
-            resetAffectsCloudProgress = cloudState.activeAccountID != nil
+            publishCloudStatus()
             installObservedSave(candidate, slices: slices)
             // Leading-edge observers captured the previous complete save;
             // advancing last makes those candidates obsolete after return.

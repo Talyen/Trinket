@@ -53,6 +53,8 @@ private actor DiskCloudTransport: CloudSaveTransport {
         try server(remote())
     }
 
+    func recreateStorage(accountID _: String) {}
+
     func refreshTime(accountID _: String, head: CloudServerSave) throws -> CloudServerSave {
         guard let current = try server(remote()), current.changeToken == head.changeToken else {
             throw CloudSaveError.conflict

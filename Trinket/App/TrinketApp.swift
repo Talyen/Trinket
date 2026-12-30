@@ -19,6 +19,8 @@ private let trinketAppLogger = Logger(
 struct TrinketApp: App {
     @UIApplicationDelegateAdaptor(CloudNotificationDelegate.self) private var cloudNotifications
     @State private var appState: AppState?
+    /// Held back until the player chooses it over retrying their saved game.
+    @State private var temporaryState: AppState?
     @State private var isRetryingBootstrap = false
     @State private var launchPriorityImageNames: [String]
     private let makeInitialState: () throws -> AppState
@@ -66,7 +68,8 @@ struct TrinketApp: App {
         // Resolve storage before collecting and pinning the first-screen artwork.
         // A successful bootstrap retry installs its own launch census.
         makeInitialState = makeState
-        if let state = Self.bootstrapState(makeState: makeState) {
+        let state = Self.bootstrapState(makeState: makeState)
+        if let state, !state.playerSave.isTemporaryGame {
             let initialNames = Self.priorityArtworkNames(for: state.playerSave.currentSave, in: state)
             _launchPriorityImageNames = State(initialValue: initialNames)
             _appState = State(initialValue: state)
@@ -75,6 +78,7 @@ struct TrinketApp: App {
         } else {
             _launchPriorityImageNames = State(initialValue: [])
             _appState = State(initialValue: nil)
+            _temporaryState = State(initialValue: state)
         }
         MetricKitSubscriber.shared.start()
     }
@@ -123,15 +127,25 @@ struct TrinketApp: App {
         guard !isRetryingBootstrap else { return }
         isRetryingBootstrap = true
         Task { @MainActor in
-            await Task.yield()
             defer { isRetryingBootstrap = false }
+            // Opening can fail at once; keep progress visible long enough to answer the tap.
+            try? await Task.sleep(for: .milliseconds(500))
             guard let state = Self.bootstrapState(makeState: makeInitialState) else { return }
-            let names = Self.priorityArtworkNames(for: state.playerSave.currentSave, in: state)
-            launchPriorityImageNames = names
-            Self.installCloudArtworkPreparation(in: state, initialNames: names)
-            cloudNotifications.store = state.playerSave
-            appState = state
+            if state.playerSave.isTemporaryGame {
+                temporaryState = state
+            } else {
+                start(state)
+            }
         }
+    }
+
+    private func start(_ state: AppState) {
+        let names = Self.priorityArtworkNames(for: state.playerSave.currentSave, in: state)
+        launchPriorityImageNames = names
+        Self.installCloudArtworkPreparation(in: state, initialNames: names)
+        cloudNotifications.store = state.playerSave
+        temporaryState = nil
+        appState = state
     }
 
     var body: some Scene {
@@ -160,7 +174,11 @@ struct TrinketApp: App {
                 // them without product approval.
                 .scrollIndicators(.never)
             } else {
-                AppBootstrapRecoveryView(isRetrying: isRetryingBootstrap, retry: retryBootstrap)
+                AppBootstrapRecoveryView(
+                    isRetrying: isRetryingBootstrap,
+                    retry: retryBootstrap,
+                    playTemporaryGame: temporaryState.map { state in { start(state) } },
+                )
             }
         }
         .trinketSoftTopScrollEdge()
@@ -173,17 +191,33 @@ struct TrinketApp: App {
 private struct AppBootstrapRecoveryView: View {
     let isRetrying: Bool
     let retry: () -> Void
+    /// Present only when the saved game exists but could not be opened.
+    let playTemporaryGame: (() -> Void)?
 
     var body: some View {
         VStack(spacing: TrinketDesign.Spacing.large) {
             Text(L10n.ui_trinketapp_trinket_6faed)
                 .trinketTypography(.screenDisplay)
                 .foregroundStyle(TrinketDesign.Colors.accent)
+            if playTemporaryGame != nil {
+                VStack(spacing: TrinketDesign.Spacing.small) {
+                    Text(L10n.ui_trinketapp_save_not_opened_title)
+                        .trinketTypography(.sectionDisplay)
+                    Text(L10n.ui_trinketapp_save_not_opened_message)
+                        .trinketTypography(.body)
+                }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            }
             if isRetrying {
                 ProgressView()
             } else {
                 Button(String(localized: L10n.ui_trinketapp_retry_94208), action: retry)
                     .trinketPrimaryActionButton(accessibilityIdentifier: AccessibilityID.Screen.bootstrapRetry)
+                if let playTemporaryGame {
+                    Button(String(localized: L10n.ui_trinketapp_play_temporary_game), action: playTemporaryGame)
+                        .trinketSecondaryActionButton(accessibilityIdentifier: AccessibilityID.Screen.bootstrapTemporaryGame)
+                }
                 Link(String(localized: L10n.ui_trinketapp_support_be919), destination: TrinketPublicPages.support)
                     .trinketSecondaryActionButton(accessibilityIdentifier: AccessibilityID.Screen.bootstrapSupport)
             }

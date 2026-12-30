@@ -7,7 +7,7 @@ public extension PlayerSaveStore {
         // Degraded-store replacement mutates storage before entering commitGraph.
         try requireCommitAdmission()
         var state = cloudDeviceState
-        if state.activeAccountID != nil {
+        if state.activeAccountID != nil, state.account.loss?.keepsLocal != true {
             state.account.pending = nil
             state.account.resetRequested = true
             state.account.journal = nil
@@ -36,6 +36,7 @@ public extension PlayerSaveStore {
         // Reserve a fresh identity before any destructive recovery work.
         let generation = try nextSessionGeneration()
         let previous = (container: container, context: context, root: root, outbox: cloudOutbox)
+        let wasTemporaryGame = pendingSaveRecovery?.recordsTemporaryGame == true
         do {
             try PlayerSaveStoreConfiguration.cleanStoreFiles(
                 at: recoveryConfiguration.url,
@@ -54,6 +55,7 @@ public extension PlayerSaveStore {
             root = replacementRoot
             cloudOutbox = try CloudSaveOutbox(context: replacementContext)
             usesMemoryFallback = false
+            pendingSaveRecovery?.recordsTemporaryGame = false
             try commitGraph(save, replacing: currentSave, slices: .all, cloudState: cloudState, durability: .primaryOnly)
             // Recompute cloud enablement now that durable storage is back;
             // init disables cloud on memory fallback, so re-enable when a
@@ -69,6 +71,7 @@ public extension PlayerSaveStore {
             root = previous.root
             cloudOutbox = previous.outbox
             usesMemoryFallback = true
+            pendingSaveRecovery?.recordsTemporaryGame = wasTemporaryGame
             isPersistenceDegraded = true
             let mapped = PlayerSavePersistenceError.mapped(error)
             notePersistenceFailure(mapped, logging: "Failed to restore durable player storage")

@@ -49,6 +49,23 @@ public final class PlayerSaveCloudSync {
         return result
     }
 
+    /// Records the player's answer to a lost cloud save.
+    public func resolveLoss(uploads: Bool) -> SaveActionAttempt<Bool> {
+        guard let store, let state = CloudSaveTransitions.answerLoss(uploads: uploads, in: store.cloudDeviceState)
+        else { return SaveActionAttempt(false) }
+        do {
+            try store.commitCloudState(state)
+        } catch {
+            return SaveActionAttempt(false, failure: PlayerSavePersistenceError.mapped(error))
+        }
+        // Retire work planned against the lost save before starting again.
+        accountDidChange()
+        if uploads {
+            Task { await synchronize() }
+        }
+        return SaveActionAttempt(true)
+    }
+
     public func accountDidChange() {
         synchronization?.work.cancel()
         synchronization = nil
@@ -60,7 +77,7 @@ public final class PlayerSaveCloudSync {
         let accountID = try await transport.accountID()
         try Task.checkCancellation()
         try await bind(accountID, in: store)
-        guard let accountID else { return }
+        guard let accountID, store.cloudDeviceState.account.loss?.keepsLocal != true else { return }
 
         for attempt in 0 ..< 8 {
             try Task.checkCancellation()
@@ -72,9 +89,10 @@ public final class PlayerSaveCloudSync {
                     newRequestID = try enqueue(state.resetRequested ? .reset : .upload, in: store).id
                 }
             }
-            let server = try await transport.fetchHead(accountID: accountID)
-            try Task.checkCancellation()
-            guard store.cloudDeviceState.activeAccountID == accountID else { throw CloudSaveError.accountChanged }
+            let server = try await fetchHead(accountID: accountID, in: store)
+            if let server, try noteReturn(of: server.head, in: store) {
+                continue
+            }
             guard let request = store.cloudDeviceState.account.pending else {
                 if try await importRemoteIfUnchanged(server, in: store) {
                     return
@@ -104,6 +122,49 @@ public final class PlayerSaveCloudSync {
             }
         }
         throw CloudSaveError.unavailable
+    }
+
+    /// A missing save is a loss only if this device has shared progress before.
+    /// Otherwise this is the account's first upload.
+    private func fetchHead(accountID: String, in store: PlayerSaveStore) async throws -> CloudServerSave? {
+        var server: CloudServerSave?
+        var wasDeleted = false
+        do {
+            server = try await transport.fetchHead(accountID: accountID)
+        } catch CloudSaveError.deletedByPlayer {
+            wasDeleted = true
+        }
+        try Task.checkCancellation()
+        guard store.cloudDeviceState.activeAccountID == accountID else { throw CloudSaveError.accountChanged }
+        guard server == nil else { return server }
+        if store.cloudDeviceState.account.hasSharedProgress {
+            let state = CloudSaveTransitions.recordLoss(deletedByPlayer: wasDeleted, in: store.cloudDeviceState)
+            if state != store.cloudDeviceState {
+                try store.commitCloudState(state)
+            }
+            throw CloudSaveError.missingHead
+        }
+        if wasDeleted {
+            try await transport.recreateStorage(accountID: accountID)
+            try Task.checkCancellation()
+            guard store.cloudDeviceState.activeAccountID == accountID else { throw CloudSaveError.accountChanged }
+        }
+        return nil
+    }
+
+    /// Another device may restore the cloud save before the player answers here.
+    /// Its save can predate this device's progress, so merge instead of importing.
+    /// Returns true when a new merge request still needs to be sent.
+    private func noteReturn(of head: CloudSaveHead, in store: PlayerSaveStore) throws -> Bool {
+        if store.cloudDeviceState.account.loss != nil {
+            var state = store.cloudDeviceState
+            state.account.loss = nil
+            try store.commitCloudState(state)
+        }
+        let account = store.cloudDeviceState.account
+        guard account.pending == nil, account.isReplaced(by: head) else { return false }
+        _ = try enqueue(.upload, in: store)
+        return true
     }
 
     private func reconcileAndCommit(

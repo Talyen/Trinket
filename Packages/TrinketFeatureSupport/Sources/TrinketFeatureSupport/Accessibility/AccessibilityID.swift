@@ -30,6 +30,7 @@ public enum AccessibilityID {
         public static let bootstrapRecovery = "Startup Recovery"
         public static let bootstrapRetry = "Retry Startup"
         public static let bootstrapSupport = "Startup Support"
+        public static let bootstrapTemporaryGame = "Play Temporary Game"
         public static let play = "Play Screen"
         public static let collection = "Collection Screen"
         public static let homestead = "Homestead Screen"
@@ -50,6 +51,7 @@ public enum AccessibilityID {
         public static let resetProgressConfirmation = "Reset Game Progress"
         public static let resetProgressCancel = "Cancel Reset Progress"
         public static let resetProgressButton = "Reset Game Progress Button"
+        public static let turnOnCloudSyncButton = "Turn On iCloud Sync Button"
         public static let unlockAllButton = "Unlock All Button"
     }
 

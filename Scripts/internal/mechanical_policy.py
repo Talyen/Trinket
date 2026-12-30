@@ -39,7 +39,7 @@ def invariants(scan: SourceScan) -> list[str]:
         (r'try\?', ['Packages/TrinketPersistence/Sources/TrinketPersistence'], 'PersistenceCheck', '', 'try? on persistence write/open; use an explicit path or PersistenceCheck: allow'),
         (r'@unchecked Sendable|nonisolated\(unsafe\)', roots, 'ConcurrencyCheck', '', '@unchecked Sendable / nonisolated(unsafe) needs a nearby Concurrency-Safety: rationale'),
         ('releasePins', ['Trinket/App/TrinketApp.swift'], 'ArtworkWorkingSetCheck', '', 'do not release launch artwork pins after warmup (ArtworkWorkingSetCheck)'),
-        (r'\.(alert|confirmationDialog)\(', prod_roots, 'FailurePresentationCheck', '', 'no authored alerts or confirmation dialogs outside Reset Game Progress (FailurePresentationCheck)'),
+        (r'\.(alert|confirmationDialog)\(', prod_roots, 'FailurePresentationCheck', '', 'no authored alerts or confirmation dialogs outside Reset Game Progress and the lost iCloud save question (FailurePresentationCheck)'),
         (r'@Environment\(PlayerSaveStore\.self\)', prod_roots, 'EnvNamingCheck', '', 'name @Environment(PlayerSaveStore.self) bindings playerSave, never appState (EnvNamingCheck)'),
         (r'\bBattleSession\b', ['Trinket/Features/Play/PlayBrowsingStack.swift'], 'ObservationBoundaryCheck', '', 'PlayBrowsingStack must not observe BattleSession; keep combat observation in PlayBattleOverlay (ObservationBoundaryCheck)'),
     )

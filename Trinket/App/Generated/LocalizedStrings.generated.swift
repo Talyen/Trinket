@@ -351,6 +351,26 @@ enum L10n {
         LocalizedStringResource("ui.chapterstageselectview.through_chapter_1_d6a04", defaultValue: "Through Chapter \(ContentCopy.localized(value1))", table: "Localizable", bundle: .main)
     }
 
+    static var ui_cloudsaveloss_deleted_title: LocalizedStringResource {
+        LocalizedStringResource("ui.cloudsaveloss.deleted_title", defaultValue: "iCloud Save Deleted", table: "Localizable", bundle: .main)
+    }
+
+    static var ui_cloudsaveloss_keep_on_device: LocalizedStringResource {
+        LocalizedStringResource("ui.cloudsaveloss.keep_on_device", defaultValue: "Keep on This Device", table: "Localizable", bundle: .main)
+    }
+
+    static var ui_cloudsaveloss_message: LocalizedStringResource {
+        LocalizedStringResource("ui.cloudsaveloss.message", defaultValue: "Your progress is still on this device. Upload it to iCloud to sync with your other devices?", table: "Localizable", bundle: .main)
+    }
+
+    static var ui_cloudsaveloss_missing_title: LocalizedStringResource {
+        LocalizedStringResource("ui.cloudsaveloss.missing_title", defaultValue: "iCloud Save Not Found", table: "Localizable", bundle: .main)
+    }
+
+    static var ui_cloudsaveloss_upload: LocalizedStringResource {
+        LocalizedStringResource("ui.cloudsaveloss.upload", defaultValue: "Upload", table: "Localizable", bundle: .main)
+    }
+
     static var ui_collectioncombatantpresentation_companions_ea125: LocalizedStringResource {
         LocalizedStringResource("ui.collectioncombatantpresentation.companions_ea125", defaultValue: "Companions", table: "Localizable", bundle: .main)
     }
@@ -1155,6 +1175,10 @@ enum L10n {
         LocalizedStringResource("ui.optionsview.support_be919", defaultValue: "Support", table: "Localizable", bundle: .main)
     }
 
+    static var ui_optionsview_turn_on_icloud_sync: LocalizedStringResource {
+        LocalizedStringResource("ui.optionsview.turn_on_icloud_sync", defaultValue: "Turn On iCloud Sync", table: "Localizable", bundle: .main)
+    }
+
     static var ui_optionsview_unlock_all_59b3d: LocalizedStringResource {
         LocalizedStringResource("ui.optionsview.unlock_all_59b3d", defaultValue: "Unlock All", table: "Localizable", bundle: .main)
     }
@@ -1279,8 +1303,20 @@ enum L10n {
         LocalizedStringResource("ui.starterroulettescreen.unlock_full_game_0108a", defaultValue: "Unlock Full Game", table: "Localizable", bundle: .main)
     }
 
+    static var ui_trinketapp_play_temporary_game: LocalizedStringResource {
+        LocalizedStringResource("ui.trinketapp.play_temporary_game", defaultValue: "Play Temporary Game", table: "Localizable", bundle: .main)
+    }
+
     static var ui_trinketapp_retry_94208: LocalizedStringResource {
         LocalizedStringResource("ui.trinketapp.retry_94208", defaultValue: "Retry", table: "Localizable", bundle: .main)
+    }
+
+    static var ui_trinketapp_save_not_opened_message: LocalizedStringResource {
+        LocalizedStringResource("ui.trinketapp.save_not_opened_message", defaultValue: "You can try again or play a temporary game. When your saved game opens, it replaces the temporary game.", table: "Localizable", bundle: .main)
+    }
+
+    static var ui_trinketapp_save_not_opened_title: LocalizedStringResource {
+        LocalizedStringResource("ui.trinketapp.save_not_opened_title", defaultValue: "Couldn't Open Your Saved Game", table: "Localizable", bundle: .main)
     }
 
     static var ui_trinketapp_support_be919: LocalizedStringResource {

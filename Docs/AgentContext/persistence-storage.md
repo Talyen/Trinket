@@ -124,6 +124,12 @@ before startup repair or persistence retries. Keep the authoritative sidecar in
 place for a later open. Persistence alone owns the memory fallback, retaining its
 durable recovery path; the app must honor a refused open with its existing Retry
 screen rather than constructing a fresh, unrelated memory store.
+A memory fallback with no pending record starts a temporary game and marks its
+pending records. When the primary graph opens again, keep it if it has progress and
+move a marked record that also has progress to the previous-snapshot file. Adopt the
+marked record only when the primary has no progress, keeping the primary's cloud
+metadata. Startup must offer Retry before play begins in a temporary game. A reset
+confirmed during that game replaces the primary and clears the mark.
 Reset replaces the prior pending record only when the fresh reset is durable;
 a failed reset retains the prior recoverable progress. If cleanup after a durable
 reset fails, startup keeps the newer graph and retries pending-file cleanup.
@@ -265,8 +271,19 @@ failure preserves the local snapshot and outbox.
 A request created during the current synchronization attempt has not yet been
 sent, so its first upload need not look up a receipt. Every previously pending
 request still checks for a receipt before retrying, including after a lost response.
-CloudKit may read an existing head while preparing its zone and subscription;
-preparation and account verification still finish before the head is accepted.
+CloudKit may read an existing head while preparing its subscription; preparation
+and account verification still finish before the head is accepted. Never save the
+zone before that read: creating it erases iCloud's report that the player deleted it.
+
+#### Lost cloud saves
+
+A missing head is a loss only when this device has shared progress before; otherwise
+it is a first upload. Record the loss, keep local progress, and send nothing until
+the player answers. Either answer discards history shared with the lost save. An
+upload carries the old reset count into the new head. Another device recognizes that
+head as a replacement, not a reset, because its epoch changed without a higher count;
+it uploads and merges its own progress instead of importing the replacement. A head
+that returns before the player answers withdraws the question.
 
 #### Snapshot merge rules
 

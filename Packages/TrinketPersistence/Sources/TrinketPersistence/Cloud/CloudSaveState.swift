@@ -7,6 +7,16 @@ enum CloudSaveError: Error, Equatable {
     case conflict
     case unsupportedSave
     case missingHead
+    case deletedByPlayer
+}
+
+/// The account's cloud save is gone. Sync waits for the player to choose
+/// between uploading this device's progress and keeping it local.
+public struct CloudSaveLoss: Codable, Equatable, Sendable {
+    /// True only when iCloud reports that the player deleted the data.
+    public internal(set) var wasDeletedByPlayer: Bool
+    /// The player chose to keep progress on this device, so sync is off.
+    public internal(set) var keepsLocal = false
 }
 
 struct CloudSaveRevision: Codable, Equatable, Sendable {
@@ -49,11 +59,13 @@ struct CloudSaveRequest: Codable, Equatable, Sendable {
     let revision: CloudSaveRevision
     let baseSnapshot: CloudSaveSnapshot?
     let mutations: CloudSaveJournal?
+    /// Reset count carried from a lost cloud save into its replacement.
+    let priorResetCount: UInt64?
 
     init(
         id: String, action: Action, baseEpoch: String?, baseRevisionID: String?,
         authoritySequence: UInt64, revision: CloudSaveRevision, baseSnapshot: CloudSaveSnapshot? = nil,
-        mutations: CloudSaveJournal? = nil,
+        mutations: CloudSaveJournal? = nil, priorResetCount: UInt64? = nil,
     ) {
         self.id = id
         self.action = action
@@ -63,6 +75,7 @@ struct CloudSaveRequest: Codable, Equatable, Sendable {
         self.revision = revision
         self.baseSnapshot = baseSnapshot
         self.mutations = mutations
+        self.priorResetCount = priorResetCount
     }
 }
 
@@ -148,6 +161,20 @@ struct CloudAccountState: Codable, Equatable, Sendable {
     var resetRequested = false
     var journal: CloudSaveJournal?
     var collectionPositions: [HomesteadResource: UInt64]?
+    var loss: CloudSaveLoss?
+    var priorResetCount: UInt64?
+
+    /// This device has already shared progress through a cloud save.
+    var hasSharedProgress: Bool {
+        base != nil || pending?.baseEpoch != nil
+    }
+
+    /// Resets raise the count. A new epoch without a higher count is a cloud
+    /// save rebuilt after its predecessor was lost, not a reset to adopt.
+    func isReplaced(by head: CloudSaveHead) -> Bool {
+        guard let base else { return false }
+        return base.epoch != head.epoch && head.resetCount <= base.resetCount
+    }
 }
 
 struct CloudAccountArchive: Codable, Equatable, Sendable {
@@ -197,7 +224,9 @@ struct CloudServerSave: Sendable {
 
 protocol CloudSaveTransport: Sendable {
     func accountID() async throws -> String?
+    /// Throws `deletedByPlayer` until `recreateStorage` runs after a deletion.
     func fetchHead(accountID: String) async throws -> CloudServerSave?
+    func recreateStorage(accountID: String) async throws
     func refreshTime(accountID: String, head: CloudServerSave) async throws -> CloudServerSave
     func fetchReceipt(accountID: String, requestID: String) async throws -> CloudSaveReceipt?
     func commit(

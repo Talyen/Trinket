@@ -1219,6 +1219,76 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "已完成至第 %1$@ 章"}}
       }
     },
+    "ui.cloudsaveloss.deleted_title": {
+      "comment": "Alert title when iCloud reports that the player deleted Trinket's data in iCloud settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "iCloud-Spielstand gelöscht"}},
+        "en": {"stringUnit": {"state": "translated", "value": "iCloud Save Deleted"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Partida de iCloud eliminada"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Sauvegarde iCloud supprimée"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "iCloudのセーブデータが削除されました"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "iCloud 저장 데이터가 삭제됨"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Jogo salvo do iCloud excluído"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "iCloud 存檔已刪除"}}
+      }
+    },
+    "ui.cloudsaveloss.keep_on_device": {
+      "comment": "Default alert button. Keeps progress only on this device and turns iCloud sync off.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Auf diesem Gerät behalten"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Keep on This Device"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Conservar en este dispositivo"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Garder sur cet appareil"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "このデバイスに保持"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "이 기기에 유지"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Manter neste dispositivo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "保留在這部裝置上"}}
+      }
+    },
+    "ui.cloudsaveloss.message": {
+      "comment": "Alert message after the iCloud save was deleted or not found. Buttons: Keep on This Device, Upload.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Dein Fortschritt ist noch auf diesem Gerät. In iCloud hochladen, um ihn mit deinen anderen Geräten zu synchronisieren?"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Your progress is still on this device. Upload it to iCloud to sync with your other devices?"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tu progreso sigue en este dispositivo. ¿Quieres subirlo a iCloud para sincronizarlo con tus otros dispositivos?"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Votre progression est toujours sur cet appareil. L’envoyer sur iCloud pour la synchroniser avec vos autres appareils ?"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "進行状況はこのデバイスに残っています。iCloudにアップロードして、ほかのデバイスと同期しますか？"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "진행 상황은 이 기기에 그대로 남아 있습니다. iCloud에 업로드하여 다른 기기와 동기화할까요?"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Seu progresso ainda está neste dispositivo. Quer enviá-lo para o iCloud para sincronizar com seus outros dispositivos?"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的進度仍保留在這部裝置上。要上傳到 iCloud，與其他裝置同步嗎？"}}
+      }
+    },
+    "ui.cloudsaveloss.missing_title": {
+      "comment": "Alert title when Trinket's save is missing from iCloud for an unknown reason. Do not say it was deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "iCloud-Spielstand nicht gefunden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "iCloud Save Not Found"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Partida de iCloud no encontrada"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Sauvegarde iCloud introuvable"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "iCloudのセーブデータが見つかりません"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "iCloud 저장 데이터를 찾을 수 없음"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Jogo salvo do iCloud não encontrado"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "找不到 iCloud 存檔"}}
+      }
+    },
+    "ui.cloudsaveloss.upload": {
+      "comment": "Alert button. Uploads this device's progress to iCloud and resumes sync.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Hochladen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Upload"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Subir"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Envoyer"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "アップロード"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "업로드"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Enviar"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "上傳"}}
+      }
+    },
     "ui.collectioncombatantpresentation.companions_ea125": {
       "comment": "Trinket/Features/Collection/CollectionCombatantPresentation.swift: display copy. Arguments are displayed values in source order.",
       "extractionState": "manual",
@@ -4033,6 +4103,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "支援"}}
       }
     },
+    "ui.optionsview.turn_on_icloud_sync": {
+      "comment": "Options button shown while iCloud sync is off after the iCloud save was lost. Uploads this device's progress and resumes sync.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "iCloud-Synchronisierung aktivieren"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Turn On iCloud Sync"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Activar sincronización con iCloud"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Activer la synchronisation iCloud"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "iCloud同期をオンにする"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "iCloud 동기화 켜기"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Ativar sincronização do iCloud"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "開啟 iCloud 同步"}}
+      }
+    },
     "ui.optionsview.unlock_all_59b3d": {
       "comment": "Trinket/Features/Options/OptionsView.swift: Button. Arguments are displayed values in source order.",
       "extractionState": "manual",
@@ -4467,6 +4551,20 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "解鎖完整版"}}
       }
     },
+    "ui.trinketapp.play_temporary_game": {
+      "comment": "Startup recovery button. Starts a new, temporary game while the player's saved game cannot be opened.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Temporäres Spiel spielen"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Play Temporary Game"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Jugar partida temporal"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Jouer une partie temporaire"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "一時的なゲームをプレイ"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "임시 게임 플레이"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Jogar partida temporária"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "玩臨時遊戲"}}
+      }
+    },
     "ui.trinketapp.retry_94208": {
       "comment": "Trinket/App/TrinketApp.swift: Button. Arguments are displayed values in source order.",
       "extractionState": "manual",
@@ -4479,6 +4577,34 @@
         "ko": {"stringUnit": {"state": "translated", "value": "다시 시도"}},
         "pt-BR": {"stringUnit": {"state": "translated", "value": "Tentar novamente"}},
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "重試"}}
+      }
+    },
+    "ui.trinketapp.save_not_opened_message": {
+      "comment": "Startup recovery message. The temporary game starts from the beginning; the real saved game later replaces it, so its progress is not kept.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Du kannst es erneut versuchen oder ein temporäres Spiel spielen. Sobald sich dein Spielstand öffnen lässt, ersetzt er das temporäre Spiel."}},
+        "en": {"stringUnit": {"state": "translated", "value": "You can try again or play a temporary game. When your saved game opens, it replaces the temporary game."}},
+        "es": {"stringUnit": {"state": "translated", "value": "Puedes reintentarlo o jugar una partida temporal. Cuando se abra tu partida guardada, reemplazará a la temporal."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Vous pouvez réessayer ou jouer une partie temporaire. Dès que votre sauvegarde s’ouvrira, elle remplacera la partie temporaire."}},
+        "ja": {"stringUnit": {"state": "translated", "value": "再試行するか、一時的なゲームをプレイできます。セーブデータが開くと、一時的なゲームはそのセーブデータに置き換わります。"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "다시 시도하거나 임시 게임을 플레이할 수 있습니다. 저장된 게임이 열리면 임시 게임을 대체합니다."}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Você pode tentar novamente ou jogar uma partida temporária. Quando seu jogo salvo abrir, ele substituirá a partida temporária."}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "你可以重試，或先玩臨時遊戲。存檔成功開啟後，會取代臨時遊戲。"}}
+      }
+    },
+    "ui.trinketapp.save_not_opened_title": {
+      "comment": "Title on the startup recovery screen when the player's saved game exists but could not be opened.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Spielstand konnte nicht geöffnet werden"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Couldn't Open Your Saved Game"}},
+        "es": {"stringUnit": {"state": "translated", "value": "No se pudo abrir tu partida guardada"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Impossible d’ouvrir votre sauvegarde"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "セーブデータを開けませんでした"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "저장된 게임을 열 수 없음"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Não foi possível abrir seu jogo salvo"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "無法開啟你的存檔"}}
       }
     },
     "ui.trinketapp.support_be919": {

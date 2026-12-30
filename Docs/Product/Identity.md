@@ -26,6 +26,10 @@ account share progress silently. Offline or signed-out players retain local play
 there is no login splash, save-progress prompt, or manual sync funnel. A quiet
 Options status may be added only if useful.
 
+If the iCloud save disappears after this device has synced, ask once whether to
+upload this device's progress under [PD-035](Decisions.md). Options then shows
+**Turn On iCloud Sync** until sync resumes.
+
 Reset replaces synced progress so the reset propagates to other devices;
 reconnecting offline progress is reconciled conservatively and may restore earlier
 progress. Keep reset, support, and privacy copy aligned with this behavior. Players

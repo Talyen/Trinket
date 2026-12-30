@@ -178,8 +178,12 @@ enum CloudSaveReconciler {
 
     private static func firstAttachment(_ request: CloudSaveRequest) throws -> Resolution {
         guard request.baseEpoch == nil else { throw CloudSaveError.missingHead }
+        var resetCount = request.priorResetCount ?? 0
+        if request.action == .reset {
+            resetCount = try incremented(resetCount)
+        }
         var head = CloudSaveHead(
-            epoch: request.id, resetCount: request.action == .reset ? 1 : 0,
+            epoch: request.id, resetCount: resetCount,
             authoritySequence: 0, revision: request.revision,
         )
         if let mutations = request.mutations {

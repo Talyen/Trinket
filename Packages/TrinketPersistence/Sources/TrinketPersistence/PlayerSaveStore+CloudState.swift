@@ -10,6 +10,10 @@ extension PlayerSaveStore {
             logger.error("iCloud outbox could not be read; keeping progress local: \(String(describing: error), privacy: .public)")
         }
         do {
+            if usesMemoryFallback, let pendingSaveRecovery {
+                let record = try pendingSaveRecovery.read()
+                pendingSaveRecovery.recordsTemporaryGame = record.map { $0.isTemporaryGame == true } ?? true
+            }
             try pendingSaveRecovery?.restore(
                 into: root, context: context, preservesPrevious: preservesPrevious,
                 outbox: cloudOutbox,
@@ -29,12 +33,19 @@ extension PlayerSaveStore {
             } else {
                 cloudDeviceState = try CloudDeviceState.decode(root.cloudStatePayload)
             }
-            resetAffectsCloudProgress = cloudDeviceState.activeAccountID != nil
+            publishCloudStatus()
         } catch {
             preservesUnreadableCloudState = true
             logger.error("iCloud metadata could not be read; keeping progress local: \(String(describing: error), privacy: .public)")
         }
         return !preservesUnreadableCloudState
+    }
+
+    /// Views observe these values instead of the full device metadata.
+    func publishCloudStatus() {
+        let loss = cloudDeviceState.account.loss
+        cloudSaveLoss = isCloudSyncEnabled ? loss : nil
+        resetAffectsCloudProgress = cloudDeviceState.activeAccountID != nil && loss?.keepsLocal != true
     }
 
     func commitCloudState(

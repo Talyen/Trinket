@@ -49,7 +49,8 @@ These examples guide design; they do not certify current coverage.
 Make unavailable actions visibly unavailable before interaction. Rejected or
 cancelled interactive actions settle perceptibly without implying success.
 Keep diagnostics internal: no error or operation-status text and no authored
-alerts or confirmation dialogs except Reset Game Progress. Use visible eligibility,
+alerts or confirmation dialogs except Reset Game Progress and the lost iCloud save
+question ([PD-035](Decisions.md)). Use visible eligibility,
 inline state, unlabeled progress during active work, and Retry/Back when blocked.
 
 Destructive actions expand inline consequences with Cancel and a final action;

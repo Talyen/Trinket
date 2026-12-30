@@ -1,6 +1,7 @@
 import CloudKit
 import Foundation
 import TrinketCore
+import TrinketPersistence
 
 extension AppState {
     func installCloudSynchronization() {
@@ -20,6 +21,12 @@ extension AppState {
         }
         cloudAccountObserver = MainActorCleanup {
             NotificationCenter.default.removeObserver(observer)
+        }
+    }
+
+    public func resolveCloudSaveLoss(uploads: Bool) {
+        playerSave.performSaveAction(key: "cloud-save-loss") { [weak self] _ in
+            self?.playerSave.cloudSync?.resolveLoss(uploads: uploads) ?? SaveActionAttempt(false)
         }
     }
 

@@ -43,9 +43,34 @@ enum CloudSaveTransitions {
             revision: CloudSaveRevision(id: id, clock: clock, snapshot: local),
             baseSnapshot: base?.revision.snapshot,
             mutations: action == .upload ? state.account.journal : nil,
+            priorResetCount: state.account.priorResetCount,
         )
         state.account.pending = request
         return (state, request)
+    }
+
+    /// Stop syncing until the player answers. Local progress and any pending
+    /// request stay intact in case the cloud save returns first.
+    static func recordLoss(deletedByPlayer: Bool, in original: CloudDeviceState) -> CloudDeviceState {
+        var state = original
+        // A deletion stays known even after another device recreates the storage.
+        let wasDeleted = deletedByPlayer || original.account.loss?.wasDeletedByPlayer == true
+        state.account.loss = CloudSaveLoss(wasDeletedByPlayer: wasDeleted)
+        return state
+    }
+
+    /// Both answers retire history shared with the lost save. An upload then
+    /// attaches as a first upload, merging with any save recreated meanwhile.
+    static func answerLoss(uploads: Bool, in original: CloudDeviceState) -> CloudDeviceState? {
+        guard var loss = original.account.loss else { return nil }
+        var state = original
+        state.account = CloudAccountState()
+        state.account.priorResetCount = original.account.base?.resetCount ?? original.account.priorResetCount
+        if !uploads {
+            loss.keepsLocal = true
+            state.account.loss = loss
+        }
+        return state
     }
 
     static func bind(
@@ -116,6 +141,7 @@ enum CloudSaveTransitions {
         guard head.revision.includes(request.revision.clock) else { return nil }
         var state = original
         state.account.pending = nil
+        state.account.priorResetCount = nil
         if original.account.base?.epoch != head.epoch {
             state.account.collectionPositions = nil
         }

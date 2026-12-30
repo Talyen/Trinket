@@ -10,10 +10,12 @@ final class PendingSaveRecovery {
         let cloudState: Data?
         let outboxRecords: [CloudSaveOutbox.StoredRecord]?
         let unreadableLabyrinthPayload: Data?
+        /// A career begun only because the saved game could not be opened.
+        let isTemporaryGame: Bool?
 
         init(
             save: PlayerSave, cloudState: Data?, outboxRecords: [CloudSaveOutbox.StoredRecord]?,
-            labyrinthPayload: Data? = nil,
+            labyrinthPayload: Data? = nil, isTemporaryGame: Bool = false,
         ) {
             version = 1
             snapshot = PlayerSaveSnapshot(save)
@@ -21,6 +23,7 @@ final class PendingSaveRecovery {
             self.cloudState = cloudState
             self.outboxRecords = outboxRecords
             unreadableLabyrinthPayload = save.labyrinth.isMapPayloadUnreadable ? labyrinthPayload : nil
+            self.isTemporaryGame = isTemporaryGame ? true : nil
         }
 
         func restoredSave() throws -> PlayerSave {
@@ -33,6 +36,8 @@ final class PendingSaveRecovery {
 
     let url: URL
     private(set) var hasPendingSave: Bool
+    /// Marks every pending write while a memory fallback plays a new career.
+    var recordsTemporaryGame = false
     private var retryTask: Task<Void, Never>?
     #if DEBUG
     var forcesNextClearFailure = false
@@ -126,8 +131,20 @@ final class PendingSaveRecovery {
         outbox: CloudSaveOutbox? = nil,
     ) throws {
         guard let record = try read() else { return }
-        let recovered = try record.restoredSave()
+        var recovered = try record.restoredSave()
         let persisted = root.toPlayerSave()
+        // A temporary game never replaces the real progress it stood in for.
+        // The caller's next graph write retires the pending record.
+        let standsInForPrimary = record.isTemporaryGame == true && preservesPrevious
+        if standsInForPrimary {
+            if CloudSaveSnapshot(persisted).hasProgress {
+                if CloudSaveSnapshot(recovered).hasProgress {
+                    try Self.writeDataAtomically(Data(contentsOf: url), to: previousFileURL)
+                }
+                return
+            }
+            recovered.sessionGeneration = max(recovered.sessionGeneration, persisted.sessionGeneration)
+        }
         // A completed reset advanced the graph generation before pending-file
         // cleanup. An older sidecar must not undo that durable reset on relaunch.
         guard recovered.sessionGeneration >= persisted.sessionGeneration else { return }
@@ -138,7 +155,7 @@ final class PendingSaveRecovery {
                 labyrinthPayload: root.labyrinth?.mapPayload,
             )
         }
-        if let records = record.outboxRecords {
+        if !standsInForPrimary, let records = record.outboxRecords {
             guard let outbox else { throw CloudSaveError.unavailable }
             try outbox.restore(records)
         }
@@ -148,7 +165,7 @@ final class PendingSaveRecovery {
         if recovered.labyrinth.isMapPayloadUnreadable, let payload = record.unreadableLabyrinthPayload {
             root.labyrinth?.mapPayload = payload
         }
-        if let cloudState = record.cloudState {
+        if !standsInForPrimary, let cloudState = record.cloudState {
             root.cloudStatePayload = cloudState
         }
     }
@@ -221,6 +238,7 @@ final class PendingSaveRecovery {
     ) throws {
         let data = try JSONEncoder().encode(Record(
             save: save, cloudState: cloudState, outboxRecords: outboxRecords, labyrinthPayload: labyrinthPayload,
+            isTemporaryGame: recordsTemporaryGame && destination == url,
         ))
         try Self.writeDataAtomically(data, to: destination)
     }

@@ -105,7 +105,7 @@ struct OptionsView: View {
                     .chapters[0].stages[0])
             }
         #endif
-            // FailurePresentationCheck: allow - Reset Game Progress is the sole approved native alert
+            // FailurePresentationCheck: allow - Reset Game Progress is an approved native alert
             .alert(
                 Text(L10n.ui_optionsview_reset_game_progress_2edb2),
                 isPresented: $isResetConfirmationPresented,
@@ -173,6 +173,13 @@ struct OptionsView: View {
     @ViewBuilder
     private var gameDataSection: some View {
         Section(String(localized: L10n.ui_optionsview_game_data_15041)) {
+            if appState.playerSave.cloudSaveLoss != nil {
+                Button(String(localized: L10n.ui_optionsview_turn_on_icloud_sync)) {
+                    playToggleSFX(true, optionsStore.effectsVolume)
+                    appState.resolveCloudSaveLoss(uploads: true)
+                }
+                .accessibilityIdentifier(AccessibilityID.Options.turnOnCloudSyncButton)
+            }
             Button(String(localized: L10n.ui_optionsview_reset_game_progress_2edb2), role: .destructive) {
                 isResetConfirmationPresented = true
             }

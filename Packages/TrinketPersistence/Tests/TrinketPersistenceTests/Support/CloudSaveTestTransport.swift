@@ -6,6 +6,7 @@ actor CloudSaveTestTransport: CloudSaveTransport {
         var head: CloudServerSave?
         var receipts: [String: CloudSaveReceipt] = [:]
         var backups: [CloudSaveBackup] = []
+        var isDeletedByPlayer = false
     }
 
     var accounts: [String: Account] = [:]
@@ -39,6 +40,16 @@ actor CloudSaveTestTransport: CloudSaveTransport {
         currentAccount = id
     }
 
+    /// `reported` models deletion in Settings; otherwise the save is just gone.
+    func loseSave(reported: Bool) {
+        accounts["player-a"] = Account(isDeletedByPlayer: reported)
+    }
+
+    func recreateStorage(accountID: String) throws {
+        try verify(accountID)
+        accounts[accountID]?.isDeletedByPlayer = false
+    }
+
     func advance(_ seconds: TimeInterval) {
         now = now.addingTimeInterval(seconds)
     }
@@ -69,6 +80,9 @@ actor CloudSaveTestTransport: CloudSaveTransport {
             await action()
         }
         try verify(accountID)
+        if accounts[accountID]?.isDeletedByPlayer == true {
+            throw CloudSaveError.deletedByPlayer
+        }
         return accounts[accountID]?.head
     }
 

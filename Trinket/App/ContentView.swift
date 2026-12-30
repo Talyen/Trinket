@@ -47,6 +47,7 @@ struct ContentView: View {
             }
         }
         .fullGameOfferHost()
+        .modifier(CloudSaveLossPrompt())
         .simultaneousGesture(TapGesture().onEnded {
             resumeAudioAfterMediaServicesReset()
         }, isEnabled: audioRecoveryPending)
