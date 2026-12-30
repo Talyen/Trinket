@@ -60,14 +60,14 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
 - Live round, six videos per network. A Wizard, B Short, C Countess, F Dance of Blades,
-  G Blackfletch, H Twin Casting. D and E stay off. Caps total $240.
-  TikTok T10 has $20 each, click goal, Dec 29–30, 12:22 PM Pacific.
-  Shorts G10 has $10 each, click goal, Dec 29–30, trinket-g10-a to -c and -f to -h.
+  G Blackfletch, H Twin Casting. D and E stay off. Only Meta is still running.
+  TikTok T10 and Shorts G10 paused Dec 29 with the owner's approval, because both
+  repeated the click goal above. Checked after a reload. T10 spent $15.77 of $120
+  (C and G $0). G10 spent $18.07 of $60, trinket-g10-a to -c and -f to -h.
+  Late spend may still post. Too little ran to rank the videos. Restarting needs approval.
   Meta M14 and M16 have $10 each, install goal, Reels, Dec 29–31, 5:16 PM Pacific.
   All use US iOS 18+. M14 and M16 open the Gameplay page, M11 the Price page.
   Match private Round-01-IDs.csv to TikTok/round-01.csv. Check delayed downloads Jan 4.
-- Pending owner decision: stop T10 and G10 early, since both repeat the click goal
-  above. Keep M14 and M16. No renewals.
 - G11 has two $10 slots reserved inside the next Google round. Hold it until a Google
   tag shows first downloads. See the private 2026-12-29/Targeting.md.
 - T7 and T8 install groups paused Dec 28 with their $25 budgets
