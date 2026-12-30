@@ -59,15 +59,20 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   Check Facebook and Instagram referrers. No per-ad Apple tag.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- Live round, six videos per network. A Wizard, B Short, C Countess, F Dance of Blades,
-  G Blackfletch, H Twin Casting. D and E stay off. Only Meta is still running.
-  TikTok T10 and Shorts G10 paused Dec 29 with the owner's approval, because both
-  repeated the click goal above. Checked after a reload. T10 spent $15.77 of $120
-  (C and G $0). G10 spent $18.07 of $60, trinket-g10-a to -c and -f to -h.
-  Late spend may still post. Too little ran to rank the videos. Restarting needs approval.
-  Meta M14 and M16 have $10 each, install goal, Reels, Dec 29–31, 5:16 PM Pacific.
-  All use US iOS 18+. M14 and M16 open the Gameplay page, M11 the Price page.
-  Match private Round-01-IDs.csv to TikTok/round-01.csv. Check delayed downloads Jan 4.
+- Live round. A Wizard, B Short, C Countess, F Dance of Blades, G Blackfletch,
+  H Twin Casting. D and E stay off. Approved Dec 29 as learning spend, all US iOS 18+
+  unless noted. Judge around Jan 5 with the [creative tests](#creative-tests) rules.
+  - TikTok T11: A, B, C, G and H, one campaign each, install goal, $20 lifetime,
+    Dec 30 to 31, 5:06 AM Pacific. US, 18+, TikTok only, no iOS version limit confirmed.
+    In review when checked. F waits for TikTok because it had the dearest T10 clicks.
+    Each has its own App Store page, listed under creative tests.
+  - Shorts G10: all six back on Dec 29 with the same $10 totals, so at most $41.93 more,
+    click goal, ends Dec 30. Google refused a later end date because the budget is too low.
+    Tags trinket-g10-a to -c and -f to -h.
+  - Meta M14 and M16: $10 each, install goal, Reels, Dec 29 to 31, 5:16 PM Pacific.
+    Both open the Gameplay page, M11 the Price page. Match private Round-01-IDs.csv to
+    TikTok/round-01.csv.
+  - TikTok T10 stays paused after $18.85 of $120. Too little ran to rank its videos.
 - G11 has two $10 slots reserved inside the next Google round. Hold it until a Google
   tag shows first downloads. See the private 2026-12-29/Targeting.md.
 - T7 and T8 install groups paused Dec 28 with their $25 budgets
@@ -116,9 +121,29 @@ recording or gameplay capture. Use an actual play and show its result.
 Original Wizard uses Kokoro bm_george, en-gb, speed 1.02, then pitch-preserving
 1.25× tempo. Archived auditions are in TikTok/ScriptReview/ locally.
 
+### Creative tests
+
+The goal is to learn which videos work, across dozens of them, for the least money.
+
+- Give each new video the smallest budget the network allows. On TikTok that is $20
+  for a one-day schedule. Two days or longer needs $50.
+- Use one TikTok campaign and one App Store page per video. Apple reports downloads by
+  page without any prompt. T11 uses the old Apple Ads pages. A opens Wizard and Frost
+  Whelp, B Short Trailer, C Blood Countess, G Blight Treant and H Feature Reel. They
+  share screenshots and text but differ in preview video, so close results are not proof.
+- Apple shows a page only after five first downloads. On $20 that is about $4 each, so a
+  blank page usually means the video is not a clear winner. It does not mean zero.
+- $4.40 or less per first download earns another round. Over $8 stops. In between, keep
+  only the best. Raise a budget only after a video repeats its result.
+- Google cannot aim for installs without app tracking, so Shorts keeps clicks and tags.
+- Stop paid video if dozens of tries produce no winner. Never prompt players about ads
+  or tracking.
+
 Skip paid creator placements, Google first-open setup, TikTok app
 verification and private measurement builds. Tenjin stays passive, for spend
-imports and Apple report copies only. No SDK, tracking prompt or callbacks.
+imports and Apple report copies only. No SDK, tracking prompt or callbacks. It adds
+little insight, but the reports read all five networks through it and released builds
+send it Apple's copies. Replace both before retiring it.
 
 ## Weekly review
 
