@@ -9,7 +9,7 @@ from pathlib import Path
 from apple import SOURCES, UNLOCK, latest
 
 # Only builds with a verified copy destination. Update after archive inspection.
-COPY_VERSIONS = {'1.2.3', '1.2.4', '1.2.5'}
+COPY_VERSIONS = {'1.2.3', '1.2.4', '1.2.5', '1.2.6'}
 ROOT = Path(__file__).resolve().parents[1]
 
 

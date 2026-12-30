@@ -1,8 +1,9 @@
+import AdAttributionKit
 import Foundation
 import StoreKit
 
-/// The only writer of Apple's conversion value. iOS decides whether a signed ad
-/// qualifies and forwards the update to AdAttributionKit. No ad or player ID.
+/// The only writer of Apple's conversion values, in SKAdNetwork and AdAttributionKit.
+/// iOS decides whether a signed ad qualifies. No ad or player ID.
 @MainActor
 final class AcquisitionConversion {
     enum Milestone: Int {
@@ -15,6 +16,13 @@ final class AcquisitionConversion {
             milestone.rawValue,
             coarseValue: milestone == .paid ? .high : .low,
             lockWindow: false,
+        )
+        // Apple's bridge mirrors only the fine value. Small campaigns and later
+        // windows report the coarse one. A failure here keeps the bridged value.
+        try? await Postback.updateConversionValue(
+            milestone.rawValue,
+            coarseConversionValue: milestone == .paid ? .high : .low,
+            lockPostback: false,
         )
     }
 

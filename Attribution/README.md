@@ -66,8 +66,8 @@ December 27 without an SDK on the free plan. Query Apple copies by channel
 and conversion value. Campaign grouping loses the app and channel in this
 feed. Read network campaign reports separately.
 
-Version 1.2.3 added the SKAdNetwork destination. The next build after
-1.2.5 also requests [AdAttributionKit copies](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app).
+Version 1.2.3 added the SKAdNetwork destination. Version 1.2.6 and later
+also request [AdAttributionKit copies](https://developer.apple.com/documentation/adattributionkit/configuring-an-advertised-app).
 Tenjin confirmed it accepts both protocols at this origin but has not
 confirmed AdAttributionKit dashboard visibility. Both are string properties
 under `targets.Trinket.info.properties` in `project.yml`.
@@ -79,7 +79,9 @@ AttributionCopyEndpoint: https://tenjin-skan.com
 
 Keep [AcquisitionConversion](../Packages/TrinketAppState/Sources/TrinketAppState/Purchases/AcquisitionConversion.swift)
 as the only writer. First open uses 0/low and a verified new paid unlock
-uses 1/high. Apple controls eligibility, delay and suppression. An omitted
+uses 1/high. It calls both frameworks, because Apple's
+[bridge](https://developer.apple.com/documentation/adattributionkit/adattributionkit-skadnetwork-interoperability)
+from SKAdNetwork mirrors only the fine value. Apple controls eligibility, delay and suppression. An omitted
 value is unknown. No SDK key, Tenjin connect call, advertising ID, account
 callback, custom server or second conversion writer is needed to configure
 this Apple destination.

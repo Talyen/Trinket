@@ -85,15 +85,16 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   unknown. Keep real-time partner callbacks off.
 - Keep original audio and real game footage. Compare a new cut with its
   parent under matched delivery before adopting it on another platform.
-- Store: 1.2.6 live, checked Dec 29. US rating 4.25 from 8.
+- Store: 1.2.6 live, checked Dec 29. 1.2.7 carries the US search text and a direct
+  AdAttributionKit signal, and releases automatically once Apple approves it. US rating 4.25 from 8.
   The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Owner applied for Apple’s
   Small Business Program. Keep existing rates until approval takes effect.
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
-- Next store changes: the card RPG subtitle ships with the next app version, then the
-  captioned gallery test starts. See [Store page](#store-page).
+- Next store changes: the card RPG subtitle ships with 1.2.7, then the captioned gallery
+  test starts. See [Store page](#store-page).
 - Giveaways work since the Dec 27 fix. Apple shows 37 free unlocks on Dec 27 and 28.
   They are not sales. Check remaining stock before offering more.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
@@ -182,7 +183,7 @@ downloads hold up without ads and whether to invest in more content.
   the live gallery on Dec 27, and the first iPhone caption no longer covers the
   battle toolbar. Check again if the live gallery changes. No app update is needed.
 - The new US subtitle, Offline Turn-Based Card RPG, and keywords with boss in place of
-  card are in `English.json` for the next app version. They no longer wait for the
+  card ship with 1.2.7, along with the repository description. They no longer wait for the
   screenshot test, because search matters more. Record the release date and
   compare US search impressions, page views and first downloads over equal seven-day
   windows. Other languages keep their current text until the US result.
