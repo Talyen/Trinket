@@ -12,9 +12,9 @@ against authored inputs; generation must be idempotent. For generated talent, af
 and Homestead catalogs, `agent-diff.py --summary --paths <generated-files...>`
 provides bounded record/field hints and discloses unrecognized changes. Generated files are committed
 so the app builds without rerunning generation. Routine local handoff defers
-content/project generation and idempotence to CI; pre-push checks committed-output
-completeness. CI regenerates content/project outputs and compares them against
-HEAD, including idempotence. Media preparation stays local; CI and the selected
+content/project generation; pre-push checks committed-output
+completeness. Manual and weekly CI regenerate content/project outputs and compare
+them against HEAD; the full `ci-gate.sh` also checks idempotence. Media preparation stays local; CI and the selected
 lightweight handoff check receipt-bound prepared outputs without raw sources.
 
 The router owns verification selection. Content manifests require generation and

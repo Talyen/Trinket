@@ -59,7 +59,7 @@ not a substitute for a usable explanation.
 | Active execution plans | Temporary, with advisory review dates; allowed only directly under `Docs/Plans/` |
 | Completed or cancelled plans | Fold current requirements into their canonical owners, then delete; no outcome archive |
 | Diagnostic output, caches and release artifacts | [Output retention](../Scripts/Reference.md#output-retention) owns lifetimes, protection and review versus deletion; [Release](Platform/Release.md#options-and-recovery) owns release-copy validation and recovery |
-| Task deliverables | Handoff writes compact execution reports automatically; integration adds the task scope and preserves `.DerivedData/Deliverables/` outside the checkout. `agent-worktree.mjs evidence` preserves other files. These deliverables do not expire with diagnostic logs |
+| Task deliverables | Handoff writes compact execution reports automatically; integration adds the task scope and preserves `.DerivedData/Deliverables/` outside the checkout. `agent-worktree.mjs evidence` preserves other files without expiry. Automatic snapshots follow [output retention](../Scripts/Reference.md#output-retention) |
 | Evals | Representative validation fixtures, not standing workflow policy |
 
 Do not create execution plans under `.agents/` or another parallel plan folder.

@@ -31,8 +31,7 @@ preparation action and isolated simulator ownership as functional CI.
 
 Standard build, package, UI, asset, and unsigned Release jobs record an absolute
 execution deadline in their first step, reserving three minutes before the GitHub
-job timeout for diagnostic classification and upload. The shorter generation/style
-gate reserves two minutes. The command supervisor includes simulator
+job timeout for diagnostic classification and upload. The command supervisor includes simulator
 preparation and serial package work; per-command Xcode watchdogs also cap themselves
 against the remaining deadline, preserving a short manifest-finalization allowance.
 CI allows five minutes for its selected device to boot (local default: 150 seconds).
@@ -222,6 +221,8 @@ with actual successful build/smoke, gate, and all unit jobs proving the full pac
 portfolio in their successful test steps, plus one available product artifact from
 the same commit and attempt as its successful producing build step. A partial rerun
 may reuse an earlier attempt's artifact when its original producer is unambiguous.
+Only exhaustive and release-toolchain runs upload products, so a plain standard run
+cannot be a reuse source.
 Skipped jobs,
 ambiguous or expired products, and unreadable evidence fall back to ordinary
 verification. Asset verification is reused only with its own successful job evidence;

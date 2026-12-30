@@ -9,8 +9,7 @@ the high-value threshold, rare medium-value exceptions, and scoped retirement.
 Prefer representative behavior families and targeted interaction regressions over
 per-mechanic or combinatorial matrices; a distinct mechanic alone is not a coverage gap.
 The authoritative suite inventory is the `Tests/` directory: `BattleEngineTests/`
-plus `BattleBalanceToolsTests/` (`BattleSimulator*`, `Balance*`,
-`ModeProgressionToolingTests`, `SweepWorkerPoolTests`) and `BalanceSweepCLITests/`.
+plus `BattleBalanceToolsTests/` and `BalanceSweepCLITests/`.
 Both tooling targets are excluded from the default package command; the
 [package testing guide](../README.md#testing) owns their opt-in.
 This guide names stable families.
@@ -42,7 +41,7 @@ remain ordinary engine coverage despite their diagnostic/balance names.
   (`CombatantFixtures.deterministicBattleSeed`) for deterministic RNG. Use
   explicit seeds only for RNG edge cases; seed `0` can invalidate
   dodge-sensitive assertions, so `seed: 0` sites must be dodge-insensitive
-  (block decay, pacing, evaluator) to keep the exception. Wrapper parameters
+  (such as control-meter thresholds) to keep the exception. Wrapper parameters
   named `seed` that forward to `rngSeed` are the ergonomic convention, not a
   re-alias violation; do not introduce unrelated local `let seed = ...`
   constants. Neighbor seeds must use `deterministicBattleSeedVariant(_:)` (or

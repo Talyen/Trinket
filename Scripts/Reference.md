@@ -16,7 +16,8 @@ wrappers are for diagnostics/tooling, subject to [execution limits](../Docs/Plat
 | `node Scripts/agent-worktree.mjs create --task <slug>` | Create an isolated task checkout from committed local main |
 | `node Scripts/agent-worktree.mjs integrate` | Land under the shared lock and clean the finished checkout; `--keep-worktree` retains it for ongoing work. [Review and recovery](../Docs/Platform/Development.md#isolated-chat-workflow) own preconditions |
 | `node Scripts/agent-worktree.mjs cleanup` | Remove a previously retained integrated checkout or retry incomplete cleanup. [Evidence and cleanup](../Docs/Platform/Development.md#evidence-and-cleanup) explains what is preserved |
-| `node Scripts/agent-worktree.mjs evidence [path...]` | Preserve task-local evidence, or print its durable directory |
+| `node Scripts/agent-worktree.mjs evidence [path...]` | Preserve task-local evidence without expiry, or print its durable directory |
+| `node Scripts/agent-worktree.mjs list` | List registered checkouts |
 | `node Scripts/agent-worktree.mjs remove --task <slug>` | Remove another integrated checkout from primary; refuses dirty/unmerged tasks. With ignored files present it follows the `cleanup` safeguards |
 | `./Scripts/new-plan.sh <PlanName>` | Scaffold an execution plan under [Plans](../Docs/Plans/README.md) |
 | `./Scripts/ensure-ci-tools.sh` | Install pinned tools |
@@ -315,7 +316,7 @@ producing hosted workflows. Age alone never proves that an artifact is disposabl
 | Successful IPA inspection / thinned-export scratch | Until inspection consumers finish | Scoped temporary cleanup retains compact validation/size proof; failed inspection output and explicit keeps remain available |
 | Ready or exported TestFlight duplicate working copies | 24 hours after verified preservation and last receipt write | Deployment-locked hash/UUID/receipt validation; exported runs remain resumable from the verified backup; unbacked, unknown, mismatched, active or kept copies remain protected |
 | Completed or explicitly abandoned release archive, IPA and symbols | Until superseded by a newer ready build for the same app, or explicitly abandoned with `discard_artifacts`; superseded exported or uploaded attempts also need a receipt idle for three days | Retire under the deployment lock; preserve current, newer and recently active releases, receipts, manifests and reservation records |
-| Task deliverables and preserved evidence snapshots | Recognized visual captures: 24 hours; routine static reports: seven days; sealed diagnostics: three days / 2 GiB | Preserve active branches, keep markers, source, unclassified and non-evidence deliverables; expiry is journaled where applicable |
+| Task deliverables and preserved evidence snapshots | Recognized visual captures: 24 hours; routine static reports: seven days; sealed diagnostics: three days / 2 GiB. Whole automatic snapshots of removed checkouts: 14 days (`TRINKET_EVIDENCE_MAX_AGE_DAYS`), or 24 idle hours once a newer snapshot of the final commit exists | Preserve active branches, open files and keep markers, including the marker `agent-worktree.mjs evidence <paths>` adds. Source, unclassified and non-evidence deliverables last until their whole snapshot expires; expiry is journaled where applicable |
 | Recognized profile traces, copied device binaries/symbols and XML | 24 hours after capture and last payload write | Retain result metadata, active or unknown leases and explicit keep markers; unclassified investigations remain caller-owned |
 | Hosted logs, bounded diagnostics, compact timing, size/cache reports and native qualification evidence | 14 days | Workflow expiry, subject to GitHub's repository retention cap |
 | Exact qualified release proof | 30 days | [Release verification workflow](../.github/workflows/release-verification.yml) owns this exception |
@@ -384,7 +385,7 @@ native result, archive, symbol and trace contents may only use exact clones, nev
 compression or conversion.
 Paths remain unchanged; active, open, kept, recently modified, ACL-bearing and
 unknown evidence is skipped. Per-file allocated-byte estimates can overstate real
-free-space gains on APFS. Existing unclassified routine evidence remains retained.
+free-space gains on APFS. Unclassified evidence is not compacted.
 
 ```sh
 python3 Scripts/cleanup-outputs.py --keep BalanceSweepReports/investigation

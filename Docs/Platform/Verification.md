@@ -141,18 +141,18 @@ cache location on every invocation. Command flags live in
 inputs in `Scripts/build-inputs.env`, and the content/asset workflow in
 [content and manifests](../AgentContext/content-and-manifests.md). When changed
 paths select generation, the full handoff plan regenerates, then forces a second
-generation to check idempotence. Routine local handoff reports that work as
-CI-owned; it does not execute generation or prove idempotence. Generate the
-outputs needed for an authored-input change through the owning workflow; broad
-freshness verification remains CI-owned.
+generation to check idempotence. Routine local handoff defers that work.
+Manual and weekly CI regenerate once and compare with committed output; only
+the full `ci-gate.sh`, including during release verification, checks idempotence.
+Generate the outputs needed for an authored-input change through the owning workflow.
 
 Edit the authored inputs, never the generated project or processed outputs.
 When the staged project is stale, run `./Scripts/generate.sh`, review the
 project diff, and stage the canonical output with its inputs. Staged-project
 validation and push safeguards follow
 [Development](Development.md#local-hooks-and-push-discipline); pre-push checks committed
-output completeness, while CI runs forced generation and compares its result
-with committed output.
+output completeness, while manual and weekly CI regenerate and compare the
+result with committed output.
 
 The project-output registry includes the workspace descriptor, shared schemes,
 Info.plist, and entitlements alongside the project file. Staged validation checks

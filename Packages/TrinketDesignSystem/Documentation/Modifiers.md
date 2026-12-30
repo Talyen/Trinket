@@ -42,7 +42,7 @@ buttons and system toolbar styling.
 Native toolbar buttons use the system-provided container without custom glass
 button styling.
 
-Wallet resource titles use opaque paper text and intrinsic wrapping height on
+Wallet resource titles use opaque paper text and shrink to fit one line on
 all supported systems; see [wallet contrast and layout](VisualRoles.md#surface-roles).
 Basic rarity labels use secondary text on iOS 26+ and primary text on iOS 18.
 

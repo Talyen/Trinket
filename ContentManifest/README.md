@@ -75,7 +75,7 @@ id	name	description	modifiers	triggers	polarity
 
 - One row per shared enemy trait, with a unique thematic name and one coherent mechanic. Each row declares `polarity` as `positive` or `negative`; independent benefits and drawbacks are separate traits; alternate triggers for one benefit and periodic cadence configuration stay together. `modifiers` / `triggers` use the same pipe-separated DSL as affixes.
 - Generates `GameContentTraits.generated.swift`.
-- Enemy turn auras: `turn_random_damage_all_enemies:keywordA:keywordB:amount` rolls one keyword each turn and deals `amount` of that type to each living party member. `turn_freeze_all_enemies:amount` deals fixed Freeze damage every other turn.
+- Enemy turn auras: `turn_random_damage_all_enemies:keywordA:keywordB:amount` rolls one of the two keywords on each pulse and deals `amount` of that type to each living party member. `turn_freeze_all_enemies:amount` deals fixed Freeze damage on each pulse. Both pulse every other turn unless `turn_random_damage_all_enemies_interval:N` or `turn_freeze_damage_all_enemies_interval:N` says otherwise.
 
 ### Abilities (Swift catalogs)
 

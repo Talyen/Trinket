@@ -133,11 +133,11 @@ Do not rewrite the host for purity unless Instruments shows SwiftUI can match hi
 
 ## Debug feedback replay
 
-Debug builds expose **Options → Feedback Replay**. The replay uses the same
+Debug builds expose **Options → Developer → Feedback Replay**. The replay uses the same
 feedback lane, raster host, layout and motion as ordinary battles. Fixed
 presentation fixtures never issue gameplay or save commands.
 
-Select Single, Rapid (six differently typed hits at 140 ms), Mixed (damage,
+Select Single, Rapid (six hits at 140 ms), Mixed (damage,
 healing and Block on one recipient), Corners, or Reactions. Replay repeats the
 sample; Run All plays all five sequences. Stop cancels playback and clears all
 feedback. Backgrounding cancels playback. The existing

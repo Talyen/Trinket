@@ -22,8 +22,8 @@ Item-local pinned supports reuse standard powers when their slot or affinity
 needs adaptation; they never enter ordinary affix pools. Existing owned items
 keep their identities, and new trigger fields decode to inactive defaults in
 older affix payloads.
-Reworked Red Harvest, Huntsmaster’s Call, Threefold Grace, and Golden Verdict
-signatures normalize their stored powers to current descriptions and triggers
+Reworked Red Harvest, Huntsmaster’s Call, Threefold Grace, Golden Verdict, and
+The Patient Edge signatures normalize their stored powers to current descriptions and triggers
 while retaining item identity and any unrelated stored modifiers.
 
 Every Unique also appears in an explicit thematic

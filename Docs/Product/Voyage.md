@@ -31,7 +31,8 @@ Mystery outcomes remain concealed. Only the next uncleared node can be played.
 The party can change between battles. Each attempt starts fresh. Defeat and retreat
 retain the route for retry; shared defeat XP and retreat rules apply. Abandon
 requires confirmation, retains earned rewards, and forfeits remaining progress
-and the completion bonus. Completion shows Voyage Complete and Back to Voyages.
+and the completion bonus. Final victory shows the completion bonus with
+the battle rewards and clears the route, returning Voyage to its offers.
 Only the used offer is replaced after completion or abandonment; prefer another
 location if one is available without duplicating the other two offers.
 

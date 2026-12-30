@@ -10,7 +10,6 @@ public extension AccessibilityID {
         public static let retry = "Retry Voyage"
         public static let refresh = "Refresh Voyages"
         public static let abandon = "Abandon Voyage"
-        public static let completed = "Voyage Complete"
         public static func row(_ id: String) -> String {
             "Voyage Row \(id)"
         }

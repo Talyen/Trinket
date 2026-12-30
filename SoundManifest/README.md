@@ -73,7 +73,7 @@ from `harpsichord_chime_quick__existing_library_unattributed__d4797e91fa2b61fd.f
 
 The manifest selects shared revisions under
 `Sounds/Game Sources/Sound Effects/Shared Revisions/sound_fit_20261015/`.
-The library's `sources.json` records each revision's inputs and processing.
+The original library's `sources.json`, kept outside this repository, records each revision's inputs and processing.
 Slash and Stab have separate weapon cues; their critical sources use the treatment above.
 
 Astral Arrow uses one baked bow/element recording: bow at 0 seconds with gain

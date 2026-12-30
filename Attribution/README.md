@@ -235,7 +235,7 @@ xcodegen generate -s Attribution/FirstOpen.yml -r . -p .
 4. Before a player build, audit automatic data, regional requirements,
    App Privacy and website disclosures. After genuine activity appears,
    [import the iOS first_open event](https://support.google.com/google-ads/answer/16559211)
-   under Download once. Check G8's bidding warning clears and verify
+   under Download once. Check the campaign's bidding warning clears and verify
    attributed results separately. Keep first opens distinct from Apple's
    first downloads. A reinstall can cause a new first open.
 

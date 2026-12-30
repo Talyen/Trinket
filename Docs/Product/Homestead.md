@@ -115,11 +115,12 @@ Preserve existing pins and memory limits.
 
 Each building has four tiers. Every numeric bonus and each material output
 increases at every tier; tier values replace lower tiers. Crystal Garden grants
-percentage Critical damage and produces both Gems and Stone. Library and Agility
-Training intentionally have no production. All material types have a producer.
+percentage Critical damage and produces both Gems and Stone. Library, Agility
+Training and Moonlit Sanctum have no production. All material types have a producer.
 
 Descriptions use the same player-directed voice as affixes: Increase, Take,
-Restore, Gain, Find, and Produce. They have no trailing periods. Hero and Companion
+Restore, Gain, Find, and Produce. Passive bonuses may name their subject instead,
+as in “Companion Dodge chance +2%”. They have no trailing periods. Hero and Companion
 scopes remain explicit where they differ. Keep descriptions compact at ordinary
 phone size and allow natural wrapping on smaller screens or at larger text sizes.
 Production remains an absolute quantity per Day

@@ -239,6 +239,7 @@ class AgentIntegrationTests(ScriptRegressionTestCase):
         image = directory / 'image.png'
         image.write_bytes(b'original pixels')
         first = module.preserve_evidence(task, ['.DerivedData/Deliverables'])
+        self.assertTrue((first / '.retention-keep').is_file())
         (directory / 'report.txt').write_text('new report')
         with mock.patch.object(module, 'copy_evidence', wraps=module.copy_evidence) as copied:
             second = module.preserve_evidence(task, ['.DerivedData/Deliverables'])

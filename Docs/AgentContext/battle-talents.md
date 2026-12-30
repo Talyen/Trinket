@@ -143,13 +143,6 @@ once per player turn. Claim the allowance before attempting the draw, even if
 no card is available. Normal hand limits, buffering, and control restrictions
 apply; healing/draw loops are prevented by the once-per-turn claim.
 
-### Forbidden Knowledge
-
-Forbidden Knowledge pays Health (ordinary Health-cost, no hidden nonlethal
-floor, cost before drawing) and draws a card from the wearer's deck on the existing
-alternate-turn cadence beginning on player turn 1. A defeated owner cannot
-continue; unavailable draws still spend the Health cost.
-
 ### Purifying Aura
 
 Purifying Aura performs one ordinary random Cleanse per living ally every other
@@ -596,6 +589,7 @@ event names do not establish which trigger an authored talent grants.
 |---|---|
 | `gainGoldDrawThreshold` | Draw on the first Gold grant meeting the threshold each player-turn cycle. |
 | `poisonThresholdStunAmount` / `poisonStunChancePercent` | After Poison Health damage, including ticks, check existing Poison potency and roll for Stun. |
+| `forbiddenKnowledge` | On alternate player turns from turn 1, pay 1 Health at ordinary Health-cost rules (it can defeat the owner), then draw from the wearer's deck. An unavailable draw still spends the Health. The current Tattered Pages power of the same name uses the [Burn-packet draw](battle-damage.md) instead, and saved copies adopt it. |
 | `steamExplosion` | Consume Burn during Freeze-card preparation and add its potency to that card's Freeze damage. |
 | `spendManaGrantsEqualBlock` | Grant Block from each actual Mana payment. |
 | `spendManaThresholdAutoPlayCard` | Retain excess Mana-spend progress across cards and turns; automatic plays cannot recursively advance it. |

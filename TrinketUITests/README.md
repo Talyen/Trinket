@@ -11,7 +11,7 @@ for coverage and retirement decisions.
 | Area | Path | When |
 |------|------|------|
 | Smoke | `Smoke/` sources; `Smoke.xctestplan` at repo root | CI `test.sh smoke` (registry-defined classes); runs on the build runner without a product transfer |
-| Exhaustive | `Play/`, `Collection/`, `Battle/` | Advisory dispatch-only CI, runs all registered classes on one runner; includes StoreKit recovery; deliberate local diagnostics follow [Verification.md](../Docs/Platform/Verification.md#local-simulator-budget) |
+| Exhaustive | `Play/`, `Collection/`, `Battle/`, `Localization/` | Advisory dispatch-only CI, runs all registered classes on one runner, with localization limited to English plus one rotating configuration; includes StoreKit recovery; deliberate local diagnostics follow [Verification.md](../Docs/Platform/Verification.md#local-simulator-budget) |
 | Performance | `Performance/`, `BattlePerformance.xctestplan` (repo root) | Manual CI `performance.yml` / `performance.sh` investigations; outside routine smoke |
 | Profiles | `Profiles/`; generated `Profiles.xctestplan` | Manual native settings on compact iOS 26, iPadOS 26 and 27, and iOS 27.1+ Duo. Independent reward-return jobs on 26 and 27 and a separate Duo rotation job. |
 | Soak | `Soak/`; generated `Soak.xctestplan` | Manual audio-enabled twenty-Contract career; outside routine FullUI |

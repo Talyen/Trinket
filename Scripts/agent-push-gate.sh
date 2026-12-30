@@ -17,7 +17,7 @@ Usage: ./Scripts/agent-push-gate.sh [--paths <file> ...]
 
 Internal pre-push component: checks that tracked generated outputs have been
 committed and reports the change budget. It never regenerates assets or builds.
-CI proves generation freshness and idempotence after the push.
+Manual and weekly CI prove generation freshness.
 
 Without --paths, unions working-tree paths with local commits not present on a
 remote (falling back to the latest commit). With --paths, only those paths drive

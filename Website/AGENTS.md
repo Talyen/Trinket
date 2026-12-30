@@ -9,7 +9,8 @@ Use the root localization workflow for new guide text. When abilities change,
 refresh the matching effects block from the inventory, keeping one card per line.
 [Release](../Docs/Platform/Release.md) owns the publishing checks for support and privacy.
 
-Pages run 25-55 KB, and `press/index.html` inlines its stylesheet. Read slices:
+The landing and press pages are large, and `press/index.html` combines an inline stylesheet
+with `landing.css` and `music.css`. Read slices:
 `python3 Scripts/agent-read.py Website/<file> --match <selector-or-id>` from the repository root, then `--lines START:END`.
 
 Visual checks are optional ([Verification](../Docs/Platform/Verification.md#visual-inspection)).

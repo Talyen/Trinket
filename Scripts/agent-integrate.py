@@ -201,6 +201,9 @@ def preserve_evidence(source: Path, names: list[str], *, routine: bool = False) 
         'routine_reports': reports,
         **({'diagnostic_retention': seal_diagnostics(saved / 'files', list(expected))} if routine else {}),
     }, indent=2) + '\n')
+    if not routine:
+        # Same promise as the reuse path above: explicit evidence never expires on its own.
+        (saved / '.retention-keep').touch()
     record_preservation(destination, saved, head)
     print(f'Preserved task evidence: {saved}')
     return saved

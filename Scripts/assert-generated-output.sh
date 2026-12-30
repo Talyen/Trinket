@@ -96,8 +96,8 @@ Options:
   --idempotent     Consistency check (see Modes); implies a regenerate pass
   -h, --help       Show this help
 
-CI runs generate, checks committed output, then checks --idempotent.
-Lightweight local handoff defers generation and idempotence to CI.
+CI runs generate, then checks committed output; ci-gate.sh also checks --idempotent.
+Lightweight local handoff defers both.
 EOF
 }
 
