@@ -324,6 +324,17 @@ def stop_checkout_fsmonitor(source: Path, pid: int) -> bool:
     return stopped.returncode == 0
 
 
+def is_file_monitor(pid: int) -> bool:
+    """Git's monitor only observes files. A host app's private one cannot be stopped from here."""
+    if not FSMONITOR_COMMAND.fullmatch(process_command(pid) or ''):
+        return False
+    sockets = subprocess.run(['lsof', '-a', '-n', '-P', '-p', str(pid), '-U', '-F', 'n'],
+                             cwd='/', capture_output=True, text=True, timeout=10)
+    # Git binds long socket paths relative to their directory, so only the name is stable.
+    return any(line[:1] == 'n' and Path(line[1:]).name == 'fsmonitor--daemon.ipc'
+               for line in sockets.stdout.splitlines())
+
+
 def foreign_checkout_users(source: Path) -> set[int]:
     """Processes outside this command (its ancestors and process group) using the checkout."""
     try:
@@ -398,6 +409,12 @@ def ensure_checkout_inactive(source: Path, *, stop_monitor: bool = True,
                     pass
             if stopped and time.monotonic() < deadline:
                 continue
+            try:
+                foreign = {pid for pid in foreign if not is_file_monitor(pid)}
+            except (OSError, subprocess.SubprocessError):
+                pass  # Unverified processes keep the checkout.
+            if not foreign:
+                return
         try:
             commands = [process_command(pid) for pid in sorted(foreign)]
         except (OSError, subprocess.SubprocessError):

@@ -131,7 +131,8 @@ including ignored outputs; it retains the branch and never changes primary main.
 It refuses unmerged/dirty tasks, locked worktrees, submodules, unsafe registrations,
 foreign processes using the checkout, and unavailable process/open-file inventories.
 Integration and cleanup run Git with its monitor and automatic maintenance off.
-Cleanup stops Git's verified monitors for this checkout and waits up to two
+Cleanup stops Git's verified monitors for this checkout, ignores a host app's private
+read-only monitor, and waits up to two
 minutes for Git's own maintenance (`gc`, `repack`, `maintenance run`) to exit,
 then repeats the open-file check. Processes in the command's own process group,
 such as `tail` in `integrate | tail`, do not count as foreign.

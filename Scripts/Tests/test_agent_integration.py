@@ -521,6 +521,29 @@ sys.exit(bool(failures))
                         '/bin/sh -c /usr/bin/git fsmonitor--daemon run'):
             self.assertIsNone(module.FSMONITOR_COMMAND.fullmatch(command))
 
+    def test_cleanup_ignores_only_a_verified_private_monitor(self) -> None:
+        if sys.platform != 'darwin':
+            self.skipTest('Git fsmonitor daemon is not available on this platform')
+        module = load_script('agent_integrate_private_monitor_test', 'agent-integrate.py')
+        task = self.task('private')
+        private = self.root / '.DerivedData/private.git'
+        self.git(self.root, 'init', '-q', '--bare', str(private))
+        monitor = subprocess.Popen(['/usr/bin/git', f'--git-dir={private}', f'--work-tree={task}', '-c', 'core.bare=false',
+                                    'fsmonitor--daemon', 'run'], cwd=task, env=self.env, start_new_session=True,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(monitor.wait)
+        self.addCleanup(monitor.kill)
+        for _ in range(100):
+            if module.is_file_monitor(monitor.pid):
+                break
+            time.sleep(0.1)
+        self.assertIn(monitor.pid, module.foreign_checkout_users(task))
+        module.ensure_checkout_inactive(task, wait_seconds=5)
+        self.assertIsNone(monitor.poll())
+        with mock.patch.object(module, 'process_command', return_value='/usr/bin/vim notes'):
+            with self.assertRaisesRegex(RuntimeError, 'active processes'):
+                module.ensure_checkout_inactive(task, wait_seconds=0)
+
     def test_clean_checkout_check_does_not_start_git_fsmonitor(self) -> None:
         if sys.platform != 'darwin':
             self.skipTest('Git fsmonitor daemon is not available on this platform')
