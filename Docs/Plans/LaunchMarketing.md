@@ -84,7 +84,7 @@ Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks
   unknown. Keep real-time partner callbacks off.
 - Keep original audio and real game footage. Compare a new cut with its
   parent under matched delivery before adopting it on another platform.
-- Store: 1.2.6 live, checked Dec 29. 1.2.7 carries the US search text and a direct
+- Store: 1.2.6 live. 1.2.7 (22) entered App Review Dec 29. It carries the US search text and a direct
   AdAttributionKit signal, and releases automatically once Apple approves it. US rating 4.25 from 8.
   The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Owner applied for Apple’s
