@@ -146,6 +146,44 @@ The goal is to learn which videos work, across dozens of them, for the least mon
 - Stop paid video if dozens of tries produce no winner. Never prompt players about ads
   or tracking.
 
+### Lessons so far
+
+Dec 21 to 29, about $864 across five networks. Goal, footage, placement and dates often
+changed together, so these are working rules, not proof.
+
+- Cheap clicks do not become players. About 2,060 TikTok clicks on T1, T4 and T5 and 1,650
+  Google clicks show no confirmed download. Never rank a video by click price.
+- The install goal with a store sheet did better. T6 to T8 cost about $4.40 per
+  download on $74. Repeat before trusting it.
+- Cheaper countries did not help. Mexico and Brazil gave cheap Reddit clicks and
+  almost no downloads.
+- Exact-search Apple Ads barely showed. $68 brought one new download.
+- Ads have not lifted App Store search. Daily search downloads fell from 9 to 3.
+- Single-boss clips lost most viewers within two seconds. Wizard and Short held about half
+  at two seconds. Their goals and placements differed.
+- Too many tiny campaigns at once. Change one thing per round.
+
+### Platform automation
+
+- Let the network choose the audience. Our budgets are too small to hand-pick one.
+- Keep control of country, iOS version, placement, budget cap, goal and the video itself.
+- Decline automatic budgets, extra placements, creative edits and text variations. Shared
+  budgets starve new videos before they are tested.
+- Treat optimization scores and predicted savings as sales prompts. Google auto-apply is
+  off, verified Dec 29.
+- Automation needs an install signal. On Meta choose Apple's SKAdNetwork as the ad set's
+  attribution, not Meta's own measurement, which our game never feeds. It locks on publish.
+
+### Setup check, Dec 29
+
+- Meta M14 A, B and C use Meta's own attribution at ad set level, M16 F, G and H use
+  SKAdNetwork. Do not rank the two groups against each other. M11 also lacks Apple
+  reporting. None of M14 or M16 had spent an hour after the start.
+- Ad text differs between the M14 and M16 videos. Use identical text next round.
+- Meta holds 76 unpublished drafts, some switched on. Never use Review and publish.
+- TikTok T11 budgets, dates, country and goal match the plan. No iOS version limit.
+- Google G10 is live with the planned caps, clicks goal and dates.
+
 Skip paid creator placements, Google first-open setup, TikTok app
 verification and private measurement builds. Tenjin stays passive, for spend
 imports and Apple report copies only. No SDK, tracking prompt or callbacks. It adds
