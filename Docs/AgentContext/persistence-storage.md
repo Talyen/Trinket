@@ -279,7 +279,7 @@ preparation and account verification still finish before the head is accepted.
 | Physical items | Preserve one-sided changes, including corruption or salvage. Restoring a newer valid weapon pair first reclaims its primary from older assignments, then enforces unique equipment. Salvage on either branch retires a shared item even if the other corrupted it; never retain both gear and its materials. |
 | New recruits | Use initial progression as the shared baseline when independent XP arrives before a shared-base roster row exists. |
 | Labyrinth | Carry clusters and boss exits with nodes so the next floor remains reachable. |
-| Shop | Merge purchase markers; deduplicate charges only for the same pinned item and price. Fall back to a readable stock copy when the preferred peer is unreadable. |
+| Shop | Merge purchase markers; deduplicate charges only for the same pinned item and price. Fall back to a readable stock copy when the preferred peer is unreadable. Journey and Voyage stock belongs to its world seed: never import stock from another world, and discard readable foreign stock so the Shop restocks. |
 | Mystery | Preserve events pinned on either Labyrinth/Voyage branch, using a readable offer when the preferred copy is damaged. Independent completions combine altar cooldown reductions; duplicates count once even with different rewards. A newly completed pinned altar preserves its reset when cooldown equals the shared base, including on a map created after that base. |
 | Contracts | Merge offers by difficulty against the shared base so unrelated progress cannot resurrect a completed offer. Distinguish victory from refresh receipts: two refreshes cannot suppress independent rewards once the base tracks claims. Older peers retain conservative overlap detection. |
 | Balances | Combine independent shared-base changes, including fractional reward carries, before applying capacity limits or flooring concurrent overspending at zero. Preserve a one-sided resource change even if another shared action disables reward combination. First attachment of unrelated older saves takes the larger balance per resource. |
@@ -413,7 +413,9 @@ receipts remain recoverable after a lost response.
 Reset advances the server epoch and invalidates older production claims. A later
 offline upload merges its snapshot with the new epoch, so old progress can return;
 both snapshots are backed up, and unrelated balances retain the larger value.
-Concurrent stale reset requests cannot wipe a newer epoch. Signing out keeps a local copy and an
+Concurrent stale reset requests cannot wipe a newer epoch. A synchronized
+reset receipt consumes the reset intent even when another device has advanced the head,
+so the play that followed uploads normally. Signing out keeps a local copy and an
 account archive. Further signed-out play stays separate; returning to an account
 restores its own archive/cloud head, retaining the guest copy locally. Switching
 accounts never uploads the previous account's progress into the new account.

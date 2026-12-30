@@ -63,12 +63,14 @@ enum PlayerSaveSanitizer {
         }
         if targets.contains(.journey) {
             sanitized.journey = sanitizeJourney(save.journey)
+            ShopStockPersistence.discardOtherWorldJourneyStock(in: &sanitized)
         }
         if targets.contains(.spires) {
             sanitized.spires = sanitizeSpires(save.spires)
         }
         if targets.contains(.voyage) {
             sanitized.voyage = save.voyage.sanitized()
+            ShopStockPersistence.discardOtherWorldVoyageStock(in: &sanitized)
         }
         if targets.contains(.contracts) {
             sanitized.contracts = save.contracts.sanitized()

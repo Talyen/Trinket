@@ -157,12 +157,6 @@ pipeline. Cold Hunger rolls its typed Leech chance on Freeze damage, including
 ongoing damage. Generic and matching typed chances add up to 100%; damage already
 granting Leech skips the roll and never Leeches twice.
 
-### Enemy Basic Freeze bonuses
-
-Enemy Basic Freeze bonuses apply once to the initial Basic action, including
-the initial pulse of recurring damage, and not to subsequent ongoing damage. This uses
-normal Freeze damage and control resolution for both Frost Elemental and Winter Wolf.
-
 ## Damage and control
 
 ### Poison riders and damage conversions

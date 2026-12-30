@@ -42,11 +42,13 @@ struct CrucibleTransmuteView: View {
     @Environment(PlayerSaveStore.self) private var playerSave
     @Environment(OptionsStore.self) private var options
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.playSFX) private var playSFX
     @Environment(\.locale) private var locale
     @Binding var selection: TransmutationSelection
     @State private var isPending = false
     @State private var received: ResourceAmount?
     @State private var successCount = 0
+    @State private var errorTrigger = 0
     @State private var isVisible = false
 
     private func canApply(at date: Date) -> Bool {
@@ -123,6 +125,7 @@ struct CrucibleTransmuteView: View {
         .onChange(of: selection.destination) { _, _ in received = nil }
         .onChange(of: selection.quantity) { _, _ in received = nil }
         .trinketSensoryFeedback(.success, trigger: successCount, enabled: options.hapticsEnabled)
+        .trinketSensoryFeedback(.error, trigger: errorTrigger, enabled: options.hapticsEnabled)
         .onAppear { isVisible = true }
         .onDisappear { isVisible = false }
     }
@@ -137,9 +140,13 @@ struct CrucibleTransmuteView: View {
             let result = await playerSave.transmuteResource(from: intent.source, to: intent.destination, quantity: intent.quantity)
             isPending = false
             guard generation == playerSave.sessionGeneration, isVisible, scenePhase == .active else { return }
-            if case let .success(amount) = result {
+            switch result {
+            case let .success(amount):
                 received = amount
                 successCount += 1
+            case .failure:
+                errorTrigger += 1
+                playSFX(SFXID.uiDeny, options.effectsVolume)
             }
         }
     }

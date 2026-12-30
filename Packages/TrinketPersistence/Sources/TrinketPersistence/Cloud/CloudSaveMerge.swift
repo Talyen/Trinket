@@ -138,10 +138,12 @@ enum CloudSaveMerge {
         merged.journey.mysteryOfferPayloads.merge(other.journey.mysteryOfferPayloads) { current, peer in
             MysteryOfferPersistence.mergedPayload(preferred: current, other: peer) ?? current
         }
-        for (id, payload) in other.journey.shopPayloads {
-            merged.journey.shopPayloads[id] = ShopStockPersistence.mergedPayload(
-                preferred: merged.journey.shopPayloads[id], other: payload,
-            )
+        if merged.worldSeed == other.worldSeed {
+            for (id, payload) in other.journey.shopPayloads {
+                merged.journey.shopPayloads[id] = ShopStockPersistence.mergedPayload(
+                    preferred: merged.journey.shopPayloads[id], other: payload,
+                )
+            }
         }
         if !merged.journey.completedStageIDs.isEmpty,
            let last = GameContent.chapters.reversed().lazy.flatMap({ $0.stages.reversed() })
@@ -274,6 +276,7 @@ enum CloudSaveMerge {
         }
         mergeLabyrinth(into: &merged, from: other)
         mergeVoyage(into: &merged, branches: branches)
+        ShopStockPersistence.discardOtherWorldVoyageStock(in: &merged)
     }
 
     private static func preferredVoyage(branches: Branches) -> PlayerVoyageState {

@@ -100,6 +100,7 @@ extension ExpansionEquipmentTests {
         battle.grantGoldEvent(3, to: battle.hero, abilityName: "Gold", isTheft: true)
         #expect(battle.roster.hero.currentMana == 1)
         #expect(battle.roster.hero.uniques.holyCriticalReady)
+        #expect(battle.talentEffectSummaries(of: battle.hero).contains { $0.keyword == .holy })
         let holy = Ability.testAttack("Holy", id: "test-holy", hits: .init(4, keyword: .holy))
         fixtures.block(100, owner: .enemy, in: &battle)
         _ = try fixtures.play(holy, in: &battle)
@@ -108,6 +109,7 @@ extension ExpansionEquipmentTests {
         let events = try fixtures.play(holy, in: &battle)
         #expect(events.contains { $0.kind == .abilityDamage && $0.keyword == .holy && $0.isCritical })
         #expect(!battle.roster.hero.uniques.holyCriticalReady)
+        #expect(!battle.talentEffectSummaries(of: battle.hero).contains { $0.keyword == .holy })
     }
 
     @Test(arguments: [
@@ -269,6 +271,7 @@ extension ExpansionEquipmentTests {
         CombatExecutor.run { await BattleTurnEngine.consumeActionSkip(for: battle.enemy, context: &battle) }
         #expect(battle.roster.companion.uniques.frozenSkipMana == 1)
         #expect(battle.roster.hero.uniques.frozenSkipMana == 0)
+        #expect(battle.talentEffectSummaries(of: battle.companion).contains { $0.keyword == .mana })
         CombatExecutor.run { await BattleCardCombatEngine.restoreManaAtPlayerTurnStart(context: &battle) }
         #expect(battle.roster.companion.currentMana == 2)
         #expect(battle.roster.companion.uniques.frozenSkipMana == 0)

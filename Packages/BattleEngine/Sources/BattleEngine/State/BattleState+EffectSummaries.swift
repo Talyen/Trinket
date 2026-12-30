@@ -142,6 +142,8 @@ package extension BattleState {
             resource: L10n.summary_battlestate_effectsummaries_315c178423c3,
         )
         summaries.appendAmount(.holy, state.goldDamage, resource: L10n.summary_battlestate_effectsummaries_db3926475fe7)
+        summaries.append(.holy, when: state.holyCriticalReady, resource: L10n.summary_prepared_holy_card_critical)
+        summaries.appendAmount(.mana, state.frozenSkipMana, resource: L10n.summary_prepared_refill_mana)
         return summaries
     }
 }

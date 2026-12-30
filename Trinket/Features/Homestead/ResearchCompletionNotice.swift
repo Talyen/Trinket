@@ -14,7 +14,9 @@ struct ResearchCompletionNotice: View {
                 if ids.count == 1, let id = ids.first, let project = ResearchProject.matching(id) {
                     if let recipe = project.recipeID.flatMap(EquipmentRecipe.matching) {
                         Text(LibraryCopy.recipe(recipe, locale: locale))
-                        Text(ContentCopy.localized("Archery Range", locale: locale)).foregroundStyle(.secondary)
+                        if let workshop = GameContent.homesteadNode(matching: recipe.buildingID) {
+                            Text(ContentCopy.localized(workshop.title, locale: locale)).foregroundStyle(.secondary)
+                        }
                     } else {
                         Text(LibraryCopy.title(id, locale: locale)).foregroundStyle(.secondary)
                     }

@@ -5,6 +5,48 @@ import TrinketCore
 @testable import TrinketPersistence
 
 struct CloudSaveMergeTests {
+    /// Stock pinned in one world cannot open in another, so importing it would lock the Shop.
+    @Test func `saves from different worlds keep every unfinished Shop open`() throws {
+        var older = PlayerSave.testSeed
+        older.modifiedAt = Date(timeIntervalSince1970: 100)
+        older.voyage.ensureBoard(access: .free)
+        let offer = try #require(older.voyage.offers.first)
+        let embarked = older.voyage.embark(offerID: offer.id, eligibleRecruitEventIDs: [], access: .free)
+        #expect(embarked)
+        let run = try #require(older.voyage.activeRun)
+        let node = try #require(run.nodes.dropFirst().first)
+        older.voyage.activeRun?.nodes[0].isCleared = true
+        older.voyage.activeRun?.nodes[1] = VoyageNode(
+            id: node.id, type: .shop, enemyID: nil, modifierIDs: [], recruitEventID: nil,
+        )
+        let stageID = ShopOfferGenerator.starterShopStageID
+        older.journey.activeStageID = stageID
+        let locations: [EncounterIdentity.Location] = [
+            .journey(stageID: stageID), .voyage(runID: run.id, nodeID: node.id),
+        ]
+        for location in locations {
+            _ = try ShopStockPersistence.prepare(encounter: EncounterIdentity(location: location, save: older), save: &older).get()
+        }
+        var newer = PlayerSave.testSeed
+        newer.worldSeed = older.worldSeed &+ 1
+        newer.journey.activeStageID = stageID
+        newer.modifiedAt = Date(timeIntervalSince1970: 200)
+
+        let merged = CloudSaveMerge.merge(incoming: older, existing: newer, base: .testSeed, preferIncoming: false)
+        #expect(merged.voyage.activeRun?.id == run.id)
+        // Saves merged before foreign stock was discarded are repaired when read.
+        var damaged = merged
+        damaged.journey.shopPayloads = older.journey.shopPayloads
+        damaged.voyage = older.voyage
+        for var save in [merged, PlayerSaveSanitizer.sanitize(damaged)] {
+            #expect(save.worldSeed == newer.worldSeed)
+            for location in locations {
+                let encounter = EncounterIdentity(location: location, save: save)
+                #expect(try !ShopStockPersistence.prepare(encounter: encounter, save: &save).get().offers.isEmpty)
+            }
+        }
+    }
+
     @Test func `spending an earned Contract refresh stays spent after replay`() {
         var base = PlayerSave.testSeed
         base.contracts.earnRefresh()

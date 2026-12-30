@@ -2025,6 +2025,34 @@
         "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的下一次神聖攻擊額外造成%1$lld點傷害"}}
       }
     },
+    "summary.prepared_holy_card_critical": {
+      "comment": "Packages/BattleEngine/Sources/BattleEngine/State/BattleState+EffectSummaries.swift: active effect presentation for a readied Unique item power. The text before the colon is the item name.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Das vergoldete Siegel: Dein nächster heiliger Kartenangriff, der Schaden verursacht, ist ein kritischer Treffer"}},
+        "en": {"stringUnit": {"state": "translated", "value": "The Gilded Seal: Your next damaging Holy card attack Critically Hits"}},
+        "es": {"stringUnit": {"state": "translated", "value": "El sello dorado: tu siguiente ataque con una carta sagrada que inflija daño será un golpe crítico"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Le sceau doré : la prochaine attaque de carte infligeant des dégâts de type Sacré est un coup Critique garanti"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "金箔押しの印章：次に聖属性のカード攻撃でダメージを与える際、その攻撃がクリティカルになる"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "금박 인장: 다음에 신성 카드 공격으로 피해를 줄 때 반드시 치명타"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "O Selo Dourado: Seu próximo ataque que causar dano com uma carta Sagrada será um golpe crítico"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "鎏金印璽：下一次造成傷害的神聖卡牌攻擊必定暴擊"}}
+      }
+    },
+    "summary.prepared_refill_mana": {
+      "comment": "Packages/BattleEngine/Sources/BattleEngine/State/BattleState+EffectSummaries.swift: active effect presentation for a readied Unique item power. The text before the colon is the item name.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Geliehene Zeit: Bei deinem nächsten Auffüllen erhältst du zusätzlich %1$lld Mana"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Borrowed Time: Your next Mana refill restores %1$lld extra Mana"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Tiempo prestado: tu próxima recarga de Maná restaura %1$lld de Maná extra"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Sursis : votre prochaine recharge de Mana rend %1$lld de Mana en plus"}},
+        "ja": {"stringUnit": {"state": "translated", "value": "命の猶予：次のマナ補充時に、マナが追加で%1$lld回復"}},
+        "ko": {"stringUnit": {"state": "translated", "value": "빌린 시간: 다음 마나 충전 시 마나를 %1$lld만큼 추가로 회복"}},
+        "pt-BR": {"stringUnit": {"state": "translated", "value": "Tempo Emprestado: Sua próxima recarga de Mana restaura %1$lld de Mana a mais"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "借來的時光：下次補充魔力時額外恢復%1$lld點魔力"}}
+      }
+    },
     "summary.prepared_stun_attack_damage": {
       "comment": "Prepared damage from Dodge or Purge. This bonus applies once to a later attack of this type; quantities are flat damage.",
       "extractionState": "manual",

@@ -51,6 +51,32 @@ extension CloudSaveSyncTests {
         #expect(await transport.account().head?.head.revision.snapshot.roster.gold == 17)
     }
 
+    @Test @MainActor func `play after a reset survives a lost response and another device's upload`() async throws {
+        let transport = CloudSaveTestTransport()
+        let first = try PersistenceTestContext()
+        let second = try PersistenceTestContext()
+        let a = try cloudStore(first, transport: transport)
+        try a.performFixtureMutation { $0.roster.gold = 500 }
+        #expect(await a.cloudSync?.synchronize() == true)
+        let b = try cloudStore(second, transport: transport)
+        #expect(await b.cloudSync?.synchronize() == true)
+        try a.resetGameplayProgress()
+        await transport.configure(loseResponse: true)
+        #expect(await a.cloudSync?.synchronize() == false)
+        #expect(await b.cloudSync?.synchronize() == true)
+        try b.performFixtureMutation { $0.corruptionAltarCooldownRemaining = 1 }
+        #expect(await b.cloudSync?.synchronize() == true)
+        let resetCount = await transport.account().head?.head.resetCount
+        #expect(a.persistFixtureBatch(logging: "Play after reset") { save in
+            save.journey.completedStageIDs = ["chapter-1-stage-1"]
+        })
+        #expect(await a.cloudSync?.synchronize() == true)
+        #expect(!a.cloudDeviceState.account.resetRequested)
+        #expect(a.journey.completedStageIDs.contains("chapter-1-stage-1"))
+        #expect(await transport.account().head?.head.resetCount == resetCount)
+        #expect(try first.makeReloadedStore().journey.completedStageIDs.contains("chapter-1-stage-1"))
+    }
+
     @Test(arguments: [false, true])
     @MainActor func `reconciliation suspension preserves newer earnings and rejects cancelled uploads`(cancelUpload: Bool) async throws {
         let context = try PersistenceTestContext()

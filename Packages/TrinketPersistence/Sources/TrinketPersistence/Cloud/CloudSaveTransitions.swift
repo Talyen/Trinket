@@ -151,9 +151,12 @@ enum CloudSaveTransitions {
             if receipt.outcome == .synchronized, receipt.epoch == head.epoch,
                head.revision.id == request.id {
                 state.account.base = head
-                if request.action == .reset {
-                    state.account.resetRequested = false
-                }
+            }
+            // The server already carried out this reset, even if another device
+            // has advanced the head since. Resending it would be refused as stale
+            // and replace the play that followed it.
+            if request.action == .reset, receipt.outcome == .synchronized {
+                state.account.resetRequested = false
             }
             transition = CloudSaveTransition(sourceState: original, sourceSnapshot: local, state: state)
         }

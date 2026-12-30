@@ -112,6 +112,33 @@ public enum ShopStockPersistence {
         }
     }
 
+    /// Pinned stock belongs to the world that generated it. After a save adopts
+    /// another world's progress, foreign stock would lock its Shop forever.
+    /// Unreadable payloads are preserved.
+    static func discardOtherWorldJourneyStock(in save: inout PlayerSave) {
+        let worldSeed = save.worldSeed
+        save.journey.shopPayloads = save.journey.shopPayloads.filter { !isFromOtherWorld($0.value, worldSeed: worldSeed) }
+    }
+
+    static func discardOtherWorldVoyageStock(in save: inout PlayerSave) {
+        guard let run = save.voyage.activeRun else { return }
+        for node in run.nodes {
+            guard let payload = node.shopPayload, isFromOtherWorld(payload, worldSeed: save.worldSeed) else { continue }
+            save.voyage.updateNode(runID: run.id, nodeID: node.id) { $0.shopPayload = nil }
+        }
+    }
+
+    private static func isFromOtherWorld(_ data: Data, worldSeed: UInt64) -> Bool {
+        struct Origin: Decodable {
+            let encounter: EncounterIdentity
+        }
+        do {
+            return try JSONDecoder().decode(Origin.self, from: data).encounter.worldSeed != worldSeed
+        } catch {
+            return false
+        }
+    }
+
     private struct ResolvedStock {
         let encounter: EncounterIdentity
         let stock: ShopStock

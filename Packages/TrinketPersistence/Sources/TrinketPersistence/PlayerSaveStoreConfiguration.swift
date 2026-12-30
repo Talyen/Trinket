@@ -104,10 +104,10 @@ enum PlayerSaveStoreConfiguration {
             logger.error(
                 "Failed to drop duplicate player save roots: \(error.localizedDescription, privacy: .public)",
             )
-            context.rollback()
-            // Intentional: proceed with the keeper. Duplicates remain on disk
-            // and are retried on the next open; failing the open would strand
-            // readable progress behind a best-effort cleanup.
+            // Intentional: proceed with the keeper. The pending deletions are
+            // retried by the next save or open; failing the open would strand
+            // readable progress behind a best-effort cleanup. Rolling back
+            // restored relationship rows can crash SwiftData.
         }
         return keeper
     }

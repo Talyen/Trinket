@@ -582,6 +582,14 @@ enum L10n {
         LocalizedStringResource("summary.prepared_holy_attack_damage", defaultValue: "Your next Holy attack deals \(value1) additional damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
 
+    static var summary_prepared_holy_card_critical: LocalizedStringResource {
+        LocalizedStringResource("summary.prepared_holy_card_critical", defaultValue: "The Gilded Seal: Your next damaging Holy card attack Critically Hits", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
+    static func summary_prepared_refill_mana(_ value1: Int) -> LocalizedStringResource {
+        LocalizedStringResource("summary.prepared_refill_mana", defaultValue: "Borrowed Time: Your next Mana refill restores \(value1) extra Mana", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
+    }
+
     static func summary_prepared_stun_attack_damage(_ value1: Int) -> LocalizedStringResource {
         LocalizedStringResource("summary.prepared_stun_attack_damage", defaultValue: "Your next Stun attack deals \(value1) additional damage", table: "Localizable", bundle: .atURL(Bundle.module.bundleURL))
     }
