@@ -170,7 +170,6 @@ jobs:
             !/Website/launch-media/*.mp4
             !/Packages/TrinketBattleFeature/Sources/TrinketBattleFeature/Resources/
             !/Trinket/Assets.xcassets/
-            !/Trinket/Media/
       - name: Cache pinned script tools
         uses: actions/cache@3edfce9056124e459a23f683a21433670d47daca # v4
         with:
