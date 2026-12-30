@@ -94,7 +94,8 @@ def provide_planning_xcodebuild(case: type[unittest.TestCase]) -> None:
     directory = tempfile.TemporaryDirectory()
     case.addClassCleanup(directory.cleanup)
     write_executable(Path(directory.name) / 'xcodebuild',
-                     '#!/bin/sh\necho "xcodebuild planning stub cannot build" >&2\nexit 69\n')
+                     '#!/bin/sh\n[ "$*" != -version ] || { echo "Xcode planning stub"; exit 0; }\n'
+                     'echo "xcodebuild planning stub cannot build" >&2\nexit 69\n')
     path = patch.dict(os.environ, PATH=f'{os.environ["PATH"]}:{directory.name}')
     path.start()
     case.addClassCleanup(path.stop)

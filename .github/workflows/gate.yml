@@ -166,8 +166,8 @@ jobs:
           sparse-checkout: |
             /*
             !/AssetSources/
-            !/Website/press/
-            !/Website/launch-media/
+            !/Website/press/video/*.mp4
+            !/Website/launch-media/*.mp4
             !/Packages/TrinketBattleFeature/Sources/TrinketBattleFeature/Resources/
             !/Trinket/Assets.xcassets/
             !/Trinket/Media/

@@ -52,7 +52,7 @@ class CIPathFilterTests(unittest.TestCase):
     def test_only_portable_python_tests_can_skip_the_mac_gate(self):
         environment = {'BEFORE': 'before', 'SHA': 'after', 'GITHUB_REPOSITORY': 'fixture/repo', 'GH_TOKEN': 'fixture'}
         tests = ['Scripts/Tests/test_ci_effort.py', 'Scripts/Tests/test_ci_path_filter.py']
-        for extra in ([], ['Scripts/Tests/test_testflight.py'], ['Scripts/script_test_selection.py'], ['project.yml']):
+        for extra in ([], ['Scripts/Tests/test_evidence_compaction.py'], ['Scripts/script_test_selection.py'], ['project.yml']):
             with patch.dict(os.environ, environment, clear=True), \
                  patch.object(self.filter, 'compare_filenames', return_value=tests + extra), \
                  patch.object(self.filter, 'dependency_graph', return_value={}), \

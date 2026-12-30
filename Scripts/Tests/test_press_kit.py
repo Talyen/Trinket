@@ -49,14 +49,16 @@ class PublicPressKitTests(unittest.TestCase):
             press.mkdir()
             home = press.parent / "index.html"
             home.write_bytes((source.parent / "index.html").read_bytes())
-            for path in source.rglob("*"):
-                relative = path.relative_to(source)
-                if path.is_dir():
-                    (press / relative).mkdir(exist_ok=True)
-                elif path.name == "index.html":
-                    (press / relative).write_bytes(path.read_bytes())
+            # Hosted script checks leave the large videos out of their checkout, so ask Git for names.
+            names = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                                   cwd=source, check=True, capture_output=True, text=True).stdout
+            for name in filter(None, names.split("\0")):
+                target = press / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if target.name == "index.html":
+                    target.write_bytes((source / name).read_bytes())
                 else:
-                    (press / relative).touch()
+                    target.touch()
             logo = press.parent / "test-logo.png"
             logo.write_bytes(b"test logo")
             captions = b"WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nA caption.\n"
