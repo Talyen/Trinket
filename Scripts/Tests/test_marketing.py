@@ -37,13 +37,31 @@ class MarketingTests(unittest.TestCase):
                          '2026-12-25\t6811284921\tApp referrer\t6811501717\t0.00\t15\n'
                          '2026-12-25\t6811284921\tApp referrer\t6811501717\t3.50\t1\n')
             (folder / '12-2026-12-26-0.tsv').write_text(purchases)
+            views = ('Date\tApp Apple Identifier\tSource Type\tPage Type\tEvent\tCounts\n'
+                     '2026-12-25\t6811284921\tApp referrer\tProduct page\tPage view\t40\n'
+                     '2026-12-25\t6811284921\tApp referrer\tProduct page\tTap\t9\n')
+            (folder / '14-2026-12-26-0.tsv').write_text(views)
             cmd = ['python3', '-B', 'Attribution/measurement.py', tmp]
             result = run_captured(cmd, cwd=ROOT, expected=0)
             self.assertIn('HOLD:', result.stdout)
             self.assertIn('1.2.3 | ? | 8 | ?', result.stdout)
-            self.assertIn('App referrer | 8 | 8 | ? | 1', result.stdout)
+            self.assertIn('App referrer | 8 | 8 | ? | 1 | 15', result.stdout)
+            self.assertIn('App referrer / Product page | ? | 40 | ? | ?', result.stdout)
             (folder / '3-2026-12-27-0.tsv').write_text(header + row)
             self.assertIn('Copy build observed', run_captured(cmd, cwd=ROOT, expected=0).stdout)
+
+    def test_creative_review_pauses_only_measured_losers(self):
+        header = run_captured(['python3', 'Scripts/creative_trials.py', '--header'], cwd=ROOT, expected=0).stdout
+        rows = [f'TikTok,round,{name},{name},Control,same,20,20,{spend},9000,{starts},{held},,,'
+                for name, spend, starts, held in [('Control', 20, 1000, 300), ('Winner', 20, 1000, 400),
+                                                  ('Loser', 20, 1000, 100), ('Sparse', '', 50, 40)]]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'round.csv'
+            path.write_text(header + '\n'.join(rows) + '\n')
+            result = run_captured(['python3', 'Scripts/creative_trials.py', str(path)], cwd=ROOT, expected=0).stdout
+        for expected in ('reported spend USD 60.00 (1 unreported)', '1 CANDIDATE Winner', '2 CANDIDATE Control',
+                         '3 PAUSE Loser', 'HOLD Sparse'):
+            self.assertIn(expected, result)
 
     def test_tenjin_filters_app_and_network_across_pages_and_preserves_unknowns(self):
         stub = """

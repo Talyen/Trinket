@@ -16,10 +16,17 @@ ROOT = Path(__file__).resolve().parents[1]
 def report(folder):
     builds = defaultdict(Counter)
     sources = defaultdict(Counter)
+    surfaces = defaultdict(Counter)
     detail = defaultdict(Counter)
     dates = defaultdict(set)
     for number, day, row in latest(folder, usage=True):
-        if number >= 14 or row.get('Pre-Order', '').strip():
+        if number > 14 or row.get('Pre-Order', '').strip():
+            continue
+        surface = row['Source Type'], row.get('Page Type') or 'Unavailable'
+        if number == 14:
+            if row['Event'] == 'Page view' and surface[1] in ('Product page', 'Store sheet'):
+                surfaces[surface]['views'] += int(row['Counts'])
+                dates['views'].add(date.fromisoformat(day))
             continue
         if number in (3, 4, 5, 6):
             if row['Download Type'] != 'First-time download':
@@ -30,8 +37,9 @@ def report(folder):
             count = int(row['Counts'])
         elif number in (7, 8):
             metric, count = 'sessions', int(row['Sessions'])
-        elif row['Content Apple Identifier'] == UNLOCK and Decimal(row['Proceeds in USD']) > 0:
-            metric, count = 'unlocks', int(row['Purchases'])
+        elif row['Content Apple Identifier'] == UNLOCK and Decimal(row['Proceeds in USD']) >= 0:
+            metric = 'unlocks' if Decimal(row['Proceeds in USD']) else 'free'
+            count = int(row['Purchases'])
         else:
             continue
         if number in (4, 6, 8, 13):
@@ -44,24 +52,27 @@ def report(folder):
             continue
         dates[metric].add(date.fromisoformat(day))
         sources[row['Source Type']][metric] += count
-        if metric != 'unlocks':
+        if metric in ('first', 'unlocks', 'free'):
+            surfaces[surface][metric] += count
+        if metric in ('first', 'installs', 'sessions'):
             builds[row['App Version']][metric] += count
 
     if not dates['first']:
         raise ValueError('Missing standard first downloads')
     print('UTC. Excludes identified preorders. Unlocks count positive proceeds only.')
-    for metric in ('first', 'installs', 'sessions', 'unlocks'):
+    print('Free counts zero-proceeds unlocks such as offer codes. Separate giveaway downloads before judging growth or ad cost.')
+    for metric in ('first', 'views', 'installs', 'sessions', 'unlocks', 'free'):
         days = dates[metric]
         print(metric, f'{min(days)} to {max(days)}' if days else 'unknown')
     print('Usage sharing sample only for installs and sessions. Sessions include returning players.')
     print('Independent breakdowns. Never add tables or treat these as a matched funnel.')
-    for name, table in [('version', builds), ('source', sources), ('detail', detail)]:
-        keys = ['first', 'installs', 'sessions']
+    for name, table in [('version', builds), ('source', sources), ('surface', surfaces), ('detail', detail)]:
+        keys = ['first', 'views'] if name == 'surface' else ['first', 'installs', 'sessions']
         if name != 'version':
-            keys.append('unlocks')
+            keys += ['unlocks', 'free']
         print(' | '.join([name, *keys]))
         for key, values in sorted(table.items()):
-            label = ' / '.join(key) if name == 'detail' else key
+            label = ' / '.join(key) if name in ('surface', 'detail') else key
             print(' | '.join([label, *(str(values.get(k, '?')) for k in keys)]))
     if not any(builds[v]['first'] > 0 for v in COPY_VERSIONS):
         print('HOLD: no first downloads reported on a verified Tenjin copy build.')

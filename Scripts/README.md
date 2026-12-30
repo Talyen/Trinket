@@ -112,8 +112,11 @@ the browser before returning results. Avoid repeated page trees and full logs.
    spend per first download alongside the script's rankings.
    Match audience, app destination, dates, placement, objective and age.
    Put the milestone and comparison name in cohort. Avoid competing duplicate groups.
-4. Screen by retained views per start at the same milestone within a
-   network. Use Video Insights to locate drop-offs and clicks. Check destination CTR with
+4. Rank by matched Apple first downloads per dollar whenever they exist.
+   Until then, screen by retained views per start at the same milestone within a
+   network. Watch time compares openings and never justifies a renewal alone.
+   Compare click and install goals separately. Before renewing click ads,
+   check App referrer / Product page in `Attribution/measurement.py`. Use Video Insights to locate drop-offs and clicks. Check destination CTR with
    `--metric clicks`, CPC, then `--metric downloads` for mature, directly
    matched first downloads only. Use `mature=yes` after lag. Never divide
    pooled store counts among ads or combine Apple copies with network claims.

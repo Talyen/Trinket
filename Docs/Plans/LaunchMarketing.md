@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-28
+updated: 2026-12-29
 expires: 2027-01-20
 ---
 
@@ -15,20 +15,27 @@ money, but only the most efficient ones keep running.
 
 ## Marketing handoff
 
-Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
+Dec 29, 2026 Pacific. Ad settings come from the Dec 28 and 29 platform readbacks.
 
-- Paid short video only. Use the [top-five review](../../Scripts/README.md#top-five-review) on TikTok, Meta
-  Reels and YouTube Shorts. Keep scheduled organic posts separate.
-  Start with Trinket60-Wizard, Trinket60-Short and Trinket60-Countess-Only.
+- Paid short video only. Rank ads by Apple first downloads per dollar, then use the
+  [top-five review](../../Scripts/README.md#top-five-review) to compare openings.
   Older Wizard and Frost Whelp, T6 reframes and other losing edits stay retired.
-- Baseline, Dec 21 to 27 UTC excluding preorders. 212 first downloads, 21 paid
-  unlocks and $73.90 proceeds. Tenjin now reports $804.64 for those dates.
-  Dec 21–28 UTC spend is $829.79. G9 linked Dec 28, zero unlinked campaigns
-  or placements. Google totals increased. Do not add G9 again.
-- Dec 28 TikTok two-second / six-second views per paid start for Wizard,
-  Short and Countess respectively were 51/35%, 51/32% and 35/21%.
-  Different delivery conditions limit comparisons. Check each network separately.
-  Private evidence and drafts in ~/.local/share/trinket/launch-reporting/2026-12-28/TikTok/.
+- Baseline, Dec 21 to 28 UTC excluding preorders. 282 first downloads, 26 paid
+  unlocks, $92.35 proceeds and about $831 ad spend. About 34 of the downloads came
+  with a free giveaway unlock, so use about 248 when judging growth or ad cost.
+  Those bring about $0.37 each in proceeds. No ad has come near that cost.
+- Organic trend: App Store search brought 9 first downloads on Dec 21 and 3 on Dec 28.
+  Ads have not raised it. The 70 downloads on Dec 28 include about 17 giveaway copies.
+- Click ads fail after the click. On Dec 22 to 24 UTC, TikTok and YouTube click ads
+  cost about $232. US app referrals to the product page showed 2,034 views and 2 first
+  downloads. Some T1 ads went to the website, and later searches are not counted.
+- TikTok install ads did better. T7 and T8 cost $20.66 on Dec 28 UTC, when Apple showed
+  11 US first downloads from app referrals with no page. The detailed report shows 14
+  from TikTok. Across T6 to T8, $74.45 matches 17, about $4.40 each. Earlier ad days
+  may have contributed, so this needs a repeat.
+- iPhon.fr: its app sent 62 product page views on Dec 26 and 27, while French app
+  referrals brought 10 first downloads. No outreach record or article was found.
+  Identify the coverage before pitching similar iOS news sites.
 - Google G9 paused Dec 28, including the separate 18.6s Countess boss edit.
   Check delayed downloads on trinket-g9-boss. Earlier campaigns paused or ended.
 - Reddit ads: stopped. The owner paused all of them on Dec 27 and wants no more for now.
@@ -46,40 +53,38 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
   Check Facebook and Instagram referrers. No per-ad Apple tag.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
-- T10 A–C scheduled, verified Dec 28. Three $20 lifetime ad groups
-  inside the existing T9 campaign, Dec 29–30, 12:22 PM Pacific each day.
-  US adults, TikTok only, App Store clicks. T9 A and B paused. Short runs
-  once as T10 B. Applied $50.57 existing credit plus one $49.43 payment.
-  A Wizard, B Short, C Countess. Use Wizard as
-  the benchmark in TikTok/round-01.csv. Check again Jan 4.
-  Standard CTAs only. No CTA enhancement offered. Check delayed downloads.
-- Same A–C order for M14 and G10. Three $10 lifetime limits on each platform.
-  M14 scheduled Dec 29–31, 5:16 PM Pacific both days, US iOS Facebook
-  and Instagram Reels only. D and E switched off after export.
-  M11 may overlap. G10 enabled pending Dec 29–30 Pacific, US iOS Shorts,
-  clicks, trinket-g10-a through -c. Check actual delivery Dec 30 and 31.
-  Match private Round-01-IDs.csv to TikTok/round-01.csv. Review delayed
-  outcomes Jan 4 before another commitment. No automatic renewals.
-- T7 and T8 install groups paused Dec 28. No renewal.
+- Live round, six videos per network. A Wizard, B Short, C Countess, F Dance of Blades,
+  G Blackfletch, H Twin Casting. D and E stay off. Caps total $240.
+  TikTok T10 has $20 each, click goal, Dec 29–30, 12:22 PM Pacific.
+  Shorts G10 has $10 each, click goal, Dec 29–30, trinket-g10-a to -c and -f to -h.
+  Meta M14 and M16 have $10 each, install goal, Reels, Dec 29–31, 5:16 PM Pacific.
+  All use US iOS 18+. M14 and M16 open the Gameplay page, M11 the Price page.
+  Match private Round-01-IDs.csv to TikTok/round-01.csv. Check delayed downloads Jan 4.
+- Pending owner decision: stop T10 and G10 early, since both repeat the click goal
+  above. Keep M14 and M16. No renewals.
+- G11 has two $10 slots reserved inside the next Google round. Hold it until a Google
+  tag shows first downloads. See the private 2026-12-29/Targeting.md.
+- T7 and T8 install groups paused Dec 28 with their $25 budgets
+  nearly spent. Apple reported the Dec 28 downloads a day later.
   CTA enhancement alone was enabled and verified on T7 and T8 around
   12:46 PM Pacific after each spent over $24. Too little remained to measure lift.
   Music refresh was off on T7, T8 and both T9 ads. Both ended T6 ads had
-  it enabled. Actual replacement unknown. Apple copies received Dec 27
-  showed one TikTok first download and one redownload, campaign and
-  purchase values unknown. Keep real-time partner callbacks off.
+  it enabled. Actual replacement unknown. Apple copies through Dec 29
+  show five TikTok first downloads and one redownload, purchase values
+  unknown. Keep real-time partner callbacks off.
 - Keep original audio and real game footage. Compare a new cut with its
   parent under matched delivery before adopting it on another platform.
-- Store: 1.2.5 ready for distribution, verified Dec 28. The video-versus-screenshots test keeps running.
-- Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Worldwide proceeds
-  averaged $0.35 per first download Dec 21 to 27. Owner applied for Apple’s
+- Store: 1.2.5 live and 1.2.6 waiting for review, checked Dec 29. US rating 4.25 from 8.
+  The video-versus-screenshots test keeps running.
+- Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Owner applied for Apple’s
   Small Business Program. Keep existing rates until approval takes effect.
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
 - Next store changes: the captioned Ranger and Wolf order, then a card RPG subtitle.
   Both prepared Dec 27 and not uploaded. See [Store page](#store-page).
-- Giveaways: every claim failed until the second fix went live Dec 27 at about 12:34 PM.
-  A live test then passed. No player had claimed a copy yet, so confirm the first ones.
+- Giveaways work since the Dec 27 fix. Apple shows 37 free unlocks on Dec 27 and 28.
+  They are not sales. Check remaining stock before offering more.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
   They need a language review and wait for the US result. Keep Germany unchanged.
 - Treant combat-first cut: retired, never posted organically.
@@ -95,10 +100,11 @@ Dec 28, 2026 Pacific. Ad states marked "recorded" were not checked live.
 Use the [top-five review](../../Scripts/README.md#top-five-review) after
 every round. Rank up to five distinct videos across networks. Pause the
 rest, fund winners at the minimum and test one change per challenger.
-First round reduced to three originals each on TikTok ($20), Meta Reels ($10)
-and Shorts ($10), $120 total including existing credit. Dec 28 verified
-D Whelp Verse and E Party Verse off on all three networks before start.
-Retire the entire Dec 28 challenger batch. Keep $80 unallocated.
+Judge a round in this order: Apple first downloads per dollar, then store page
+conversion, then watch time. Watch time and cheap clicks alone never earn a renewal.
+Use the install goal with a native store sheet where offered. Buy clicks only for a
+tagged test that already shows first downloads. Keep D Whelp Verse and E Party Verse
+retired. Every new round needs a fresh spending approval.
 Get owner approval for each replacement script before any new voice
 recording or gameplay capture. Use an actual play and show its result.
 Original Wizard uses Kokoro bm_george, en-gb, speed 1.02, then pitch-preserving
@@ -113,7 +119,7 @@ imports and Apple report copies only. No SDK, tracking prompt or callbacks.
 Monday, about 30 minutes. Also the day 7, 14 and 30 checks (December 28,
 January 4 and January 20).
 
-1. Run `python3 Attribution/measurement.py`, then
+1. Run `python3 Attribution/measurement.py`. Read its surface and free columns first, then
    `node Scripts/marketing-live.mjs all START END` for the same UTC days.
 2. Compare spend with first downloads by tag. Apply the ad rules.
 3. Note total downloads, unlocks, proceeds, ratings and new reviews.
@@ -130,7 +136,8 @@ downloads hold up without ads and whether to invest in more content.
 - Keep the [current test](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/096be046-6cae-414b-9c6a-4e14eb1b65a8)
   unchanged. Dec 28 check through Dec 27 showed the trailer at 1.18% of 1,033
   and screenshots at 2.24% of 1,010 with 8.6% confidence. Expect to need about 2,850 per arm.
-  Apply a winner at 90% confidence. If it is still unclear on January 20, stop it.
+  Most US product page views in the first week came from click ads, so read this
+  result with care. Apply a winner at 90% confidence. If it is still unclear on January 20, stop it.
 - Then test the captioned free starter order against the current gallery.
   iPhone uses source images 6,3,10,1,2,4,5,7,8,9 and iPad 1,3,10,6,2,4,5,7,8,9.
   Files are in `~/.local/share/trinket/StoreGallery/US-Next/gallery/`. They matched
