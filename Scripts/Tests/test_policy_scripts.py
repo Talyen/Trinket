@@ -156,7 +156,7 @@ else:
             cases = (
                 ([{'id': 1, 'name': 'Build for testing'}], {'1': infra}, True),
                 ([{'id': 1, 'name': 'Smoke UI'}], {'1': infra}, True),
-                ([{'id': 1, 'name': 'Smoke'}, {'id': 2, 'name': 'Generate and style', 'conclusion': 'success'}],
+                ([{'id': 1, 'name': 'Smoke'}, {'id': 2, 'name': 'Portable checks', 'conclusion': 'success'}],
                  {'1': infra}, True),
                 ([{'id': 1, 'name': 'tests / Unit tests (Battle)'}, {'id': 2, 'name': 'tests / CI OK'}],
                  {'1': infra}, True),
@@ -167,7 +167,7 @@ else:
                 ([], {}, False),
                 ([{'id': 1, 'name': 'Smoke'}, {'id': 2, 'name': 'Unit'}],
                  {'1': infra, '2': 'XCTAssertEqual failed'}, False),
-                ([{'id': 1, 'name': 'Smoke'}, {'id': 2, 'name': 'Generate and style'}],
+                ([{'id': 1, 'name': 'Smoke'}, {'id': 2, 'name': 'Portable checks'}],
                  {'1': infra, '2': 'format failed'}, False),
                 ([{'id': 1, 'name': 'Unit'}], {'1': infra + '\nXCTAssertEqual failed'}, False),
                 ([{'id': 1, 'name': 'Build for testing'}],

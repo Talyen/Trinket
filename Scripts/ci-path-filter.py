@@ -327,22 +327,14 @@ def dependency_graph(repo: str, sha: str, token: str) -> dict[str, set[str]]:
     return graph
 
 
-def portable_scripts_only(paths: list[str]) -> bool:
-    # Read the same allowlist used by the Linux worker. Missing or deleted
-    # suites are rejected by partition() on the runner.
-    from script_test_selection import PORTABLE
-    return bool(paths) and set(paths) <= PORTABLE
-
-
 def write_output(code: bool, assets: bool, infra: bool, smoke: bool = False, packages: set[str] | None = None,
-                 *, portable: bool = False, linux_only: bool = False) -> None:
+                 *, portable: bool = False) -> None:
     payload = (
         f"code={'true' if code else 'false'}\n"
         f"assets={'true' if assets else 'false'}\n"
         f"infra={'true' if infra else 'false'}\n"
         f"smoke={'true' if smoke else 'false'}\n"
     )
-    payload += f"linux-only={'true' if linux_only else 'false'}\n"
     payload += f"portable-core={'true' if portable else 'false'}\n"
     selected = all_packages() if packages is None else packages
     payload += f"units={'true' if selected else 'false'}\n"
@@ -444,8 +436,7 @@ def main() -> None:
     # Production edits retain full Apple coverage and transitive dependents.
     transfer = selected == {"TrinketCore"} and portable_tests_only(filenames)
     portable = bool(selected & set(VERIFIED_SHARDS["Logic"])) or "Scripts/ci-portable-core.py" in filenames
-    linux_only = infra and not (code or assets or smoke or selected) and portable_scripts_only(filenames)
-    write_output(code, assets, infra, smoke, set() if transfer else selected, portable=portable, linux_only=linux_only)
+    write_output(code, assets, infra, smoke, set() if transfer else selected, portable=portable)
 
 
 if __name__ == "__main__":

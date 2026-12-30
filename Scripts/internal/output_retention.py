@@ -22,7 +22,7 @@ KEEP = '.retention-keep'
 LOCAL_RELEASE = '.DerivedData/local-release'
 LOCAL_RELEASE_SECONDS = 3 * 86400
 RESULT_NAMES = ('TestResults', 'PerformanceResults', 'Logs', 'HandoffResults',
-                'DocumentationResults', 'ScriptTestResults', 'TestResults-artifact', 'GateResults-artifact', 'AgentEvaluationResults')
+                'DocumentationResults', 'ScriptTestResults', 'TestResults-artifact', 'AgentEvaluationResults')
 EXPERIMENTS = ('cpu-optimization-compile', 'BalanceSweepRefactor', 'LabyrinthFloorHostTests')
 
 

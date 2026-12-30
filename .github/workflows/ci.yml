@@ -51,7 +51,6 @@ jobs:
     if: github.event_name == 'push' || inputs.scope == 'portable'
     uses: ./.github/workflows/gate.yml
     with:
-      linux-only: true
       portable-core: true
   tests:
     if: github.event_name != 'push' && inputs.scope != 'portable'

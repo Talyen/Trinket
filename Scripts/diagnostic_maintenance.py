@@ -77,42 +77,6 @@ def prepare_artifact_dir(root: Path, artifact_dir: Path) -> None:
     owner.write_text(json.dumps(identity) + '\n')
 
 
-def stage_gate(root: Path, artifact_dir: Path) -> None:
-    prepare_artifact_dir(root, artifact_dir)
-    # Gate logs have no invocation manifests. Keep complete small reports and
-    # both ends of large logs, with a fixed aggregate bound for hosted uploads.
-    maximum_file_bytes = 1024 * 1024
-    policy = (
-        'Gate diagnostics: at most 128 files, 1 MiB per file, 16 MiB total; '
-        'large files retain their beginning and end.\n'
-    ).encode()
-    remaining_bytes = 16 * maximum_file_bytes - len(policy) - (artifact_dir / ARTIFACT_OWNER).stat().st_size
-    paths = [root / 'gate.log']
-    paths += sorted(root.glob('script-tests.*/*'))
-    # Reserve two files for the policy and ownership receipt.
-    for path in paths[:126]:
-        if path.is_symlink() or not path.is_file() or path.parent.is_symlink():
-            continue
-        budget = min(maximum_file_bytes, remaining_bytes)
-        if budget < 1024:
-            break
-        with path.open('rb') as stream:
-            if path.stat().st_size > budget:
-                marker = b'\n... diagnostic middle omitted by artifact size budget ...\n'
-                half = (budget - len(marker)) // 2
-                content = stream.read(half)
-                stream.seek(-half, 2)
-                content += marker + stream.read(half)
-            else:
-                content = stream.read(budget)
-        target = artifact_dir / path.relative_to(root)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(content)
-        remaining_bytes -= len(content)
-    (artifact_dir / 'artifact-policy.txt').write_bytes(policy)
-    print(f'Staged bounded gate diagnostics in {artifact_dir}')
-
-
 def stage(root: Path, artifact_dir: Path) -> None:
     prepare_artifact_dir(root, artifact_dir)
     category_path = root / "ci-diagnostics.json"
@@ -220,16 +184,15 @@ def cleanup(root: Path, keep: bool) -> None:
 
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
-        raise SystemExit("Usage: diagnostic_maintenance.py <reset|stage|stage-gate|cleanup> RESULTS_DIR [ARTIFACT_DIR] [--keep]")
+        raise SystemExit("Usage: diagnostic_maintenance.py <reset|stage|cleanup> RESULTS_DIR [ARTIFACT_DIR] [--keep]")
     mode = argv[0]
     root = require_results_dir(argv[1])
     if mode == "reset":
         reset(root)
-    elif mode in ("stage", "stage-gate"):
+    elif mode == "stage":
         if len(argv) < 3 or not argv[2]:
             raise SystemExit("stage requires an artifact directory")
-        stager = stage_gate if mode == "stage-gate" else stage
-        stager(Path(argv[1]).absolute(), Path(argv[2]))
+        stage(Path(argv[1]).absolute(), Path(argv[2]))
     elif mode == "cleanup":
         cleanup(root, "--keep" in argv[2:])
     else:

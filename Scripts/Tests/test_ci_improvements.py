@@ -438,7 +438,7 @@ class CIImprovementsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
     def test_declared_job_timeouts_leave_a_diagnostic_reserve_before_checkout(self):
-        for filename in ('tests.yml', 'diagnostic-ui.yml', 'gate.yml'):
+        for filename in ('tests.yml', 'diagnostic-ui.yml'):
             workflow = (ROOT / '.github/workflows' / filename).read_text()
             for block in re.split(r'^  [\w-]+:\n', workflow, flags=re.M):
                 if 'TRINKET_CI_DEADLINE_EPOCH=' not in block:

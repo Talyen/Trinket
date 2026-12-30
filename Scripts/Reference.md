@@ -189,7 +189,7 @@ maintenance pointers, not additional workflow steps. Helpers without dedicated h
 | `restore-ci-test-products.sh [--downloaded] -- <rebuild-command> [arguments...]` | Receiving runner's product validation/rebuild |
 | `stage-ci-test-artifact.sh` | Runtime products, stamps and environment metadata archive |
 | `report-exhaustive-ci.py <jobs.json>` | Advisory conclusions from paginated job results |
-| `ci-diagnostics.sh --stage-artifacts <RESULTS_DIR> <ARTIFACT_DIR>` | Structured evidence outside source results and ancestors; `--stage-gate-artifacts` adds bounded gate/script logs |
+| `ci-diagnostics.sh --stage-artifacts <RESULTS_DIR> <ARTIFACT_DIR>` | Structured evidence outside source results and ancestors |
 | `check-staged-project.sh`, `agent-push-gate.sh`, `validate-commit-msg.sh` | Git hooks; push gate is automatic, never a manual post-commit step |
 | `run-env.sh`, `xcode-runner.sh`, `build-freshness.sh`, `ensure-simulator.sh` | Build/test isolation, execution, freshness and stamps |
 | `lint-analyze.sh [SwiftPath ...]` | Explicit heavy local clean app analysis through host admission; unused imports and zero analyzed files fail; outside handoff/style |

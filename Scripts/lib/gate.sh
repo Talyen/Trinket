@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Full hosted gate. ci-gate.sh supplies tool, build and logging helpers.
+# Full local gate. ci-gate.sh supplies tool, build and logging helpers.
 trinket_run_full_gate() {
   trinket_gate_ensure_tools
 
@@ -25,11 +25,7 @@ trinket_run_full_gate() {
   ./Scripts/test.sh style
 
   trinket_log_section "Script checks"
-  if [[ "${TRINKET_SCRIPT_REGRESSIONS:-true}" == false ]]; then
-    ./Scripts/test-scripts.sh --syntax-only
-  else
-    ./Scripts/test-scripts.sh
-  fi
+  ./Scripts/test-scripts.sh
 
   trinket_log_section "Cheap slices"
   python3 Scripts/internal/cheap_slices.py --style-checked --platform "${TRINKET_GATE_PLATFORM:-all}"

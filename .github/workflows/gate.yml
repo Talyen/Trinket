@@ -3,91 +3,11 @@ name: Gate
 on:
   workflow_call:
     inputs:
-      script-regressions:
-        type: boolean
-        default: true
-      linux-only:
-        type: boolean
-        default: false
       portable-core:
         type: boolean
         default: false
-      xcode-build:
-        description: Exact candidate product build for latest validation
-        type: string
-        default: ''
-      xcode-channel:
-        type: string
-        default: verified
 
 jobs:
-  gate:
-    name: Generate and style
-    if: ${{ !inputs.linux-only }}
-    runs-on: xcode-27
-    timeout-minutes: 20
-    steps:
-      - name: Reserve diagnostic time
-        shell: bash
-        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 20 * 60 - 120 ))" >> "$GITHUB_ENV"
-      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
-        id: checkout
-        timeout-minutes: 10
-        env:
-          GIT_HTTP_LOW_SPEED_LIMIT: '1024'
-          GIT_HTTP_LOW_SPEED_TIME: '60'
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          sparse-checkout-cone-mode: true
-          sparse-checkout: |
-            Scripts
-            Packages
-            Trinket
-            TrinketUITests
-            Trinket.xcodeproj
-            StoreKit
-            ContentManifest
-            Localization
-            ArtManifest
-            MusicManifest
-            SoundManifest
-            Docs
-            Performance
-            ReleaseNotes
-            Website
-            .agents
-            .githooks
-            .github
-      - uses: ./.github/actions/setup-trinket
-        with:
-          xcode-channel: ${{ inputs.xcode-channel }}
-          xcode-build: ${{ inputs.xcode-build }}
-      - name: Record qualified Xcode
-        if: env.TRINKET_QUALIFIED_XCODE == 'true'
-        run: echo "Qualified Xcode $XCODE_VERSION ($XCODE_BUILD)"
-      - name: CI gate
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/.DerivedData/TestResults
-          TRINKET_CLEANUP_TEST_ARTIFACTS: 0
-          TRINKET_GATE_PLATFORM: macos
-          TRINKET_SCRIPT_REGRESSIONS: ${{ inputs.script-regressions }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$RESULTS_DIR"
-          python3 Scripts/ci-run-budget.py -- ./Scripts/ci-gate.sh 2>&1 | tee "$RESULTS_DIR/gate.log"
-      - name: Stage bounded gate failure diagnostics
-        if: ${{ failure() && steps.checkout.outcome == 'success' }}
-        run: ./Scripts/ci-diagnostics.sh --stage-gate-artifacts .DerivedData/TestResults .DerivedData/GateResults-artifact
-      - name: Upload gate failure diagnostics
-        if: ${{ failure() && steps.checkout.outcome == 'success' }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
-        with:
-          name: gate-failure-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .DerivedData/GateResults-artifact/
-          retention-days: 14
-          if-no-files-found: ignore
-
   portable:
     name: Portable checks
     runs-on: ubuntu-24.04

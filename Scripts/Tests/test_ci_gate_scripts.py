@@ -88,7 +88,6 @@ trinket_run_full_gate
         self.assertIn("github.event_name == 'push' && 'push' || 'verification'", ci)
         portable, tests = ci.split("  tests:\n", 1)
         self.assertIn("if: github.event_name == 'push' || inputs.scope == 'portable'", portable)
-        self.assertIn("linux-only: true", portable)
         self.assertIn("portable-core: true", portable)
         self.assertIn("if: github.event_name != 'push' && inputs.scope != 'portable'", tests)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'push' }}", ci)
@@ -100,27 +99,6 @@ trinket_run_full_gate
         tests = (ROOT / '.github/workflows/tests.yml').read_text()
         reuse = tests.split('  reuse:\n', 1)[1].split('  changes:\n', 1)[0]
         self.assertEqual(reuse.count("inputs.xcode-channel == 'verified'"), 2)
-
-    def test_gate_transcript_keeps_the_original_failure_exit(self) -> None:
-        workflow = (ROOT / '.github/workflows/gate.yml').read_text()
-        command = workflow.split('        run: |\n', 1)[1].split('      - name:', 1)[0]
-        command = '\n'.join(line[10:] for line in command.splitlines())
-        with temporary_path() as root:
-            scripts = root / 'Scripts'
-            scripts.mkdir()
-            (scripts / 'ci-run-budget.py').write_text((ROOT / 'Scripts/ci-run-budget.py').read_text())
-            shutil.copytree(ROOT / 'Scripts/internal', scripts / 'internal', ignore=shutil.ignore_patterns('__pycache__'))
-            (scripts / 'config').mkdir()
-            for name in ('diagnostic-limits.env', 'infrastructure-patterns.env'):
-                shutil.copyfile(ROOT / 'Scripts/config' / name, scripts / 'config' / name)
-            write_executable(scripts / 'ci-gate.sh', '#!/bin/bash\necho original failure >&2\nexit 65\n')
-            results = root / 'TestResults'
-            run_captured(['bash', '-c', command], cwd=root, env={**os.environ, 'RESULTS_DIR': str(results)}, expected=65)
-            self.assertIn('original failure', (results / 'gate.log').read_text())
-        stage = workflow.split('      - name: Stage bounded gate failure diagnostics', 1)[1]
-        self.assertEqual(stage.count("if: ${{ failure() && steps.checkout.outcome == 'success' }}"), 2)
-        self.assertIn('--stage-gate-artifacts', stage)
-        self.assertIn('retention-days: 14', stage)
 
     def test_advisory_report_uses_actual_paginated_shard_conclusions(self) -> None:
         module = load_script('exhaustive_report', 'report-exhaustive-ci.py')
