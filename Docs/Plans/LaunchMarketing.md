@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-30
+updated: 2026-12-31
 expires: 2027-01-20
 ---
 
@@ -15,15 +15,17 @@ money, but only the most efficient ones keep running.
 
 ## Marketing handoff
 
-Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
+Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28 to 30.
 
 - Paid short video only. Rank ads by Apple first downloads per dollar, then use the
   [top-five review](../Platform/AdTesting.md#top-five-review) to compare openings.
   Older Wizard and Frost Whelp, T6 reframes and other losing edits stay retired.
-- Baseline, Dec 21 to 28 UTC excluding preorders. 282 first downloads, 26 paid
-  unlocks, $92.35 proceeds and about $831 ad spend. About 34 of the downloads came
-  with a free giveaway unlock, so use about 248 when judging growth or ad cost.
-  Those bring about $0.37 each in proceeds. No ad has come near that cost.
+- Baseline, Dec 21 to 30 UTC excluding preorders. 329 first downloads, 28 paid
+  unlocks, about $103 proceeds and $986 ad spend. About 42 downloads came with a free
+  giveaway unlock, so use about 287 when judging growth or ad cost. Those bring about
+  $0.36 each in proceeds. No ad has come near that cost.
+- Pace, approved Dec 31: about $30 to $50 a week in total, install goal only. The first
+  ten days averaged almost $100 a day.
 - Organic trend: App Store search brought 9 first downloads on Dec 21 and 3 on Dec 28.
   Ads have not raised it. The 70 downloads on Dec 28 include about 17 giveaway copies.
 - Click ads are weak even without relying on attribution. On Dec 22 to 24 UTC, TikTok
@@ -48,32 +50,40 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
   Do not restart, test or propose Reddit ads unless the owner asks. For reference, R4 A
   cost about $2.47, R5 A about $3.65 and R24 B about $1.88 per tagged download. Reddit
   spent $113.84 on Dec 26 UTC.
-- Meta: historical snapshot before M11 resumed, $73 spent. Through Dec 25,
-  $59 brought 7 first downloads shown by Apple, about $8.40 each.
-  M7 to M10 never ran. Never publish drafts globally.
-  M13 added five Reels drafts. Meta blocked imported ads (#3738001).
-  Use the regular editor and exclude Related media. No M13 spend.
+- Meta history: through Dec 25, $59 brought 7 first downloads shown by Apple, about
+  $8.40 each. M7 to M10 and M13 never ran. Never publish drafts globally. Meta blocked
+  imported ads (#3738001). Use the regular editor and exclude Related media.
+- Meta M16 and M17 did better than first thought. They cost $19.09 on Dec 29 and 30. Apple
+  then showed 6 US first downloads from Facebook on the shared `Meta | US | Gameplay` page,
+  about $3.18 each. Smaller rows are hidden, so 6 may be low. Meta reported one install
+  each for B Short, C Countess and F Blades. The sample is small, so M18 repeats it.
 - Meta M11 and M12 are off. M11 stopped Dec 29 after $10.78 of $25 because it could not
   receive Apple's download reports. Keep both out of the live round.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
   new download.
 - Last round, read back Dec 30. A Wizard, B Short, C Countess, F Dance of Blades,
   G Blackfletch, H Twin Casting. The owner asked for the weak ads to be paused.
-  - Still on: TikTok T11 A, B and C, install goal, $20 lifetime each, ending Dec 31,
-    5:06 AM Pacific. They had spent about $13 together. Judge them around Jan 5.
+  - Ended Dec 31: TikTok T11 A, B and C, install goal, $20.00 each. With G and H the round
+    cost $71.35. Apple showed at most 13 US first downloads that could be theirs on Dec 30,
+    so $5.50 each or worse. No single page reached five. Check again Jan 5.
   - Paused Dec 30: T11 G ($3.48) and H ($5.69), all six Google G10 campaigns, and Meta
-    M16 and M17. Do not resume them. T10 stays paused after $18.85 of $120.
+    M16 and M17. Do not resume them. M18 is the repeat. T10 stays paused after $18.85 of $120.
   - Pause T11 by campaign. The switch on a single ad warns that its settings are lost.
 - Why they were weak: most viewers left within two seconds, and the name Trinket! first
   appeared in the last few seconds. On Shorts about 17% still watched the Countess at two
   seconds and about 9 to 10% the rest. F, G and H show an item and its rules text early.
   TikTok install ads kept 2 to 4% at six seconds. Samples on TikTok and Meta are small.
-- Current round: TikTok T12, approved by the owner and published Dec 30. Two animated
-  openings built from Trinket art, install goal, US, $20 lifetime each, Dec 30 6:30 PM to
-  Dec 31 6:30 PM Pacific. Both were in TikTok review at last check.
+- Current round: Meta M18, approved by the owner and switched on Dec 31. B Short and C Countess,
+  copied from M17, install goal, SKAdNetwork, US Reels only, $15 lifetime each. It runs Dec 31 7
+  PM to Jan 2 7 PM Pacific, after T12 ends. Both ads share the `Meta | US | Gameplay` page. T12
+  A2 uses that page too, so count only rows Apple lists under Facebook or Instagram. Both ads
+  were in Meta review at last check on Dec 31. Judge around Jan 6.
+- Also running until Dec 31: TikTok T12, approved by the owner and published Dec 30. Two
+  animated openings built from Trinket art, install goal, US, $20 lifetime each, Dec 30 6:30 PM
+  to Dec 31 6:30 PM Pacific. Both were in TikTok review at last check.
   - T12 A2 Sneeze (`Sneeze-v8.mp4`, 20 seconds) opens the `Meta | US | Gameplay` page.
     T12 B Wolf (`Wolf-v6.mp4`, 29 seconds, voiceover) opens `Meta | US | Price`.
-  - Those pages share screenshots and preview video, and no other live ad uses them. The six
+  - Those pages share screenshots and preview video. The six
     `Creative | US` pages were still waiting for Apple review.
   - Both end on the same Blood Countess fight and lyric, so the test compares openings.
     The videos carry no badge until the end card because TikTok draws its own.
@@ -87,7 +97,7 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
   - Files and build scripts are in the private `social-launch/2027-01-05/flow/`.
 - Film gameplay on a physical iPhone. Simulator footage stalled on about 25% of moving
   frames, against 0 to 1% on iPhone. The local recorder patch is in `flow/game/phone/`.
-- Keep Google and Meta off until a video wins on TikTok. G11 stays on hold with them.
+- Keep Google, Apple Ads and every click goal off. G11 stays on hold.
 - T7 and T8 install groups paused Dec 28 with their $25 budgets
   nearly spent. Apple reported the Dec 28 downloads a day later.
   CTA enhancement alone was enabled and verified on T7 and T8 around
@@ -98,11 +108,12 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
   unknown. Keep real-time partner callbacks off.
 - Keep original audio and real game footage. Compare a new cut with its
   parent under matched delivery before adopting it on another platform.
-- Store: 1.2.7 (22) went live Dec 30, 6:21 AM Pacific, with the new US search text and a direct
-  AdAttributionKit signal. US rating 4.33 from 9. Search baseline for Dec 23 to 29 UTC: 3,332 US
-  impressions and 12 first downloads. Compare with Dec 31 to Jan 6.
-  T11 and T12 run into Dec 31, so ads may lift that day.
-  The video-versus-screenshots test keeps running.
+- Store: 1.2.8 went live Dec 31, 7:27 AM Pacific, as `Trinket! Offline Card RPG`. That day's
+  rank check matched Dec 30, with no listing for card rpg, offline rpg or turn based rpg. 1.2.7
+  (22) went live Dec 30, 6:21 AM Pacific, with new US search text and a direct AdAttributionKit
+  signal. US rating 4.33 from 9. Search baseline for Dec 23 to 29 UTC: 3,332 US impressions and
+  12 first downloads. Compare with Dec 31 to Jan 6. T11 and T12 run into Dec 31, so ads may lift
+  that day. The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Owner applied for Apple’s
   Small Business Program. Keep existing rates until approval takes effect.
 - Communities: the owner does not post or reply on social media. Skip anything an
@@ -144,18 +155,19 @@ The goal is to learn which videos work, across dozens of them, for the least mon
 
 - Give each new video the smallest budget the network allows. On TikTok that is $20
   for a one-day schedule. Two days or longer needs $50.
-- Use one TikTok campaign and one App Store page per video. Apple reports downloads by
-  page without any prompt. T11 uses the old Apple Ads pages. A opens Wizard and Frost
-  Whelp, B Short Trailer, C Blood Countess, G Blight Treant and H Feature Reel. They
-  share screenshots and text but differ in preview video, so close results are not proof.
+- Judge the network first, on one shared App Store page, so small counts add up past Apple's
+  five download limit. M16 and M17 were readable for this reason and T11 was not. Give a video
+  its own page only once its budget can bring well over five downloads.
+- Apple reports downloads by page without any prompt. T11 uses the old Apple Ads pages. A opens
+  Wizard and Frost Whelp, B Short Trailer, C Blood Countess, G Blight Treant and H Feature Reel.
+  They share screenshots and text but differ in preview video, so close results are not proof.
 - Apple shows a page only after five first downloads. On $20 that is about $4 each, so a
   blank page usually means the video is not a clear winner. It does not mean zero.
-- From the next round, use the six matching `Creative | US` pages, one per video, on
-  TikTok and Meta. They share text and 20 screenshots, with no preview video, and lead
-  with Ranger, Wolf and the Blood Countess. Submitted to Apple on Dec 29. Confirm they are
-  approved before linking an ad, and never move an ad mid-round. IDs and the build and
-  check scripts are in the private `StoreGallery/Creative-Pages/`.
-- A new video gets a new page from the same script.
+- For single-video tests, use the six matching `Creative | US` pages on TikTok and Meta. They
+  share text and 20 screenshots, with no preview video, and lead with Ranger, Wolf and the Blood
+  Countess. Submitted to Apple on Dec 29. Confirm they are approved before linking an ad, and
+  never move an ad mid-round. IDs and the build and check scripts are in the private
+  `StoreGallery/Creative-Pages/`.
 - $4.40 or less per first download earns another round. Over $8 stops. In between, keep
   only the best. Raise a budget only after a video repeats its result.
 - Google cannot aim for installs without app tracking, so Shorts keeps clicks and tags.
@@ -180,6 +192,9 @@ changed together, so these are working rules, not proof.
   Google clicks show no confirmed download. Never rank a video by click price.
 - The install goal with a store sheet did better. T6 to T8 cost about $4.40 per
   download on $74. Repeat before trusting it.
+- Goal matters more than spend. On Dec 29 UTC, $62 of mostly click ads came with 5 US first
+  downloads. On Dec 30, $93 of mostly install ads came with 25.
+- Do not call a Meta round weak on the day it stops. M16 and M17 downloads appeared a day later.
 - Cheaper countries did not help. Mexico and Brazil gave cheap Reddit clicks and
   almost no downloads.
 - Exact-search Apple Ads barely showed. $68 brought one new download.
@@ -208,7 +223,9 @@ changed together, so these are working rules, not proof.
 - M17 A, B, C and M16 G share one line of ad text. F and H still have their own short
   lines, so treat a narrow gap there as a tie. Use identical text next round.
 - Copying a Meta campaign turns on carousel and can fill in a public advertiser name.
-  Clear both, publish with the campaign off, read the settings back, then switch it on.
+  M18 filled in the owner's real name on both ad sets and brought back paused ad sets.
+  Clear all of these and publish with the campaign off. Decline the budget increase Meta
+  offers next, read the settings back, then switch it on.
 - Meta holds 80 unpublished drafts, some switched on. Never use Review and publish.
 - TikTok T11 budgets, dates, country and goal match the plan. No iOS version limit.
 
@@ -251,11 +268,10 @@ downloads hold up without ads and whether to invest in more content.
 - The new US subtitle, Offline Turn-Based Card RPG, and keywords with boss in place of
   card shipped with 1.2.7 on Dec 30, along with the repository description. Compare US search impressions, page views and first downloads over equal seven-day
   windows. Other languages keep their current text until the US result.
-- Queued for the next update, owner approved Dec 30: English App Store name
+- Live since Dec 31, owner approved Dec 30: English App Store name
   `Trinket! Offline Card RPG`, subtitle `Turn-Based Party & Boss Fights` and new keywords.
-  Only the English listing changes. The home screen name and brand stay Trinket!. Submitted
-  with 1.2.8 (22) on Dec 30 and waiting for review. It releases automatically once approved.
-  Record the release time, then compare search ranks and impressions from that day.
+  Only the English listing changes. The home screen name and brand stay Trinket!. It went
+  live with 1.2.8 on Dec 31, 7:27 AM Pacific. Compare search ranks and impressions from that day.
 - Why: on Dec 30, Apple's search tool did not list Trinket in its roughly 170 to 200 US results
   for card rpg, offline rpg or turn based rpg. Many games with under 25 ratings rank there with
   the genre in their name. Recheck every few days with `python3 rank.py` in the private
