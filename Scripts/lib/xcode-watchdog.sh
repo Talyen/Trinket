@@ -143,8 +143,11 @@ xcode_runner_execute_watched() {
   last_size="$(xcode_runner_log_byte_size "$log_file")"
   local scanned_offset=0 last_sample=$started_at
 
+  # Notice short commands promptly, then settle into one check per second.
+  local tick=0.1
   while kill -0 "$cmd_pid" 2>/dev/null; do
-    sleep 1
+    sleep "$tick"
+    (( SECONDS - started_at < 2 )) || tick=1
     if (( wall > 0 && SECONDS - started_at >= wall )); then
       kill_reason="wall-clock ${wall}s"
       break

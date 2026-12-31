@@ -35,7 +35,7 @@ or .DerivedData/ScriptTestResults; terminal excerpts are bounded.
 --syntax-only checks script syntax and cache-path alignment without executing
 regressions. Ordinary local handoff uses this mode and defers suites to CI.
 Python and shell suites share a parallel worker pool
-(up to two local workers; CI uses ncpu; TRINKET_SCRIPT_TEST_JOBS overrides)
+(up to two local workers; CI uses twice ncpu; TRINKET_SCRIPT_TEST_JOBS overrides)
 and report in selection order; every selected suite is attempted, every
 failure is reported, and the first one supplies the exit status. Python workers require at least one
 successful test or subtest; empty and entirely skipped modules fail.
@@ -186,11 +186,19 @@ else
   cpu_count="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
   default_jobs=2
   [[ "$cpu_count" != 1 ]] || default_jobs=1
-  [[ "${GITHUB_ACTIONS:-}" == true ]] && default_jobs="$cpu_count"
+  # Fixtures spend much of their time waiting on subprocesses, so a dedicated
+  # runner stays busy only with more workers than cores.
+  [[ "${GITHUB_ACTIONS:-}" == true ]] && default_jobs="$((cpu_count * 2))"
   suite_jobs="${TRINKET_SCRIPT_TEST_JOBS:-$default_jobs}"
   [[ "$suite_jobs" =~ ^[0-9]+$ ]] && (( suite_jobs >= 1 )) || suite_jobs=1
   if [[ "$suite_jobs" -gt ${#suites[@]} ]]; then suite_jobs=${#suites[@]}; fi
-  printf '%s\n' "${suites[@]}" | TRINKET_TEST_LOG_DIR="$TEST_LOG_DIR" xargs -P "$suite_jobs" -I{} bash -c '
+  # Start large suites first so a long one cannot begin last and extend the run.
+  suite_schedule="$(for suite in "${suites[@]}"; do
+    suite_file="$suite"
+    [[ "$suite" == *.sh ]] || suite_file="Scripts/Tests/$suite.py"
+    printf '%s\t%s\n' "$(wc -c <"$suite_file")" "$suite"
+  done | sort -rn | cut -f2)"
+  printf '%s\n' "$suite_schedule" | TRINKET_TEST_LOG_DIR="$TEST_LOG_DIR" xargs -P "$suite_jobs" -I{} bash -c '
     suite="$1"
     log="$TRINKET_TEST_LOG_DIR/${suite##*/}.log"
     started=$SECONDS

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Run pure-Swift package suites (TrinketCore, TrinketContent, BattleEngine) on Linux or macOS."""
+"""Run pure-Swift package suites (TrinketCore, TrinketContent, BattleEngine) on Linux or macOS.
+
+BattleEngine's balance-tool targets run here too: its build already compiles them.
+"""
 from __future__ import annotations
 
 import os
@@ -12,19 +15,20 @@ from internal.cli import load_sibling
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ('TrinketCore', 'TrinketContent', 'BattleEngine')
+TOOL_SUITES = {'BattleEngine': ('BattleBalanceTools', 'BalanceSweepCLI')}
 
 
-def run_package(package: str, scratch_root: Path, build_path: Path, proof) -> int:
+def run_suite(package: str, suite: str, scratch_root: Path, build_path: Path, proof) -> int:
     package_path = ROOT / 'Packages' / package
-    events = scratch_root / f'{package}.events.jsonl'
-    catalog = scratch_root / f'{package}.catalog'
+    events = scratch_root / f'{suite}.events.jsonl'
+    catalog = scratch_root / f'{suite}.catalog'
     jobs = os.environ.get('TRINKET_PORTABLE_SWIFT_JOBS', '3')
     command = [
         'swift', 'test',
         '--jobs', jobs,
         '--package-path', str(package_path),
         '--scratch-path', str(build_path),
-        '--filter', f'^{package}Tests[.]',
+        '--filter', f'^{suite}Tests[.]',
     ]
     subprocess.run(
         command + ['--event-stream-version', '0', '--event-stream-output-path', str(events)],
@@ -33,10 +37,10 @@ def run_package(package: str, scratch_root: Path, build_path: Path, proof) -> in
     )
     with catalog.open('w', encoding='utf-8') as stream:
         subprocess.run(command + ['list', '--skip-build'], cwd=ROOT, stdout=stream, check=True)
-    result = proof.execution(package, events, catalog)
+    result = proof.execution(suite, events, catalog)
     if result['passed'] <= 0:
-        raise ValueError(f'{package} executed zero passing tests')
-    print(f"Verified {result['passed']} portable {package} tests.", flush=True)
+        raise ValueError(f'{suite} executed zero passing tests')
+    print(f"Verified {result['passed']} portable {suite} tests.", flush=True)
     return int(result['passed'])
 
 
@@ -53,7 +57,8 @@ def main() -> int:
         # changed inputs and executes all tests with fresh event evidence.
         build_path = Path(os.environ.get('TRINKET_PORTABLE_SWIFT_BUILD') or scratch_root / 'build').resolve()
         for package in selected:
-            total += run_package(package, scratch_root, build_path, proof)
+            for suite in (package, *TOOL_SUITES.get(package, ())):
+                total += run_suite(package, suite, scratch_root, build_path, proof)
     print(f'Verified {total} total portable Swift tests across {", ".join(selected)}.', flush=True)
     return 0
 

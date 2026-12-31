@@ -760,51 +760,58 @@ case "$2" in shared) trinket_shared_sim_lease_acquire ;; ui) trinket_ui_slot_acq
         ))
 
     def check_simulator_launcher_modes(self, modes) -> None:
-        for mode in modes:
-            with self.subTest(mode=mode), temporary_path() as root:
-                scripts = root / "Scripts"
-                shutil.copytree(ROOT / "Scripts", scripts)
-                (scripts / "lib/tools.sh").write_text('trinket_prepend_pinned_tools() { :; }\n')
-                # This product-resolution fixture owns fake tools, not a host lease.
-                policy = scripts / "lib/verification-policy.sh"
-                policy.write_text(policy.read_text() + '\ntrinket_host_admit() { :; }\n')
-                if not mode.startswith("inspect-"):
-                    (scripts / "run-env.sh").write_text(
-                        'trinket_run_env_init() { DERIVED_DATA_PATH="$PWD/agent-dd"; '
-                        'RESULTS_DIR="$PWD/results"; mkdir -p "$RESULTS_DIR"; }\n'
-                        'trinket_run_env_print() { :; }\n'
-                    )
-                (scripts / "build-freshness.sh").write_text('prepare_generated_inputs() { :; }\n')
-                (scripts / "ensure-simulator.sh").write_text(
-                    'trinket_sim_slot_ensure() { :; }\n'
-                    'ensure_test_simulator() { SIMULATOR_UDID=fixture; }\n'
+        # Every mode owns its checkout, tools and lease, so they can overlap.
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            futures = {mode: executor.submit(self.check_simulator_launcher_mode, mode) for mode in modes}
+            for mode, future in futures.items():
+                with self.subTest(mode=mode):
+                    future.result()
+
+    def check_simulator_launcher_mode(self, mode) -> None:
+        with temporary_path() as root:
+            scripts = root / "Scripts"
+            shutil.copytree(ROOT / "Scripts", scripts)
+            (scripts / "lib/tools.sh").write_text('trinket_prepend_pinned_tools() { :; }\n')
+            # This product-resolution fixture owns fake tools, not a host lease.
+            policy = scripts / "lib/verification-policy.sh"
+            policy.write_text(policy.read_text() + '\ntrinket_host_admit() { :; }\n')
+            if not mode.startswith("inspect-"):
+                (scripts / "run-env.sh").write_text(
+                    'trinket_run_env_init() { DERIVED_DATA_PATH="$PWD/agent-dd"; '
+                    'RESULTS_DIR="$PWD/results"; mkdir -p "$RESULTS_DIR"; }\n'
+                    'trinket_run_env_print() { :; }\n'
                 )
-                (scripts / "xcode-runner.sh").write_text(
-                    'source Scripts/lib/xcode-watchdog.sh\n'
-                    'xcode_runner_run() { while [[ "$1" != -- ]]; do shift; done; shift; '
-                    'XCODE_RUNNER_LOG_PATH="$RESULTS_DIR/build.log"; "$@" > "$XCODE_RUNNER_LOG_PATH" 2>&1; }\n'
-                )
-                app = root / "custom products/Debug-iphonesimulator/Trinket.app"
-                app.mkdir(parents=True)
-                if mode not in ("missing-plist", "fast-missing-plist"):
-                    (app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "fixture.trinket"}))
-                if mode in ("missing-product", "fast-missing-product"):
-                    shutil.rmtree(app)
-                if mode == "fast-conflict":
-                    other = app.parent / "Other.app"
-                    other.mkdir()
-                    (other / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "fixture.other"}))
-                settings = [{"target": "Dependency", "buildSettings": {}}]
-                if mode != "missing-target":
-                    settings.append({"target": "Trinket", "buildSettings": {
-                        "TARGET_BUILD_DIR": str(app.parent), "FULL_PRODUCT_NAME": app.name,
-                    }})
-                write_json(root / "settings.json", settings)
-                (root / "mode").write_text(mode)
-                binaries = root / "bin"
-                binaries.mkdir()
-                commands = {
-                    "xcodebuild": r"""#!/usr/bin/env python3
+            (scripts / "build-freshness.sh").write_text('prepare_generated_inputs() { :; }\n')
+            (scripts / "ensure-simulator.sh").write_text(
+                'trinket_sim_slot_ensure() { :; }\n'
+                'ensure_test_simulator() { SIMULATOR_UDID=fixture; }\n'
+            )
+            (scripts / "xcode-runner.sh").write_text(
+                'source Scripts/lib/xcode-watchdog.sh\n'
+                'xcode_runner_run() { while [[ "$1" != -- ]]; do shift; done; shift; '
+                'XCODE_RUNNER_LOG_PATH="$RESULTS_DIR/build.log"; "$@" > "$XCODE_RUNNER_LOG_PATH" 2>&1; }\n'
+            )
+            app = root / "custom products/Debug-iphonesimulator/Trinket.app"
+            app.mkdir(parents=True)
+            if mode not in ("missing-plist", "fast-missing-plist"):
+                (app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "fixture.trinket"}))
+            if mode in ("missing-product", "fast-missing-product"):
+                shutil.rmtree(app)
+            if mode == "fast-conflict":
+                other = app.parent / "Other.app"
+                other.mkdir()
+                (other / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "fixture.other"}))
+            settings = [{"target": "Dependency", "buildSettings": {}}]
+            if mode != "missing-target":
+                settings.append({"target": "Trinket", "buildSettings": {
+                    "TARGET_BUILD_DIR": str(app.parent), "FULL_PRODUCT_NAME": app.name,
+                }})
+            write_json(root / "settings.json", settings)
+            (root / "mode").write_text(mode)
+            binaries = root / "bin"
+            binaries.mkdir()
+            commands = {
+                "xcodebuild": r"""#!/usr/bin/env python3
 import json, pathlib, shlex, sys
 with pathlib.Path('build-args.jsonl').open('a') as handle:
     handle.write(json.dumps(sys.argv[1:]) + '\n')
@@ -825,7 +832,7 @@ if '-showBuildSettings' in sys.argv:
         raise SystemExit(72)
     print(pathlib.Path('settings.json').read_text())
 """,
-                    "xcrun": """#!/usr/bin/env python3
+                "xcrun": """#!/usr/bin/env python3
 import json, pathlib, sys
 if sys.argv[1:3] == ['simctl', 'launch']:
     pathlib.Path('launch.json').write_text(json.dumps(sys.argv[3:]))
@@ -841,110 +848,110 @@ if 'screenshot' in sys.argv:
 if 'appearance' in sys.argv:
     print('dark')
 """,
-                }
-                if mode.startswith("inspect-"):
-                    developer = root / "Xcode.app/Contents/Developer"
-                    device_app = (developer / "Applications/Simulator.app" if mode == "inspect-legacy"
-                                  else developer.parent / "Applications/DeviceHub.app")
-                    device_app.mkdir(parents=True)
-                    commands["xcode-select"] = "#!/bin/sh\nprintf '%s\\n' '" + str(developer) + "'\n"
-                    commands["open"] = """#!/usr/bin/env python3
+            }
+            if mode.startswith("inspect-"):
+                developer = root / "Xcode.app/Contents/Developer"
+                device_app = (developer / "Applications/Simulator.app" if mode == "inspect-legacy"
+                              else developer.parent / "Applications/DeviceHub.app")
+                device_app.mkdir(parents=True)
+                commands["xcode-select"] = "#!/bin/sh\nprintf '%s\\n' '" + str(developer) + "'\n"
+                commands["open"] = """#!/usr/bin/env python3
 import json, pathlib, sys
 pathlib.Path('open.json').write_text(json.dumps(sys.argv[1:]))
 """
-                for name, source in commands.items():
-                    write_executable(binaries / name, source)
-                environment = {key: value for key, value in os.environ.items()
-                               if not key.startswith("TRINKET_") and key not in {"DERIVED_DATA_PATH", "RESULTS_DIR"}}
-                environment["PATH"] = str(binaries) + os.pathsep + os.environ["PATH"]
-                if mode.startswith("inspect-"):
-                    environment.pop("DEVELOPER_DIR", None)
-                    command = [str(scripts / "run-simulator.sh"), "--isolate", "--inspect"]
-                    if mode == "inspect-unlocked":
-                        command += ["--unlocked", "--", "-launch-screen", "hero:wildcard"]
-                    if mode == "inspect-no-terminal":
-                        result = run_captured(command, env=environment, stdin=subprocess.DEVNULL, expected=1)
-                        self.assertFalse((root / ".DerivedData").exists())
-                        self.assertFalse((root / "build-args.jsonl").exists())
-                        continue
-                    master, slave = pty.openpty()
-                    try:
-                        with (root / "inspection.log").open("w+") as output:
-                            process = subprocess.Popen(command, env=environment, stdin=slave,
-                                                       stdout=output, stderr=output)
-                            try:
-                                deadline = time.monotonic() + 15
+            for name, source in commands.items():
+                write_executable(binaries / name, source)
+            environment = {key: value for key, value in os.environ.items()
+                           if not key.startswith("TRINKET_") and key not in {"DERIVED_DATA_PATH", "RESULTS_DIR"}}
+            environment["PATH"] = str(binaries) + os.pathsep + os.environ["PATH"]
+            if mode.startswith("inspect-"):
+                environment.pop("DEVELOPER_DIR", None)
+                command = [str(scripts / "run-simulator.sh"), "--isolate", "--inspect"]
+                if mode == "inspect-unlocked":
+                    command += ["--unlocked", "--", "-launch-screen", "hero:wildcard"]
+                if mode == "inspect-no-terminal":
+                    result = run_captured(command, env=environment, stdin=subprocess.DEVNULL, expected=1)
+                    self.assertFalse((root / ".DerivedData").exists())
+                    self.assertFalse((root / "build-args.jsonl").exists())
+                    return
+                master, slave = pty.openpty()
+                try:
+                    with (root / "inspection.log").open("w+") as output:
+                        process = subprocess.Popen(command, env=environment, stdin=slave,
+                                                   stdout=output, stderr=output)
+                        try:
+                            deadline = time.monotonic() + 15
+                            while time.monotonic() < deadline:
+                                output.seek(0)
+                                transcript = output.read()
+                                if "Inspection ready:" in transcript or process.poll() is not None:
+                                    break
+                                time.sleep(0.02)
+                            self.assertIn("Inspection ready:", transcript)
+                            self.assertIn("Trinket Agent 1 (fixture)", transcript)
+                            self.assertIn(str(app), transcript)
+                            self.assertIsNone(process.poll())
+                            lease = root / ".DerivedData/.active-sim/1.slot"
+                            self.assertTrue(lease.exists())
+                            if mode == "inspect-capture-failed":
+                                os.write(master, b"capture\n")
+                                deadline = time.monotonic() + 5
                                 while time.monotonic() < deadline:
                                     output.seek(0)
-                                    transcript = output.read()
-                                    if "Inspection ready:" in transcript or process.poll() is not None:
+                                    if 'inspection remains active' in output.read():
                                         break
                                     time.sleep(0.02)
-                                self.assertIn("Inspection ready:", transcript)
-                                self.assertIn("Trinket Agent 1 (fixture)", transcript)
-                                self.assertIn(str(app), transcript)
+                                output.seek(0)
+                                self.assertIn('Capture failed for leased simulator fixture', output.read())
                                 self.assertIsNone(process.poll())
-                                lease = root / ".DerivedData/.active-sim/1.slot"
                                 self.assertTrue(lease.exists())
-                                if mode == "inspect-capture-failed":
-                                    os.write(master, b"capture\n")
-                                    deadline = time.monotonic() + 5
-                                    while time.monotonic() < deadline:
-                                        output.seek(0)
-                                        if 'inspection remains active' in output.read():
-                                            break
-                                        time.sleep(0.02)
-                                    output.seek(0)
-                                    self.assertIn('Capture failed for leased simulator fixture', output.read())
-                                    self.assertIsNone(process.poll())
-                                    self.assertTrue(lease.exists())
-                                    os.write(master, b"stop\n")
-                                elif mode == "inspect-cancel":
-                                    process.send_signal(signal.SIGTERM)
-                                else:
-                                    os.write(master, b"capture\nstop\n" if mode == "inspect-capture" else b"stop\n" if mode == "inspect-stop" else b"\x04")
-                                self.assertEqual(process.wait(timeout=10), 143 if mode == "inspect-cancel" else 0)
-                                if mode == "inspect-capture":
-                                    capture = next((root / '.DerivedData/Deliverables/Inspection').glob('*/screen.png'))
-                                    self.assertEqual(capture.read_bytes(), b'fixture capture')
-                                    metadata = json.loads(capture.with_name('capture.json').read_text())
-                                    self.assertEqual(metadata['simulator_udid'], 'fixture')
-                                    self.assertEqual(metadata['bundle_id'], 'fixture.trinket')
-                                    self.assertEqual(metadata['product_path'], str(app))
-                                self.assertFalse(lease.exists())
-                            finally:
-                                if process.poll() is None:
-                                    process.kill()
-                                    process.wait(timeout=5)
-                    finally:
-                        os.close(master)
-                        os.close(slave)
-                    self.assertEqual(json.loads((root / "install.json").read_text()), ["fixture", str(app)])
-                    launch = json.loads((root / "launch.json").read_text())
-                    self.assertEqual(launch[:6], ["--terminate-running-process", "fixture", "fixture.trinket", "--", "-appearance", "dark"])
-                    self.assertEqual(launch[6:], ["-development-unlocked", "-launch-screen", "hero:wildcard"]
-                                     if mode == "inspect-unlocked" else [])
-                    opened = json.loads((root / "open.json").read_text())
-                    self.assertEqual(opened[:2], ["-a", str(device_app)])
-                    self.assertEqual(opened[2:], ["--args", "-CurrentDeviceUDID", "fixture"]
-                                     if mode == "inspect-legacy" else [])
-                    continue
-                result = run_captured([str(scripts / "run-simulator.sh"), "--isolate"], env={**os.environ, "PATH": str(binaries) + os.pathsep + os.environ["PATH"]})
-                calls = [json.loads(line) for line in (root / "build-args.jsonl").read_text().splitlines()]
-                self.assertEqual(calls[0][0], "build")
-                fast = mode in ("fast-copy", "fast-plist", "fast-sign")
-                if fast:
-                    self.assertEqual(len(calls), 1)
-                else:
-                    self.assertEqual(calls[1][:2], ["-showBuildSettings", "-json"])
-                    self.assertEqual(calls[0][1:], calls[1][2:])
-                if mode == "valid" or mode in ("fast-copy", "fast-plist", "fast-sign", "fast-conflict", "fast-wrong-target", "fast-malformed"):
-                    self.assertEqual(result.returncode, 73, result.stdout + result.stderr)
-                    self.assertEqual(json.loads((root / "install.json").read_text()), ["fixture", str(app)])
-                else:
-                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-                    self.assertIn("could not resolve", result.stderr)
-                    self.assertFalse((root / "install.json").exists())
+                                os.write(master, b"stop\n")
+                            elif mode == "inspect-cancel":
+                                process.send_signal(signal.SIGTERM)
+                            else:
+                                os.write(master, b"capture\nstop\n" if mode == "inspect-capture" else b"stop\n" if mode == "inspect-stop" else b"\x04")
+                            self.assertEqual(process.wait(timeout=10), 143 if mode == "inspect-cancel" else 0)
+                            if mode == "inspect-capture":
+                                capture = next((root / '.DerivedData/Deliverables/Inspection').glob('*/screen.png'))
+                                self.assertEqual(capture.read_bytes(), b'fixture capture')
+                                metadata = json.loads(capture.with_name('capture.json').read_text())
+                                self.assertEqual(metadata['simulator_udid'], 'fixture')
+                                self.assertEqual(metadata['bundle_id'], 'fixture.trinket')
+                                self.assertEqual(metadata['product_path'], str(app))
+                            self.assertFalse(lease.exists())
+                        finally:
+                            if process.poll() is None:
+                                process.kill()
+                                process.wait(timeout=5)
+                finally:
+                    os.close(master)
+                    os.close(slave)
+                self.assertEqual(json.loads((root / "install.json").read_text()), ["fixture", str(app)])
+                launch = json.loads((root / "launch.json").read_text())
+                self.assertEqual(launch[:6], ["--terminate-running-process", "fixture", "fixture.trinket", "--", "-appearance", "dark"])
+                self.assertEqual(launch[6:], ["-development-unlocked", "-launch-screen", "hero:wildcard"]
+                                 if mode == "inspect-unlocked" else [])
+                opened = json.loads((root / "open.json").read_text())
+                self.assertEqual(opened[:2], ["-a", str(device_app)])
+                self.assertEqual(opened[2:], ["--args", "-CurrentDeviceUDID", "fixture"]
+                                 if mode == "inspect-legacy" else [])
+                return
+            result = run_captured([str(scripts / "run-simulator.sh"), "--isolate"], env={**os.environ, "PATH": str(binaries) + os.pathsep + os.environ["PATH"]})
+            calls = [json.loads(line) for line in (root / "build-args.jsonl").read_text().splitlines()]
+            self.assertEqual(calls[0][0], "build")
+            fast = mode in ("fast-copy", "fast-plist", "fast-sign")
+            if fast:
+                self.assertEqual(len(calls), 1)
+            else:
+                self.assertEqual(calls[1][:2], ["-showBuildSettings", "-json"])
+                self.assertEqual(calls[0][1:], calls[1][2:])
+            if mode == "valid" or mode in ("fast-copy", "fast-plist", "fast-sign", "fast-conflict", "fast-wrong-target", "fast-malformed"):
+                self.assertEqual(result.returncode, 73, result.stdout + result.stderr)
+                self.assertEqual(json.loads((root / "install.json").read_text()), ["fixture", str(app)])
+            else:
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("could not resolve", result.stderr)
+                self.assertFalse((root / "install.json").exists())
 
 
     def test_simulator_queries_select_managed_devices_and_tolerate_malformed_containers(self) -> None:
@@ -1149,14 +1156,14 @@ echo continued > "$2/continued"
                                            text=True, start_new_session=True)
                 fixture_stopped = False
                 try:
-                    ready, _, _ = select.select([process.stdout], [], [], 10)
+                    ready, _, _ = select.select([process.stdout], [], [], 30)
                     self.assertTrue(ready, "cancellation fixture did not publish worker readiness")
                     resource_path, worker_pid, nested_pid = process.stdout.readline().split()
                     resource = Path(resource_path)
                     self.assertTrue(resource.exists())
                     os.kill(int(worker_pid), 0)
                     process.send_signal(sig)
-                    stdout, stderr = process.communicate(timeout=10)
+                    stdout, stderr = process.communicate(timeout=30)
                     self.assertEqual(process.returncode, 128 + sig, stdout + stderr)
                     self.assertFalse(resource.exists())
                     self.assertFalse((Path(directory) / "continued").exists())
