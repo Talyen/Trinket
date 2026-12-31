@@ -253,9 +253,9 @@ downloads hold up without ads and whether to invest in more content.
   windows. Other languages keep their current text until the US result.
 - Queued for the next update, owner approved Dec 30: English App Store name
   `Trinket! Offline Card RPG`, subtitle `Turn-Based Party & Boss Fights` and new keywords.
-  Only the English listing changes. The home screen name and brand stay Trinket!. Prepared with
-  1.2.8, not in App Store Connect yet. The draft and submit steps and all nine sets of release
-  notes are in the private `release-128/` folder. Submission needs owner approval.
+  Only the English listing changes. The home screen name and brand stay Trinket!. Submitted
+  with 1.2.8 (22) on Dec 30 and waiting for review. It releases automatically once approved.
+  Record the release time, then compare search ranks and impressions from that day.
 - Why: on Dec 30, Apple's search tool did not list Trinket in its roughly 170 to 200 US results
   for card rpg, offline rpg or turn based rpg. Many games with under 25 ratings rank there with
   the genre in their name. Recheck every few days with `python3 rank.py` in the private
