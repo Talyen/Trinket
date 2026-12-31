@@ -241,6 +241,23 @@ independent source work while waiting for admission. A focused run supplies
 diagnostic evidence only; it does not replace final static handoff or hosted
 qualification.
 
+### Repeating a check
+
+Run a check once when a change behaves the same every time. Repeat only for a
+problem that appears at random, and set the count from how often it appears.
+Stop at the first result that settles the question. Run the on-screen tests
+before the repeats, so a separate failure shows up early.
+
+For an app that sometimes opens to a blank screen, keep the older build and compare:
+
+```sh
+python3 Scripts/launch-check.py <new .app> --against <old .app> --broken-save
+```
+
+The check uses its own temporary simulator and deletes it afterwards. It rejects
+two copies of the same build, measures the old build's rate, then runs the new one
+only as often as that rate requires. Wrap it with the shared host admission helper.
+
 ### Local play
 
 `trinket-run` and `run-simulator.sh` still build and launch for interactive play.
