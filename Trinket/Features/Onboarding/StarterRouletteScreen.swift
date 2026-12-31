@@ -23,6 +23,9 @@ struct StarterRouletteScreen: View {
     let screenAccessibilityID: String
     let onConfirm: (String) -> SaveActionAttempt<Bool>
 
+    /// One line of title above the cards, then the name and keywords below them.
+    @ScaledMetric(relativeTo: .body) private var textHeight: CGFloat = 86
+
     @State private var scrollEntryID: String?
     @State private var selectionFeedbackTrigger = 0
     @State private var inspectedCombatant: Combatant?
@@ -58,7 +61,7 @@ struct StarterRouletteScreen: View {
                 .ignoresSafeArea()
 
             GeometryReader { geometry in
-                let layout = RouletteLayout(containerSize: geometry.size)
+                let layout = RouletteLayout(containerSize: geometry.size, textHeight: textHeight)
 
                 ScrollView {
                     VStack(spacing: 0) {
@@ -287,10 +290,21 @@ private struct RouletteLayout {
     static let edgeDimming: CGFloat = 0.45
 
     let containerSize: CGSize
+    let textHeight: CGFloat
 
     var cardWidth: CGFloat {
-        // Leave neighboring cards visible, and size within the space above Continue.
-        min(containerSize.width * 0.68, max(0, containerSize.height * 0.62) * 3.0 / 4.0)
+        // Leave neighboring cards visible.
+        min(containerSize.width * 0.68, availableCardHeight * 3.0 / 4.0)
+    }
+
+    /// Short windows give the title, name and keywords their space first, so
+    /// Continue never covers them. Very large text scrolls instead of losing the art.
+    private var availableCardHeight: CGFloat {
+        let spacing = TrinketDesign.Layout.sectionSpacing * 2
+            + TrinketDesign.Spacing.large
+            + TrinketDesign.Spacing.small * 4
+        let remaining = containerSize.height - textHeight - spacing
+        return max(0, min(containerSize.height * 0.62, max(remaining, containerSize.height * 0.4)))
     }
 
     var cardHeight: CGFloat {
