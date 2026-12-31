@@ -1,1 +1,5 @@
-VoiceOver now identifies characters on the starter selection screen and in battle. When you play a card manually, VoiceOver announces what happened.
+• Fixed Campaign and Voyage Shops that sometimes couldn't be opened.
+• Fixed a bug that could lose new progress after a progress reset when playing on more than one device.
+• If your saved game can't be opened, you can now try again or play a temporary game until it opens.
+• If your iCloud save is deleted or missing, Trinket! now asks before uploading your progress again.
+• The Shatter Frost talent now increases your whole party's damage to Frozen enemies.
