@@ -217,6 +217,7 @@ Scripts/performance-scenarios.py	test_aggregate_performance.py,test_compare_perf
 Scripts/performance.sh	test_aggregate_performance.py,test_compare_performance.py,test_performance_scenarios.py,test_verification_policy.py
 Scripts/performance_environment.py	test_aggregate_performance.py,test_compare_performance.py,test_performance_scenarios.py,test_tooling_evidence.py
 Scripts/phase-timing.py	test_build_process.py,test_ci_build_scripts.py,test_output_retention.py,test_package_diagnostics.py,test_tooling_evidence.py
+Scripts/launch-check.py	test_launch_check.py
 Scripts/profile-device.py	test_profile_device.py,test_profile_exports.py,test_shared_build_lease.py
 Scripts/player-coverage.sh	test_player_coverage.py,test_verification_policy.py
 Scripts/playthrough-sweep.sh	test_ci_session_scripts.py,test_playthrough_sweep.py,test_verification_policy.py
