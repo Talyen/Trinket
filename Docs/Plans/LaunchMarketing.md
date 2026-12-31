@@ -68,16 +68,22 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
   appeared in the last few seconds. On Shorts about 17% still watched the Countess at two
   seconds and about 9 to 10% the rest. F, G and H show an item and its rules text early.
   TikTok install ads kept 2 to 4% at six seconds. Samples on TikTok and Meta are small.
-- Next round, waiting for owner approval to spend up to $40. The owner rejected the J1 to
-  J3 Countess videos. Two animated openings replace them, both built from Trinket art:
-  - Sneeze (`Sneeze-v8.mp4`, 20 seconds) is approved. Wolf (`Wolf-v6.mp4`, 29 seconds)
-    has a voiceover and was re-cut Dec 30, so confirm it before launch.
+- Current round: TikTok T12, approved by the owner and published Dec 30. Two animated
+  openings built from Trinket art, install goal, US, $20 lifetime each, Dec 30 6:30 PM to
+  Dec 31 6:30 PM Pacific. Both were in TikTok review at last check.
+  - T12 A2 Sneeze (`Sneeze-v8.mp4`, 20 seconds) opens the `Meta | US | Gameplay` page.
+    T12 B Wolf (`Wolf-v6.mp4`, 29 seconds, voiceover) opens `Meta | US | Price`.
+  - Those pages share screenshots and preview video, and no other live ad uses them. The six
+    `Creative | US` pages were still waiting for Apple review.
   - Both end on the same Blood Countess fight and lyric, so the test compares openings.
     The videos carry no badge until the end card because TikTok draws its own.
-  - TikTok only, install goal, $20 each for one day, identical ad text, a `Creative | US`
-    page each. Start Jan 5, so Jan 1 to 4 gives a clean look at downloads without ads.
-  - Openings came from Google Flow. Read its terms for paid ads and turn on TikTok's
-    AI-generated label before launch.
+  - T12 A Sneeze is a paused duplicate with $0 spent. It went out without the
+    AI-generated label, which cannot be changed after submission. Do not resume it.
+  - To label an ad, tick the AI-generated box, then pick the video under Select creative
+    assets. The preview must say "Advertiser labeled as AI-generated". Copies reset it.
+  - Google Flow's terms were read Dec 30. Nothing found forbids paid ads. An updated use
+    policy starts Jan 5 and has not been read.
+  - Judge around Jan 5. A win earns another round only with new spending approval.
   - Files and build scripts are in the private `social-launch/2027-01-05/flow/`.
 - Film gameplay on a physical iPhone. Simulator footage stalled on about 25% of moving
   frames, against 0 to 1% on iPhone. The local recorder patch is in `flow/game/phone/`.
@@ -95,6 +101,7 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
 - Store: 1.2.7 (22) went live Dec 30, 6:21 AM Pacific, with the new US search text and a direct
   AdAttributionKit signal. US rating 4.33 from 9. Search baseline for Dec 23 to 29 UTC: 3,332 US
   impressions and 12 first downloads. Compare with Dec 31 to Jan 6.
+  T11 and T12 run into Dec 31, so ads may lift that day.
   The video-versus-screenshots test keeps running.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Owner applied for Apple’s
   Small Business Program. Keep existing rates until approval takes effect.
