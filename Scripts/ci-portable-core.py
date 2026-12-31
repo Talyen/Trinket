@@ -5,6 +5,7 @@ BattleEngine's balance-tool targets run here too: its build already compiles the
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -18,17 +19,39 @@ PACKAGES = ('TrinketCore', 'TrinketContent', 'BattleEngine')
 TOOL_SUITES = {'BattleEngine': ('BattleBalanceTools', 'BalanceSweepCLI')}
 
 
-def run_suite(package: str, suite: str, scratch_root: Path, build_path: Path, proof) -> int:
-    package_path = ROOT / 'Packages' / package
-    events = scratch_root / f'{suite}.events.jsonl'
-    catalog = scratch_root / f'{suite}.catalog'
+def split_events(events: Path, suites: tuple[str, ...], scratch_root: Path) -> dict[str, Path]:
+    """Give each suite its own event stream so one process still yields separate strict proofs."""
+    streams: dict[str, list[str]] = {suite: [] for suite in suites}
+    for line in events.read_text(encoding='utf-8').splitlines():
+        record = json.loads(line)
+        payload = record['payload']
+        identifier = payload.get('id') if record['kind'] == 'test' else payload.get('testID')
+        # Run boundaries and issues without a test apply to every suite.
+        owners = suites if identifier is None else [
+            suite for suite in suites if identifier.split('.', 1)[0] == f'{suite}Tests'
+        ]
+        if not owners:
+            raise ValueError(f'Unexpected native test module: {identifier}')
+        for suite in owners:
+            streams[suite].append(line)
+    paths = {}
+    for suite, lines in streams.items():
+        paths[suite] = scratch_root / f'{suite}.events.jsonl'
+        paths[suite].write_text('\n'.join(lines), encoding='utf-8')
+    return paths
+
+
+def run_package(package: str, scratch_root: Path, build_path: Path, proof) -> int:
+    suites = (package, *TOOL_SUITES.get(package, ()))
+    events = scratch_root / f'{package}.all-events.jsonl'
+    catalog = scratch_root / f'{package}.catalog'
     jobs = os.environ.get('TRINKET_PORTABLE_SWIFT_JOBS', '3')
     command = [
         'swift', 'test',
         '--jobs', jobs,
-        '--package-path', str(package_path),
+        '--package-path', str(ROOT / 'Packages' / package),
         '--scratch-path', str(build_path),
-        '--filter', f'^{suite}Tests[.]',
+        '--filter', f"^({'|'.join(suites)})Tests[.]",
     ]
     subprocess.run(
         command + ['--event-stream-version', '0', '--event-stream-output-path', str(events)],
@@ -37,11 +60,14 @@ def run_suite(package: str, suite: str, scratch_root: Path, build_path: Path, pr
     )
     with catalog.open('w', encoding='utf-8') as stream:
         subprocess.run(command + ['list', '--skip-build'], cwd=ROOT, stdout=stream, check=True)
-    result = proof.execution(suite, events, catalog)
-    if result['passed'] <= 0:
-        raise ValueError(f'{suite} executed zero passing tests')
-    print(f"Verified {result['passed']} portable {suite} tests.", flush=True)
-    return int(result['passed'])
+    total = 0
+    for suite, suite_events in split_events(events, suites, scratch_root).items():
+        result = proof.execution(suite, suite_events, catalog)
+        if result['passed'] <= 0:
+            raise ValueError(f'{suite} executed zero passing tests')
+        print(f"Verified {result['passed']} portable {suite} tests.", flush=True)
+        total += int(result['passed'])
+    return total
 
 
 def main() -> int:
@@ -57,8 +83,7 @@ def main() -> int:
         # changed inputs and executes all tests with fresh event evidence.
         build_path = Path(os.environ.get('TRINKET_PORTABLE_SWIFT_BUILD') or scratch_root / 'build').resolve()
         for package in selected:
-            for suite in (package, *TOOL_SUITES.get(package, ())):
-                total += run_suite(package, suite, scratch_root, build_path, proof)
+            total += run_package(package, scratch_root, build_path, proof)
     print(f'Verified {total} total portable Swift tests across {", ".join(selected)}.', flush=True)
     return 0
 
