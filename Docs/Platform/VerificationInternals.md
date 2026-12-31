@@ -111,7 +111,7 @@ gates and the machinery used by explicit diagnostic/release routes.
 | `ci-gate.sh --fast` | Only the ordered commands in [the cheap-slice registry](../../Scripts/config/cheap-slices.txt) |
 | `ci-assets-gate.sh` | Check committed prepared assets and manifest/resource integrity without source masters |
 | `test-deploy.sh` | Full CI/release evidence with exact-commit hosted proof reuse and local phase checkpoints; local `ui`/`smoke` execution uses the deliberate heavy-local flag and diagnostic limits, while TestFlight uses local checks and exact-commit CI. [Release recovery](Release.md#options-and-recovery) owns checkpoint identity and invalidation |
-| Main CI | Two parallel Linux jobs on every main push: localization plus the complete TrinketCore, TrinketContent and BattleEngine suites, and every Linux-capable script regression with syntax and docs checks |
+| Main CI | Two parallel Linux jobs on every main push: localization plus the complete TrinketCore, TrinketContent and BattleEngine suites, and every Linux-capable script regression with syntax, docs and module boundary checks |
 | Clean analysis | Explicit local `lint-analyze.sh [SwiftPath ...]` cleanup using a clean app build; unused imports fail the command; never part of CI or handoff |
 | Device Release compilation | Manual `scope=release` runs unsigned device Release compilation concurrently with independent build/smoke and package checks, with a 30-minute job budget and reserved diagnostic time; failures block that run’s `CI OK`. Push, weekly and standard manual runs skip it. Signing/export/upload remain TestFlight responsibilities. |
 | Exhaustive UI | Manually dispatched (`scope=exhaustive`) with all registered classes on one runner; advisory, never blocks `CI OK` |
@@ -186,7 +186,7 @@ Smoke and FullUI without moving the transferred products into a new build root.
 membership. The complete TrinketCore, TrinketContent and
 BattleEngine suites run on Linux. One Mac job runs Persistence, DesignSystem,
 FeatureSupport, BattleFeature and AppState. Both feed `CI OK`. The Linux half of the required gate checks
-localization and runs the `PORTABLE` script suites in
+localization and module boundaries, and runs the `PORTABLE` script suites in
 [script_test_selection.py](../../Scripts/script_test_selection.py). The Mac build
 job runs the suites that need macOS. Local gates still run both halves.
 
@@ -454,9 +454,8 @@ documentation checks and their direct integration tests share a focused suite;
 shared infrastructure, unknown scripts and unscoped CI run the full suite. Script
 syntax follows the supplied path scope; build-input alignment remains full-tree.
 Local cheap slices use the registry's declared input scopes. Hosted CI
-runs only the localization slice on Linux and API bans in the Mac style step; module
-boundaries run in local handoff and release gates, and changelog validation also runs
-in the tag workflow. Family
+runs localization and module boundaries on Linux, API bans in the Mac style step and
+changelog validation in the tag workflow. Family
 ownership follows [script regression ownership](../../Scripts/README.md#script-regression-ownership):
 Python and shell consumers share `Scripts/config/script-regressions.tsv`; the
 selector retains explicit full-suite exceptions. Update the input's registry row

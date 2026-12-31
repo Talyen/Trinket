@@ -29,7 +29,7 @@ The default `auto` route and local `static` route never enable compiled work,
 even if a shell inherited `TRINKET_ALLOW_HEAVY_LOCAL=1`. Direct package edits,
 shared-fixture consumers, app/UI changes and public-API consumer checks remain
 visible as hosted obligations. Push CI runs only the two Linux `portable` jobs
-(localization, Linux-capable script regressions, and the complete TrinketCore,
+(localization, module boundaries, Linux-capable script regressions, and the complete TrinketCore,
 TrinketContent and BattleEngine suites); it does **not** compile iOS or run Smoke or
 the iOS-only packages. Weekly and manual (`gh workflow run ci.yml -f scope=standard`)
 lanes own the iOS build, Smoke and full packages. FullUI, performance and player

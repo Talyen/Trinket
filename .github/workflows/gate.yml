@@ -101,3 +101,7 @@ jobs:
         env:
           TRINKET_GATE_PLATFORM: linux
         run: ./Scripts/test-scripts.sh
+      # Here because the policy scan needs the pinned ripgrep and every package manifest.
+      - name: Check package boundaries
+        if: ${{ !cancelled() }}
+        run: ./Scripts/check-module-boundaries.sh
