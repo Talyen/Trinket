@@ -119,7 +119,7 @@ Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
-- Next store step: start the captioned gallery test once Apple approves it. See [Store page](#store-page).
+- Next store step: put captioned Set A live once Apple approves it, then test Set B. See [Store page](#store-page).
 - Giveaways work since the Dec 27 fix. Apple shows 37 free unlocks on Dec 27 and 28.
   They are not sales. Check remaining stock before offering more.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
@@ -257,12 +257,16 @@ downloads hold up without ads and whether to invest in more content.
 - Trailer test ended Dec 31 at the owner's request. Through Dec 30 the page with the trailer
   converted 1.23% of 1,227 and the same page without it 2.59% of 1,185, at 59.3% confidence.
   That leans against the trailer but is not a clear result. The live page still has the trailer.
-- The [captioned art gallery test](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/fd92d099-a42e-480c-bc5c-d79b5e693957)
-  went to App Review on Dec 31, alone. It shows half of US English visitors the ten captioned screenshots the
-  owner chose, without the trailer, against the live page. So a win cannot separate the captions from
-  dropping the trailer. Apple does not start an approved test by itself: once approved, run
-  `node start.mjs` in the private `StoreGallery/US-Next/options/submit/`. The images are in `options/final/`.
-  Expect about three weeks at recent traffic. Apply a winner at 90% confidence. No app update is needed.
+- Captioned Set A is in [App Review](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/fd92d099-a42e-480c-bc5c-d79b5e693957)
+  since Dec 31, submitted as a test against the live page. The owner no longer wants to test against the
+  trailer page. Once approved, start it with `node start.mjs` in the private
+  `StoreGallery/US-Next/options/submit/`, then apply its treatment to the live page. The Nov 22 test was applied within
+  a day of starting, with no app update. Going live is unproven, so compare US page views and
+  first downloads over equal seven-day windows, allowing for ads and the Dec 31 name change.
+- Then test Set B against Set A. Same caption style, new order chosen by the owner on Dec 31. A opens with
+  Rogue, Fox and game modes. B opens with Ranger, Wolf and their battle. Images are in `options/final/` (A) and
+  `options/final-b/` (B). Expect small differences: about 10,000 views per arm to see a 25% change. If it is
+  still unclear after a month, the owner picks.
 - An old draft submission still holds six dropped Store Lab pages. Never submit that draft.
 - The new US subtitle, Offline Turn-Based Card RPG, and keywords with boss in place of
   card shipped with 1.2.7 on Dec 30, along with the repository description. Compare US search impressions, page views and first downloads over equal seven-day
