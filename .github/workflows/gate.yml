@@ -74,7 +74,11 @@ jobs:
           key: ${{ steps.swift-cache.outputs.cache-primary-key }}
 
   scripts:
-    name: Script regressions
+    name: Script regressions (${{ matrix.shard }})
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/2, 2/2]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -100,6 +104,7 @@ jobs:
       - name: Run Linux script regressions
         env:
           TRINKET_GATE_PLATFORM: linux
+          TRINKET_SCRIPT_TEST_SHARD: ${{ matrix.shard }}
         run: ./Scripts/test-scripts.sh
       # Here because the policy scan needs the pinned ripgrep and every package manifest.
       - name: Check package boundaries

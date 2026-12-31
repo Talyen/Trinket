@@ -146,13 +146,29 @@ def partition(suites: list[str], platform: str) -> list[str]:
     return [path for path in suites if path not in PORTABLE or path in APPLE_CASES]
 
 
+def shard(suites: list[str], index: int, count: int, root: Path = ROOT) -> list[str]:
+    """Return one disjoint part, balancing source size as a stable stand-in for runtime."""
+    if not 1 <= index <= count:
+        raise ValueError('--shard requires INDEX/COUNT with 1 <= INDEX <= COUNT')
+    parts: list[list[str]] = [[] for _ in range(count)]
+    sizes = [0] * count
+    for size, suite in sorted(((root / suite).stat().st_size, suite) for suite in suites)[::-1]:
+        lightest = sizes.index(min(sizes))
+        parts[lightest].append(suite)
+        sizes[lightest] += size
+    return sorted(parts[index - 1])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paths", nargs="+", default=[])
     parser.add_argument('--platform', choices=('all', 'macos', 'linux'), default='all')
+    parser.add_argument('--shard', default='1/1', metavar='INDEX/COUNT')
     args = parser.parse_args()
     try:
-        print("\n".join(partition(select_tests(args.paths), args.platform)))
+        index, _, count = args.shard.partition('/')
+        suites = partition(select_tests(args.paths), args.platform)
+        print("\n".join(shard(suites, int(index), int(count))))
     except ValueError as error:
         parser.error(str(error))
 

@@ -10,6 +10,7 @@ back to the full suite, which masks routing gaps.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -18,7 +19,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 from script_test_support import ROOT, ROUTING_MODULES, run_captured, temporary_path, write_executable
-from script_test_selection import APPLE_CASES, INTENTIONALLY_UNMAPPED, partition, regression_routes, select_tests
+from script_test_selection import APPLE_CASES, INTENTIONALLY_UNMAPPED, partition, regression_routes, select_tests, shard
 
 
 def script_leaves() -> set[str]:
@@ -44,6 +45,10 @@ class ScriptSelectionTests(unittest.TestCase):
         self.assertTrue(linux and mac)
         self.assertEqual(linux | mac, set(suites))
         self.assertEqual(linux & mac, APPLE_CASES)
+        workflow = (ROOT / '.github/workflows/gate.yml').read_text()
+        shards = re.search(r'shard: \[(.+)\]', workflow)[1].split(', ')
+        executed = [suite for part in shards for suite in shard(sorted(linux), *map(int, part.split('/')))]
+        self.assertEqual(sorted(executed), sorted(linux), 'CI shards must run every Linux suite exactly once')
 
     def test_every_regression_suite_has_an_owner(self) -> None:
         registered = set().union(*regression_routes().values())

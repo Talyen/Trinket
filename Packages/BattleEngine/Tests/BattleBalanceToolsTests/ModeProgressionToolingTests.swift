@@ -173,7 +173,7 @@ struct ModeProgressionToolingTests {
     }
 
     @Test func `Easy Contracts earn recovery XP without clearing or prolonging advancing content`() throws {
-        let step = BalanceTestFixtures.step(enemyLevel: 20)
+        let step = BalanceTestFixtures.step(enemyLevel: 15)
         let controller = InterleavingPlayerController(
             campaignTracker: .init(steps: [step]), spireTracker: .init(steps: []), labyrinthTracker: .init(steps: []),
             initialState: PlayerProgressionState(heroLevel: 10, companionLevel: 10), worldSeed: 43,
@@ -297,7 +297,7 @@ extension ModeProgressionToolingTests {
 
     @Test func `progression early campaign matchup uses starter gear`() {
         let controller = InterleavingPlayerController(
-            initialState: PlayerProgressionState(heroLevel: 2, companionLevel: 2),
+            initialState: PlayerProgressionState(heroLevel: 2, companionLevel: 2), equipmentModel: .tier,
         )
         let step = BalanceTestFixtures.step(enemyID: "slime", enemyLevel: 1)
         let matchup = controller.makeMatchup(for: step, seed: 11)
@@ -309,7 +309,7 @@ extension ModeProgressionToolingTests {
 
     @Test func `progression spire matchup is on level`() throws {
         let controller = InterleavingPlayerController(
-            initialState: PlayerProgressionState(heroLevel: 20, companionLevel: 20),
+            initialState: PlayerProgressionState(heroLevel: 20, companionLevel: 20), equipmentModel: .tier,
         )
         let step = BalanceTestFixtures.step(
             id: "spire-step",

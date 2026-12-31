@@ -35,7 +35,7 @@ or .DerivedData/ScriptTestResults; terminal excerpts are bounded.
 --syntax-only checks script syntax and cache-path alignment without executing
 regressions. Ordinary local handoff uses this mode and defers suites to CI.
 Python and shell suites share a parallel worker pool
-(up to two local workers; CI uses twice ncpu; TRINKET_SCRIPT_TEST_JOBS overrides)
+(up to two local workers; CI uses ncpu; TRINKET_SCRIPT_TEST_JOBS overrides)
 and report in selection order; every selected suite is attempted, every
 failure is reported, and the first one supplies the exit status. Python workers require at least one
 successful test or subtest; empty and entirely skipped modules fail.
@@ -43,6 +43,8 @@ successful test or subtest; empty and entirely skipped modules fail.
 paths and unscoped invocations run all suites. Syntax is scoped to --paths;
 cache alignment stays full-tree (cheap static guard). CI uses the unscoped
 full suite. --paths consumes remaining arguments.
+TRINKET_SCRIPT_TEST_SHARD=INDEX/COUNT runs one disjoint part of the selected
+suites; hosted CI runs every part on its own runner.
 USAGE
       exit 0
       ;;
@@ -67,6 +69,11 @@ if [[ "${TRINKET_GATE_PLATFORM:-}" == macos || "${TRINKET_GATE_PLATFORM:-}" == l
 fi
 if (( ${#requested_paths[@]} > 0 )); then
   selection_args=(--paths "${requested_paths[@]}")
+fi
+if [[ -n "${TRINKET_SCRIPT_TEST_SHARD:-}" ]]; then
+  selection_args+=(--shard "$TRINKET_SCRIPT_TEST_SHARD")
+  # Runner fixtures inside a suite must not inherit this run's shard.
+  unset TRINKET_SCRIPT_TEST_SHARD
 fi
 selection="$(python3 Scripts/script_test_selection.py ${selection_args[@]+"${selection_args[@]}"})"
 python_modules=()
@@ -186,9 +193,7 @@ else
   cpu_count="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
   default_jobs=2
   [[ "$cpu_count" != 1 ]] || default_jobs=1
-  # Fixtures spend much of their time waiting on subprocesses, so a dedicated
-  # runner stays busy only with more workers than cores.
-  [[ "${GITHUB_ACTIONS:-}" == true ]] && default_jobs="$((cpu_count * 2))"
+  [[ "${GITHUB_ACTIONS:-}" == true ]] && default_jobs="$cpu_count"
   suite_jobs="${TRINKET_SCRIPT_TEST_JOBS:-$default_jobs}"
   [[ "$suite_jobs" =~ ^[0-9]+$ ]] && (( suite_jobs >= 1 )) || suite_jobs=1
   if [[ "$suite_jobs" -gt ${#suites[@]} ]]; then suite_jobs=${#suites[@]}; fi
