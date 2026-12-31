@@ -50,6 +50,19 @@ final class CloudNotificationDelegate: NSObject, UIApplicationDelegate {
         return true
     }
 
+    /// Declared before the first window exists. Asking a scene to lock or rotate while
+    /// it is still opening can leave iOS 26 showing a black screen.
+    func application(
+        _: UIApplication,
+        supportedInterfaceOrientationsFor _: UIWindow?,
+    ) -> UIInterfaceOrientationMask {
+        if #available(iOS 27.1, *) {
+            .all
+        } else {
+            .portrait
+        }
+    }
+
     func application(
         _: UIApplication,
         didReceiveRemoteNotification userInfo: [AnyHashable: Any],

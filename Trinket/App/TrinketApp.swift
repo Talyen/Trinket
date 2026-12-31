@@ -150,12 +150,7 @@ struct TrinketApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if #available(iOS 27.1, *) {
-                gameContent
-            } else {
-                PortraitAppRoot { gameContent }
-                    .ignoresSafeArea()
-            }
+            gameContent
         }
         // Intentional: game screens manage their own chrome; system overlays
         // stay hidden app-wide unless product approves a scoped exception.

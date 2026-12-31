@@ -44,9 +44,9 @@ merely to match Xcode's bundled Swift compiler.
 iPhone, Duo, and native iPad. `project.yml` is authoritative for device families
 and orientations; regenerate through the managed build workflow after changes.
 
-iOS 27.1 and later use the native SwiftUI scene root so display transitions,
+The native SwiftUI scene root lets display transitions,
 window geometry, and framework safe areas reach the game directly. All four
-orientations are declared for iPhone and iPad. Layout follows current container
+orientations are declared for iPhone and iPad and used from iOS 27.1. Layout follows current container
 geometry rather than device orientation. iPad's larger battle cards still fit the
 current window; device identity never substitutes for available dimensions. Keep
 enemy-above-party
@@ -58,15 +58,11 @@ wide, including when larger text makes the inline arrangement unsuitable.
 The compact horizontal presentation retains tab icons and stacked hubs; native
 system bars may move with the available space. Do not add device-specific panels.
 
-Before iOS 27.1, `PortraitAppRoot` retains the upright portrait lock through its
-first-party hosting controller. Forward public scene/display inputs into that
-hosted root; copying the entire `EnvironmentValues` replaces hosting's internal
-accessibility state and hides cold-launch controls.
-Text size belongs to the hosting controller's native traits; forwarding a captured
-SwiftUI text size overrides native accessibility-audit changes.
-Apply blanket safe-area ignoring only to the legacy representable. Native game
-content receives system safe areas; full-bleed artwork owns any scoped background
-exception. Root scroll-edge and appearance modifiers belong to the shared game content.
+Before iOS 27.1, the app delegate declares upright portrait as the only supported
+orientation. Do not request a geometry update or orientation lock from a view during
+launch: on iOS 26 either one can leave the opening scene black until the player
+leaves and returns. Every version shares the native SwiftUI root and its safe areas;
+full-bleed artwork owns any scoped background exception.
 
 `UIRequiresFullScreen` retains legacy orientation compatibility; the system
 ignores it starting with iOS 27.1, matching the native root. Maintain runtime
