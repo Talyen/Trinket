@@ -13,8 +13,8 @@ Read the relevant implementation contract below for the behavior being changed.
 ## Interaction constraints
 
 Apply the [product failure-presentation contract](../Product/DesignPrinciples.md#failure-presentation),
-including inline destructive actions, the Reset confirmation, and Full Game's
-narrow purchase-outcome exception. Keep diagnostics internal and success tied to
+including inline destructive actions, the Reset confirmation, the lost iCloud save
+question, startup save recovery, and Full Game's narrow purchase-outcome exception. Keep diagnostics internal and success tied to
 committed actions.
 
 Artwork stays pinned/prewarmed on first presentation under the
@@ -62,7 +62,8 @@ Sheets use standard native SwiftUI motion throughout the app. Shared inspection
 sheets use `.page` presentation sizing without fixed detents, allowing native
 iPad pages to expand instead of remaining in the small form frame. Do not
 attach source-linked zoom transitions to sheets; interactive zoom dismissal can
-visibly jump on physical devices. Preserve each sheet's intended sizing, native drag to
+visibly jump on physical devices. The crafted-item reveal in
+[Workshop crafting](../Product/Homestead.md#workshop-crafting) is the one exception. Preserve each sheet's intended sizing, native drag to
 dismiss, artwork preparation, and dismissal cleanup. Navigation-stack pushes keep
 their existing transitions.
 

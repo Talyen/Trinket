@@ -35,15 +35,19 @@ Trinket uses the device's iCloud account for automatic progress sync and has no 
 
 To review Full Game, open Options → Unlock Full Game. This one-time, non-consumable purchase unlocks the remaining chapters, modes, Heroes, and Companions; characters and upgrades are still earned through play. Options → Restore Purchases restores verified ownership, including eligible Family Sharing access. Options → Reset Game Progress clears gameplay progress but keeps Full Game ownership.
 
-## 1.2.3 privacy disclosure
+## Ad measurement privacy disclosure
 
 The [public policy](../../Website/privacy.html) describes Apple's first-open
-and verified Full Game conversion signals starting with 1.2.2. App Store
-Connect showed Data Not Collected on December 24. The US policy URL redirects
-to the canonical page. This reporting change processes existing App Store
-exports locally. It adds no developer endpoint, third-party SDK, identifier
-sharing or tracking prompt. Keep the current answers for this scope.
-Reassess before adding any postback receiver or event collector.
+and verified Full Game conversion signals (1.2.2 and later) and the copies of
+Apple's install reports that Apple may send to Tenjin: SKAdNetwork from 1.2.3
+and AdAttributionKit from 1.2.6. [Attribution](../../Attribution/README.md#tenjin-via-apple-report-copies)
+owns that configuration. The game includes no third-party SDK, shares no player
+or device identifier and shows no tracking prompt.
+
+App Store Connect showed Data Not Collected on December 24, 2026. That check
+predates the AdAttributionKit copies, so confirm the answers against the current
+policy at the next submission. Reassess them before adding any other report
+recipient or event collector.
 
 ## Owner checks before submission
 

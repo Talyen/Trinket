@@ -146,7 +146,9 @@ no translation; text-bearing keys and string arguments remain inventoried.
 `LocalizationUITests` in FullUI exercises earned Hero/Companion talent choices
 and their return to Campaign, then captures battle cards,
 ability details, progression, Options and Full Game for every configured language,
-plus Apple’s double-length English pseudolocalization. The existing UI job exports
+plus Apple’s double-length English pseudolocalization. Hosted FullUI runs English plus one rotating
+configuration by default; dispatch with `-f full-localization=true` to capture every
+language before a release review. The existing UI job exports
 and retains the `*-localization-*` screenshot/hierarchy artifact automatically.
 Inspect those images with the development agent before release;
 fix clipping, script coverage, hidden actions, and unreadable rule text.

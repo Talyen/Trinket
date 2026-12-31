@@ -114,7 +114,8 @@ Title palettes do not limit border or plasma keywords. Text delegates to
 DesignSystem's `trinketShineText(colors:)`; source owns palette and motion tuning.
 Apply `shineText` before fixed foreground fallbacks, including `trinketOnArtText`.
 Artwork clips at the composed card tile's bounds, shared by its border overlays.
-Animated borders stroke the angular gradient directly into the inset card outline;
+Animated borders show an angular-gradient fill through a static mask of the inset card
+outline, which avoids stroking a moving gradient on the CPU;
 the changing angle rotates the color sweep while the outline stays fixed. Selected product
 cards draw a 3-point outline above the shine so selection remains distinct on
 Astral and corrupted gear.

@@ -173,9 +173,10 @@ receipts:
   [launch artwork](ui-performance.md#launch-cover-and-readiness) owns their loading
   and animation. Do not send these layers through the curated HEIC pipeline.
 - `Packages/TrinketBattleFeature/Sources/TrinketBattleFeature/Resources/BossIdles/`
-  contains finished authored MP4s copied into the package bundle by `Package.swift`.
+  contains finished authored MP4s, plus a `-first.png` opening-frame still for each
+  boss's first clip, copied into the package bundle by `Package.swift`.
   `BossIdleCatalog` in `BossIdleArtwork.swift` maps enemy IDs to the required clip
-  filenames. Keep that mapping and the bundled clips together when editing them;
+  filenames. Keep that mapping, the clips and their stills together when editing them;
   [boss idle artwork](battle-presentation.md#boss-idle-artwork) owns playback and
   static fallback behavior. `generate.sh --assets` does not generate these videos.
 

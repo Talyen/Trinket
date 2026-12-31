@@ -257,7 +257,7 @@ see [VerificationInternals](VerificationInternals.md).
 | `check-ui-style.py` | Product colors, materials, and chrome routed through `TrinketDesign` |
 | `check-api-bans.sh` | Repository-banned legacy observation/navigation/tab/single-parameter `onChange` APIs, `.tabBarMinimizeBehavior`, and XCTest-outside-UITests migration |
 | `check-exclusivity-footguns.sh` | Suspicious `inout` access to stored properties |
-| `check-agent-invariants.sh` | BattleEngine entropy, test `Task.sleep`, persistence `try?`, undocumented concurrency escapes, launch artwork pin release in `TrinketApp`, authored alerts/confirmation dialogs outside Reset Game Progress, `@Environment(PlayerSaveStore.self)` naming (`playerSave`), `PlayBrowsingStack` `BattleSession` isolation, SwiftLint disables without reasons, package folders without `Package.swift` or `Sources` |
+| `check-agent-invariants.sh` | BattleEngine entropy, test `Task.sleep`, persistence `try?`, undocumented concurrency escapes, launch artwork pin release in `TrinketApp`, authored alerts/confirmation dialogs outside Reset Game Progress and the lost iCloud save question, `@Environment(PlayerSaveStore.self)` naming (`playerSave`), `PlayBrowsingStack` `BattleSession` isolation, SwiftLint disables without reasons, package folders without `Package.swift` or `Sources` |
 | `check-accessibility-ids.py` | Unique `AccessibilityID` constants; UITests must query `AccessibilityID.*` |
 | `check-module-boundaries.sh` | Package layering, UI-framework isolation for non-UI packages, and imports |
 

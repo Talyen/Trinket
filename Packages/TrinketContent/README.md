@@ -13,7 +13,7 @@ in Swift; talent trees are authored in `ContentManifest/talents.tsv`.
 - **Roster/** — Combatant models, combat builds and build resolution, modifier profiles, level scaling, player roster state and edit rules, equipment/keyword projections, and talent/trait lookup.
 - **Homestead/** — Player value state, production/collection and upgrade rules, effects, and content lookup.
 - **Media/** — Authored art, music, and sound lookup support.
-- **Generated/** — Auto-generated catalogs from manifests, ability shorthand, talent dictionaries, and trigger-family structs (do not edit directly)
+- **Generated/** — Auto-generated catalogs from manifests, ability shorthand, talent dictionaries, and the combat-trigger payload and field registry (do not edit directly)
 
 The source root holds `GameContent`, shared access policy, trigger coding, and
 `CombatReaction`, the shared localized reaction vocabulary consumed by the engine
@@ -112,6 +112,8 @@ The loot policy blends the endpoint weights with smoothstep `x² × (3 − 2x)`,
 level-1 and level-40 weights. Ordinary rewards use those weights; Moonlit Sanctum multiplies
 Astral weight by `1 + bonus/100`. After ownership, reservations, keywords, and
 explicit pools remove unavailable categories, the remaining weights normalize.
+Mystery items then keep half of the resulting Trinket and Unique chances; the removed
+chance goes to Basic gear, or Astral when Basic is unavailable.
 Boss victories instead guarantee an uncollected Trinket or Unique. With both categories
 available, Unique chance is `5% + 45% × smoothstep(x)` and Trinkets receive the remainder;
 the odds reach 50/50 at level 40. Selection uses the selected full catalog with

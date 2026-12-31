@@ -179,7 +179,7 @@ motion with baseline timing comparison, ordinary/critical sound auditions,
 Astral/Unique loot paging and replay, and purchase motion. Audio uses the existing
 SFX player and live Effects volume; Mute Preview affects only this lab.
 
-Busy Combat provides five fixed overlap samples. Controls collapse while samples
+Busy Combat provides fixed overlap samples. Controls collapse while samples
 run; the real feedback clock then pauses so device captures can inspect chips.
 Reset Sample releases the held presentation. These are scripted presentation
 fixtures using shipping views, not combat-rule or performance tests. Replays

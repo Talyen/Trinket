@@ -50,13 +50,14 @@ Make unavailable actions visibly unavailable before interaction. Rejected or
 cancelled interactive actions settle perceptibly without implying success.
 Keep diagnostics internal: no error or operation-status text and no authored
 alerts or confirmation dialogs except Reset Game Progress and the lost iCloud save
-question ([PD-035](Decisions.md)). Use visible eligibility,
+question ([PD-035](Decisions.md)). When a saved game cannot be opened, startup says so
+and offers Retry or a temporary game ([PD-025](Decisions.md)). Use visible eligibility,
 inline state, unlabeled progress during active work, and Retry/Back when blocked.
 
 Destructive actions expand inline consequences with Cancel and a final action;
 revalidate on that final action. Reset Game Progress uses a native alert with
 concise consequences, Cancel, and a destructive Reset Progress action.
-[Full Game purchasing](../Platform/Purchases.md#purchase-feedback) is the narrow
+[Full Game purchasing](../Platform/Purchases.md#purchase-feedback) is the other
 text exception: concise inline pricing, pending-approval, verification, and
 restoration outcomes. Keep cancellation quiet and avoid extra alerts over
 Apple's purchase authorization.

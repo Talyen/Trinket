@@ -49,7 +49,7 @@ Spikes and direct Thorns motifs use `asterisk`; explosive impacts retain
 | Campaign / Contract / Spire placeholder | `map.fill` / `scroll.fill` / `flag.fill` |
 | Party selection / Recruit reward | `person.2.fill` / `person.badge.plus` |
 | Wood / Stone / Iron fallback | `tree.fill` / `mountain.2.fill` / `hammer.fill` |
-| Food / Herbs / Hide / Gems / Gold fallback | `carrot.fill` / `leaf.fill` / `pawprint.fill` / `diamond.fill` / `circle.circle.fill` |
+| Food / Herbs / Hide / Gems / Gold fallback | `carrot.fill` / `leaf.fill` / `square.stack.3d.up.fill` / `diamond.fill` / `circle.circle.fill` |
 | Farming / Crafting / Alchemy / Training / Arcana category | `leaf.fill` / `hammer.fill` / `flask.fill` / `target` / `moon.stars.fill` |
 | Collect | `gift.fill` |
 | Corruption reward / Walk Away reward | `dice.fill` / `figure.walk` |
@@ -59,8 +59,8 @@ Spikes and direct Thorns motifs use `asterisk`; explosive impacts retain
 Standalone XP rewards use the [two-book artwork](ArtworkStyleGuide.md#xp-rewards).
 XP bars and character progress totals keep their existing text treatment.
 
-Node modifiers reuse their associated keyword imagery; scholar, scavenger,
-discount, and appraisal modifiers use `book.fill`, `shippingbox.fill`, `percent`,
+Node modifiers reuse their associated keyword imagery, including Gold for discounts;
+scholar, scavenger, and appraisal modifiers use `book.fill`, `shippingbox.fill`,
 and `eye.fill`. Modifier icons and names share the same themed color in map
 inspector captions and combatant-detail Labyrinth entries: combat keyword colors,
 informational blue for XP, wood for materials, Gold for discounts, and arcane for

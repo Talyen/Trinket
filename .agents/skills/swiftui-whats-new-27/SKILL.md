@@ -29,7 +29,8 @@ Key gotchas:
   deployment target.
 - **Product contracts**: [SwiftUI feature context](../../../Docs/AgentContext/swiftui-features.md)
   covers interaction and toolbar conventions (Trinket uses inline destructive
-  confirmation rather than authored alerts/confirmation dialogs), and
+  confirmation; authored alerts are limited to the
+  [failure-presentation](../../../Docs/Product/DesignPrinciples.md#failure-presentation) exceptions), and
   [UI performance](../../../Docs/AgentContext/ui-performance.md) owns Trinket's
   prepared artwork pipeline (Trinket does not use `AsyncImage`).
 

@@ -16,7 +16,7 @@ the actual concurrency invariant or synchronization reason:
 
 - Concurrency escape (`@unchecked Sendable`, `nonisolated(unsafe)`): `// Concurrency-Safety: <reason>`
 - SwiftLint disable: `// swiftlint:disable[:next|:this] <rule> - <reason>`
-- Policy checks (`EntropyCheck`, `TestSleepCheck`, `PersistenceCheck`, `ConcurrencyCheck`, `ArtworkWorkingSetCheck`, `UIStyleCheck`): `// <Check>: allow - <reason>`
+- Policy checks (`EntropyCheck`, `TestSleepCheck`, `PersistenceCheck`, `ConcurrencyCheck`, `ArtworkWorkingSetCheck`, `FailurePresentationCheck`, `EnvNamingCheck`, `ObservationBoundaryCheck`, `ExclusivityCheck`, `UIStyleCheck`): `// <Check>: allow - <reason>`
 
 Rules and exact patterns live in
 [Scripts/internal/mechanical_policy.py](../../../Scripts/internal/mechanical_policy.py)

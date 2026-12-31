@@ -35,7 +35,7 @@ and AdAttributionKit conversion values;
   (paywall → busy → resolve → activate). Mode-specific eligibility and request
   construction run at resolve time. A busy battle returns a rejection value for
   explicit board/floor taps (Spires/Contracts) and swallows map taps
-  (Journey/Labyrinth); a busy transient encounter is always silent. The shared
+  (Journey/Labyrinth/Voyage); a busy transient encounter is always silent. The shared
   action-result adapter logs rejections internally and opens the Full Game offer
   for access restrictions; returned diagnostic text is not player-facing. Preparation
   pruning is ownership-preserving under `PlayBattleMode`: a mode drops only its own stale warms, never

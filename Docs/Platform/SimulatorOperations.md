@@ -273,4 +273,4 @@ its baseline for recovery before the next test starts on that device. A reused s
 only recovers guests when the recorded device matches its current device; failed
 process snapshots prevent tests from starting without a trustworthy baseline.
 Relevant timeout and pool environment-variable defaults live in `Scripts/run-env.sh`
-and `Scripts/xcode-runner.sh`.
+and `Scripts/lib/xcode-watchdog.sh`.

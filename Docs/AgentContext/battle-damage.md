@@ -185,8 +185,9 @@ Periodic Burn grants its damage rewards through the damage pipeline, including
 detonation and direct tick commands. Natural-turn Holy pings and Bleed detonation
 riders remain exclusive to natural ticks.
 Committed Thorns, lingering Bleed, and lingering Burn still deal damage after
-their source falls. Burn retains living allies' Ember Shield reactions, while its
-fallen source cannot earn healing, Block, or Mana rewards.
+their source falls. Burn retains the living Companion's legacy
+`onAllyBurnDamageGainBlock` reaction, while its fallen source cannot earn healing,
+Block, or Mana rewards.
 Other personal rewards require a living owner: Martial Guard's Block, both
 Blood Money rewards, Golden Verdict's Stun theft, and Critical Hit Gold stop after
 final defeat.
@@ -207,6 +208,8 @@ it adds flat damage without replaying general outgoing bonuses. Hallowbreak
 increases Holy damage against Stunned targets, stacking with talent bonuses.
 Brittle, Dazed, and Heavy Flail's damage bonuses against Frozen or Stunned targets
 belong to the attacker with the affix or talent; they do not amplify partner damage.
+Shatter Frost, Deadly Dose, and Damnation instead raise both allies' damage while
+their owner lives, and stack additively.
 Hallowguard snapshots the attacker's Block before a Holy attack and grants Block
 only if that attack removes enemy Health.
 

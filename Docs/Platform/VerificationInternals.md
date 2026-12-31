@@ -66,8 +66,8 @@ localization configuration, retaining every deferred selector as a coverage gap.
 Dispatch with `full-localization=true` for the complete diagnostic matrix.
 Routine XCTest teardown releases its app proxy; the next `launch()` replaces the
 existing app; managed host cleanup still owns remaining XCTest guests. Explicit lifecycle
-termination tests retain their shutdown actions. Functional runtime downloads are capped at ten minutes;
-selected-runtime dyld cache preparation has a separate five-minute limit.
+termination tests retain their shutdown actions. CI never downloads a runtime; explicit local
+provisioning allows 30 minutes for one. Selected-runtime dyld cache preparation has a separate five-minute limit.
 The iOS package job allows 45 minutes and exact-build UI diagnostics allow 30.
 Each keeps the three-minute diagnostic reserve.
 
@@ -119,7 +119,8 @@ gates and the machinery used by explicit diagnostic/release routes.
 
 Weekly scheduled runs validate the newest installed Xcode even when the commit is unchanged:
 runner images and Apple component catalogs can change independently of source.
-Manual verified runs use an explicitly qualified toolchain; admission, preference and Metal readiness follow the
+Manual verified runs prefer a qualified toolchain and can fall back to another installed
+Xcode; `scope=release` fails without a qualified one. Admission, preference and Metal readiness follow the
 [toolchain ladder](../../Scripts/Reference.md#toolchain-ladder). Latest-toolchain
 manual runs cannot reuse qualified-toolchain checks; exhaustive UI remains advisory.
 
@@ -146,9 +147,7 @@ It validates the retained build artifact and may rebuild missing or incompatible
 products from the current checkout. Incremental build caches are separate from product transfers.
 The hosted app build prints Xcode's timing summary so compiler tasks can be compared
 with the separately timed cache restore, cache save, and product archive steps.
-Gate and player coverage checkouts use shallow sparse transfers. The pinned
-changelog tool can validate the gate without downloading the omitted raw asset
-blobs. A stalled HTTPS fetch returns control to checkout's retry logic.
+Gate and player coverage checkouts use shallow sparse transfers. A stalled HTTPS fetch returns control to checkout's retry logic.
 Product archives use fast gzip compression; the test transfer retains its existing
 product and build-stamp validation before reuse.
 Pushes use the same Linux checks as `gh workflow run ci.yml -f scope=portable`.
@@ -286,9 +285,8 @@ input timestamps; dependencies build inside that owner. Native-only lanes omit
 simulator products. The `package-v2`/`package-native-v2` namespaces exclude older
 broad archives, while retaining toolchain/platform identities and prefix reuse.
 Package selection namespaces keys so a package subset cannot replace a full
-shard's immutable cache. Only manually dispatched workflows scan cache tenants and
-upload their optional restored/final footprint reports. These reports follow
-[output retention](../../Scripts/Reference.md#output-retention). Allocated bytes do
+shard's immutable cache. Only manually dispatched workflows inventory
+restored cache tenants; that report stays on the runner and is not uploaded. Allocated bytes do
 not measure transfer compression, cache effectiveness or game RAM; the reporter
 never deletes hosted caches.
 
@@ -371,12 +369,12 @@ still distinguish automated execution from visual, hardware and live-service pro
 A green Linux push and the qualified release journeys cover routine releases.
 The release Mac starts without waiting for a push artifact, checks for compatible
 existing products and builds on a miss. Qualified journeys supply Smoke when
-the push has none. Manual `scope=release` still requires every package, both
-gates, asset integrity and device compilation. See the [local release path](Release.md#local-testflight-deployment)
+the push has none. Manual `scope=release` still requires every package, the
+Linux gate, asset integrity, the app build with Smoke, and device compilation. See the [local release path](Release.md#local-testflight-deployment)
 for the smaller set of packages required on the signing Mac.
 
-Routine beta verification uses green exact-commit CI, actual Smoke, and qualified
-high-risk journeys selected against the last available beta. FullUI remains
+Routine beta verification uses green exact-commit CI, actual Smoke, and every
+qualified critical journey; local checks add journeys changed since the last available beta. FullUI remains
 on-demand; `testflight.sh --full-ui` and `release.sh` retain the complete
 portfolio. Use `--mode smoke` for the optional local canary. Beta selectors batch
 by Smoke/FullUI plan with StoreKit configuration and exact-method execution proof;
@@ -455,8 +453,10 @@ runner. Registered leaf families run their owning and consumer regressions;
 documentation checks and their direct integration tests share a focused suite;
 shared infrastructure, unknown scripts and unscoped CI run the full suite. Script
 syntax follows the supplied path scope; build-input alignment remains full-tree.
-Local cheap slices use the registry's declared input scopes; CI retains the
-complete registry. Family
+Local cheap slices use the registry's declared input scopes. Hosted CI
+runs only the localization slice on Linux and API bans in the Mac style step; module
+boundaries run in local handoff and release gates, and changelog validation also runs
+in the tag workflow. Family
 ownership follows [script regression ownership](../../Scripts/README.md#script-regression-ownership):
 Python and shell consumers share `Scripts/config/script-regressions.tsv`; the
 selector retains explicit full-suite exceptions. Update the input's registry row

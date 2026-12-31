@@ -123,8 +123,8 @@ xcresult; every test action requires positive execution evidence from its result
 summary or completed-test logs, including ordinary successful process exits.
 Swift Testing's aggregate count includes skips; log fallback requires a completed
 individual test with cases or a non-skipped XCTest total.
-The manifest also records `completion_source` (`process-exit` or
-`watchdog-log-inference`), `test_execution_proven`, and `result_bundle_complete`.
+The manifest also records `completion_source` (`process-exit`,
+`watchdog-log-inference` or `watchdog-timeout`), `test_execution_proven`, and `result_bundle_complete`.
 When available, it retains the invocation's compact test summary. Timing and
 targeted UI recovery reuse that summary only for the matching finalized bundle
 and still export its case tree; missing, legacy, or mismatched manifests use a
@@ -136,9 +136,9 @@ Disabling bulk simulator diagnostics retains XCTest results, ordinary attachment
 and our structured failure reports. An explicit `-collect-test-diagnostics on-failure`
 argument to the shared runner remains available for a deliberate forensic run.
 
-The shared watchdog tracks top-level starts and completions in log order. A new
-Swift Testing run disarms idle finalization inferred from an earlier legacy
-XCTest summary; the normal wall deadline still bounds active tests.
+The shared watchdog tracks top-level starts and completions in log order. Only a full
+xcodebuild action marker arms idle finalization, and a newly started test run disarms
+it; the normal wall deadline still bounds active tests.
 The shared watchdog allows 45 seconds of quiet after the terminal test marker
 before treating finalization as stalled; `TRINKET_XCODE_IDLE_TIMEOUT_SECONDS`
 overrides that limit. Local tests use the same allowance as CI: healthy exports

@@ -218,7 +218,8 @@ If none is installed, it uses the newest installed release build, or the newest
 installed beta when that is the only choice. An image rollout does not require a
 pin update before CI can run. Actual image, compiler identity and selection reason
 appear in logs and summaries. `toolchain=latest` selects the newest installed
-compiler independently. Local scripts honor `DEVELOPER_DIR`, otherwise using the
+compiler independently. Weekly CI and hosted release journeys always use it, and player
+coverage does by default. `scope=release` fails when no qualified Xcode is installed. Local scripts honor `DEVELOPER_DIR`, otherwise using the
 Mac's selected Xcode. Cache/product reuse still verifies the actual compiler.
 
 Manual `toolchain=latest` runs can set `xcode-build` to an exact candidate product
@@ -229,7 +230,8 @@ Leave the field blank for normal newest-installed validation.
 Admit or prefer a newer build in `ci-xcode.json` only after exact-candidate `toolchain=latest` CI proves
 that exact build's Metal readiness, app/smoke and package tests, and a local
 `./Scripts/build.sh --release-device` with that Xcode proves device Release
-compilation, which those runs do not cover. Commit the qualified list and verify its push; a marketing version alone cannot
+compilation, which those runs do not cover. Commit the qualified list, then run
+`gh workflow run ci.yml -f scope=standard`, because pushes never use Xcode; a marketing version alone cannot
 distinguish two betas. Confirm that every relevant job reports the same product
 build; mixed-build results cannot qualify a candidate. Ordinary CI may
 use different installed builds across runners during a rollout; caches and product
@@ -237,7 +239,7 @@ transfers still require their actual selected compiler identity.
 [setup-ci-xcode.py](setup-ci-xcode.py) reads the product
 version plist, logs the exact build, and exports job-local `DEVELOPER_DIR` without
 changing global `xcode-select`.
-Changes to the setup script or required pin select app/smoke and all package checks.
+Changes to the setup script or qualified list need a manual standard run; pushes do not exercise them.
 
 Jobs that need Metal first compile and link a small shader for the simulator SDK.
 If that fails, setup attempts Apple's component download up to three times with
@@ -318,9 +320,9 @@ producing hosted workflows. Age alone never proves that an artifact is disposabl
 | Completed or explicitly abandoned release archive, IPA and symbols | Until superseded by a newer ready build for the same app, or explicitly abandoned with `discard_artifacts`; superseded exported or uploaded attempts also need a receipt idle for three days | Retire under the deployment lock; preserve current, newer and recently active releases, receipts, manifests and reservation records |
 | Task deliverables and preserved evidence snapshots | Recognized visual captures: 24 hours; routine static reports: seven days; sealed diagnostics: three days / 2 GiB. Whole automatic snapshots of removed checkouts: 14 days (`TRINKET_EVIDENCE_MAX_AGE_DAYS`), or 24 idle hours once a newer snapshot of the final commit exists | Preserve active branches, open files and keep markers, including the marker `agent-worktree.mjs evidence <paths>` adds. Source, unclassified and non-evidence deliverables last until their whole snapshot expires; expiry is journaled where applicable |
 | Recognized profile traces, copied device binaries/symbols and XML | 24 hours after capture and last payload write | Retain result metadata, active or unknown leases and explicit keep markers; unclassified investigations remain caller-owned |
-| Hosted logs, bounded diagnostics, compact timing, size/cache reports and native qualification evidence | 14 days | Workflow expiry, subject to GitHub's repository retention cap |
+| Hosted logs, bounded diagnostics, compact timing, size reports and native qualification evidence | 14 days | Workflow expiry, subject to GitHub's repository retention cap |
 | Exact qualified release proof | 30 days | [Release verification workflow](../.github/workflows/release-verification.yml) owns this exception |
-| Hosted reusable build products, iOS runtime transfers and full performance traces | One day | Consumer window only; missing/expired products follow existing rebuild/validation policy |
+| Hosted reusable build products and full performance results | One day | Consumer window only; missing/expired products follow existing rebuild/validation policy |
 
 All local removal preserves live or unknown owners, leases, locks, keep markers
 and unavailable process/open-file inventories. Symlinks are never followed.
@@ -341,7 +343,7 @@ perform the cleanup. Choose at most one of the following scopes.
 
 | Scope | What it covers | Options |
 |---|---|---|
-| Default | Disposable output and idle caches in this checkout | `--primary` selects the primary checkout. `--experiments` adds the named CPU optimization, BalanceSweep refactor and Labyrinth host-test builds. `--resources` adds release duplicate checks, which can hash large archives. |
+| Default | Disposable output and idle caches in this checkout, including `Packages/*/.build`, so the next balance sweep may rebuild | `--primary` selects the primary checkout. `--experiments` adds the named CPU optimization, BalanceSweep refactor and Labyrinth host-test builds. `--resources` adds release duplicate checks, which can hash large archives. |
 | `--intermediates-only` | Idle compiler scratch in this checkout | `--products` includes known agent app, package, host, `HostedProducts` and `LocalizationCI` caches. Use `--primary` for the primary checkout or `--worktrees` to scan registered, unlocked task checkouts. |
 | `--release-duplicates-only` | Verify up to one backed-up ready or exported release in this checkout | `--all-release-duplicates` verifies all candidates. `--primary` selects the primary checkout. |
 | `--retired-releases-only` | Superseded completed releases of the same app and explicitly abandoned deployments marked `discard_artifacts` in the primary checkout | Retires known archives, IPA exports and compiler scratch from older attempts in the run. Receipts and compact artifact manifests survive. |
@@ -356,8 +358,7 @@ registered task checkouts, including `.claude/worktrees`. Preview the retries wi
 `python3 Scripts/agent-integrate.py --retry-pending-cleanup --dry-run`. It also attempts up to 64 evidence expirations
 within 20 seconds. Adjacent snapshot files share bounded open-file checks and
 one expiry journal flush. Worktree cache cleanup rechecks each registration
-before inspecting its caches. Retiring an eligible BalanceSweep SwiftPM cache
-can make the next balance run slower.
+before inspecting its caches.
 
 Before acquiring its deployment lock, local TestFlight deployment runs both
 release passes against the primary checkout, including all verified duplicates.

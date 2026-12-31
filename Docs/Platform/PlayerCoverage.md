@@ -16,7 +16,7 @@ Apple-service readiness.
 | Homestead durability; Reset cancellation and confirmed erasure | `PlayerHomesteadStoreTests`, `TrinketAppStateTests` | Package checks |
 | Pending approvals active/terminated, decline, populated purchase recovery, revocation | `FullGamePurchaseUITests`; cancellation in `FullGameStoreTests` | Manual FullUI plus package checks; ordinary purchase smoke remains required |
 | Reward claim, Campaign return, and next stage | `RewardReturnUITests` on compact iOS 26 and iPadOS 27 | Independent manual Player coverage jobs |
-| Critical controls and reward claim → return → next stage under native text sizes and Reduce Motion | `CriticalAccessibilityUITests` in Profiles on iOS and iPadOS 26 and 27 | Manual Player coverage workflow |
+| Critical controls and reward claim → return → next stage under native text sizes and Reduce Motion | `CriticalAccessibilityUITests` in Profiles, preferring iOS 26 on iPhone and iPadOS 27 on iPad | Manual Player coverage workflow; iPadOS 26 and Duo settings only through script selectors |
 | Real audio backend routing through battle, foreground and relaunch | `AudioLifecycleUITests`; existing audio backend tests | Manual FullUI |
 | Repeated UI ownership and progress | `RepeatedPlayUITests` in Soak | Manual Player coverage workflow |
 | Populated schema-two migration, equipped gear, talents, maps, pinned offers and frozen cloud requests | `CloudSaveOutboxTests` | Persistence package checks |
@@ -57,7 +57,7 @@ and FullUI aggregates.
 
 [Verification](Verification.md#execution-limits) owns local authorization, selectors
 and resource limits, including the focused diagnostic workflow. The
-following commands select hosted portfolios:
+following script selectors each run one portfolio; the workflow scopes use a subset of them:
 
 ```sh
 ./Scripts/player-coverage.sh compact
