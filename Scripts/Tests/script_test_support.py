@@ -34,6 +34,11 @@ ROUTING_MODULES = (
 )
 
 
+def copy_scripts(destination: Path) -> None:
+    """Copy Scripts without bytecode caches, which parallel suites rewrite during the copy."""
+    shutil.copytree(ROOT / 'Scripts', destination, ignore=shutil.ignore_patterns('__pycache__'))
+
+
 @contextmanager
 def temporary_path() -> Iterator[Path]:
     with tempfile.TemporaryDirectory() as directory:

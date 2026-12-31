@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, run_python, write_executable, write_json, temporary_path
+from script_test_support import ROOT, ScriptRegressionTestCase, copy_scripts, load_script, run_captured, run_python, temporary_path, write_executable, write_json
 from unittest.mock import patch
 
 import plistlib
@@ -770,7 +770,7 @@ case "$2" in shared) trinket_shared_sim_lease_acquire ;; ui) trinket_ui_slot_acq
     def check_simulator_launcher_mode(self, mode) -> None:
         with temporary_path() as root:
             scripts = root / "Scripts"
-            shutil.copytree(ROOT / "Scripts", scripts)
+            copy_scripts(scripts)
             (scripts / "lib/tools.sh").write_text('trinket_prepend_pinned_tools() { :; }\n')
             # This product-resolution fixture owns fake tools, not a host lease.
             policy = scripts / "lib/verification-policy.sh"
@@ -1099,6 +1099,8 @@ source Scripts/lib/simctl.sh
                     self.assertIn('Simulator guest process inspection failed', errors.getvalue())
 
     def test_cancellation_stops_workers_before_releasing_resources(self) -> None:
+        # Shells start background jobs with SIGINT ignored, and children inherit that.
+        self.addCleanup(signal.signal, signal.SIGINT, signal.signal(signal.SIGINT, signal.default_int_handler))
         def check(case: tuple[str, signal.Signals]) -> None:
             owner, sig = case
             with tempfile.TemporaryDirectory() as directory:
@@ -1156,14 +1158,14 @@ echo continued > "$2/continued"
                                            text=True, start_new_session=True)
                 fixture_stopped = False
                 try:
-                    ready, _, _ = select.select([process.stdout], [], [], 30)
+                    ready, _, _ = select.select([process.stdout], [], [], 10)
                     self.assertTrue(ready, "cancellation fixture did not publish worker readiness")
                     resource_path, worker_pid, nested_pid = process.stdout.readline().split()
                     resource = Path(resource_path)
                     self.assertTrue(resource.exists())
                     os.kill(int(worker_pid), 0)
                     process.send_signal(sig)
-                    stdout, stderr = process.communicate(timeout=30)
+                    stdout, stderr = process.communicate(timeout=10)
                     self.assertEqual(process.returncode, 128 + sig, stdout + stderr)
                     self.assertFalse(resource.exists())
                     self.assertFalse((Path(directory) / "continued").exists())
@@ -1200,7 +1202,7 @@ echo continued > "$2/continued"
     def test_mirror_uses_its_build_and_only_the_human_simulator(self) -> None:
         with temporary_path() as root:
             scripts = root / "Scripts"
-            shutil.copytree(ROOT / "Scripts", scripts)
+            copy_scripts(scripts)
             calls = root / "calls"
             (scripts / "build.sh").write_text('#!/bin/bash\nprintf "build\\n" >> "$MIRROR_CALLS"\nexit "$BUILD_STATUS"\n')
             app = root / ".DerivedData/runs/agent-1/Build/Products/Debug-iphonesimulator/Trinket.app"

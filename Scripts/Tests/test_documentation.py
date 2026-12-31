@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from script_test_support import ROOT, ScriptRegressionTestCase, load_script, run_captured, temporary_path
+from script_test_support import ROOT, ScriptRegressionTestCase, copy_scripts, load_script, run_captured, temporary_path
 
 
 class DocumentationTests(ScriptRegressionTestCase):
@@ -379,7 +379,7 @@ class DocumentationTests(ScriptRegressionTestCase):
     def test_final_handoff_preview_matches_execution_scope_without_running_docs(self) -> None:
         with temporary_path() as root:
             scripts = root / "Scripts"
-            shutil.copytree(ROOT / "Scripts", scripts)
+            copy_scripts(scripts)
             captured = root / "docs-args.json"
             (scripts / "check-docs.py").write_text(
                 'import json, pathlib, sys\n'

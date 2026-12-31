@@ -238,7 +238,9 @@ if [[ "$INSPECT" == "1" ]]; then
     local status="$1"
     trap '' INT TERM
     if [[ -n "$INSPECTION_PID" ]]; then
-      kill -TERM "$INSPECTION_PID" 2>/dev/null || true
+      # A signal landing between fork and exec is lost, so repeat it until the
+      # controller exits. It ignores repeats once its own cleanup has started.
+      while kill -TERM "$INSPECTION_PID" 2>/dev/null; do sleep 0.1; done
       wait "$INSPECTION_PID" 2>/dev/null || true
     fi
     exit "$status"

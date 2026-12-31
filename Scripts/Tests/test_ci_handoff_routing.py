@@ -11,7 +11,7 @@ import contextlib
 import io
 import json
 
-from script_test_support import ROOT, ScriptRegressionTestCase, provide_planning_xcodebuild, run_captured, write_executable, temporary_path
+from script_test_support import ROOT, ScriptRegressionTestCase, copy_scripts, provide_planning_xcodebuild, run_captured, temporary_path, write_executable
 
 import os
 import tempfile
@@ -264,7 +264,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
     def test_missing_check_retains_failure_evidence_and_stops_before_later_checks(self) -> None:
         with temporary_path() as root:
             scripts = root / 'Scripts'
-            shutil.copytree(ROOT / 'Scripts', scripts, ignore=shutil.ignore_patterns('__pycache__'))
+            copy_scripts(scripts)
             (scripts / 'test-scripts.sh').unlink()
             write_executable(scripts / 'cheap-fixture.sh', '#!/bin/bash\nprintf ran > later-check\n')
             (scripts / 'config/cheap-slices.txt').write_text('./Scripts/cheap-fixture.sh\n')
@@ -282,7 +282,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
         import json
         with temporary_path() as root:
             scripts = root / 'Scripts'
-            shutil.copytree(ROOT / 'Scripts', scripts, ignore=shutil.ignore_patterns('__pycache__'))
+            copy_scripts(scripts)
             path = 'Packages/TrinketFeatureSupport/Sources/TrinketFeatureSupport/Shared/Probe $cash; literal.swift'
             source = root / path
             source.parent.mkdir(parents=True)
@@ -334,7 +334,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
         verify = load_script('fixture_verifier', 'verify.py')
         with temporary_path() as root:
             scripts = root / 'Scripts'
-            shutil.copytree(ROOT / 'Scripts', scripts, ignore=shutil.ignore_patterns('__pycache__'))
+            copy_scripts(scripts)
             source = root / 'Trinket/App/ContentView.swift'
             source.parent.mkdir(parents=True)
             source.write_text('struct ContentView {}')
@@ -356,7 +356,7 @@ class CIHandoffRoutingTests(ScriptRegressionTestCase):
         for selected, cheap, expected in ((0, 0, 0), (7, 0, 7), (0, 8, 8)):
             with self.subTest(selected=selected, cheap=cheap), tempfile.TemporaryDirectory() as directory:
                 scripts = Path(directory) / "Scripts"
-                shutil.copytree(ROOT / "Scripts", scripts, ignore=shutil.ignore_patterns("__pycache__"))
+                copy_scripts(scripts)
                 payload = "selected-check\n" * 200 + "FAIL: fixture diagnostic\n" if selected else "selected-check\n"
                 (scripts / "test-scripts.sh").write_text(f"#!/bin/bash\ncat <<'PAYLOAD'\n{payload}PAYLOAD\nexit {selected}\n")
                 registry = scripts / "config/cheap-slices.txt"

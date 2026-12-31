@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 
-from script_test_support import fake_toolchain, run_captured, write_executable, temporary_path
+from script_test_support import copy_scripts, fake_toolchain, run_captured, temporary_path, write_executable
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -89,7 +89,7 @@ printf '%s\\n' "${TRINKET_APP_XCODEBUILD_ARGS[@]}"
 
     def fixture(self, root):
         scripts = root / "Scripts"
-        shutil.copytree(ROOT / "Scripts", scripts)
+        copy_scripts(scripts)
         # Build orchestration fixtures are already admitted; host admission has
         # separate busy/re-entry coverage without touching a real host lease.
         policy = scripts / "lib/verification-policy.sh"
@@ -436,7 +436,7 @@ prepare_generated_inputs agent
     def test_preflight_and_style_do_not_reserve_a_run(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             scripts = Path(directory) / "Scripts"
-            shutil.copytree(ROOT / "Scripts", scripts)
+            copy_scripts(scripts)
             (scripts / "run-env.sh").write_text(
                 'trinket_run_env_init() { echo "unexpected run reservation" >&2; exit 91; }\n'
             )
