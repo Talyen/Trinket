@@ -14,7 +14,7 @@ and `--dry-run` to preview without executing anything.
 |---|---|---|
 | Ordinary task verification | `handoff.sh --quiet` | Scoped static checks; compilation and test obligations reported as deferred to CI |
 | Cheap static checks only | `handoff.sh --route static --paths <files...>` | Style, scripts/docs and cheap invariants; no compilation or simulator |
-| Fast native pure-logic test | `./Scripts/test-package-host.sh <Package...>` | Runs `BattleEngine`, `TrinketCore`, or `TrinketContent` natively on macOS without booting a simulator |
+| Fast native pure-logic test | `./Scripts/test-package-host.sh <Package...>` | Runs `BattleEngine`, `TrinketCore`, `TrinketContent`, or `TrinketPersistence` natively on macOS without booting a simulator; hosted iOS runs still own shipping save behavior |
 | One concrete local diagnostic | Exact selector under the [single focused diagnostic limits](#single-focused-local-diagnostic) | Bounded attempts without additional approval; setup counts toward each deadline |
 | Local package diagnostic | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --package <Package...> --paths <files...>` | Selected package tests, executed serially |
 | Local app compilation | `TRINKET_ALLOW_HEAVY_LOCAL=1 handoff.sh --app-only --paths <files...>` | App and unchanged downstream consumers compile |
@@ -30,7 +30,7 @@ even if a shell inherited `TRINKET_ALLOW_HEAVY_LOCAL=1`. Direct package edits,
 shared-fixture consumers, app/UI changes and public-API consumer checks remain
 visible as hosted obligations. Push CI runs only the two Linux `portable` jobs
 (localization, module boundaries, Linux-capable script regressions, and the complete TrinketCore,
-TrinketContent and BattleEngine suites); it does **not** compile iOS or run Smoke or
+TrinketContent and BattleEngine suites, including the balance-tool targets); it does **not** compile iOS or run Smoke or
 the iOS-only packages. Weekly and manual (`gh workflow run ci.yml -f scope=standard`)
 lanes own the iOS build, Smoke and full packages. FullUI, performance and player
 coverage run only by explicit dispatch. Use judgment on whether to run a fast local check

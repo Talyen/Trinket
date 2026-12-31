@@ -96,7 +96,8 @@ Use the [verification procedure](../../Docs/Platform/Verification.md#confidence-
 for task checks and explicit package diagnostics.
 
 The package command skips `BattleBalanceToolsTests` and `BalanceSweepCLITests` by
-default so balance sweeps do not run in unit or deployment verification. Balance-tool selection uses
+default so balance sweeps do not run in simulator or deployment verification. Linux push CI
+runs both targets natively. Balance-tool selection uses
 `test-package.sh --include-balance-sweep-tests BattleEngine` under the same
 verification policy.
 

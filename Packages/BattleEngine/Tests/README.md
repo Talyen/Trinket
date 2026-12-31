@@ -10,7 +10,7 @@ Prefer representative behavior families and targeted interaction regressions ove
 per-mechanic or combinatorial matrices; a distinct mechanic alone is not a coverage gap.
 The authoritative suite inventory is the `Tests/` directory: `BattleEngineTests/`
 plus `BattleBalanceToolsTests/` and `BalanceSweepCLITests/`.
-Both tooling targets are excluded from the default package command; the
+Both tooling targets run in Linux push CI and are excluded from the default package command; the
 [package testing guide](../README.md#testing) owns their opt-in.
 This guide names stable families.
 
@@ -29,7 +29,7 @@ helpers live in `Support/`. All remain in the same test target.
 | Card/hand rules, assessment and Auto Battle | `BattleCardCombatTests`, `BattleCardAssessmentTests`, `PlayPolicyTests` |
 | Talent, affix and Unique interactions | `CombatTriggerTalent*Tests`, `CombatModifierIntegrationTests`, `UniqueCollectionTests` |
 | Cross-boundary combat and committed output | `BattleCardCombatTests`, `*IntegrationTests`, `BattleLogProjectionTests` |
-| Headless balance tooling | `BattleBalanceToolsTests`, `BalanceSweepCLITests`; excluded by default |
+| Headless balance tooling | `BattleBalanceToolsTests`, `BalanceSweepCLITests`; Linux push CI, excluded from simulator runs by default |
 
 Find the current suite in the matching domain directory and inspect its assertions
 before extending it. `PlayPolicyTests` and `AbilityEffectIntegrationTests+Balance`

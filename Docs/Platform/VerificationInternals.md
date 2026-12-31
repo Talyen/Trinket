@@ -7,7 +7,8 @@ when changing or diagnosing the verification machinery.
 ## Native pure-logic qualification
 
 Hosted CI runs the complete `TrinketCore`, `TrinketContent` and `BattleEngine` test
-targets on Linux through [Portable Core](../../Scripts/ci-portable-core.py).
+targets on Linux through [Portable Core](../../Scripts/ci-portable-core.py), plus
+BattleEngine's two balance-tool targets, which that build already compiles.
 Persistence, DesignSystem, FeatureSupport, BattleFeature and AppState run on an iOS
 simulator, and Smoke exercises the app. Native execution must complete every
 discovered function and parameterized case without skips or issues. Structured
@@ -18,6 +19,8 @@ establish completed native execution.
 
 Hosted CI has no native/iOS comparator jobs. Use
 `./Scripts/test-package-host.sh --compare-ios <Package...>` for an explicit local comparison.
+`TrinketPersistence` also runs natively for local iteration; its iOS simulator run
+remains the hosted evidence because SwiftData ships there.
 
 ## Execution deadlines
 
