@@ -68,14 +68,19 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
   appeared in the last few seconds. On Shorts about 17% still watched the Countess at two
   seconds and about 9 to 10% the rest. F, G and H show an item and its rules text early.
   TikTok install ads kept 2 to 4% at six seconds. Samples on TikTok and Meta are small.
-- Next round, waiting for owner approval of the videos and up to $60. Three 12-second
-  Countess videos share one fight, song and ending. Only the opening changes. The name,
-  icon and "iPhone game" are on screen from the first frame, with no rules text.
-  - J1 opens on her face. J2 opens on the fight with the same line. J3 is J2 with a baby
-    ice dragon line. So J1 against J2 tests the picture and J2 against J3 tests the line.
+- Next round, waiting for owner approval to spend up to $40. The owner rejected the J1 to
+  J3 Countess videos. Two animated openings replace them, both built from Trinket art:
+  - Sneeze (`Sneeze-v8.mp4`, 20 seconds) is approved. Wolf (`Wolf-v6.mp4`, 29 seconds)
+    has a voiceover and was re-cut Dec 30, so confirm it before launch.
+  - Both end on the same Blood Countess fight and lyric, so the test compares openings.
+    The videos carry no badge until the end card because TikTok draws its own.
   - TikTok only, install goal, $20 each for one day, identical ad text, a `Creative | US`
     page each. Start Jan 5, so Jan 1 to 4 gives a clean look at downloads without ads.
-  - Files and `build.py` are in the private `social-launch/2027-01-05/`.
+  - Openings came from Google Flow. Read its terms for paid ads and turn on TikTok's
+    AI-generated label before launch.
+  - Files and build scripts are in the private `social-launch/2027-01-05/flow/`.
+- Film gameplay on a physical iPhone. Simulator footage stalled on about 25% of moving
+  frames, against 0 to 1% on iPhone. The local recorder patch is in `flow/game/phone/`.
 - Keep Google and Meta off until a video wins on TikTok. G11 stays on hold with them.
 - T7 and T8 install groups paused Dec 28 with their $25 budgets
   nearly spent. Apple reported the Dec 28 downloads a day later.
