@@ -48,7 +48,7 @@
       "extractionState": "manual",
       "localizations": {
         "de": {"stringUnit": {"state": "translated", "value": "Taktik,Fantasy,Helden,offline,Dungeon,Beute,Solo,RPG,Karten,Kampf,Quests,Monster,Drache,Ausrüstung"}},
-        "en": {"stringUnit": {"state": "translated", "value": "tactics,fantasy,heroes,pets,dungeon,loot,solo,party,boss,battle,combat,quests,monsters,dragon,gear"}},
+        "en": {"stringUnit": {"state": "translated", "value": "tactics,fantasy,heroes,pets,dungeon,crawler,loot,solo,battle,battler,quests,monsters,dragon,wizard"}},
         "es": {"stringUnit": {"state": "translated", "value": "táctica,fantasía,héroes,mascota,mazmorra,botín,solo,grupo,cartas,lucha,misión,monstruo,dragón,equipo"}},
         "fr": {"stringUnit": {"state": "translated", "value": "tactique,fantasy,héros,familiers,donjon,butin,solo,équipe,cartes,combat,quêtes,monstres,dragon,armes"}},
         "ja": {"stringUnit": {"state": "translated", "value": "戦術,ファンタジー,ヒーロー,ペット,ダンジョン,戦利品,ソロ,パーティー,カード,バトル,戦略,クエスト,モンスター,ドラゴン,装備,職業,仲間,スキル,無限迷宮,ボス,収集,冒険,騎士,剣と魔法"}},
@@ -62,7 +62,7 @@
       "extractionState": "manual",
       "localizations": {
         "de": {"stringUnit": {"state": "translated", "value": "Trinket!"}},
-        "en": {"stringUnit": {"state": "translated", "value": "Trinket!"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Trinket! Offline Card RPG"}},
         "es": {"stringUnit": {"state": "translated", "value": "Trinket!"}},
         "fr": {"stringUnit": {"state": "translated", "value": "Trinket !"}},
         "ja": {"stringUnit": {"state": "translated", "value": "Trinket!"}},
@@ -90,7 +90,7 @@
       "extractionState": "manual",
       "localizations": {
         "de": {"stringUnit": {"state": "translated", "value": "Rundenbasiertes Rollenspiel"}},
-        "en": {"stringUnit": {"state": "translated", "value": "Offline Turn-Based Card RPG"}},
+        "en": {"stringUnit": {"state": "translated", "value": "Turn-Based Party & Boss Fights"}},
         "es": {"stringUnit": {"state": "translated", "value": "RPG por turnos sin conexión"}},
         "fr": {"stringUnit": {"state": "translated", "value": "RPG hors ligne, tour par tour"}},
         "ja": {"stringUnit": {"state": "translated", "value": "オフラインで遊べるターン制RPG"}},

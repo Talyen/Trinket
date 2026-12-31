@@ -251,6 +251,16 @@ downloads hold up without ads and whether to invest in more content.
 - The new US subtitle, Offline Turn-Based Card RPG, and keywords with boss in place of
   card shipped with 1.2.7 on Dec 30, along with the repository description. Compare US search impressions, page views and first downloads over equal seven-day
   windows. Other languages keep their current text until the US result.
+- Queued for the next update, owner approved Dec 30: English App Store name
+  `Trinket! Offline Card RPG`, subtitle `Turn-Based Party & Boss Fights` and new keywords.
+  Only the English listing changes. The home screen name and brand stay Trinket!. Not in App Store
+  Connect yet. Enter the name and subtitle under App Information, and the keywords on the version.
+- Why: on Dec 30, Apple's search tool did not list Trinket in its roughly 170 to 200 US results
+  for card rpg, offline rpg or turn based rpg. Many games with under 25 ratings rank there with
+  the genre in their name. Recheck every few days with `python3 rank.py` in the private
+  `StoreGallery/US-Next/search/`, which keeps the Dec 30 baseline. Rankings can move for other reasons.
+- Proposed first caption for the gallery below: "Turn-based card battles" in place of
+  "Two allies. One hand." Not made yet.
 - The queued S1, V1, C1 to C3 and header tests are dropped. Traffic is too
   low to separate them. Do not resubmit those pages.
 - With 1.2.7 live, compare search impressions and first downloads by
