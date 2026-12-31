@@ -117,6 +117,8 @@ Dec 30, 2026 Pacific. Ad settings come from the Dec 28 to 30 platform readbacks.
 - Pending: the Stone Titan Short is not on YouTube yet, due Dec 31. See [Organic video](#organic-video).
 - Organic boss posts, Dec 23 to 26: 7 to 59 views each on Shorts, 0 to 61 on TikTok,
   3 to 24 on Reels where visible. 13% stayed for the Countess Short, on 59 views.
+- Sneeze and Wolf went public on YouTube Shorts Dec 30 with the AI label. Other recent Shorts
+  mostly drew 2 to 58 views. The channel is not verified, so description links do not click.
 - Outreach: replies and close fits only. No second mass send.
 - Playtests: complete, feedback already in the game. No content update planned
   until Trinket shows potential, so no Apple featuring nomination either.
@@ -165,6 +167,15 @@ The goal is to learn which videos work, across dozens of them, for the least mon
 Dec 21 to 29, about $864 across five networks. Goal, footage, placement and dates often
 changed together, so these are working rules, not proof.
 
+- Delivery moved watch time more than the video did. Share still watching at six seconds on
+  TikTok, click goal against install goal: Wizard 16.5% and 3.2%, Twin Casting 17.8% and
+  2.6%, Short 10.0% and 4.3%. Click runs had only 259 to 370 impressions. Never compare
+  watch time across goals. Under the install goal six videos sat between 1.9% and 4.3%.
+- The gap is too wide for a better opening alone. A download brings about $0.37 and the best
+  ads cost about $4.40, so a video must do about 12 times better to pay for itself.
+- Losses by step, Dec 21 to 29 UTC, unmatched totals: TikTok install ads got about 8 taps
+  per 1,000 showings. Store sheets from other apps turned 5.7% of views into downloads,
+  App Store search pages 6.9%, product pages from other apps 1.2%.
 - Cheap clicks do not become players. About 2,060 TikTok clicks on T1, T4 and T5 and 1,650
   Google clicks show no confirmed download. Never rank a video by click price.
 - The install goal with a store sheet did better. T6 to T8 cost about $4.40 per
