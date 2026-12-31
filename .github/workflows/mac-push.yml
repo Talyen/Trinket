@@ -1,0 +1,69 @@
+name: Mac push check
+
+# Advisory: separate from Trinket CI so a queued Mac never delays or fails the
+# Linux push result, release proof or CI recovery. Weekly and manual CI still own
+# Smoke and the complete iOS package suites.
+on:
+  push:
+    branches: [main]
+    paths:
+      - Packages/**
+      - Trinket/**
+      - TrinketUITests/**
+      - Trinket.xcodeproj/**
+      - StoreKit/**
+      - project.yml
+      - .github/workflows/mac-push.yml
+      - '!**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  # Finish the running check; GitHub keeps only the newest waiting push.
+  group: mac-push-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  TRINKET_CLEANUP_DERIVED_DATA_AGE_PRUNE: '0'
+
+jobs:
+  mac:
+    name: Save tests and app build
+    # One runner for both checks, leaving hosted Macs for weekly and release work.
+    runs-on: xcode-27
+    timeout-minutes: 35
+    steps:
+      - name: Reserve diagnostic time
+        shell: bash
+        run: echo "TRINKET_CI_DEADLINE_EPOCH=$(( $(date +%s) + 35 * 60 - 180 ))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: true
+          # Cone mode keeps root files. Committed generated outputs replace AssetSources masters.
+          sparse-checkout: |
+            Scripts
+            Packages
+            Trinket
+            TrinketUITests
+            Trinket.xcodeproj
+            StoreKit
+            ContentManifest
+            Localization
+            ArtManifest
+            MusicManifest
+            SoundManifest
+            .github
+      - uses: ./.github/actions/setup-trinket
+        with:
+          metal: 'true'
+      # Restores the weekly build cache first: it replaces .DerivedData.
+      - name: Compile the iOS app and UI tests
+        uses: ./.github/actions/restore-and-build
+        with:
+          build-command: python3 Scripts/ci-run-budget.py -- ./Scripts/build-for-testing.sh --app-only
+      - name: Run save tests
+        if: ${{ !cancelled() }}
+        run: python3 Scripts/ci-run-budget.py -- ./Scripts/test-package-host.sh TrinketPersistence

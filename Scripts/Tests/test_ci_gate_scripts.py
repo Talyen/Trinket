@@ -92,6 +92,12 @@ trinket_run_full_gate
         self.assertIn("if: github.event_name != 'push' && inputs.scope != 'portable'", tests)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'push' }}", ci)
 
+    def test_advisory_mac_check_stays_outside_required_ci(self) -> None:
+        mac = (ROOT / '.github/workflows/mac-push.yml').read_text()
+        self.assertNotIn('name: Trinket CI', mac)
+        self.assertIn('cancel-in-progress: false', mac)
+        self.assertNotIn('mac-push', (ROOT / '.github/workflows/ci.yml').read_text())
+
     def test_beta_validation_cannot_reuse_verified_builds_or_skip_on_commit_identity(self) -> None:
         workflow = (ROOT / '.github/workflows/ci.yml').read_text()
         self.assertIn("github.event_name == 'schedule' && 'latest'", workflow)

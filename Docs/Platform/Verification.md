@@ -28,10 +28,13 @@ below; the table shows the selected project command inside that wrapper.
 The default `auto` route and local `static` route never enable compiled work,
 even if a shell inherited `TRINKET_ALLOW_HEAVY_LOCAL=1`. Direct package edits,
 shared-fixture consumers, app/UI changes and public-API consumer checks remain
-visible as hosted obligations. Push CI runs only the Linux `portable` jobs
+visible as hosted obligations. Required push CI runs only the Linux `portable` jobs
 (localization, module boundaries, Linux-capable script regressions split across two runners, and the complete TrinketCore,
 TrinketContent and BattleEngine suites, including the balance-tool targets); it does **not** compile iOS or run Smoke or
-the iOS-only packages. Weekly and manual (`gh workflow run ci.yml -f scope=standard`)
+the iOS-only packages. Pushes that touch app or package code also start the advisory
+[Mac push check](../../.github/workflows/mac-push.yml), which compiles the iOS app and runs the
+save tests natively; it can queue for hours and never blocks `Trinket CI` or a release. Weekly and
+manual (`gh workflow run ci.yml -f scope=standard`)
 lanes own the iOS build, Smoke and full packages. FullUI, performance and player
 coverage run only by explicit dispatch. Use judgment on whether to run a fast local check
 before landing: static handoff + push is sufficient for docs, scripts, localization,
