@@ -119,7 +119,7 @@ Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
-- Next store change: the captioned gallery test, after the current test ends. See [Store page](#store-page).
+- Next store step: start the captioned gallery test once Apple approves it. See [Store page](#store-page).
 - Giveaways work since the Dec 27 fix. Apple shows 37 free unlocks on Dec 27 and 28.
   They are not sales. Check remaining stock before offering more.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
@@ -254,17 +254,16 @@ downloads hold up without ads and whether to invest in more content.
 
 ## Store page
 
-- Keep the [current test](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/096be046-6cae-414b-9c6a-4e14eb1b65a8)
-  unchanged. Dec 28 check through Dec 27 showed the trailer at 1.18% of 1,033
-  and screenshots at 2.24% of 1,010 with 8.6% confidence. Expect to need about 2,850 per arm.
-  Most US product page views in the first week came from click ads, so read this
-  result with care. Apply a winner at 90% confidence. If it is still unclear on January 5, stop it
-  and start the gallery test below.
-- Then test the captioned free starter order against the current gallery.
-  iPhone uses source images 6,3,10,1,2,4,5,7,8,9 and iPad 1,3,10,6,2,4,5,7,8,9.
-  Files are in `~/.local/share/trinket/StoreGallery/US-Next/gallery/`. They matched
-  the live gallery on Dec 27, and the first iPhone caption no longer covers the
-  battle toolbar. Check again if the live gallery changes. No app update is needed.
+- Trailer test ended Dec 31 at the owner's request. Through Dec 30 the page with the trailer
+  converted 1.23% of 1,227 and the same page without it 2.59% of 1,185, at 59.3% confidence.
+  That leans against the trailer but is not a clear result. The live page still has the trailer.
+- The [captioned art gallery test](https://appstoreconnect.apple.com/apps/6811284921/distribution/optimization/fd92d099-a42e-480c-bc5c-d79b5e693957)
+  went to App Review on Dec 31, alone. It shows half of US English visitors the ten captioned screenshots the
+  owner chose, without the trailer, against the live page. So a win cannot separate the captions from
+  dropping the trailer. Apple does not start an approved test by itself: once approved, run
+  `node start.mjs` in the private `StoreGallery/US-Next/options/submit/`. The images are in `options/final/`.
+  Expect about three weeks at recent traffic. Apply a winner at 90% confidence. No app update is needed.
+- An old draft submission still holds six dropped Store Lab pages. Never submit that draft.
 - The new US subtitle, Offline Turn-Based Card RPG, and keywords with boss in place of
   card shipped with 1.2.7 on Dec 30, along with the repository description. Compare US search impressions, page views and first downloads over equal seven-day
   windows. Other languages keep their current text until the US result.
@@ -276,8 +275,6 @@ downloads hold up without ads and whether to invest in more content.
   for card rpg, offline rpg or turn based rpg. Many games with under 25 ratings rank there with
   the genre in their name. Recheck every few days with `python3 rank.py` in the private
   `StoreGallery/US-Next/search/`, which keeps the Dec 30 baseline. Rankings can move for other reasons.
-- Proposed first caption for the gallery below: "Turn-based card battles" in place of
-  "Two allies. One hand." Not made yet.
 - The queued S1, V1, C1 to C3 and header tests are dropped. Traffic is too
   low to separate them. Do not resubmit those pages.
 - With 1.2.7 live, compare search impressions and first downloads by
