@@ -16,14 +16,14 @@ from internal import release_fallback as fallback
 from internal.cli import ROOT, load_sibling, primary_worktree_root, write_json_atomic
 from internal.deploy_cache import Inputs, PhaseCache
 from internal.ui_registration import registrations
-from internal.ci_capabilities import available_ui_selectors, record_coverage, unavailable_failure
+from internal.ci_capabilities import available_profiles, available_ui_selectors, denial_qualified, record_coverage, unavailable_failure
 
 BUILD = load_sibling('deploy_build_metadata', 'build-metadata.py')
 REUSE = load_sibling('deploy_ci_reuse', 'ci-reuse.py')
 PROFILES = load_sibling('deploy_profiles', 'coverage_profiles.py')
 UI_RESULTS = load_sibling('deploy_ui_results', 'ci_ui_retry.py')
 
-QUALIFIED_PROFILE = load_sibling('deploy_ui_profile', 'ci-ui-profile.py').QUALIFIED_PROFILE
+RELEASE_DEVICE = load_sibling('deploy_ui_profile', 'ci-ui-profile.py').QUALIFIED_PROFILE['device']
 
 CRITICAL_CASES = {
     'audio': 'AudioLifecycleUITests/testRealBackendsPlayAfterBattleAndForegroundRouting',
@@ -209,9 +209,7 @@ def verify_hosted_beta(args, verification, identity):
         targets = list(dict.fromkeys(early + [name for name in targets if name.split('/')[0] not in classes]))
         targets = [name for name in targets if '/' not in name or name.split('/')[0] not in classes]
         if verification.adaptive:
-            targets, deferred = available_ui_selectors(targets, identity['profile'], UI_RESULTS.expected_cases)
-            verification.defer(deferred, 'storekit-denial-unqualified',
-                               'The installed runtime lacks qualified StoreKit denial-service behavior.')
+            targets = verification.defer_denial(targets)
             if identity['profile'].get('unavailable'):
                 verification.defer(targets, 'runner-unavailable', 'No installed compatible simulator was available.')
                 targets = []
@@ -334,8 +332,14 @@ def validate_release_receipt(saved, identity):
     completed = saved.get('completed', {})
     if not isinstance(completed, dict) or any(f'ui:{name}' not in completed for name in required_smoke_classes()):
         raise ValueError('Hosted release proof is missing qualified Smoke coverage.')
+    gaps = saved.get('coverage_gaps', {})
+    denial = CRITICAL_CASES['purchase']
+    if not isinstance(gaps, dict) or any(
+            selector != f'ui:{denial}' or not isinstance(gap, dict) or gap.get('kind') != 'storekit-denial-unqualified'
+            or not gap.get('reason') or denial_qualified(identity['profile']) for selector, gap in gaps.items()):
+        raise ValueError('Release proof has an unsupported coverage gap.')
     if any(
-            f'ui:{case}' not in completed and f'ui:{case.split("/")[0]}' not in completed
+            f'ui:{case}' not in completed and f'ui:{case.split("/")[0]}' not in completed and f'ui:{case}' not in gaps
             for case in CRITICAL_CASES.values()):
         raise ValueError('Hosted release proof is missing critical journeys.')
 
@@ -382,11 +386,11 @@ def local_release(client, identity):
     check_hosted()
     if capture('git', 'status', '--porcelain', '--untracked-files=all') or capture('git', 'rev-parse', 'HEAD') != commit:
         raise ValueError('Local release requires unchanged clean source.')
-    os.environ.update(TRINKET_SIM_DEVICE_TYPE=QUALIFIED_PROFILE['device'], TRINKET_SIM_OS_VERSION='26.2',
-                      TRINKET_SIM_OS_MAJOR='26', TRINKET_ISOLATE='1')
+    # Local evidence always uses the newest installed iOS, not a caller's simulator override.
+    for key in PROFILE_KEYS:
+        os.environ.pop(key, None)
+    os.environ['TRINKET_ISOLATE'] = '1'
     local = dict(identity, profile=profile())
-    if local['profile'] != QUALIFIED_PROFILE:
-        raise ValueError('Local release requires the qualified StoreKit runtime.')
     config = json.loads((ROOT / 'Scripts/config/ci-xcode.json').read_text())
     if identity['build']['xcode'].split()[-1] not in {row['build'] for row in config['qualified_builds']}:
         raise ValueError('Local release requires a qualified compiler.')
@@ -414,6 +418,7 @@ def local_release(client, identity):
     classes = set(smoke + [case for case in changed if '/' not in case])
     targets = sorted(set(changed + list(CRITICAL_CASES.values())) - set(smoke))
     targets = [case for case in targets if '/' not in case or case.split('/')[0] not in classes]
+    targets = proof.defer_denial(targets)
     for name in smoke + targets:
         proof.reuse(f'ui:{name}')
     if any(f'ui:{name}' not in proof.completed for name in smoke + targets):
@@ -454,27 +459,40 @@ def capture(*command):
     return subprocess.check_output(command, text=True, timeout=60).strip()
 
 
+PROFILE_KEYS = ('TRINKET_SIM_DEVICE_TYPE', 'TRINKET_SIM_OS_VERSION', 'TRINKET_SIM_OS_MAJOR')
+
+
+def newest_release_version(runtimes, device_types):
+    """Newest installed iOS that supports the release phone; some runtimes carry only other devices."""
+    choices = available_profiles(runtimes, [item for item in device_types if item['identifier'] == RELEASE_DEVICE], {})
+    if not choices:
+        raise ValueError('Release checks require an installed iOS 26+ simulator runtime that supports iPhone 17 Pro.')
+    return choices[0]['version']
+
+
 def profile():
-    # StoreKit denial/retry is qualified on 26.2; never silently use a newer OS.
-    explicit = any(os.environ.get(key) for key in
-                   ('TRINKET_SIM_DEVICE_TYPE', 'TRINKET_SIM_OS_VERSION', 'TRINKET_SIM_OS_MAJOR'))
-    if not explicit:
-        os.environ.update(TRINKET_SIM_DEVICE_TYPE='com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro',
-                          TRINKET_SIM_OS_VERSION='26.2')
+    inventory = None
+    if not any(os.environ.get(key) for key in PROFILE_KEYS):
+        inventory = simulator_inventory()
+        os.environ.update(TRINKET_SIM_DEVICE_TYPE=RELEASE_DEVICE,
+                          TRINKET_SIM_OS_VERSION=newest_release_version(*inventory))
     type_id = os.environ.get('TRINKET_SIM_DEVICE_TYPE')
     version = os.environ.get('TRINKET_SIM_OS_VERSION')
     major = os.environ.get('TRINKET_SIM_OS_MAJOR') or (version or '').split('.')[0]
     if not type_id or not major or not major.isdigit():
         raise ValueError('Explicit release profile requires TRINKET_SIM_DEVICE_TYPE and TRINKET_SIM_OS_VERSION or TRINKET_SIM_OS_MAJOR.')
-    runtime = PROFILES.select_profile(
-        json.loads(PROFILES.simctl('list', 'runtimes', 'available', '-j'))['runtimes'],
-        json.loads(PROFILES.simctl('list', 'devicetypes', '-j'))['devicetypes'], type_id, int(major), version)
+    runtime = PROFILES.select_profile(*(inventory or simulator_inventory()), type_id, int(major), version)
     runtime_build = runtime.get('buildversion')
     if not isinstance(runtime_build, str) or not runtime_build.strip():
         raise ValueError(f'Simulator runtime build is unavailable for iOS {runtime["version"]}.')
     os.environ.update(TRINKET_SIM_DEVICE_TYPE=type_id, TRINKET_SIM_OS_VERSION=runtime['version'])
     print(f'Release simulator preflight: {type_id}, iOS {runtime["version"]} ({runtime_build})', flush=True)
     return dict(device=type_id, runtime=runtime['identifier'], version=runtime['version'], build=runtime_build)
+
+
+def simulator_inventory():
+    return (json.loads(PROFILES.simctl('list', 'runtimes', 'available', '-j'))['runtimes'],
+            json.loads(PROFILES.simctl('list', 'devicetypes', '-j'))['devicetypes'])
 
 
 def verify_ui_runtime(manifest_path, expected_build):
@@ -513,7 +531,9 @@ class Verification:
             self.state.parent.mkdir(parents=True, exist_ok=True)
             payload = dict(schema=2 if self.adaptive else 1, identity=self.identity, completed=self.completed)
             if self.adaptive:
-                payload.update(coverage_policy='runner-available-v1', coverage_gaps=self.gaps)
+                payload['coverage_policy'] = 'runner-available-v1'
+            if self.adaptive or self.gaps:
+                payload['coverage_gaps'] = self.gaps
             write_json_atomic(self.state, payload)
 
     def defer(self, selectors, kind, reason):
@@ -523,6 +543,13 @@ class Verification:
             self.gaps[f'ui:{selector}'] = dict(kind=kind, reason=reason)
         self.save()
         record_coverage('release-journeys', 'unavailable', reason, details={'selectors': selectors})
+
+    def defer_denial(self, targets):
+        """Drop the declined Ask to Buy case on runtimes whose StoreKit test service mishandles it."""
+        targets, deferred = available_ui_selectors(targets, self.identity['profile'], UI_RESULTS.expected_cases)
+        self.defer(deferred, 'storekit-denial-unqualified',
+                   'The installed runtime lacks qualified StoreKit denial-service behavior.')
+        return targets
 
     def reuse(self, name):
         if name not in self.completed and self.cache:

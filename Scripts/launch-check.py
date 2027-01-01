@@ -5,6 +5,7 @@ With --against, the older build runs first to measure how often the screen stays
 blank. The new build then runs only as often as that rate requires.
 """
 import argparse
+import json
 import math
 import os
 import pathlib
@@ -15,6 +16,8 @@ import sys
 import tempfile
 import time
 
+from internal.ci_capabilities import available_profiles
+
 CONFIDENCE = 0.95
 BLANKS_TO_MEASURE = 3
 STATUS_BAR_FRACTION = 0.1
@@ -23,6 +26,15 @@ LOADING_GRACE_SECONDS = 10
 
 def simctl(*arguments, check=True):
     return subprocess.run(["xcrun", "simctl", *map(str, arguments)], check=check, capture_output=True, text=True).stdout
+
+
+def newest_ios(device_type):
+    runtimes = json.loads(simctl("list", "runtimes", "available", "-j"))["runtimes"]
+    choices = available_profiles(runtimes, [{"identifier": device_type}], {},
+                                 family="Duo" if device_type.endswith("Duo") else "")
+    if not choices:
+        raise SystemExit(f"No installed iOS 26+ simulator supports {device_type}.")
+    return choices[0]["version"]
 
 
 def is_blank(bitmap):
@@ -113,7 +125,7 @@ def main():
     parser.add_argument("app", type=pathlib.Path, help="built simulator .app to check")
     parser.add_argument("--against", type=pathlib.Path, help="older .app that shows the problem")
     parser.add_argument("--device-type", default="iPhone-17", help="simulator model (default iPhone-17)")
-    parser.add_argument("--ios", default="26.2", help="installed iOS version (default 26.2)")
+    parser.add_argument("--ios", help="installed iOS version (default newest that supports the model)")
     parser.add_argument("--limit", type=int, default=40, help="most launches of either build (default 40)")
     parser.add_argument("--settle", type=float, default=3, help="seconds before the first look (default 3)")
     parser.add_argument("--broken-save", action="store_true", help="open onto the unreadable-save message")
@@ -128,9 +140,10 @@ def main():
         if older_identity == identity:
             raise SystemExit("Both paths hold the same build. Nothing was tested.")
     prefix = "com.apple.CoreSimulator"
+    ios = options.ios or newest_ios(f"{prefix}.SimDeviceType.{options.device_type}")
     device = simctl(
         "create", f"Trinket Launch Check {os.getpid()}",
-        f"{prefix}.SimDeviceType.{options.device_type}", f"{prefix}.SimRuntime.iOS-{options.ios.replace('.', '-')}",
+        f"{prefix}.SimDeviceType.{options.device_type}", f"{prefix}.SimRuntime.iOS-{ios.replace('.', '-')}",
     ).strip()
     try:
         simctl("boot", device)

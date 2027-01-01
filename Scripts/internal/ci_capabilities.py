@@ -48,10 +48,15 @@ def available_profiles(runtimes, device_types, devices, *, family='iPhone', pref
     return [profile for _, profile in sorted(candidates, key=lambda item: item[0], reverse=True)]
 
 
+def denial_qualified(profile):
+    """iOS 26.2 (23C54) is the only build whose StoreKit test service honors a declined purchase."""
+    return profile.get('build') == '23C54'
+
+
 def available_ui_selectors(selectors, profile, discover):
     """Keep real purchases; defer only the demonstrated StoreKit denial-service defect."""
     denied = 'FullGamePurchaseUITests/testDeclinedAskToBuyRemainsLockedAndAllowsAnotherPurchase'
-    if profile.get('build') == '23C54':
+    if denial_qualified(profile):
         return list(selectors), []
     selected, deferred = [], []
     for selector in selectors:

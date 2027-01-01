@@ -202,7 +202,7 @@ tests; known game/save/purchase defects still need resolution.
 Standard TestFlight deployments start local verification immediately without
 asking for permission or dispatching a GitHub Mac. The Linux push job must pass
 for the same commit. Each local phase or UI batch gets up to 15 minutes.
-The qualified compiler and iOS 26.2 simulator check generated outputs,
+The qualified compiler and the newest installed iOS that supports iPhone 17 Pro check generated outputs,
 fast policies, Persistence, AppState, BattleEngine, Smoke and critical journeys.
 Reuse passed package and UI checks on matching content and toolchain inputs.
 Keep exact-source evidence beside the receipt. Product failures and unknown
@@ -390,17 +390,17 @@ to start a new deployment, which allocates a new number.
 | Upload interrupted, processing delayed, or distribution pending | Use `--resume RUN`. Do not equate upload acceptance with tester availability. |
 | Apple rejects processing or build expires | Inspect the exact Apple build, fix the cause, and start a new run with a new number. |
 
-Local StoreKit qualification currently requires **iOS 26.2 (23C54)**. Probes with
+Only **iOS 26.2 (23C54)** passes the local declined Ask to Buy test. Probes with
 Xcode 27.0 (`27A266a`) and 27.1 RC (`27A9275`) exposed declined Ask to Buy
 transactions as verified, unrevoked current entitlements on iOS 27 runtimes, while
 iOS 26.2 passed denial/retry. This is local StoreKit-test evidence, not a production
 App Store defect. Preserve valid signed entitlements and the denial/retry assertions;
 Apple's [Ask to Buy contract](https://developer.apple.com/documentation/storekit/testing-ask-to-buy-in-xcode)
-says denial delivers no transaction to the app.
+says denial delivers no transaction to the app. The iOS 27.2 release notes list no fix.
 
-CI does not download that runtime solely for this case. On another installed
-build, selector planning records denial simulation as unavailable and runs the
-remaining purchase methods. The denial assertion remains available for an explicit
+Neither CI nor local release checks require that runtime. On another installed
+build, selector planning records denial simulation as a coverage gap and runs the
+remaining selected purchase tests, including the Smoke purchase. The denial assertion remains available for an explicit
 qualified-runtime diagnostic or live sandbox acceptance; a CI gap is not live
 purchase proof. Legacy `SKTestTransaction.state` can remain deferred after a
 correctly resolved denial. Detailed qualification evidence remains in Git history.

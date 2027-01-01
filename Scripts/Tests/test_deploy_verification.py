@@ -298,6 +298,20 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
         incomplete['completed'].pop(f'ui:{DEPLOY.required_smoke_classes()[0]}')
         with self.assertRaisesRegex(ValueError, 'missing qualified Smoke'):
             DEPLOY.validate_release_receipt(incomplete, identity)
+        denial = f'ui:{DEPLOY.CRITICAL_CASES["purchase"]}'
+        gap = dict(kind='storekit-denial-unqualified', reason='Known test-service defect')
+        newest = copy.deepcopy(saved)
+        newest['identity']['profile'] = dict(version='27.0', build='24A434')
+        del newest['completed'][denial]
+        newest['coverage_gaps'] = {denial: gap}
+        DEPLOY.validate_release_receipt(newest, newest['identity'])
+        other = f'ui:{DEPLOY.CRITICAL_CASES["save"]}'
+        for gaps, profile in (({denial: gap}, identity['profile']), ({other: gap}, newest['identity']['profile']),
+                              ({denial: dict(gap, kind='runner-unavailable')}, newest['identity']['profile'])):
+            invalid = copy.deepcopy(newest)
+            invalid['identity']['profile'], invalid['coverage_gaps'] = profile, gaps
+            with self.subTest(gaps=gaps), self.assertRaisesRegex(ValueError, 'unsupported coverage gap'):
+                DEPLOY.validate_release_receipt(invalid, invalid['identity'])
         saved['completed'].pop(next(iter(saved['completed'])))
         with self.assertRaisesRegex(ValueError, 'missing critical'):
             DEPLOY.validate_release_receipt(saved, identity)
@@ -594,14 +608,18 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
                 DEPLOY.profile()
             simctl.assert_not_called()
 
-    def test_default_profile_is_qualified_and_explicit_unavailable_profile_never_falls_back(self):
-        runtimes = dict(runtimes=[dict(identifier=DEPLOY.QUALIFIED_PROFILE['runtime'], version='26.2',
-                                       buildversion='23C54', isAvailable=True, platform='iOS')])
-        devices = dict(devicetypes=[dict(identifier='com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro')])
+    def test_default_profile_is_newest_supported_and_explicit_unavailable_profile_never_falls_back(self):
+        phone = DEPLOY.RELEASE_DEVICE
+        duo = 'com.apple.CoreSimulator.SimDeviceType.iPhone-Duo'
+        runtimes = dict(runtimes=[
+            dict(identifier=f'ios-{version}', version=version, buildversion=build, isAvailable=True, platform='iOS',
+                 supportedDeviceTypes=[dict(identifier=device)])
+            for version, build, device in (('26.2', '23C54', phone), ('27.0', '24A434', phone), ('27.1', '24A94232', duo))])
+        devices = dict(devicetypes=[dict(identifier=phone, name='iPhone 17 Pro'), dict(identifier=duo, name='iPhone Duo')])
         with patch.dict(DEPLOY.os.environ, {}, clear=True), \
                 patch.object(DEPLOY.PROFILES, 'simctl', side_effect=[json.dumps(runtimes), json.dumps(devices)]):
-            self.assertEqual(DEPLOY.profile(), DEPLOY.QUALIFIED_PROFILE)
-            self.assertEqual(DEPLOY.os.environ['TRINKET_SIM_OS_VERSION'], '26.2')
+            self.assertEqual(DEPLOY.profile(), dict(device=phone, runtime='ios-27.0', version='27.0', build='24A434'))
+            self.assertEqual(DEPLOY.os.environ['TRINKET_SIM_OS_VERSION'], '27.0')
         with patch.dict(DEPLOY.os.environ, dict(TRINKET_SIM_DEVICE_TYPE=devices['devicetypes'][0]['identifier'],
                                              TRINKET_SIM_OS_VERSION='18.0'), clear=True), \
                 patch.object(DEPLOY.PROFILES, 'simctl', side_effect=[json.dumps(runtimes), json.dumps(devices)]):
@@ -610,7 +628,7 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
 
     def test_hosted_preflight_accepts_available_builds_and_rejects_missing_identity(self):
         for build in ('23C52', None):
-            selected = dict(DEPLOY.QUALIFIED_PROFILE)
+            selected = dict(device=DEPLOY.RELEASE_DEVICE, runtime='ios-26.2', version='26.2', build='23C54')
             if build is None:
                 selected.pop('build')
             else:
