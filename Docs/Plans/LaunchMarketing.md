@@ -104,7 +104,7 @@ its dashboard. Meta settings were last read back Dec 31.
   - T12 A2 Sneeze (`Sneeze-v8.mp4`, 20 seconds) opens the `Meta | US | Gameplay` page.
     T12 B Wolf (`Wolf-v6.mp4`, 29 seconds, voiceover) opens `Meta | US | Price`.
   - Those pages share screenshots and preview video. The six
-    `Creative | US` pages were still waiting for Apple review.
+    `Creative | US` pages were still waiting for Apple review then.
   - Both end on the same Blood Countess fight and lyric, so the test compares openings.
     The videos carry no badge until the end card because TikTok draws its own.
   - T12 A Sneeze is a paused duplicate with $0 spent. It went out without the
@@ -189,11 +189,18 @@ The goal is to learn which videos work, across dozens of them, for the least mon
   They share screenshots and text but differ in preview video, so close results are not proof.
 - Apple shows a page only after five first downloads. On $20 that is about $4 each, so a
   blank page usually means the video is not a clear winner. It does not mean zero.
-- For single-video tests, use the six matching `Creative | US` pages on TikTok and Meta. They
-  share text and 20 screenshots, with no preview video, and lead with Ranger, Wolf and the Blood
-  Countess. Submitted to Apple on Dec 29. Confirm they are approved before linking an ad, and
-  never move an ad mid-round. IDs and the build and check scripts are in the private
-  `StoreGallery/Creative-Pages/`.
+- From the next Meta round on, every ad opens one shared page, `Meta | US | Captioned`, approved by the
+  owner Jan 1. It has the 10 Set A screenshots in order and no trailer. Meta already reports
+  downloads per ad, so separate pages are not needed. Submitted to Apple on Jan 1. Confirm
+  it is approved before linking an ad, and never move an ad mid-round. Current ads stay on
+  `Meta | US | Gameplay`. Scripts are in the private `StoreGallery/Captioned-Page/`.
+- If Set B beats Set A on the main page, give the ad page that order between rounds. Once a video
+  has won twice, a page that opens with art from that video is worth one test.
+- The six `Creative | US` pages were withdrawn from review on Jan 1 to make room, because Apple
+  allows two submissions in review at once. They hold older screenshots. Do not resubmit them.
+- Ad text has no proven winner. Meta M7 to M10, built to test wording, never ran. Free start and
+  buy once tied on Reddit at $0.42 and $0.51 per click. Keep `An offline card RPG with no ads` and
+  `Play three chapters free` on every ad so videos stay comparable.
 - $4.40 or less per first download earns another round. Over $8 stops. In between, keep
   only the best. Raise a budget only after a video repeats its result.
 - Google cannot aim for installs without app tracking, so Shorts keeps clicks and tags.
@@ -256,7 +263,7 @@ changed together, so these are working rules, not proof.
   M18 filled in the owner's real name on both ad sets and brought back paused ad sets.
   Clear all of these and publish with the campaign off. Decline the budget increase Meta
   offers next, read the settings back, then switch it on.
-- The 80 old Meta drafts were discarded Jan 1. One unused draft, M20, is off and unpublished.
+- All unpublished Meta drafts were discarded Jan 1.
   Still never use Review and publish.
 - Meta setup notes from Jan 1. To run an old ad again, raise its lifetime cap and end date in place.
   Copying an ad set into a new campaign drops the iOS 14+ setting, and turning it back on wipes
