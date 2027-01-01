@@ -46,6 +46,7 @@ with one of these arguments.
 | `all 2026-12-21 2026-12-25` | Tenjin paid channels for inclusive UTC dates. Omit the end for one day. |
 | `reddit 2026-12-25 --match R28` | Filter campaign delivery within one network. |
 | `tenjin 2026-12-25 --group country --daily` | Group by channel, country, campaign or creative. Creative data can be incomplete. |
+| `meta 2026-12-31 --ads` | One row per video with cost per link click. Works for `meta` and `tiktok`, and needs direct access below. |
 | `tenjin 2026-12-25 --group skan-apple` | Apple postbacks. Query `skan-network` separately. Never sum the two sources. |
 | `tenjin 2026-12-25 --group skan-apple-events` | Break down first downloads and redownloads by channel and fine conversion value. Only `skan-network-events` requests campaigns. Compare separately. Value 1 signals a paid unlock. Hidden values and empty reports cannot establish zero purchases. |
 

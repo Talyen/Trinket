@@ -68,7 +68,7 @@ its dashboard. Meta settings were last read back Dec 31.
     cost $71.35. Apple showed at most 13 US first downloads that could be theirs on Dec 30,
     so $5.50 each or worse. No single page reached five. Check again Jan 5.
   - Paused Dec 30: T11 G ($3.48) and H ($5.69), all six Google G10 campaigns, and Meta
-    M16 and M17. Do not resume them. M18 is the repeat. T10 stays paused after $18.85 of $120.
+    M16 and M17. M17 stays off. M16 resumed Jan 1 for F and H only. T10 stays paused after $18.85 of $120.
   - Pause T11 by campaign. The switch on a single ad warns that its settings are lost.
 - Why they were weak: most viewers left within two seconds, and the name Trinket! first
   appeared in the last few seconds. On Shorts about 17% still watched the Countess at two
@@ -79,6 +79,23 @@ its dashboard. Meta settings were last read back Dec 31.
   PM to Jan 2 7 PM Pacific, after T12 ends. Both ads share the `Meta | US | Gameplay` page. T12
   A2 uses that page too, so count only rows Apple lists under Facebook or Instagram. Both are
   delivering, with $6.77 spent by late morning Jan 1 and no downloads reported yet. Judge around Jan 6.
+- Paid ads focus, set by the owner Jan 1: Meta only, vertical video locked to Instagram and
+  Facebook Reels. Every other network stays off for paid ads. Free posts on TikTok and YouTube
+  Shorts continue. Revisit if M18 or the next round costs over $4.40 per download.
+- Meta round started Jan 1, approved by the owner. Six videos at $10 each, $60 in all, above the
+  usual weekly pace. Install goal, SKAdNetwork, US, Instagram and Facebook Reels only. Vertical
+  video only, no still images.
+  - M19 holds Wolf, Sneeze, Companion and Forge Golem, with the M18 ad text and the
+    `Meta | US | Gameplay` page. It ends Jan 4 at 7 PM Pacific.
+  - M16 is back on with $10 more each for F Dance of Blades and H Twin Casting, so their lifetime
+    caps are $13.35 and $13.43. They end Jan 4 at 5:16 PM and keep their old ad text. Subtract
+    the Dec spend of $3.35 and $3.43, and 3 and 2 installs, when judging. G Blackfletch has ended.
+  - Judge around Jan 7, after late download reports. At or under $4.40 per download earns another
+    round with new spending approval. Over $8 stops. Compare link click cost only to break ties.
+  - Give B Short and C Countess $10 more only if M18 runs out and they still look promising.
+- Retired Jan 1: Wizard everywhere, Blood Countess on TikTok, Iron Bear. Recheck Wizard and
+  Countess for late TikTok credits on Jan 5. Countess stays a backup on Meta. Treant video and
+  Feature Reel are average, so spend no more on them for now.
 - TikTok is paused as of Jan 1. T12, two animated openings, ended Dec 31 after about $29.80 of $40. The
   account balance has run out, and the recommendation is not to top it up. T11 and
   T12 cost about $101 and TikTok credits them with no downloads as of Jan 1. All 14 it credits belong to
@@ -201,6 +218,10 @@ changed together, so these are working rules, not proof.
   Google clicks show no confirmed download. Never rank a video by click price.
 - The install goal with a store sheet did better. T6 to T8 cost about $4.40 per
   download on $74. Repeat before trusting it.
+- Under the install goal on Meta, link clicks roughly matched downloads in M16 and M17. 36 clicks
+  brought 10 installs. Use clicks there only to break ties while downloads are few. TikTok clicks
+  did not match. T6 had the cheapest at $0.58 and 3 installs, T8 cost $0.85 and had 7.
+- Call a video poor after about $13 of trackable spend with no downloads.
 - Goal matters more than spend. On Dec 29 UTC, $62 of mostly click ads came with 5 US first
   downloads. On Dec 30, $93 of mostly install ads came with 25.
 - Do not call a Meta round weak on the day it stops. M16 and M17 downloads appeared a day later.
@@ -235,7 +256,16 @@ changed together, so these are working rules, not proof.
   M18 filled in the owner's real name on both ad sets and brought back paused ad sets.
   Clear all of these and publish with the campaign off. Decline the budget increase Meta
   offers next, read the settings back, then switch it on.
-- Meta holds 80 unpublished drafts, some switched on. Never use Review and publish.
+- The 80 old Meta drafts were discarded Jan 1. One unused draft, M20, is off and unpublished.
+  Still never use Review and publish.
+- Meta setup notes from Jan 1. To run an old ad again, raise its lifetime cap and end date in place.
+  Copying an ad set into a new campaign drops the iOS 14+ setting, and turning it back on wipes
+  the app and placements. Copy the whole campaign instead. Meta allows five ad sets per iOS campaign.
+  Video uploads must be under 10 MB. Check the public advertiser name on old ad sets too. M16 F
+  showed the owner's real name until Jan 1.
+- Tick Meta's AI box on every Trinket video, because the game art was made with AI help.
+- Placement reports confirm M16, M17 and M18 ran only in Reels. Meta says ad sets will soon lose the
+  option to exclude placements. Recheck the Reels-only plan when that happens.
 - TikTok T11 budgets, dates, country and goal match the plan. No iOS version limit.
 
 Skip paid creator placements, Google first-open setup, TikTok app

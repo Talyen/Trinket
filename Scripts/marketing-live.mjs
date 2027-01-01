@@ -161,7 +161,7 @@ function settings(name) {
 
 const micros = value => value == null ? null : Number(value) / 1e6
 const params = values => '?' + new URLSearchParams(values)
-async function campaigns(name, start, end) {
+async function campaigns(name, start, end, byAd) {
   const { id, get, auth } = settings(name)
   let rows, more, metric = 'clicks'
   if (name === 'google') {
@@ -187,11 +187,12 @@ async function campaigns(name, start, end) {
     const version = get('VERSION')
     check(/^v\d+\.\d+$/.test(version), 'Expected Graph VERSION vN.0')
     const data = await request('https://graph.facebook.com/' + version + '/act_' + id + '/insights' + params({
-      level: 'campaign', time_range: JSON.stringify({ since: start, until: end }), limit: 100,
-      fields: 'campaign_name,spend,account_currency,impressions,clicks',
+      level: byAd ? 'ad' : 'campaign', time_range: JSON.stringify({ since: start, until: end }), limit: 100,
+      fields: 'campaign_name,spend,account_currency,impressions,' + (byAd ? 'ad_name,inline_link_clicks' : 'clicks'),
     }), auth)
-    rows = data.data.map(r => [r.campaign_name, r.spend, r.account_currency, r.impressions, r.clicks])
-    metric = 'all clicks'
+    rows = data.data.map(r => [byAd ? r.campaign_name + ' / ' + r.ad_name : r.campaign_name,
+      r.spend, r.account_currency, r.impressions, byAd ? r.inline_link_clicks : r.clicks])
+    metric = byAd ? 'link clicks' : 'all clicks'
     more = data.paging?.next
   } else if (name === 'reddit') {
     const stop = new Date(Date.parse(end) + 86400000).toISOString().slice(0, 10)
@@ -204,19 +205,22 @@ async function campaigns(name, start, end) {
     more = data.pagination.next_url
   } else {
     const data = await request('https://business-api.tiktok.com/open_api/v1.3/report/integrated/get/' + params({
-      advertiser_id: id, report_type: 'BASIC', data_level: 'AUCTION_CAMPAIGN',
-      dimensions: '["campaign_id"]', metrics: '["campaign_name","spend","currency","impressions","clicks"]',
+      advertiser_id: id, report_type: 'BASIC', data_level: byAd ? 'AUCTION_AD' : 'AUCTION_CAMPAIGN',
+      dimensions: byAd ? '["ad_id"]' : '["campaign_id"]',
+      metrics: JSON.stringify(['campaign_name', ...(byAd ? ['ad_name'] : []), 'spend', 'currency', 'impressions', 'clicks']),
       start_date: start, end_date: end, page_size: 100,
     }), { 'Access-Token': get('TOKEN') })
     check(data.code === 0, 'TikTok report rejected')
-    rows = data.data.list.map(({ metrics: m }) => [m.campaign_name, m.spend, m.currency, m.impressions, m.clicks])
+    rows = data.data.list.map(({ metrics: m }) => [byAd ? m.campaign_name + ' / ' + m.ad_name : m.campaign_name,
+      m.spend, m.currency, m.impressions, m.clicks])
     more = data.data.page_info.total_page > 1
   }
   rows.sort((a, b) => (b[1] ?? -Infinity) - (a[1] ?? -Infinity))
   return [start + ' to ' + end + (name === 'reddit' ? ' UTC' : ' account dates') +
-    ' | campaign | spend | impressions | ' + metric + (more ? ' | PARTIAL first API page' : ''),
+    ' | ' + (byAd ? 'ad' : 'campaign') + ' | spend | impressions | ' + metric + (byAd ? ' | cost per click' : '') + (more ? ' | PARTIAL first API page' : ''),
     ...rows.map(([label, spend, currency, impressions, clicks]) =>
-      [label ?? '?', (spend ?? '?') + ' ' + (currency ?? '?'), impressions ?? '?', clicks ?? '?'].join(' | '))]
+      [label ?? '?', (spend ?? '?') + ' ' + (currency ?? '?'), impressions ?? '?', clicks ?? '?',
+        ...(byAd ? [Number(clicks) > 0 && spend != null ? (Number(spend) / Number(clicks)).toFixed(2) : '?'] : [])].join(' | '))]
 }
 
 const tenjinFile = config + 'tenjin-token'
@@ -300,19 +304,20 @@ function printPage(lines, match, offset) {
 async function main() {
   const { positionals: [source, start, end = start, extra], values } = parseArgs({
     args: process.argv.slice(2), allowPositionals: true, options: {
-      group: { type: 'string' }, daily: { type: 'boolean' }, direct: { type: 'boolean' },
+      group: { type: 'string' }, daily: { type: 'boolean' }, direct: { type: 'boolean' }, ads: { type: 'boolean' },
       match: { type: 'string' }, offset: { type: 'string', default: '0' } },
   })
   if (source === 'links') return destinations(process.argv.slice(3))
   const usage = 'Use links URL... | status | store | downloads | tenjin/' + networks.join('/') + '/all YYYY-MM-DD [YYYY-MM-DD] [--match text] [--offset N] [--group ' +
-    [...dimensions.keys()].join('/') + '] [--daily] [--direct]'
+    [...dimensions.keys()].join('/') + '] [--daily] [--direct] [--ads, meta or tiktok only]'
   const offset = Number(values.offset)
   check(Number.isSafeInteger(offset) && offset >= 0 && !extra, usage)
   const ads = networks.includes(source) || source === 'all' || source === 'tenjin'
-  const consolidated = source === 'tenjin' || (ads && !values.direct && hasTenjin())
+  const consolidated = source === 'tenjin' || (ads && !values.direct && !values.ads && hasTenjin())
   const group = values.group ?? (networks.includes(source) ? 'campaign' : 'channel')
   check(dimensions.has(group) && (!values.direct || (ads && source !== 'tenjin')) &&
-    (consolidated || (!values.daily && !values.group)), usage)
+    (consolidated || (!values.daily && !values.group)) &&
+    (!values.ads || ['meta', 'tiktok'].includes(source)), usage)
   check(ads ? validDate(start) && validDate(end) && start <= end :
     ['store', 'downloads', 'status'].includes(source) && !start, usage)
   if (source === 'status') console.log('Tenjin', hasTenjin() ? 'configured (unverified), default for all five' : 'needs token')
@@ -331,7 +336,7 @@ async function main() {
         console.log(name, 'configured (unverified)')
         continue
       }
-      const lines = ads ? await campaigns(name, start, end) : source === 'store' ? await store(values.match) : await downloads()
+      const lines = ads ? await campaigns(name, start, end, values.ads) : source === 'store' ? await store(values.match) : await downloads()
       if (ads || source === 'downloads') console.log(name, lines.shift())
       printPage(lines, values.match, offset)
     } catch (error) {
