@@ -2,7 +2,7 @@
 type: execution-plan
 status: active
 created: 2026-11-15
-updated: 2026-12-31
+updated: 2027-01-01
 expires: 2027-01-20
 ---
 
@@ -15,7 +15,8 @@ money, but only the most efficient ones keep running.
 
 ## Marketing handoff
 
-Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28 to 30.
+Jan 1, 2027 Pacific. Spend, Apple totals and search ranks were read Jan 1. TikTok status was checked in
+its dashboard. Meta settings were last read back Dec 31.
 
 - Paid short video only. Rank ads by Apple first downloads per dollar, then use the
   [top-five review](../Platform/AdTesting.md#top-five-review) to compare openings.
@@ -53,10 +54,10 @@ Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28
 - Meta history: through Dec 25, $59 brought 7 first downloads shown by Apple, about
   $8.40 each. M7 to M10 and M13 never ran. Never publish drafts globally. Meta blocked
   imported ads (#3738001). Use the regular editor and exclude Related media.
-- Meta M16 and M17 did better than first thought. They cost $19.09 on Dec 29 and 30. Apple
-  then showed 6 US first downloads from Facebook on the shared `Meta | US | Gameplay` page,
-  about $3.18 each. Smaller rows are hidden, so 6 may be low. Meta reported one install
-  each for B Short, C Countess and F Blades. The sample is small, so M18 repeats it.
+- Meta M16 and M17 are the cheapest recent ads. They cost $19.09 on Dec 29 and 30. Apple then sent
+  Meta 9 first download reports on Dec 31 and Jan 1, about $2 each. Meta credits 10 installs. F Blades 3,
+  B Short, C Countess and H Twin Casting 2 each, G Blackfletch 1, A Wizard 0. The sample is small, so
+  M18 repeats it.
 - Meta M11 and M12 are off. M11 stopped Dec 29 after $10.78 of $25 because it could not
   receive Apple's download reports. Keep both out of the live round.
 - Apple Ads: all off, verified Dec 27 after pausing A21 Mexico. $68 in total brought one
@@ -76,11 +77,12 @@ Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28
 - Current round: Meta M18, approved by the owner and switched on Dec 31. B Short and C Countess,
   copied from M17, install goal, SKAdNetwork, US Reels only, $15 lifetime each. It runs Dec 31 7
   PM to Jan 2 7 PM Pacific, after T12 ends. Both ads share the `Meta | US | Gameplay` page. T12
-  A2 uses that page too, so count only rows Apple lists under Facebook or Instagram. Both ads
-  were in Meta review at last check on Dec 31. Judge around Jan 6.
-- Also running until Dec 31: TikTok T12, approved by the owner and published Dec 30. Two
-  animated openings built from Trinket art, install goal, US, $20 lifetime each, Dec 30 6:30 PM
-  to Dec 31 6:30 PM Pacific. Both were in TikTok review at last check.
+  A2 uses that page too, so count only rows Apple lists under Facebook or Instagram. Both are
+  delivering, with $6.77 spent by late morning Jan 1 and no downloads reported yet. Judge around Jan 6.
+- TikTok is paused as of Jan 1. T12, two animated openings, ended Dec 31 after about $29.80 of $40. The
+  account balance has run out, and the recommendation is not to top it up. T11 and
+  T12 cost about $101, and Apple sent TikTok 8 first download reports from Dec 30 to Jan 1, about
+  $13 each. Late reports may lower that.
   - T12 A2 Sneeze (`Sneeze-v8.mp4`, 20 seconds) opens the `Meta | US | Gameplay` page.
     T12 B Wolf (`Wolf-v6.mp4`, 29 seconds, voiceover) opens `Meta | US | Price`.
   - Those pages share screenshots and preview video. The six
@@ -93,7 +95,7 @@ Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28
     assets. The preview must say "Advertiser labeled as AI-generated". Copies reset it.
   - Google Flow's terms were read Dec 30. Nothing found forbids paid ads. An updated use
     policy starts Jan 5 and has not been read.
-  - Judge around Jan 5. A win earns another round only with new spending approval.
+  - Recheck T12 around Jan 5. A win earns another round only with new spending approval.
   - Files and build scripts are in the private `social-launch/2027-01-05/flow/`.
 - Film gameplay on a physical iPhone. Simulator footage stalled on about 25% of moving
   frames, against 0 to 1% on iPhone. The local recorder patch is in `flow/game/phone/`.
@@ -108,20 +110,23 @@ Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28
   unknown. Keep real-time partner callbacks off.
 - Keep original audio and real game footage. Compare a new cut with its
   parent under matched delivery before adopting it on another platform.
-- Store: 1.2.8 went live Dec 31, 7:27 AM Pacific, as `Trinket! Offline Card RPG`. That day's
-  rank check matched Dec 30, with no listing for card rpg, offline rpg or turn based rpg. 1.2.7
+- Store: 1.2.8 went live Dec 31, 7:27 AM Pacific, as `Trinket! Offline Card RPG`. On
+  Jan 1 US ranks jumped. offline card rpg went from 157 to 1, offline turn based card rpg 35 to 5,
+  turn based card rpg 87 to 14 and card rpg from unlisted to 140. offline rpg and turn based rpg are
+  still unlisted. Recommended: leave the name and keywords alone until Jan 7. 1.2.7
   (22) went live Dec 30, 6:21 AM Pacific, with new US search text and a direct AdAttributionKit
   signal. US rating 4.33 from 9. Search baseline for Dec 23 to 29 UTC: 3,332 US impressions and
-  12 first downloads. Compare with Dec 31 to Jan 6. T11 and T12 run into Dec 31, so ads may lift
-  that day. The video-versus-screenshots test keeps running.
+  12 first downloads. Compare with Dec 31 to Jan 6. T11 and T12 ran into Dec 31, so ads may lift
+  that day.
 - Commission: Apple keeps 30%. US unlocks pay $3.50 of $4.99. Owner applied for Apple’s
   Small Business Program. Keep existing rates until approval takes effect.
 - Communities: the owner does not post or reply on social media. Skip anything an
   agent cannot publish. The Dec 26 and 27 posts are up, with no follow-up planned.
   AppRaven has not replied. The TouchArcade forum has closed.
 - Next store step: put captioned Set A live once Apple approves it, then test Set B. See [Store page](#store-page).
-- Giveaways work since the Dec 27 fix. Apple shows 37 free unlocks on Dec 27 and 28.
-  They are not sales. Check remaining stock before offering more.
+- Giveaways: about 2,100 copies went to creators and 340 to communities on Dec 31. By Jan 1, 150 of
+  2,995 copies in all pools were claimed, nearly all from communities. Apple shows 17 free unlocks and
+  33 first downloads on Dec 31, so many may be giveaways. Separate them from growth. GetFree approved Trinket Jan 1.
 - Other store languages: subtitle and keyword drafts are in `US-Next/other-languages-draft.json`.
   They need a language review and wait for the US result. Keep Germany unchanged.
 - Treant combat-first cut: retired, never posted organically.
@@ -130,7 +135,10 @@ Dec 31, 2026 Pacific. Meta settings were read back Dec 31, other networks Dec 28
   3 to 24 on Reels where visible. 13% stayed for the Countess Short, on 59 views.
 - Sneeze and Wolf went public on YouTube Shorts Dec 30 with the AI label. Other recent Shorts
   mostly drew 2 to 58 views. The channel is not verified, so description links do not click.
-- Outreach: replies and close fits only. No second mass send.
+- Outreach: 191 creators were emailed on Dec 31. Only automatic replies so far, and many offices reopen
+  Jan 4. Recommended: no new batch until about Jan 8. Meanwhile, only replies and
+  close fits. PlayTestBoard is the best lead. It offered a giveaway feature, and the owner
+  approved a second link of 25 copies, sent Jan 1.
 - Playtests: complete, feedback already in the game. No content update planned
   until Trinket shows potential, so no Apple featuring nomination either.
 
