@@ -81,8 +81,9 @@ its dashboard. Meta settings were last read back Dec 31.
   delivering, with $6.77 spent by late morning Jan 1 and no downloads reported yet. Judge around Jan 6.
 - TikTok is paused as of Jan 1. T12, two animated openings, ended Dec 31 after about $29.80 of $40. The
   account balance has run out, and the recommendation is not to top it up. T11 and
-  T12 cost about $101, and Apple sent TikTok 8 first download reports from Dec 30 to Jan 1, about
-  $13 each. Late reports may lower that.
+  T12 cost about $101 and TikTok credits them with no downloads as of Jan 1. All 14 it credits belong to
+  T6 to T8, about $5.30 each on $74.45, and arrived one to three days after those ads stopped. Late
+  T11 and T12 reports are possible through about Jan 4.
   - T12 A2 Sneeze (`Sneeze-v8.mp4`, 20 seconds) opens the `Meta | US | Gameplay` page.
     T12 B Wolf (`Wolf-v6.mp4`, 29 seconds, voiceover) opens `Meta | US | Price`.
   - Those pages share screenshots and preview video. The six
