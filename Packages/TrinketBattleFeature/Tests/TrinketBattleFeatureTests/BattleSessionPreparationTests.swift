@@ -42,17 +42,16 @@ struct BattleSessionPreparationTests {
         let incoming = preparedConfiguration(key: "incoming", seed: 2)
         let nested = preparedConfiguration(key: "nested", seed: 3)
         let handle = mode == .prepared ? try #require(session.createPreparedRun(incoming)) : nil
-        let previousID = session.activeBattle?.id
-        let previousContext = session.presentationContext
         try await confirmation("The lifecycle publication is observed synchronously") { observed in
             withObservationTracking {
                 _ = session.activeBattle
             } onChange: {
                 MainActor.assumeIsolated {
                     observed()
-                    #expect(session.activeBattle?.id == previousID)
-                    #expect(session.hasActiveSimulation == (previousID != nil))
-                    #expect(session.presentationContext?.rewardPlan == previousContext?.rewardPlan)
+                    // SwiftUI can redraw here and is not notified again, so it must see the new run.
+                    #expect(session.activeBattle?.id == incoming.id)
+                    #expect(session.hasActiveSimulation)
+                    #expect(session.presentationContext != nil)
                     #expect(session.engineState?.rngSeed == session.activeBattle?.rngSeed)
                     #expect(!session.activate(nested))
                     #expect(!session.restart(nested))
@@ -60,7 +59,7 @@ struct BattleSessionPreparationTests {
                     #expect(!session.canAcceptBattleCommands)
                     session.endBattle()
                     // Exit is accepted, but cannot tear down the installing run midway.
-                    #expect(session.activeBattle?.id == previousID)
+                    #expect(session.activeBattle?.id == incoming.id)
                 }
             }
             let installed: Bool = switch mode {
@@ -85,14 +84,14 @@ struct BattleSessionPreparationTests {
         let original = preparedConfiguration(key: "original", seed: 1)
         let replacement = preparedConfiguration(key: "replacement", seed: 2)
         #expect(session.activate(original))
-        await confirmation("The outgoing run remains coherent during publication") { observed in
+        await confirmation("Teardown publishes the ended run synchronously") { observed in
             withObservationTracking {
                 _ = session.activeBattle
             } onChange: {
                 MainActor.assumeIsolated {
                     observed()
-                    #expect(session.activeBattle?.id == original.id)
-                    #expect(session.hasActiveSimulation)
+                    #expect(session.activeBattle == nil)
+                    #expect(!session.hasActiveSimulation)
                     #expect(!session.activate(replacement))
                     #expect(!session.restart(replacement))
                     session.endBattle()
@@ -163,6 +162,41 @@ struct BattleSessionPreparationTests {
         #expect(!session.hand.isEmpty)
         #expect(!session.isDealingOpeningHand)
         #expect(session.canAcceptBattleCommands)
+    }
+
+    @Test func `a redraw during activation is notified when commands become available`() throws {
+        let session = BattleSession()
+        defer { session.endBattle() }
+        let configuration = preparedConfiguration(key: "redraw", seed: 17)
+        let handle = try #require(session.createPreparedRun(configuration))
+        let controls = CommandControls(session: session)
+        withObservationTracking {
+            _ = session.activeBattle
+        } onChange: {
+            MainActor.assumeIsolated { controls.draw() }
+        }
+
+        #expect(session.activatePreparedBattle(handle, presentation: .empty))
+        #expect(session.canAcceptBattleCommands)
+        #expect(controls.acceptsCommands)
+    }
+
+    /// Redraws inside each change notification, as SwiftUI can on iOS 27.
+    @MainActor private final class CommandControls {
+        let session: BattleSession
+        private(set) var acceptsCommands = false
+
+        init(session: BattleSession) {
+            self.session = session
+        }
+
+        func draw() {
+            withObservationTracking {
+                acceptsCommands = session.canAcceptBattleCommands
+            } onChange: {
+                MainActor.assumeIsolated { self.draw() }
+            }
+        }
     }
 
     private enum RejectedHandle: CaseIterable { case invalidated, ended, foreign }

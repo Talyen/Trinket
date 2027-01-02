@@ -23,7 +23,6 @@ struct BattleSessionAppIntegrationTests {
         let stage = try #require(GameContent.chapters[0].stages.first)
         #expect(play.journey.startBattle(for: stage) == nil)
         let configuration = try #require(play.battle.activeBattle)
-        let configurationID = configuration.id
         let battle = try #require(context.lastBattle)
         play.shellSession.playPath = []
 
@@ -33,7 +32,7 @@ struct BattleSessionAppIntegrationTests {
             } onChange: {
                 MainActor.assumeIsolated {
                     #expect(play.shellSession.playPath == [.campaign])
-                    #expect(battle.activeBattle?.id == configurationID)
+                    #expect(battle.activeBattle == nil)
                     ended()
                 }
             }

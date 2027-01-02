@@ -132,7 +132,20 @@ public final class BattleSession: BattleRuntime {
         }
     }
 
-    var activeSimulation: ActiveBattleSimulation?
+    // Activation stores before notifying. iOS 27 SwiftUI can redraw synchronously inside a
+    // will-change notification; reading the old value there leaves the battle toolbar stale.
+    @ObservationIgnored private var storedSimulation: ActiveBattleSimulation?
+    var activeSimulation: ActiveBattleSimulation? {
+        get {
+            access(keyPath: \.activeSimulation)
+            return storedSimulation
+        }
+        set {
+            storedSimulation = newValue
+            withMutation(keyPath: \.activeSimulation) {}
+        }
+    }
+
     public var activeBattle: BattleRunConfiguration? {
         activeSimulation?.configuration
     }
@@ -172,7 +185,19 @@ public final class BattleSession: BattleRuntime {
         case idle, installing(endRequested: Bool), ending
     }
 
-    @ObservationIgnored var runtimeTransition: RuntimeTransition = .idle
+    @ObservationIgnored private var storedRuntimeTransition: RuntimeTransition = .idle
+    /// Observed so a redraw during installation is followed by one that sees commands enabled.
+    var runtimeTransition: RuntimeTransition {
+        get {
+            access(keyPath: \.runtimeTransition)
+            return storedRuntimeTransition
+        }
+        set {
+            storedRuntimeTransition = newValue
+            withMutation(keyPath: \.runtimeTransition) {}
+        }
+    }
+
     var isInstallingBattle: Bool {
         if case .installing = runtimeTransition {
             true
