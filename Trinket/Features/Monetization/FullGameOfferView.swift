@@ -12,7 +12,6 @@ struct FullGameOfferView: View {
     @Environment(\.dismiss) private var dismiss
     @ScaledMetric(relativeTo: .subheadline) private var columnWidth: CGFloat = 88
     @ScaledMetric(relativeTo: .subheadline) private var benefitIconSize: CGFloat = 26
-    @State private var benefitsHeight: CGFloat = 0
 
     let artwork: FullGameOfferArtwork?
 
@@ -21,13 +20,9 @@ struct FullGameOfferView: View {
             artwork
                 .ignoresSafeArea()
             ViewThatFits(in: .vertical) {
-                VStack(spacing: TrinketDesign.Spacing.large) {
-                    ScrollView {
-                        benefits
-                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { benefitsHeight = $0 }
-                    }
-                    .scrollBounceBehavior(.basedOnSize)
-                    .frame(minHeight: 88, idealHeight: 88, maxHeight: max(88, benefitsHeight))
+                FullGameAnchoredLayout {
+                    ScrollView { benefits }
+                        .scrollBounceBehavior(.basedOnSize)
                     purchaseArea
                 }
                 // When even the footer would be clipped, let the whole offer scroll.
@@ -161,7 +156,8 @@ struct FullGameOfferView: View {
                 .trinketTypography(.secondaryBody)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .foregroundStyle(.secondary)
+        // Secondary text is too faint over the frosted panel; size alone keeps it subordinate.
+        .foregroundStyle(.primary)
     }
 
     private var restoreButton: some View {
@@ -190,6 +186,44 @@ struct FullGameOfferView: View {
                 .contentShape(.rect)
         }
         .accessibilityIdentifier(AccessibilityID.FullGame.privacy)
+    }
+}
+
+/// Keeps the purchase controls anchored and gives the benefits only the height they need or can have.
+private struct FullGameAnchoredLayout: Layout {
+    private let spacing = TrinketDesign.Spacing.large
+    private let minimumBenefitsHeight: CGFloat = 88
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
+        let sizes = sizes(proposal: proposal, subviews: subviews)
+        return CGSize(
+            width: proposal.width ?? max(sizes.benefits.width, sizes.controls.width),
+            height: sizes.benefits.height + spacing + sizes.controls.height,
+        )
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
+        let sizes = sizes(proposal: ProposedViewSize(bounds.size), subviews: subviews)
+        subviews[0].place(
+            at: CGPoint(x: bounds.midX, y: bounds.minY),
+            anchor: .top,
+            proposal: ProposedViewSize(width: bounds.width, height: sizes.benefits.height),
+        )
+        subviews[1].place(
+            at: CGPoint(x: bounds.midX, y: bounds.maxY),
+            anchor: .bottom,
+            proposal: ProposedViewSize(width: bounds.width, height: sizes.controls.height),
+        )
+    }
+
+    private func sizes(proposal: ProposedViewSize, subviews: Subviews) -> (benefits: CGSize, controls: CGSize) {
+        let natural = ProposedViewSize(width: proposal.width, height: nil)
+        var benefits = subviews[0].sizeThatFits(natural)
+        let controls = subviews[1].sizeThatFits(natural)
+        // Without a height limit, report the smallest usable size so ViewThatFits can choose this layout.
+        let available = (proposal.height ?? 0) - spacing - controls.height
+        benefits.height = min(benefits.height, max(available, minimumBenefitsHeight))
+        return (benefits, controls)
     }
 }
 
@@ -280,7 +314,6 @@ struct FullGameOutcomeMessage: View {
             Text(message(for: outcome))
                 .accessibilityIdentifier(AccessibilityID.FullGame.outcome)
                 .trinketTypography(.caption)
-                .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

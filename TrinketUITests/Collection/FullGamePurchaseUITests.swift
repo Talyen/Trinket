@@ -18,6 +18,9 @@ final class FullGamePurchaseUITests: FullGameStoreKitUITestCase {
 
         tabBar.select(.options)
         openOptionsOffer()
+        // Reopening must keep the controls anchored, not clip them inside the large-text fallback scroll.
+        let offer = any(AccessibilityID.FullGame.offer)
+        XCTAssertFalse(offer.scrollViews.buttons[AccessibilityID.FullGame.purchase].exists)
         tapButton(AccessibilityID.FullGame.purchase)
         assertPurchaseCompletes()
         assertDoesNotExist(AccessibilityID.FullGame.options, timeout: 10)
