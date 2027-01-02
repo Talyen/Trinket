@@ -87,7 +87,20 @@ public final class BattleSession: BattleRuntime {
         presentation.cardPlayback
     }
 
-    public internal(set) var spectacle = BattleSpectacleState()
+    // State whose last change nothing later corrects stores before notifying. iOS 27 SwiftUI
+    // can redraw synchronously inside a will-change notification and keep the old value.
+    @ObservationIgnored private var storedSpectacle: BattleSpectacleState = .init()
+    public internal(set) var spectacle: BattleSpectacleState {
+        get {
+            access(keyPath: \.spectacle)
+            return storedSpectacle
+        }
+        set {
+            storedSpectacle = newValue
+            withMutation(keyPath: \.spectacle) {}
+        }
+    }
+
     @ObservationIgnored
     let dependencies: BattlePresentationDependencies
     public var isAutoBattleEnabled: Bool {
@@ -132,8 +145,6 @@ public final class BattleSession: BattleRuntime {
         }
     }
 
-    // Activation stores before notifying. iOS 27 SwiftUI can redraw synchronously inside a
-    // will-change notification; reading the old value there leaves the battle toolbar stale.
     @ObservationIgnored private var storedSimulation: ActiveBattleSimulation?
     var activeSimulation: ActiveBattleSimulation? {
         get {
@@ -175,7 +186,17 @@ public final class BattleSession: BattleRuntime {
     @ObservationIgnored
     var preparationGeneration = 0
 
-    var presentation = BattlePresentationState()
+    @ObservationIgnored private var storedPresentation: BattlePresentationState = .init()
+    var presentation: BattlePresentationState {
+        get {
+            access(keyPath: \.presentation)
+            return storedPresentation
+        }
+        set {
+            storedPresentation = newValue
+            withMutation(keyPath: \.presentation) {}
+        }
+    }
 
     @ObservationIgnored
     weak var progression: (any BattleProgressionDelegate)?
@@ -215,7 +236,18 @@ public final class BattleSession: BattleRuntime {
     var autoEnd = CancellableGeneration()
     @ObservationIgnored
     var transitionTask = CancellableGeneration()
-    var commandState = BattleCommandState()
+    @ObservationIgnored private var storedCommandState: BattleCommandState = .init()
+    var commandState: BattleCommandState {
+        get {
+            access(keyPath: \.commandState)
+            return storedCommandState
+        }
+        set {
+            storedCommandState = newValue
+            withMutation(keyPath: \.commandState) {}
+        }
+    }
+
     @ObservationIgnored
     var artworkPreparation = BattleArtworkPreparation()
 

@@ -17,8 +17,10 @@ main actor, and delayed cleanup checks the original run identity.
 Configuration, reward context and engine state belong to one active simulation;
 publication replaces that run as a unit. The runtime reserves installation and
 teardown before synchronous observation or presentation callbacks can reenter.
-Run and transition state store before notifying observers: SwiftUI can redraw inside
-the notification, and a redraw that reads the old value leaves controls stale.
+Run, transition, command, presentation and outcome state store before notifying
+observers: SwiftUI can redraw inside the notification, and a redraw that reads the
+old value stays stale when nothing later changes. `ImmediateRedraw` in
+TrinketContentTestSupport forces that timing in tests.
 Nested launches/restarts reject; exit during installation retires the completed
 candidate before reporting failure. Combat commands resume only after installation.
 Each owner represents its transition as idle, installing with an optional end

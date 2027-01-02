@@ -1,4 +1,5 @@
 import Testing
+import TrinketContentTestSupport
 @testable import TrinketFeatureSupport
 
 struct LaunchPreparationTests {
@@ -55,6 +56,23 @@ struct LaunchPreparationTests {
         #expect(!prep.isPreparationComplete(starterSelectionComplete: true))
         prep.acknowledge(missing)
         #expect(prep.isPreparationComplete(starterSelectionComplete: true))
+    }
+
+    @Test(arguments: Self.requiredGates)
+    @MainActor
+    func `an immediate redraw sees the last gate and launch completion`(last: LaunchPreparationEvent) {
+        let prep = LaunchPreparation(isPreparationDelayComplete: false)
+        for gate in Self.requiredGates where gate != last {
+            prep.acknowledge(gate)
+        }
+        let isReady = ImmediateRedraw { prep.isPreparationComplete(starterSelectionComplete: true) }
+        let isCoverGone = ImmediateRedraw { prep.didCompleteLaunchPreparation }
+        #expect(!isReady.value)
+
+        prep.acknowledge(last)
+        #expect(isReady.value)
+        prep.acknowledge(.launchPreparationComplete)
+        #expect(isCoverGone.value)
     }
 
     @Test

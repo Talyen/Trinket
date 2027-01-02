@@ -9,43 +9,94 @@ import SwiftUI
 @MainActor
 @Observable
 public final class LaunchPreparation {
-    public private(set) var isInitialSaveReady = false
-    public private(set) var isResourcePreparationComplete = false
-    public private(set) var isMinimumLoadingTimeComplete = false
-    public private(set) var areCastEffectsPrepared = false
-    public private(set) var didWarmHiddenTabs = false
-    public private(set) var didLayOutSelectedRoot = false
-    public private(set) var didCompleteLaunchPreparation = false
+    private struct Gates {
+        var isInitialSaveReady = false
+        var isResourcePreparationComplete = false
+        var isMinimumLoadingTimeComplete = false
+        var areCastEffectsPrepared = false
+        var didWarmHiddenTabs = false
+        var didLayOutSelectedRoot = false
+        var didCompleteLaunchPreparation = false
+        var launchEncounterToken: ObjectIdentifier?
+        var isPreparationDelayComplete: Bool
+    }
+
+    /// Stores before notifying so an immediate iOS 27 redraw cannot miss the last gate.
+    @ObservationIgnored private var storedGates: Gates
+    private var gates: Gates {
+        get {
+            access(keyPath: \.gates)
+            return storedGates
+        }
+        set {
+            storedGates = newValue
+            withMutation(keyPath: \.gates) {}
+        }
+    }
+
+    public var isInitialSaveReady: Bool {
+        gates.isInitialSaveReady
+    }
+
+    public var isResourcePreparationComplete: Bool {
+        gates.isResourcePreparationComplete
+    }
+
+    public var isMinimumLoadingTimeComplete: Bool {
+        gates.isMinimumLoadingTimeComplete
+    }
+
+    public var areCastEffectsPrepared: Bool {
+        gates.areCastEffectsPrepared
+    }
+
+    public var didWarmHiddenTabs: Bool {
+        gates.didWarmHiddenTabs
+    }
+
+    public var didLayOutSelectedRoot: Bool {
+        gates.didLayOutSelectedRoot
+    }
+
+    public var didCompleteLaunchPreparation: Bool {
+        gates.didCompleteLaunchPreparation
+    }
+
     /// Non-retaining identity token for the encounter open at launch completion.
     /// `ObjectIdentifier` does not retain; it only captures identity once so later
     /// encounters cannot reopen the cover (see ui-performance launch cover rules).
-    public private(set) var launchEncounterToken: ObjectIdentifier?
-    public private(set) var isPreparationDelayComplete: Bool
+    public var launchEncounterToken: ObjectIdentifier? {
+        gates.launchEncounterToken
+    }
+
+    public var isPreparationDelayComplete: Bool {
+        gates.isPreparationDelayComplete
+    }
 
     public init(isPreparationDelayComplete: Bool) {
-        self.isPreparationDelayComplete = isPreparationDelayComplete
+        storedGates = Gates(isPreparationDelayComplete: isPreparationDelayComplete)
     }
 
     public func acknowledge(_ event: LaunchPreparationEvent) {
         switch event {
         case .initialSaveReady:
-            isInitialSaveReady = true
+            gates.isInitialSaveReady = true
         case .resourcesReady:
-            isResourcePreparationComplete = true
+            gates.isResourcePreparationComplete = true
         case .minimumLoadingTimeComplete:
-            isMinimumLoadingTimeComplete = true
+            gates.isMinimumLoadingTimeComplete = true
         case .castEffectsPrepared:
-            areCastEffectsPrepared = true
+            gates.areCastEffectsPrepared = true
         case .hiddenTabsWarmed:
-            didWarmHiddenTabs = true
+            gates.didWarmHiddenTabs = true
         case .selectedRootLaidOut:
-            didLayOutSelectedRoot = true
+            gates.didLayOutSelectedRoot = true
         case .preparationDelayComplete:
-            isPreparationDelayComplete = true
+            gates.isPreparationDelayComplete = true
         case .launchPreparationComplete:
-            didCompleteLaunchPreparation = true
+            gates.didCompleteLaunchPreparation = true
         case let .launchEncounterTokenChanged(token):
-            launchEncounterToken = token
+            gates.launchEncounterToken = token
         }
     }
 

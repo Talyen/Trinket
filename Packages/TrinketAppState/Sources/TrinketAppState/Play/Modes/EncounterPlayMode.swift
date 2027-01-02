@@ -21,7 +21,19 @@ public final class EncounterPlayMode {
     var mysteryRandom: any RandomNumberGenerator = SystemRandomNumberGenerator()
     var currentDate: () -> Date = { Date() }
 
-    private var activeEncounter: ActiveEncounter?
+    /// Stores before notifying so an immediate iOS 27 redraw cannot miss the cover.
+    @ObservationIgnored private var storedActiveEncounter: ActiveEncounter?
+    private var activeEncounter: ActiveEncounter? {
+        get {
+            access(keyPath: \.activeEncounter)
+            return storedActiveEncounter
+        }
+        set {
+            storedActiveEncounter = newValue
+            withMutation(keyPath: \.activeEncounter) {}
+        }
+    }
+
     @ObservationIgnored var isOpeningTransientEncounter = false
 
     public var activeMysteryEncounter: MysteryEncounterSession? {

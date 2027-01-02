@@ -169,34 +169,51 @@ struct BattleSessionPreparationTests {
         defer { session.endBattle() }
         let configuration = preparedConfiguration(key: "redraw", seed: 17)
         let handle = try #require(session.createPreparedRun(configuration))
-        let controls = CommandControls(session: session)
-        withObservationTracking {
-            _ = session.activeBattle
-        } onChange: {
-            MainActor.assumeIsolated { controls.draw() }
-        }
+        let controls = ImmediateRedraw { session.canAcceptBattleCommands }
 
         #expect(session.activatePreparedBattle(handle, presentation: .empty))
         #expect(session.canAcceptBattleCommands)
-        #expect(controls.acceptsCommands)
+        #expect(controls.value)
     }
 
-    /// Redraws inside each change notification, as SwiftUI can on iOS 27.
-    @MainActor private final class CommandControls {
-        let session: BattleSession
-        private(set) var acceptsCommands = false
+    @Test func `an immediate redraw sees commands return after backgrounding`() {
+        let session = BattleSession()
+        defer { session.endBattle() }
+        #expect(session.activate(preparedConfiguration(key: "background", seed: 17)))
+        let controls = ImmediateRedraw { session.canAcceptBattleCommands }
 
-        init(session: BattleSession) {
-            self.session = session
-        }
+        session.setSuspendedForScenePhase(true)
+        #expect(!controls.value)
+        session.setSuspendedForScenePhase(false)
+        #expect(session.canAcceptBattleCommands)
+        #expect(controls.value)
+    }
 
-        func draw() {
-            withObservationTracking {
-                acceptsCommands = session.canAcceptBattleCommands
-            } onChange: {
-                MainActor.assumeIsolated { self.draw() }
-            }
-        }
+    @Test func `an immediate redraw sees the opening hand finish and the victory arrive`() {
+        let session = BattleSession()
+        defer { session.endBattle() }
+        #expect(session.activate(preparedConfiguration(key: "outcome", seed: 17)))
+        let phase = ImmediateRedraw { session.commandState.phase }
+        let isVictoryShown = ImmediateRedraw { session.spectacle.outcomePresentation.isVictoryPresented }
+
+        session.commandState.transition(to: .opening)
+        session.commandState.transition(to: .ready)
+        #expect(phase.value == .ready)
+        session.presentLaunchVictory()
+        #expect(session.spectacle.outcomePresentation.isVictoryPresented)
+        #expect(isVictoryShown.value)
+    }
+
+    @Test func `an immediate redraw holds the replacement battle state after a retry`() {
+        let session = BattleSession()
+        defer { session.endBattle() }
+        #expect(session.activate(preparedConfiguration(key: "first", seed: 17)))
+        let spectacle = ImmediateRedraw { session.spectacle }
+        let presentation = ImmediateRedraw { session.presentation }
+
+        #expect(session.restart(preparedConfiguration(key: "retry", seed: 19)))
+        #expect(spectacle.value === session.spectacle)
+        #expect(presentation.value === session.presentation)
     }
 
     private enum RejectedHandle: CaseIterable { case invalidated, ended, foreign }

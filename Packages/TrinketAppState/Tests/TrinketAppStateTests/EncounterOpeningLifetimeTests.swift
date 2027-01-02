@@ -1,6 +1,7 @@
 import Observation
 import Testing
 import TrinketContent
+import TrinketContentTestSupport
 @testable import TrinketAppState
 @testable import TrinketPersistence
 
@@ -58,6 +59,9 @@ struct EncounterOpeningLifetimeTests {
                 _ = play.encounters.activeMysteryEncounter
             } onChange: {
                 MainActor.assumeIsolated {
+                    // The reset closes the published cover, which notifies again.
+                    guard play.encounters.activeShopEncounter != nil || play.encounters.activeMysteryEncounter != nil
+                    else { return }
                     #expect(app.resetGameplayProgress().value)
                     published()
                 }
@@ -68,6 +72,26 @@ struct EncounterOpeningLifetimeTests {
         #expect(play.encounters.activeShopEncounter == nil)
         #expect(play.encounters.activeMysteryEncounter == nil)
         #expect(play.encounters.canBeginTransientEncounter)
+    }
+
+    @Test(arguments: Encounter.allCases)
+    private func `an immediate redraw sees the encounter open and close`(encounter: Encounter) throws {
+        let context = try AppTestContext()
+        let play = try context.makePlaySession(arguments: ["-reset-state"])
+        let encounters = play.encounters
+        let isOpen = ImmediateRedraw {
+            encounters.activeShopEncounter != nil || encounters.activeMysteryEncounter != nil
+        }
+
+        try open(
+            encounter, in: play,
+            shopStage: #require(GameContent.stage(id: "chapter-2-stage-8")),
+            mysteryStage: #require(GameContent.stage(id: "chapter-1-stage-2")),
+        )
+        #expect(isOpen.value)
+        encounters.activeShopEncounter = nil
+        encounters.activeMysteryEncounter = nil
+        #expect(!isOpen.value)
     }
 
     private func open(_ encounter: Encounter, in play: PlaySession, shopStage: Stage, mysteryStage: Stage) {
