@@ -11,7 +11,7 @@ MODULE = load_script('test_full_ui_routing', 'ci-exhaustive-ui.py')
 
 class FullUIRoutingTests(unittest.TestCase):
     def setUp(self):
-        self.targets = ['BattleFlowUITests', 'FullGamePurchaseUITests', 'LocalizationUITests']
+        self.targets = ['BattleFlowUITests', 'BattleLifecycleUITests', 'LocalizationUITests']
         self.environment = {'GITHUB_ACTIONS': 'true', 'DEVELOPER_DIR': '/verified-xcode',
                             'TRINKET_CI_FULL_LOCALIZATION': '1',
                             **MODULE.PROFILE.profile_environment()}
@@ -71,7 +71,7 @@ class FullUIRoutingTests(unittest.TestCase):
                 with self.subTest(targets=targets), self.assertRaises(ValueError):
                     MODULE.run(targets, self.environment)
             for changes in ({'GITHUB_ACTIONS': 'false'}, {'TRINKET_SIM_DEVICE_TYPE': ''},
-                            {'TRINKET_SIM_OS_VERSION': '25.4'}, {'TRINKET_SIM_OS_VERSION': ''},
+                            {'TRINKET_SIM_OS_VERSION': '26.2'}, {'TRINKET_SIM_OS_VERSION': ''},
                             {'TRINKET_SIM_OS_BUILD': ''}):
                 with self.subTest(changes=changes), self.assertRaises(ValueError):
                     MODULE.run(self.targets, {**self.environment, **changes})
@@ -81,13 +81,14 @@ class FullUIRoutingTests(unittest.TestCase):
         environment = {**self.environment, 'TRINKET_SIM_OS_MAJOR': '27',
                        'TRINKET_SIM_OS_VERSION': '27.1', 'TRINKET_SIM_OS_BUILD': '24A123',
                        'TEST_RUNNER_TRINKET_EXPECTED_OS_BUILD': '24A123'}
+        targets = ['BattleFlowUITests', 'FullGamePurchaseUITests', 'LocalizationUITests']
         supported = 'FullGamePurchaseUITests/testPurchase'
         deferred = 'FullGamePurchaseUITests/testDeclinedAskToBuyRemainsLockedAndAllowsAnotherPurchase'
-        with patch.object(MODULE.subprocess, 'check_output', return_value=' '.join(self.targets)), \
+        with patch.object(MODULE.subprocess, 'check_output', return_value=' '.join(targets)), \
                 patch.object(MODULE.UI_RESULTS, 'expected_cases', return_value=[supported, deferred]), \
                 patch.object(MODULE, 'record_coverage') as record, \
                 patch.object(MODULE.subprocess, 'call', return_value=65) as execute:
-            self.assertEqual(MODULE.run(self.targets, environment), 65)
+            self.assertEqual(MODULE.run(targets, environment), 65)
         self.assertEqual(execute.call_args.args[0][5:],
                          ['BattleFlowUITests', supported, 'LocalizationUITests'])
         self.assertEqual(execute.call_args.kwargs['env']['TRINKET_SIM_OS_BUILD'], '24A123')

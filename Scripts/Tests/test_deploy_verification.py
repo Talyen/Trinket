@@ -627,8 +627,8 @@ error: -[TrinketUITests.AudioTests testMusic] : Failed
                 DEPLOY.profile()
 
     def test_hosted_preflight_accepts_available_builds_and_rejects_missing_identity(self):
-        for build in ('23C52', None):
-            selected = dict(device=DEPLOY.RELEASE_DEVICE, runtime='ios-26.2', version='26.2', build='23C54')
+        for build in ('24B8117', None):
+            selected = dict(device=DEPLOY.RELEASE_DEVICE, runtime='ios-27.0', version='27.0', build='24A434')
             if build is None:
                 selected.pop('build')
             else:

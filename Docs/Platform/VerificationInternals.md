@@ -164,7 +164,7 @@ verification does not substitute for it. Native qualification follows the
 [executed-scope contract](#native-pure-logic-qualification). Use
 `scope=release` to bypass standard reuse. Exhaustive dispatches retain it.
 
-Functional UI, packages and release journeys select installed compatible iOS 26+
+Functional UI, packages and release journeys select installed compatible iOS 27+
 runtimes through `ci-ui-profile.py`. Selection prefers booted devices, the requested
 OS major, SDK compatibility and reusable instances. It records the actual model,
 OS and build, prepares the dyld cache, and never downloads a runtime in CI.
@@ -342,14 +342,12 @@ any tests. They read the original value once, verify each setting change with on
 readback and restore the original value after the profiles. A timed-out read gets
 one retry. A failed readiness probe keeps its own phase and skips post-test
 inventory.
-Reduce Motion uses native Settings and restores after each class. Both methods verify
-the actual SwiftUI environment; a launch argument alone is insufficient.
-
-Settings navigation starts from the root/sidebar, uses named destination controls,
-and reacquires controls after navigation/mutation. The helpers handle offscreen rows,
-search dismissal and the retained Motion screen. Preparation failures attach native
-Settings screenshots/hierarchy and a `[coverage prerequisite]` marker; dependent
-product assertions must not proceed as if preparation succeeded.
+Reduce Motion is written to the simulator's accessibility preference before each
+profile, read back, and restored after the profiles. Do not drive Apple's Settings app
+for it; its layout changes between iOS releases. Both methods verify the actual SwiftUI
+environment; a launch argument alone is insufficient. A setting that does not arrive
+fails with a `[coverage prerequisite]` marker; dependent product assertions must not
+proceed as if preparation succeeded.
 
 Run each of seven native audit types separately, excluding only the opt-in diagnostic
 label. Collect all findings before restoring stop-on-failure; every product violation
@@ -406,7 +404,7 @@ Unknown shared helpers invalidate conservatively.
 
 Optional hosted qualification consumes an exact-commit workflow assessment and proof artifact.
 Adaptive schema-two receipts match the release commit, identify the actual runner
-compiler, SDK, architecture and iOS 26+ profile, and account for every critical
+compiler, SDK, architecture and iOS 27+ profile, and account for every critical
 selector as completed or explicitly unavailable. The owner's November 7 policy
 permits these gaps; they do not imply physical-device or live-service acceptance.
 The local signing toolchain need not equal the runner's installed compiler.

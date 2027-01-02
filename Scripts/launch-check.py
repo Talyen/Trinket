@@ -16,7 +16,7 @@ import sys
 import tempfile
 import time
 
-from internal.ci_capabilities import available_profiles
+from internal.ci_capabilities import MINIMUM_TEST_MAJOR, available_profiles
 
 CONFIDENCE = 0.95
 BLANKS_TO_MEASURE = 3
@@ -33,7 +33,7 @@ def newest_ios(device_type):
     choices = available_profiles(runtimes, [{"identifier": device_type}], {},
                                  family="Duo" if device_type.endswith("Duo") else "")
     if not choices:
-        raise SystemExit(f"No installed iOS 26+ simulator supports {device_type}.")
+        raise SystemExit(f"No installed iOS {MINIMUM_TEST_MAJOR}+ simulator supports {device_type}.")
     return choices[0]["version"]
 
 

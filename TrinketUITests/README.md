@@ -13,7 +13,7 @@ for coverage and retirement decisions.
 | Smoke | `Smoke/` sources; `Smoke.xctestplan` at repo root | CI `test.sh smoke` (registry-defined classes); runs on the build runner without a product transfer |
 | Exhaustive | `Play/`, `Collection/`, `Battle/`, `Localization/` | Advisory dispatch-only CI, runs all registered classes on one runner, with localization limited to English plus one rotating configuration; includes StoreKit recovery; deliberate local diagnostics follow [Verification.md](../Docs/Platform/Verification.md#local-simulator-budget) |
 | Performance | `Performance/`, `BattlePerformance.xctestplan` (repo root) | Manual CI `performance.yml` / `performance.sh` investigations; outside routine smoke |
-| Profiles | `Profiles/`; generated `Profiles.xctestplan` | Manual native settings: hosted jobs prefer compact iOS 26 and iPadOS 27; iPadOS 26 and iOS 27.1+ Duo are script-only selectors. Independent reward-return jobs on 26 and 27 and a separate Duo rotation job. |
+| Profiles | `Profiles/`; generated `Profiles.xctestplan` | Manual native settings: compact iPhone and iPad on iOS and iPadOS 27; iOS 27.1+ Duo is a script-only selector. Independent reward-return jobs on both devices and a separate Duo rotation job. |
 | Soak | `Soak/`; generated `Soak.xctestplan` | Manual audio-enabled twenty-Contract career; outside routine FullUI |
 | Support | `Support/` | Shared launch and StoreKit fixtures; shared journeys (`PlayScreen`, `BattleScreen`, `TabBar`, …) |
 

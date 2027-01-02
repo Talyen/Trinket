@@ -9,6 +9,8 @@ import re
 import uuid
 
 UNAVAILABLE_MARKER = '[ci capability unavailable]'
+# Tests run on this iOS major or newer. Older simulators are never selected or downloaded.
+MINIMUM_TEST_MAJOR = 27
 
 
 class CapabilityUnavailable(RuntimeError):
@@ -28,7 +30,7 @@ def available_profiles(runtimes, device_types, devices, *, family='iPhone', pref
     for runtime in runtimes:
         if (runtime.get('platform') != 'iOS' or runtime.get('isAvailable') is not True
                 or runtime.get('identifier') in excluded or not re.fullmatch(r'\d+(?:\.\d+)*', runtime.get('version', ''))
-                or version(runtime['version'])[0] < 26):
+                or version(runtime['version'])[0] < MINIMUM_TEST_MAJOR):
             continue
         supported = {item['identifier'] for item in runtime.get('supportedDeviceTypes', [])}
         for type_id, name in known.items():

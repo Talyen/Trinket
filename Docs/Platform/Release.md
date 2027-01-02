@@ -400,12 +400,12 @@ says denial delivers no transaction to the app. The iOS 27.2 release notes list 
 
 Neither CI nor local release checks require that runtime. On another installed
 build, selector planning records denial simulation as a coverage gap and runs the
-remaining selected purchase tests, including the Smoke purchase. The denial assertion remains available for an explicit
-qualified-runtime diagnostic or live sandbox acceptance; a CI gap is not live
-purchase proof. Legacy `SKTestTransaction.state` can remain deferred after a
+remaining selected purchase tests, including the Smoke purchase. Do not
+download iOS 26.2 for it. Check a declined request in Apple's live sandbox instead; a
+coverage gap is not live purchase proof. Legacy `SKTestTransaction.state` can remain deferred after a
 correctly resolved denial. Detailed qualification evidence remains in Git history.
 
-On iOS 26.2, `setSimulatedError(nil, forAPI: .purchase)` can report nil while the
+On iOS 26.2, which is no longer installed for tests, `setSimulatedError(nil, forAPI: .purchase)` can report nil while the
 server still cancels the next purchase. Use `resetToDefaultState()`, reapply
 `disableDialogs`, preserve transaction history, then verify locked access and a
 successful retry.

@@ -11,11 +11,12 @@ import sys
 
 from internal.cli import load_sibling
 from internal.ci_simulator_services import prepare_components
-from internal.ci_capabilities import CapabilityUnavailable, UNAVAILABLE_MARKER, available_profiles, record_coverage
+from internal.ci_capabilities import (CapabilityUnavailable, MINIMUM_TEST_MAJOR, UNAVAILABLE_MARKER,
+                                      available_profiles, record_coverage)
 
 PROFILES = load_sibling('qualified_ui_profiles', 'coverage_profiles.py')
 QUALIFIED_PROFILE = dict(device='com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro',
-                         runtime='com.apple.CoreSimulator.SimRuntime.iOS-26-2', version='26.2', build='23C54')
+                         runtime='com.apple.CoreSimulator.SimRuntime.iOS-27-0', version='27.0', build='24A434')
 
 
 def profile_environment(profile=None):
@@ -30,9 +31,9 @@ def profile_environment(profile=None):
 def require_environment(environment):
     version = environment.get('TRINKET_SIM_OS_VERSION', '')
     if (not environment.get('TRINKET_SIM_DEVICE_TYPE') or not version
-            or not version.split('.')[0].isdigit() or int(version.split('.')[0]) < 26
+            or not version.split('.')[0].isdigit() or int(version.split('.')[0]) < MINIMUM_TEST_MAJOR
             or not environment.get('TRINKET_SIM_OS_BUILD')):
-        raise ValueError('Functional UI requires an installed iOS 26+ profile; run ci-ui-profile.py prepare first.')
+        raise ValueError(f'Functional UI requires an installed iOS {MINIMUM_TEST_MAJOR}+ profile; run ci-ui-profile.py prepare first.')
 
 
 def prepare(environment):
@@ -45,7 +46,7 @@ def prepare(environment):
     choices = available_profiles(runtimes, types, devices, preferred_device=QUALIFIED_PROFILE['device'],
                                  sdk_version=environment.get('XCODE_VERSION', ''))
     if not choices:
-        raise CapabilityUnavailable('No compatible installed iPhone runtime at iOS 26 or later.')
+        raise CapabilityUnavailable(f'No compatible installed iPhone runtime at iOS {MINIMUM_TEST_MAJOR} or later.')
     profile = choices[0]
     runtime = next(item for item in runtimes if item['identifier'] == profile['runtime']
                    and item.get('buildversion', '') == profile['build'])

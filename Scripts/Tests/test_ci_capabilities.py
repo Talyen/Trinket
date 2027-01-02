@@ -96,16 +96,16 @@ class CICapabilityTests(unittest.TestCase):
         types = [dict(identifier=name, name=name) for name in ('iPhone 17 Pro', 'iPhone 18 Pro', 'iPhone Duo', 'iPad A16')]
         runtimes = [dict(identifier=str(value), platform='iOS', version=str(value), isAvailable=True,
                          buildversion='build', supportedDeviceTypes=[dict(identifier=name) for name in supported])
-                    for value, supported in [(18, ['iPhone 17 Pro']), (26, ['iPhone 17 Pro', 'iPad A16']),
-                                             (27, ['iPhone 18 Pro', 'iPhone Duo', 'iPad A16'])]]
-        devices = {'26': [dict(udid='healthy', deviceTypeIdentifier='iPhone 17 Pro', state='Booted')]}
+                    for value, supported in [(26, ['iPhone 17 Pro']), (27, ['iPhone 17 Pro', 'iPad A16']),
+                                             (28, ['iPhone 18 Pro', 'iPhone Duo', 'iPad A16'])]]
+        devices = {'27': [dict(udid='healthy', deviceTypeIdentifier='iPhone 17 Pro', state='Booted')]}
         choices = available_profiles(runtimes, types, devices, sdk_version='27.1')
         self.assertEqual(choices[0]['udid'], 'healthy')
-        self.assertEqual({item['version'] for item in choices}, {'26', '27'})
+        self.assertEqual({item['version'] for item in choices}, {'27', '28'})
         self.assertNotIn('iPhone Duo', {item['device'] for item in choices})
-        self.assertEqual(available_profiles(runtimes, types, {}, family='iPad', major=26)[0]['version'], '26')
+        self.assertEqual(available_profiles(runtimes, types, {}, family='iPad', major=27)[0]['version'], '27')
         self.assertEqual(available_profiles(runtimes, types, {}, family='Duo')[0]['device'], 'iPhone Duo')
-        self.assertEqual(available_profiles(runtimes, types, {}, excluded=('26', '27')), [])
+        self.assertEqual(available_profiles(runtimes, types, {}, excluded=('27', '28')), [])
 
     def test_only_proven_runner_failure_becomes_an_explicit_gap(self):
         cases = [('print("completed")', 0, 'passed'),

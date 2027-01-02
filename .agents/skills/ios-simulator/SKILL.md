@@ -79,6 +79,7 @@ for supported `-launch-screen` and test-seed flags):
 ./Scripts/run-simulator.sh --isolate --inspect --unlocked -- -launch-screen hero:wildcard
 ```
 
+Simulators run iOS 27 or later; do not download or pin an older runtime.
 To pin an exact installed runtime, set both selectors before launch (exact
 versions fail fast if missing rather than falling back; `TRINKET_SIM_OS_MAJOR`
 picks the newest installed runtime in that major):

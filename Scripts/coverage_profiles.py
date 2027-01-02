@@ -15,17 +15,15 @@ import subprocess
 import sys
 
 from internal.ci_simulator_services import prepare_components, start_device_ui
-from internal.ci_capabilities import CapabilityUnavailable, UNAVAILABLE_MARKER, available_profiles, record_coverage
+from internal.ci_capabilities import (CapabilityUnavailable, MINIMUM_TEST_MAJOR, UNAVAILABLE_MARKER,
+                                      available_profiles, record_coverage)
 
 PROFILES = {
-    'compact': ('com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation', 26),
-    'tablet26': ('com.apple.CoreSimulator.SimDeviceType.iPad-A16', 26),
+    'compact': ('com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation', 27),
     'tablet': ('com.apple.CoreSimulator.SimDeviceType.iPad-A16', 27),
     'duo': ('com.apple.CoreSimulator.SimDeviceType.iPhone-Duo', 27),
 }
 MINIMUM_RUNTIME_VERSIONS = {'com.apple.CoreSimulator.SimDeviceType.iPhone-Duo': (27, 1)}
-# Match the release-qualified runtime; the semantic 26.2 download resolves to 23C52.
-DEFAULT_DOWNLOAD_BUILDS = {26: '23C54'}
 TEXT_SIZES = ('large', 'accessibility-extra-extra-extra-large')
 
 
@@ -141,6 +139,35 @@ def native_text_size(udid, run=simctl):
                 raise
 
 
+@contextmanager
+def native_reduce_motion(udid, run=simctl):
+    """Write the simulator's own preference; each test then proves that it reached SwiftUI."""
+    preference = ('com.apple.Accessibility', 'ReduceMotionEnabled')
+
+    def read():
+        try:
+            return run('spawn', udid, 'defaults', 'read', *preference) == '1'
+        except subprocess.CalledProcessError:
+            return False  # Never set on this simulator.
+
+    def apply(requested):
+        run('spawn', udid, 'defaults', 'write', *preference, '-bool', 'true' if requested else 'false')
+        if read() != requested:
+            raise ValueError(f'native Reduce Motion did not change to {requested}')
+
+    previous = prerequisite('reduce-motion-readiness', read)
+    try:
+        yield apply
+    finally:
+        prior_error = sys.exc_info()[0]
+        try:
+            apply(previous)
+        except (ValueError, subprocess.SubprocessError) as error:
+            print(f'Native Reduce Motion restoration failed: {error}', file=sys.stderr)
+            if prior_error is None:
+                raise
+
+
 def resolve(name):
     type_id = os.environ['TRINKET_SIM_DEVICE_TYPE']
     version = os.environ.get('TRINKET_SIM_OS_VERSION')
@@ -173,7 +200,7 @@ def prepare_profile(name):
     choices = available_profiles(runtimes, types, devices, family=family, preferred_device=type_id,
                                  major=major, sdk_version=os.environ.get('XCODE_VERSION', ''))
     if not choices:
-        raise CapabilityUnavailable(f'No compatible installed {family} runtime at iOS 26 or later.')
+        raise CapabilityUnavailable(f'No compatible installed {family} runtime at iOS {MINIMUM_TEST_MAJOR} or later.')
     selected = choices[0]
     runtime = next(item for item in runtimes if item['identifier'] == selected['runtime']
                    and item.get('buildversion', '') == selected['build'])
@@ -210,14 +237,15 @@ def prepare_runtime(type_id, major, version=None, *, build=None, download_timeou
             raise
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         raise CapabilityUnavailable(f'No compatible installed runtime for {type_id} / iOS {version or major}; CI does not download runtimes.')
+    if major < MINIMUM_TEST_MAJOR:
+        raise ValueError(f'iOS {version or major} is not installed and will not be downloaded; tests use iOS {MINIMUM_TEST_MAJOR} or later.')
     minimum = MINIMUM_RUNTIME_VERSIONS.get(type_id, (major, 0))
-    download_build = build or (DEFAULT_DOWNLOAD_BUILDS.get(major) if version is None else None)
-    requested = download_build or version or '.'.join(map(str, minimum))
+    requested = build or version or '.'.join(map(str, minimum))
     variant = 'arm64' if platform.machine() == 'arm64' else 'universal'
     subprocess.run(['xcodebuild', '-downloadPlatform', 'iOS', '-buildVersion', requested,
                     '-architectureVariant', variant], check=True, timeout=download_timeout)
     runtimes = json.loads(simctl('list', 'runtimes', 'available', '-j'))['runtimes']
-    return select_profile(runtimes, types, type_id, major, version, build=download_build)
+    return select_profile(runtimes, types, type_id, major, version, build=build)
 
 
 def record_identity(udid, output):
@@ -276,6 +304,7 @@ def run_profiles(udid, output, audit_policy='all'):
     with ExitStack() as settings:
         try:
             apply_size = settings.enter_context(native_text_size(udid))
+            apply_motion = settings.enter_context(native_reduce_motion(udid))
         except (SimulatorPrerequisiteTimeout, ValueError, subprocess.SubprocessError) as error:
             if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('TRINKET_CI_ADAPTIVE') == '1':
                 return run_available_baseline(output, error)
@@ -288,11 +317,12 @@ def run_profiles(udid, output, audit_policy='all'):
                                TEST_RUNNER_TRINKET_PROFILE_LARGE_TEXT=str(int(size != 'large')),
                                TEST_RUNNER_TRINKET_PROFILE_REDUCE_MOTION=str(int(reduced)))
             apply_size(size)
+            apply_motion(reduced)
             row = execute_profile(output, name, environment,
                                   ['./Scripts/test.sh', 'ui', '--no-build', 'CriticalAccessibilityUITests'])
             results.append(dict(**row,
                                 textSize=size, reduceMotion=reduced, nativeAuditsRequested=audit_policy == 'all' or name == 'largest',
-                                reduceMotionSource='native Settings control with class restoration'))
+                                reduceMotionSource='simulator accessibility preference with profile restoration'))
             (output / 'profiles.json').write_text(json.dumps(results, indent=2))
     # A failed readiness probe must not trigger an inventory request that can obscure it.
     record_identity(udid, output)
@@ -339,7 +369,7 @@ def main():
                                   'Available iPhone and iPad reward-return journeys only.\n' if args.scope == 'reward-return' else
                                   'Available iPhone and iPad native-settings journeys only.\n' if args.scope == 'native-settings' else
                                   'Available iPhone and iPad reward-return and native-settings journeys. '
-                                  'Duo automation and duplicate iPadOS 26 settings are omitted from the default matrix. '
+                                  'Duo automation is omitted from the default matrix. '
                                   'Actual OS/model substitutions and unavailable scope are retained in CICoverage receipts.\n'))
             return 0
         if args.operation == 'stage':

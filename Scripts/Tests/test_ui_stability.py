@@ -41,8 +41,8 @@ class UIStabilityTests(unittest.TestCase):
             cache.assert_called_once_with(runtime)
             exported = dict(line.split('=', 1) for line in path.read_text().splitlines())
             PROFILE.require_environment(exported)
-            self.assertEqual(exported['TEST_RUNNER_TRINKET_EXPECTED_OS_BUILD'], '23C54')
-            for unavailable in (dict(runtime, isAvailable=False), dict(runtime, version='18.0')):
+            self.assertEqual(exported['TEST_RUNNER_TRINKET_EXPECTED_OS_BUILD'], profile['build'])
+            for unavailable in (dict(runtime, isAvailable=False), dict(runtime, version='18.0'), dict(runtime, version='26.2')):
                 path.write_text('unchanged\n')
                 with patch.object(PROFILE.PROFILES, 'simctl', side_effect=inventory(unavailable)), \
                         patch.object(PROFILE, 'prepare_components'), \

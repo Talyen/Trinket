@@ -124,10 +124,11 @@ observed outcomes so beta evidence is distinguishable from release evidence.
    Synthetic StoreKit/CloudKit results do not replace their release prerequisites.
 4. When CI first selects a new major toolchain,
    verify runner availability, generation idempotence, app
-   Release compilation, and routed package/smoke checks. Hosted simulator coverage
-   starts at [iOS/iPadOS 26](PlayerCoverage.md#ci-and-profiles); check the iOS 18
-   compatibility floor and both branches of any new availability checks locally or
-   on a device when needed. Confirm the leased simulator's runtime: a
+   Release compilation, and routed package/smoke checks. Simulator coverage
+   starts at [iOS/iPadOS 27](PlayerCoverage.md#ci-and-profiles). Do not download an
+   older runtime. Review the iOS 18 compatibility floor and both branches of any new
+   availability checks in code, use a device already on an older iOS when one is
+   available, and report the rest as unverified. Confirm the leased simulator's runtime: a
    cached simulator name or the build SDK alone is not runtime coverage.
 5. Complete existing release verification and report missing runtime/device or
    service prerequisites as gaps. Platform readiness does not authorize publishing.

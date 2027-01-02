@@ -110,13 +110,13 @@ an executing module.
 
 ## Player coverage automation
 
-`player-coverage.sh compact|tablet26|tablet|duo|soak` owns native settings profiles
-on iOS and iPadOS 26 and 27, and functional soak/recovery. Optional
+`player-coverage.sh compact|tablet|duo|soak` owns native settings profiles
+on iOS and iPadOS 27, and functional soak/recovery. Optional
 `reward-return` and `rotation` selectors run their individual XCTest journeys. It is CI-owned and respects the heavy-local policy.
 [Player coverage](../Docs/Platform/PlayerCoverage.md) owns scenarios, cadence,
 explicit profile prerequisites, and evidence limitations. UI membership is authored
 in `config/ui-tests.tsv`; Profiles and Soak stay outside routine FullUI.
-`ci-ui-profile.py prepare` selects a compatible installed iOS 26+ runtime without
+`ci-ui-profile.py prepare` selects a compatible installed iOS 27+ runtime without
 a download. `ci-test-capability.py` records unavailable coverage separately from
 real test failures for hosted portfolios. Those functional
 methods have five-minute deadlines; native profiles and Soak retain their own limits.

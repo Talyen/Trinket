@@ -16,7 +16,8 @@ from internal import release_fallback as fallback
 from internal.cli import ROOT, load_sibling, primary_worktree_root, write_json_atomic
 from internal.deploy_cache import Inputs, PhaseCache
 from internal.ui_registration import registrations
-from internal.ci_capabilities import available_profiles, available_ui_selectors, denial_qualified, record_coverage, unavailable_failure
+from internal.ci_capabilities import (MINIMUM_TEST_MAJOR, available_profiles, available_ui_selectors, denial_qualified,
+                                      record_coverage, unavailable_failure)
 
 BUILD = load_sibling('deploy_build_metadata', 'build-metadata.py')
 REUSE = load_sibling('deploy_ci_reuse', 'ci-reuse.py')
@@ -309,8 +310,8 @@ def validate_release_receipt(saved, identity):
             raise ValueError('Adaptive hosted evidence lacks its actual toolchain identity.')
         profile = actual.get('profile', {})
         version = str(profile.get('version', '')).split('.')[0]
-        if not profile.get('unavailable') and (not version.isdigit() or int(version) < 26 or not profile.get('build')):
-            raise ValueError('Adaptive hosted evidence lacks its actual iOS 26+ runtime identity.')
+        if not profile.get('unavailable') and (not version.isdigit() or int(version) < MINIMUM_TEST_MAJOR or not profile.get('build')):
+            raise ValueError(f'Adaptive hosted evidence lacks its actual iOS {MINIMUM_TEST_MAJOR}+ runtime identity.')
         completed, gaps = saved.get('completed'), saved.get('coverage_gaps')
         if not isinstance(completed, dict) or not isinstance(gaps, dict) or any(
                 not isinstance(gap, dict) or gap.get('kind') not in ('runner-unavailable', 'storekit-denial-unqualified')
@@ -466,7 +467,7 @@ def newest_release_version(runtimes, device_types):
     """Newest installed iOS that supports the release phone; some runtimes carry only other devices."""
     choices = available_profiles(runtimes, [item for item in device_types if item['identifier'] == RELEASE_DEVICE], {})
     if not choices:
-        raise ValueError('Release checks require an installed iOS 26+ simulator runtime that supports iPhone 17 Pro.')
+        raise ValueError(f'Release checks require an installed iOS {MINIMUM_TEST_MAJOR}+ simulator runtime that supports iPhone 17 Pro.')
     return choices[0]['version']
 
 
@@ -703,8 +704,8 @@ def main():
                 if args.mode == 'hosted-beta' and os.environ.get('TRINKET_CI_SIMULATOR_AVAILABLE') == 'false' else profile())
     if args.mode == 'hosted-beta' and not selected.get('unavailable'):
         version = str(selected.get('version', '')).split('.')[0]
-        if not version.isdigit() or int(version) < 26 or not selected.get('build'):
-            raise ValueError('Hosted beta requires an installed iOS 26+ runtime with build identity.')
+        if not version.isdigit() or int(version) < MINIMUM_TEST_MAJOR or not selected.get('build'):
+            raise ValueError(f'Hosted beta requires an installed iOS {MINIMUM_TEST_MAJOR}+ runtime with build identity.')
     # The beta client does not query or install local simulator runtimes.
     if args.preflight:
         return

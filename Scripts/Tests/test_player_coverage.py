@@ -28,8 +28,8 @@ class PlayerCoverageTests(unittest.TestCase):
         self.addCleanup(components.stop)
 
     def test_hosted_profiles_warm_the_selected_runtime_before_boot(self):
-        runtime = dict(identifier='ios-26.2', version='26.2', buildversion='23C54')
-        for profile, hosted in (('compact', True), ('tablet26', True), ('compact', False)):
+        runtime = dict(identifier='ios-27.0', version='27.0', buildversion='24A434')
+        for profile, hosted in (('compact', True), ('tablet', True), ('compact', False)):
             with self.subTest(profile=profile, hosted=hosted), \
                     patch.object(sys, 'argv', ['coverage_profiles.py', 'prepare', '--name', profile]), \
                     patch.dict(os.environ, {'GITHUB_ACTIONS': str(hosted).lower()}), \
@@ -40,7 +40,7 @@ class PlayerCoverageTests(unittest.TestCase):
                 prepare.assert_called_once_with(profile)
                 if hosted:
                     command.assert_called_once_with(
-                        ['xcrun', 'simctl', 'runtime', 'dyld_shared_cache', 'update', 'ios-26.2'],
+                        ['xcrun', 'simctl', 'runtime', 'dyld_shared_cache', 'update', 'ios-27.0'],
                         check=True, timeout=300, stdout=None)
                 else:
                     command.assert_not_called()
@@ -73,6 +73,17 @@ class PlayerCoverageTests(unittest.TestCase):
                 self.assertRaises(MODULE.CapabilityUnavailable):
             MODULE.prepare_runtime('phone', 26)
         download.assert_not_called()
+
+    def test_older_ios_is_never_downloaded(self):
+        types = json.dumps({'devicetypes': [dict(identifier='phone')]})
+        installed = json.dumps({'runtimes': [dict(identifier='ios-27.0', version='27.0', platform='iOS', isAvailable=True)]})
+        for arguments in ((26,), (26, '26.2'), (18,)):
+            with self.subTest(arguments=arguments), \
+                    patch.object(MODULE, 'simctl', side_effect=[types, installed]), \
+                    patch.object(MODULE.subprocess, 'run') as download, \
+                    self.assertRaisesRegex(ValueError, 'will not be downloaded'):
+                MODULE.prepare_runtime('phone', *arguments)
+            download.assert_not_called()
 
     def test_hosted_resolution_reuses_a_runner_device_and_keeps_id_stdout_clean(self):
         runtime = dict(identifier='ios-26', version='26.2', platform='iOS', isAvailable=True, buildversion='23C54')
@@ -144,19 +155,19 @@ class PlayerCoverageTests(unittest.TestCase):
                 MODULE.select_profile(runtimes, [dict(identifier='phone')], 'phone', 27, '27.2')
 
     def test_runtime_preparation_installs_missing_major_and_validates_the_result(self):
-        for name, architecture, variant, version in [('compact', 'arm64', 'arm64', '26.2'),
+        for name, architecture, variant, version in [('compact', 'arm64', 'arm64', '27.0'),
                                                       ('tablet', 'x86_64', 'universal', '27.0')]:
             device, major = MODULE.PROFILES[name]
             types = json.dumps({'devicetypes': [dict(identifier=device)]})
             missing = json.dumps({'runtimes': []})
-            available = json.dumps({'runtimes': [dict(identifier=f'ios-{major}', version=version, buildversion='23C54',
+            available = json.dumps({'runtimes': [dict(identifier=f'ios-{major}', version=version, buildversion='24A434',
                                                        platform='iOS', isAvailable=True)]})
             with self.subTest(profile=name), patch.object(MODULE.platform, 'machine', return_value=architecture), \
                     patch.object(MODULE, 'simctl', side_effect=[types, missing, available]), \
                     patch.object(MODULE.subprocess, 'run') as install:
                 MODULE.prepare_profile(name)
                 install.assert_called_once_with(
-                    ['xcodebuild', '-downloadPlatform', 'iOS', '-buildVersion', '23C54' if major == 26 else version,
+                    ['xcodebuild', '-downloadPlatform', 'iOS', '-buildVersion', version,
                      '-architectureVariant', variant], check=True, timeout=1800)
             installed = json.dumps({'runtimes': [dict(identifier=f'ios-{major}', version=f'{major}.0',
                                                        platform='iOS', isAvailable=True)]})
@@ -171,15 +182,15 @@ class PlayerCoverageTests(unittest.TestCase):
     def test_exact_runtime_preparation_installs_the_requested_minor_despite_a_newer_one(self):
         device = 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro'
         types = json.dumps({'devicetypes': [dict(identifier=device)]})
-        newer = dict(identifier='ios-26.5', version='26.5', platform='iOS', isAvailable=True)
-        for version in ('26.0', '26.2'):
+        newer = dict(identifier='ios-27.5', version='27.5', platform='iOS', isAvailable=True)
+        for version in ('27.0', '27.2'):
             exact = dict(identifier=f'ios-{version}', version=version, platform='iOS', isAvailable=True)
             with self.subTest(version=version), \
                     patch.object(MODULE, 'simctl', side_effect=[types, json.dumps({'runtimes': [newer]}),
                         json.dumps({'runtimes': [newer, exact]})]), \
                     patch.object(MODULE.platform, 'machine', return_value='arm64'), \
                     patch.object(MODULE.subprocess, 'run') as install:
-                self.assertEqual(MODULE.prepare_runtime(device, 26, version), exact)
+                self.assertEqual(MODULE.prepare_runtime(device, 27, version), exact)
                 install.assert_called_once_with(
                     ['xcodebuild', '-downloadPlatform', 'iOS', '-buildVersion', version,
                      '-architectureVariant', 'arm64'], check=True, timeout=1800)
@@ -187,8 +198,8 @@ class PlayerCoverageTests(unittest.TestCase):
     def test_exact_build_is_installed_and_validated_even_when_the_version_is_present(self):
         device = 'phone'
         types = json.dumps({'devicetypes': [dict(identifier=device)]})
-        older = dict(identifier='ios-26.2', version='26.2', buildversion='23C52', platform='iOS', isAvailable=True)
-        qualified = dict(older, buildversion='23C54')
+        older = dict(identifier='ios-27.0', version='27.0', buildversion='24A400', platform='iOS', isAvailable=True)
+        qualified = dict(older, buildversion='24A434')
         for downloaded in (older, qualified):
             with self.subTest(downloaded=downloaded['buildversion']), \
                     patch.object(MODULE, 'simctl', side_effect=[types, json.dumps({'runtimes': [older]}),
@@ -196,17 +207,17 @@ class PlayerCoverageTests(unittest.TestCase):
                     patch.object(MODULE.platform, 'machine', return_value='arm64'), \
                     patch.object(MODULE.subprocess, 'run') as install:
                 if downloaded == qualified:
-                    self.assertEqual(MODULE.prepare_runtime(device, 26, '26.2', build='23C54'), qualified)
+                    self.assertEqual(MODULE.prepare_runtime(device, 27, '27.0', build='24A434'), qualified)
                 else:
-                    with self.assertRaisesRegex(ValueError, 'unavailable iOS 26.2 build 23C54'):
-                        MODULE.prepare_runtime(device, 26, '26.2', build='23C54')
+                    with self.assertRaisesRegex(ValueError, 'unavailable iOS 27.0 build 24A434'):
+                        MODULE.prepare_runtime(device, 27, '27.0', build='24A434')
                 install.assert_called_once_with(
-                    ['xcodebuild', '-downloadPlatform', 'iOS', '-buildVersion', '23C54',
+                    ['xcodebuild', '-downloadPlatform', 'iOS', '-buildVersion', '24A434',
                      '-architectureVariant', 'arm64'], check=True, timeout=1800)
-        with patch.dict(os.environ, dict(TRINKET_SIM_DEVICE_TYPE=device, TRINKET_SIM_OS_VERSION='26.2',
-                                        TRINKET_SIM_OS_BUILD='23C54')), \
+        with patch.dict(os.environ, dict(TRINKET_SIM_DEVICE_TYPE=device, TRINKET_SIM_OS_VERSION='27.0',
+                                        TRINKET_SIM_OS_BUILD='24A434')), \
                 patch.object(MODULE, 'simctl', side_effect=[json.dumps({'runtimes': [older]}), types]), \
-                self.assertRaisesRegex(ValueError, 'unavailable iOS 26.2 build 23C54'):
+                self.assertRaisesRegex(ValueError, 'unavailable iOS 27.0 build 24A434'):
             MODULE.resolve('owned')
 
     def test_native_text_size_restores_after_body_or_setting_failure(self):
@@ -229,6 +240,25 @@ class PlayerCoverageTests(unittest.TestCase):
             with MODULE.native_text_size('owned', lambda *args: 'unsupported'):
                 self.fail('must not start unsupported profile')
 
+    def test_native_reduce_motion_is_read_back_and_restored_even_when_never_set(self):
+        for original, restored in ((None, 'false'), ('0', 'false'), ('1', 'true')):
+            stored, writes = [original], []
+            def run(*args):
+                if args[3] == 'write':
+                    writes.append(args[-1])
+                    stored[0] = '1' if args[-1] == 'true' else '0'
+                elif stored[0] is None:
+                    raise subprocess.CalledProcessError(1, 'defaults read')
+                return stored[0]
+            with self.subTest(original=original), self.assertRaisesRegex(RuntimeError, 'journey failed'):
+                with MODULE.native_reduce_motion('owned', run) as apply:
+                    apply(True)
+                    raise RuntimeError('journey failed')
+            self.assertEqual(writes, ['true', restored])
+        with self.assertRaisesRegex(ValueError, 'did not change'):
+            with MODULE.native_reduce_motion('owned', lambda *args: '0') as apply:
+                apply(True)
+
     def test_duo_preparation_requires_27_1_even_when_27_0_is_installed(self):
         device, major = MODULE.PROFILES['duo']
         types = json.dumps({'devicetypes': [dict(identifier=device)]})
@@ -249,7 +279,10 @@ class PlayerCoverageTests(unittest.TestCase):
 
     def test_failed_profile_is_recorded_and_other_settings_still_execute(self):
         for policy in [(), ('all',), ('representative',)]:
-            current, writes, reads = ['large'], [], []
+            current, writes, reads, motion = ['large'], [], [], []
+            @contextmanager
+            def reduce_motion(_):
+                yield motion.append
             def run(*args):
                 if len(args) == 4:
                     current[0] = args[-1]
@@ -265,7 +298,8 @@ class PlayerCoverageTests(unittest.TestCase):
                 # Default arguments bind at definition time: inject the native-setting
                 # context through its real implementation with the controlled runner.
                 native = MODULE.native_text_size
-                with patch.object(MODULE, 'native_text_size', side_effect=lambda udid: native(udid, run)):
+                with patch.object(MODULE, 'native_text_size', side_effect=lambda udid: native(udid, run)), \
+                        patch.object(MODULE, 'native_reduce_motion', side_effect=reduce_motion):
                     output = Path(temporary) / 'profiles'
                     self.assertEqual(MODULE.run_profiles('owned', output, *policy), 1)
                 rows = json.loads((output / 'profiles.json').read_text())
@@ -274,6 +308,7 @@ class PlayerCoverageTests(unittest.TestCase):
                                  [['./Scripts/test.sh', 'ui', '--no-build', 'CriticalAccessibilityUITests']] * 3)
                 self.assertEqual(current[0], 'large')
                 self.assertEqual(writes, [MODULE.TEXT_SIZES[1], 'large'])
+                self.assertEqual(motion, [False, False, True])
                 self.assertEqual(reads, ['large', MODULE.TEXT_SIZES[1], 'large'])
                 self.assertEqual([row['nativeAuditsRequested'] for row in rows],
                                  [False, True, False] if policy == ('representative',) else [True] * 3)
@@ -302,6 +337,7 @@ class PlayerCoverageTests(unittest.TestCase):
             raise subprocess.TimeoutExpired('simctl list devices', 30)
         with tempfile.TemporaryDirectory() as temporary, \
                 patch.object(MODULE, 'native_text_size', side_effect=settings), \
+                patch.object(MODULE, 'native_reduce_motion', side_effect=settings), \
                 patch.object(MODULE, 'record_identity', side_effect=identity), \
                 patch.object(MODULE.subprocess, 'run', side_effect=execute):
             output = Path(temporary) / 'profiles'
@@ -401,7 +437,7 @@ trinket_run_env_install_self_clean() { :; }
         profiles = workflow.split('  profiles:\n', 1)[1].split('\n  soak:', 1)[0]
         self.assertIn('fail-fast: false', profiles)
         self.assertIn('max-parallel: 1', profiles)
-        expected = {'compact': ('iPhone-SE-3rd-generation', 26), 'tablet26': ('iPad-A16', 26),
+        expected = {'compact': ('iPhone-SE-3rd-generation', 27),
                     'tablet': ('iPad-A16', 27), 'duo': ('iPhone-Duo', 27)}
         entries = [dict(profile=name, check='reward-return') for name in ('compact', 'tablet')]
         entries += [dict(profile=name, check='profiles') for name in ('compact', 'tablet')]
