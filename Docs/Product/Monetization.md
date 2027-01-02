@@ -52,8 +52,8 @@ Keep the **Unlock Full Game · {localized price}** action and support controls
 anchored while benefits scroll. Allow the whole panel to scroll if the controls
 would otherwise be clipped. Use Dynamic Type and wrap labels and prices in full.
 Center **Restore Purchases** and **Privacy** below the button, stacking when
-necessary, followed by a **Family Sharing** label. Keep these and purchase outcome
-messages at full text contrast over the panel; their smaller size makes them secondary.
+necessary, followed by a muted **Family Sharing** label. These are the least important
+items on the offer; keep them quiet and never raise their contrast to the benefits' level.
 No fixed content counts or named chapter claims,
 additional one-time/subscription reassurance line, or secondary free-play CTA.
 

@@ -154,7 +154,6 @@ struct OptionsView: View {
                 .disabled(fullGame.isRestoring || fullGame.isPurchasing)
                 .accessibilityIdentifier(AccessibilityID.FullGame.restore)
                 FullGameOutcomeMessage(outcome: fullGame.outcome)
-                    .foregroundStyle(.secondary)
             }
         }
     }

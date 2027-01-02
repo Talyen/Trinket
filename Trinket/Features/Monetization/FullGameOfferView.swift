@@ -156,8 +156,7 @@ struct FullGameOfferView: View {
                 .trinketTypography(.secondaryBody)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        // Secondary text is too faint over the frosted panel; size alone keeps it subordinate.
-        .foregroundStyle(.primary)
+        .foregroundStyle(.secondary)
     }
 
     private var restoreButton: some View {
@@ -314,6 +313,7 @@ struct FullGameOutcomeMessage: View {
             Text(message(for: outcome))
                 .accessibilityIdentifier(AccessibilityID.FullGame.outcome)
                 .trinketTypography(.caption)
+                .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
